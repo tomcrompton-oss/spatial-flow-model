@@ -30,6 +30,11 @@ The Kerr metric in coordinates where space flows in, the rotating counterpart of
 river model of a rotating hole is built. `engine/kerr.py` uses its radius $r = \sqrt{R^2 - a^2}$ from the flat
 distance $R$. [Rotating Black Holes](../part1/rotating-black-holes.md).
 
+**J. Baines, T. Berry, A. Simpson and M. Visser, "Painlevé–Gullstrand form of the Lense–Thirring spacetime",
+*Universe* 7, 105 (2021).** [arXiv:2006.14258](https://arxiv.org/abs/2006.14258)
+A slowly spinning body as a swirl in the flow, with flat space and clocks slowed only by their speed. It is the flow
+step 4.2 uses for one body. [Spinning Bodies](../part4/spinning-bodies.md).
+
 **R. H. Boyer and R. W. Lindquist, "Maximal analytic extension of the Kerr metric", *Journal of Mathematical
 Physics* 8, 265–281 (1967).** [doi:10.1063/1.1705193](https://doi.org/10.1063/1.1705193) ·
 [overview of the coordinates](https://en.wikipedia.org/wiki/Boyer%E2%80%93Lindquist_coordinates)

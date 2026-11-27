@@ -61,6 +61,9 @@ exact Kerr (distances in $r_s = 2GM/c^2$, the Schwarzschild radius of a hole of 
 | An orbit from 20 $r_s$: its closest point moves on, each orbit | 37° | 74° | about 50° |
 | The model against exact Kerr | 2 parts in 10⁵ (light), 2 in 10⁴ (orbits) | the same | |
 
+The two figures in the last row are the simulation's step error, not a difference between the model and Kerr. They
+shrink in proportion to the step.
+
 Leave the twist out and the results are wrong: light bends a few per cent too much or too little, and the orbit
 against the spin falls into the hole.
 

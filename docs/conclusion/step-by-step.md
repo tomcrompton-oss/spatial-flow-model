@@ -19,7 +19,7 @@ stay are listed: each adds one thing and keeps everything before it.
 | 3.3 | Corrections | the flow's first post-Newtonian corrections, including each body's potential carried at its velocity | general relativity's first post-Newtonian metric in this time; Einstein's momentum constraint and Raychaudhuri's equation | the Moon's orbit, de Sitter's turn included |
 | **4. Bodies moving each other** | | | | |
 | 4.1 | Moving with its own space | each body moves with the space round it, averaged over a small sphere | Hadamard's finite part, as in post-Newtonian theory | a circular binary of any masses, exactly general relativity's (computed using general relativity's time) |
-| 4.2 | Spinning bodies | spin for several bodies, through 3.3's moving potentials of each body's own rotating matter | general relativity's first post-Newtonian frame dragging | orbits with and against the spin, as exact Kerr's (equatorial) |
+| 4.2 | Spinning bodies | spin for several bodies, through 3.3's moving potentials of each body's own rotating matter | general relativity's first post-Newtonian frame dragging | orbits with and against the spin, as exact Kerr's to the first order in the spin (equatorial) |
 | **5. Waves** | | | | |
 | 5.1 | Radiation reaction | the waves' reaction put into the flow, through Bernoulli's equation | the Burke–Thorne potential; space's own evolution equation | the Hulse–Taylor pulsar's orbital decay |
 
@@ -47,7 +47,7 @@ redshift, light's bending to 1.5 parts in 10⁸, Mercury's 43.01″ a century, a
 
 **1.3 Spinning body** ([Rotating Black Holes](../part1/rotating-black-holes.md)). Round a spinning body, space also
 twists as it falls. Light and orbits match exact Kerr in the equatorial plane, to 2 parts in 10⁵ for light and 2 in
-10⁴ for orbits.
+10⁴ for orbits. Those two figures are the simulation's step error, which shrinks as the step does.
 
 ## 2. Bodies at rest
 
@@ -96,7 +96,7 @@ computed.
 enters through step 3.3's moving potentials: each body's
 own rotating matter, which far from it is a swirl in the flow, $2G\,\mathbf J\times\mathbf x/c^2r^3$. Run round one
 spinning body with this swirl alone, no twist, clocks slowed only by their speed and flat space
-(`studies/frame_dragging.py`), orbits going with the spin and against it differ by exact Kerr's amount:
+(`studies/frame_dragging.py`), orbits going with the spin and against it differ by exact Kerr's amount, to the first order in the spin:
 
 | Orbit | Spin | Part odd in the spin, per orbit (rad) | / exact Kerr's |
 | --- | --- | --- | --- |
@@ -126,4 +126,4 @@ at its horizon, and [Part 6](../part6/index.md) follows that from the flow as it
   about 10⁻⁸ of its speed. So by step 4.1 the bodies move by general relativity's two-body equations, with its orbit's
   turning, a centre that stays put and no Nordtvedt effect: argued, not run as orbits.
 - **Spin off the plane.** The engine is planar, so frame dragging's tilt of an orbit (LAGEOS, Gravity Probe B) isn't
-  run; step 4.2's equatorial orbits are exact Kerr's.
+  run; step 4.2's equatorial orbits match exact Kerr's to the first order in the spin.

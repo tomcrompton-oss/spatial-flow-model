@@ -23,7 +23,7 @@ hardly needed: each body's potential carried at its velocity. The orbit was work
 time. That the model's own time gives the same orbit is argued, not computed.
 
 [Spinning Bodies](spinning-bodies.md) added spin, through the same moving potentials applied to a body's own
-rotating matter: a swirl in the flow round it. Orbits with and against the spin turn by exact Kerr's amount, the same
+rotating matter: a swirl in the flow round it. Orbits with and against the spin turn by exact Kerr's amount, to the first order in the spin, the same
 frame dragging Part 1's river model gave with its twist.
 
 ## The scorecard
@@ -35,7 +35,7 @@ frame dragging Part 1's river model gave with its twist.
 | Nordtvedt's $\eta$ (lunar laser ranging: (4.4 ± 4.5) × 10⁻⁴) | ❌ −0.76 | ❌ −1.56 | | ✅ argued |
 | Each body moving with its own space, any orbit (the rule's own check) | | | | ✅ to 3 × 10⁻⁸ of its speed |
 | A light body: the Moon's de Sitter turn, $k$ (measured: under 0.01) | ❌ +0.45 | | | ✅ −0.009 (Part 3) |
-| Orbits with and against a spinning body's spin, in its equator (exact Kerr: 1) | | | | ✅ 1.0000, one body at rest |
+| Orbits with and against a spinning body's spin, in its equator (exact Kerr: 1) | | | | ✅ 1.0000 at spin 0.1, 0.9997 at spin 0.5, one body at rest |
 
 *(The orbit's turning for the last two columns is worked out exactly for circular orbits, not run; for the last, its
 equality with general relativity's spacetime is argued. "Argued": it follows from general relativity's two-body
