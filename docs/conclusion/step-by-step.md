@@ -112,7 +112,7 @@ one body.
 **5.1 Radiation reaction** ([Part 5](../part5.md)). Far from the bodies, Einstein's evolution equation for space is a
 wave equation, and the flow drops out of it: waves are space alone. The energy they carry off leaves through the
 flow: the radiation-reaction potential, put into Bernoulli's equation, changes the flow slightly, and the bodies,
-moving with their space, feel it. The Hulse–Taylor pulsar's orbital period then shrinks at 0.999991 of general
+moving with their space, feel it. The Hulse–Taylor pulsar's orbital period then shrinks at 1.0000 ± 0.0001 of general
 relativity's rate.
 
 ## And Part 6
