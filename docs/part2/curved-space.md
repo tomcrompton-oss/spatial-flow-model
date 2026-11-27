@@ -6,8 +6,8 @@ rates. This page starts with the first test it fails, and the change that fixes 
 ## The test: lunar laser ranging
 
 Lunar laser ranging measures the distance to the Moon to millimetres, by timing laser pulses to reflectors left on its
-surface. In general relativity, the Sun changes the Earth–Moon distance only through its tide, by less than a
-micrometre. Any effect that follows the Moon's angle from the Sun as it goes round each month is tightly measured: it
+surface. In general relativity, the Sun's relativistic effect on the measured range to the Moon comes only through its
+tide, and is about 25 micrometres. Any effect that follows the Moon's angle from the Sun as it goes round each month is tightly measured: it
 is (2.8 ± 4.1) mm (Williams, Turyshev and Boggs, 2004).
 
 ![Lunar laser ranging: laser pulses from the Earth to the Moon and back, the Moon at angle D from the direction of the Sun, 1 AU away. A dashed seam between the Earth's region of the flow and the Sun's crosses the Moon's orbit about 60 degrees either side of the Sun's direction; on the Sun's side of it, in flat flowing space, the range comes out shorter](images/lunarranging.svg)
@@ -114,21 +114,22 @@ than general relativity says, whichever way space flowed. That came from flat fl
 in space flowing past them measure distances along the flow stretched, by $1/\sqrt{1 - u^2/c^2}$, so the inside of the
 shell measures longer than its true diameter.
 
-Curved space removes almost all of it. With space stretched across the flow, the shell's size is set by its
+Curved space removes the first-order part of it. With space stretched across the flow, the shell's size is set by its
 circumference, $2\pi R$, measured across the flow; in the flow's own coordinates its radius is then a little less than
 $R$, $\rho = 9.51\,r_s$ for $R = 10\,r_s$. Along the flow, lengths are unchanged, so the faller, moving with the space
-inside, crosses $2\rho$ at the escape speed:
+inside, crosses $2\rho$ at the escape speed there, $0.324c$:
 
 | Space | The faller's clock across the inside (s) | Against general relativity |
 | --- | --- | --- |
-| Flat | 0.000623216 | 5.4% longer |
-| Stretched across the flow by $u^2/c^2$ | 0.000592850 | 0.27% longer |
-| General relativity | 0.000591234 | |
+| Flat | 0.000623031 | 5.4% longer |
+| Stretched across the flow by $u^2/c^2$ | 0.000578031 | 2.2% shorter |
+| General relativity | 0.000591059 | |
 
-What is left is second order: the curved space here is general relativity's to the first order beyond Newton, and the
-inside of this shell, where space flows at $0.316c$, is strong enough for the next order to show. Shaping space inside
+Flat space was 5.4% out, which is the first order beyond Newton. Curved space removes that. What is left, 2.2%, is
+second order. The curved space here is general relativity's to the first order beyond Newton, and the
+inside of this shell, where space flows at about a third of the speed of light, is strong enough for the next order to show. Shaping space inside
 the shell exactly as general relativity has it, shorter along the flow by $1 - r_s/R$, takes even that away: the
-simulation's faller then crosses in 0.000591234 s, general relativity's figure to 7 parts in 10⁸.
+simulation's faller then crosses in 0.000591059 s, general relativity's figure to 7 parts in 10⁸.
 
 ## Where it stops
 

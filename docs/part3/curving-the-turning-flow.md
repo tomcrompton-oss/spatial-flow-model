@@ -16,9 +16,9 @@ with general relativity's:
 
 | Light passing the Sun at | General relativity | The turning flow | Short by |
 | --- | --- | --- | --- |
-| 2 solar radii | 870.48 mas | 860.88 mas | 9.60 mas |
-| 10 solar radii | 174.09 mas | 164.50 mas | 9.59 mas |
-| 50 solar radii | 34.37 mas | 25.11 mas | 9.25 mas |
+| 2 solar radii | 870.22 mas | 860.63 mas | 9.59 mas |
+| 10 solar radii | 174.04 mas | 164.45 mas | 9.59 mas |
+| 50 solar radii | 34.36 mas | 25.11 mas | 9.25 mas |
 
 At 2 solar radii it is 1% short: a thousand times what Cassini allows.
 
@@ -50,7 +50,7 @@ measured from the flow relative to the body it belongs to, so that it is the sam
 
 | Light passing the Sun at | The turning flow, flat | The turning flow, space curved | Cassini allows |
 | --- | --- | --- | --- |
-| 2 solar radii | 9.60 mas short | 0.0012 mas over | 0.01 mas |
+| 2 solar radii | 9.59 mas short | 0.0012 mas over | 0.01 mas |
 | 10 solar radii | 9.59 mas short | 0.0019 mas over | |
 | 50 solar radii | 9.25 mas short | 0.014 mas over | |
 

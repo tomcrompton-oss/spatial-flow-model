@@ -109,7 +109,7 @@ argued from the equations here, not run as orbits.
 | --- | --- | --- |
 | A binary's orbit turning, equal masses (general relativity: 1) | ❌ 1.166 | ✅ 1, worked out exactly for circles |
 | The pair's centre (general relativity: stays put) | ❌ 0.17 m/s² at mass ratio 0.1 | ✅ stays put: general relativity's equations, argued |
-| Nordtvedt's $\eta$ (lunar laser ranging: under 10⁻⁴) | ❌ −0.76 | ✅ 0: general relativity's equations, argued |
+| Nordtvedt's $\eta$ (lunar laser ranging: (4.4 ± 4.5) × 10⁻⁴) | ❌ −0.76 | ✅ 0: general relativity's equations, argued |
 | A light body: the Moon's de Sitter turn, $k$ (Part 3) | ❌ +0.45 | ✅ −0.009 |
 
 ## Where it stops

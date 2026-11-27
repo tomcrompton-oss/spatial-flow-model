@@ -32,7 +32,7 @@ Each model on each test.
 | A ball let go beside the moving Earth (Newton's $g$) | ❌ out by 26–52 m/s² | ✅ | ✅ | | |
 | Clocks on the moving Earth | ❌ 3.7 parts in 10⁹ | ✅ | | | |
 | Lunar laser ranging's Sun term (measured: 2.8 ± 4.1 mm) | | | ✅ | | |
-| Light grazing the Sun (Cassini: 0.01 mas) | | | ❌ 9.60 mas short | ✅ 0.0012 mas | ✅ 0.0000 mas |
+| Light grazing the Sun (Cassini: 0.01 mas) | | | ❌ 9.59 mas short | ✅ 0.0012 mas | ✅ 0.0000 mas |
 | Light past moving Jupiter, at 10 Jupiter radii (about 10 µas) | | | ❌ 23.2 µas | ❌ 23.4 µas | ✅ 0.1 µas |
 | The Moon's de Sitter turn, $k$ (measured: under 0.01) | | | ❌ 0.47 | ❌ 0.48 | ✅ −0.009 |
 

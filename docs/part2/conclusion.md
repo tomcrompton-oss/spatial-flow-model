@@ -35,7 +35,7 @@ Each model on each test. The first two are the obvious ways of combining two flo
 | Orbits round two bodies, crossing the seam | | | ✅ | ✅ |
 | Lunar laser ranging (measured: 2.8 ± 4.1 mm) | ❌ 1.07 m | ❌ 0.60 m | ❌ 0.12 m | ✅ 0.0 mm |
 | Light past Jupiter (measured: under 10 µas) | ❌ 6,400 µas | ❌ 760 µas | ❌ 410 µas | ✅ 0.35 µas |
-| Through a hollow sphere (the faller's clock) | | | 5.4% long | 0.27% long, the rest second order |
+| Through a hollow sphere (the faller's clock) | | | 5.4% long | 2.2% short, which is second order |
 | A mass at 3,000 km/s passing two Suns (general relativity's path) | | | | ❌ 8.7 km off (light: 34 m) |
 
 *(Lunar ranging: the term that follows the Moon's angle from the Sun, less general relativity's. Light past Jupiter:
@@ -57,7 +57,7 @@ The first was an open question about the flow itself. Where space meets itself, 
 the seams between bodies, the rule says how things cross, but not what the space does: it flows into a seam, or out of
 one, from both sides at once. [Seams](seams.md) finds that this is bookkeeping. A seam is a fold in the flow's time,
 where it hands over from one body's observers to the other's, and how much space it seems to make depends on where it
-is put, with no effect on any path.
+is put, while moving it changes paths by only tens of metres in a million kilometres.
 
 The second is the bodies. Every test in Part 2 held them still. Real bodies move: the Moon round the Earth, the Earth
 round the Sun, two stars round each other. Moving bodies carry their flows with them, and that is where the next tests

@@ -32,7 +32,7 @@ frame dragging Part 1's river model gave with its twist.
 | --- | --- | --- | --- | --- |
 | A binary's orbit turning, equal masses (general relativity: 1; binary pulsars) | ❌ 1.166 | ❌ 1.333 | ❌ 0.33 | ✅ 1 |
 | The pair's centre, mass ratio 0.1 (general relativity: stays put) | ❌ 0.17 m/s² | ❌ 0.18 m/s² | | ✅ argued |
-| Nordtvedt's $\eta$ (lunar laser ranging: under 10⁻⁴) | ❌ −0.76 | ❌ −1.56 | | ✅ argued |
+| Nordtvedt's $\eta$ (lunar laser ranging: (4.4 ± 4.5) × 10⁻⁴) | ❌ −0.76 | ❌ −1.56 | | ✅ argued |
 | Each body moving with its own space, any orbit (the rule's own check) | | | | ✅ to 3 × 10⁻⁸ of its speed |
 | A light body: the Moon's de Sitter turn, $k$ (measured: under 0.01) | ❌ +0.45 | | | ✅ −0.009 (Part 3) |
 | Orbits with and against a spinning body's spin, in its equator (exact Kerr: 1) | | | | ✅ 1.0000, one body at rest |

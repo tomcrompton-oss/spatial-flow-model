@@ -1,0 +1,17 @@
+flow   step 1e-03: 84673 steps, closest to a hole 75861.9 km at 0.56816 yr, ends (1.88234, 0.85688) AU
+flow   step 5e-04: 169764 steps, closest to a hole 75844.6 km at 0.56816 yr, ends (1.84156, 0.92082) AU
+pn     step 1e-03: 62108 steps, closest to a hole 75877.7 km at 0.56816 yr, ends (1.91532, 0.78885) AU
+pn     step 5e-04: 124239 steps, closest to a hole 75877.5 km at 0.56816 yr, ends (1.91200, 0.79520) AU
+newton step 1e-03: 60781 steps, closest to a hole 75881.8 km at 0.56816 yr, ends (2.14238, 0.06544) AU
+newton step 5e-04: 121560 steps, closest to a hole 75881.8 km at 0.56816 yr, ends (2.14238, 0.06544) AU
+how far apart (km), at times before and after the close pass at 0.5682 yr
+        yr     fl 1e-03-fl 5e-04     pn 1e-03-pn 5e-04     ne 1e-03-ne 5e-04     fl 5e-04-ne 5e-04     pn 5e-04-ne 5e-04     fl 5e-04-pn 5e-04
+    0.2850                 2.933                 3.578                 16.39                 14.48                 12.51                 13.59
+    0.5120                 150.1                 129.1                 1.331                 85.59                 96.27                 119.8
+    0.5630                 309.2                 190.7                0.2584                 312.8                 163.8                 393.2
+    0.5680                 858.2                 579.8                0.1056                 409.4                 512.3                 903.7
+    0.5690                 619.3                 337.1                0.2085                  1889                  1374                 778.3
+    0.5740                 875.9                 197.8                0.2922                  6368                  5155                  1233
+    0.6250                  6822                 319.3                 1.524             4.855e+04             4.082e+04                  7900
+    0.7390             3.316e+04                  1599                0.7024             2.323e+05             2.006e+05             3.254e+04
+       end             1.135e+07             1.072e+06                 7.298             1.356e+08             1.145e+08             2.155e+07

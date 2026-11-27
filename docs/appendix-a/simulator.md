@@ -243,9 +243,9 @@ Three kinds of check keep the engine honest:
   which should fall as the square of the step.
 - **The same spacetime two ways.** `studies/metric_checks.py` runs one body's spacetime as Part 1's flow and again in
   isotropic coordinates, with no flow at all, only slowed clocks and curved space. The two give the same physics: an
-  orbit's ends agree to 2 parts in 10¹⁰ of the distance, its precession is within 1.7 × 10⁻⁶ of exact general
+  orbit's ends agree to 1 part in 10⁸ of the distance, its precession is within 1.7 × 10⁻⁶ of exact general
   relativity, light's bending within 1–2 × 10⁻⁸, and a fall from rest within 4 × 10⁻⁷ of the exact fall time.
-  General relativity's own first post-Newtonian metric for the Sun and the Earth runs a Moon-like orbit to within 1 mm
+  General relativity's own first post-Newtonian metric for the Sun and the Earth runs a Moon-like orbit to within 2 mm
   of its equations of motion after 5 days.
 
 The regression tests (`./run_regression.sh`) check the engine against exact results and earlier runs in about 20

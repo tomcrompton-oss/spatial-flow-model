@@ -17,7 +17,7 @@ it in other frames of reference, and what it means.
 
 Some of the comparisons here use the curved space of the [next page](curved-space.md). With it, for light, the model *is* general
 relativity to the first order beyond Newton, only with its clocks set differently, so a path's shape in space should
-be general relativity's exactly, seam or no seam. That makes it the sharpest test of what a seam does to a path.
+be general relativity's to that order, seam or no seam. That makes it the sharpest test of what a seam does to a path.
 
 ## Why there is a seam
 
@@ -81,8 +81,9 @@ of each other.*
 | +0.1 | 7,800 km towards the right body | 20–62 m |
 | +0.3 | 23,000 km towards the right body | 20–48 m |
 
-*(Each over a path of about a million kilometres: a few parts in 10⁸, the model's own error at this order.)* Where the
-seam is put makes no difference to any path.
+*(Each over a path of about a million kilometres.)* Moving the seam changes each path by tens of metres in a million
+kilometres, about 1 part in 10⁷. That is no more than the paths already differ from general relativity's with the seam
+where the engine puts it.
 
 ## Crossing the seam
 
@@ -153,15 +154,14 @@ Some of its wiggles fall at crossings, so the steps were measured one by one:
 
 | Steps taken | How many | Change in energy per step, on average |
 | --- | --- | --- |
-| across the seam (the crossing step itself) | 27 | at most 3.5 parts in 10¹⁰ |
-| within 1,000 km of the seam | 204 | 3.5 parts in 10¹⁰ |
-| 1,000–5,000 km from it | 791 | 4.2 parts in 10¹⁰ |
-| 5,000–20,000 km | 3,048 | 4.4 parts in 10¹⁰ |
-| 20,000–50,000 km | 6,432 | 4.9 parts in 10¹⁰ |
-| further away, nearer the bodies | 53,997 | 6.6 parts in 10¹⁰ |
+| across the seam (the crossing step itself) | 27 | at most 2.6 parts in 10¹⁰ |
+| within 1,000 km of the seam | 179 | 4.8 parts in 10¹⁰ |
+| 1,000–5,000 km from it | 789 | 4.2 parts in 10¹⁰ |
+| 5,000–20,000 km | 3,050 | 4.4 parts in 10¹⁰ |
+| 20,000–50,000 km | 6,430 | 4.9 parts in 10¹⁰ |
+| further away, nearer the bodies | 86,475 | 5.1 parts in 10¹⁰ |
 
-The energy changes no more at the seam, or near it, than anywhere else in the orbit; less, if anything, since the seam
-is far from both bodies, where the steps are easiest.
+The energy changes no more at the seam, or near it, than anywhere else in the orbit.
 
 ## Without the rule
 
@@ -290,7 +290,7 @@ space was never conserved in the model, seam or no seam. The seam adds a source 
 everywhere.
 
 But the amount isn't a property of anything measurable. Moving the seam (by the constant of the last section) changes
-what it makes within one $D$ from 3.24 to 3.05 × 10²³ m³/s, by 6%, and no path changes at all. A different family of
+what it makes within one $D$ from 3.24 to 3.05 × 10²³ m³/s, by 6%, and no path changes by more than those tens of metres. A different family of
 observers gives even a single body a seam, with space appearing on it. Nothing that light or matter does can tell how
 much space a seam makes, or whether it makes any.
 
@@ -323,7 +323,7 @@ from or goes: it is the flow's account of a change of observers, and it has no e
 | --- | --- |
 | Why is there a seam? | Every point is on two paths of things falling from rest far away, one into each body; the flow must follow one, and can't turn round smoothly between the bodies |
 | Where is it? | Where the two bodies' $S$ are equal, up to a constant; the engine's constant puts it through the point where $g = 0$ |
-| Could it be elsewhere? | Yes: any constant works, and moving it 23,000 km changes no path |
+| Could it be elsewhere? | Yes: any constant works, and moving it 23,000 km changes each path by tens of metres in a million kilometres |
 | What happens crossing it? | The crosser keeps its energy and its momentum along the seam, which to first order keeps its velocity; paths match general relativity's to a few parts in 10⁸ |
 | Without the rule? | Paths kink, light by up to 10⁻², particles by up to 0.3 rad |
 | What makes a seam? | The two times must agree on it, the rule must use the direction of the flow's jump, and each body must stay in its own region |

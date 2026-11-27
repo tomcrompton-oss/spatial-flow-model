@@ -97,7 +97,7 @@ def paths(folder):
         w = w + (k1[1] + 2*k2[1] + 2*k3[1] + k4[1])*dt/6
         t += dt
         far = max(far, np.linalg.norm(x - body.pos))
-        if len(rows) < 4000 and (t - rows[-1][0] > last/2000 or r < 0.01*AU):
+        if np.linalg.norm(x - np.array(rows[-1][1:])) > 2e-4*AU:   #by distance moved, so the whole path is kept
           rows.append((t, *x))
         if index == 0 and np.linalg.norm(x - body.pos) < 0.5*far:   #the Sun's: back half way in
           break

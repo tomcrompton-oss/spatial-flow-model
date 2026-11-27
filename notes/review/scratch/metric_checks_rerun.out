@@ -1,0 +1,9 @@
+river: the one-body flow through the metric engine against the flow model's momentum step, 2 orbits from 200 to 600 rs: end points 6.18e-03 m apart (1.0e-08 of the distance)
+Traceback (most recent call last):
+  File "/Users/tom/code/studies/metric_checks.py", line 327, in <module>
+    main()
+    ~~~~^^
+  File "/Users/tom/code/studies/metric_checks.py", line 318, in main
+    out = CHECKS[name]()
+          ~~~~~~^^^^^^
+KeyError: 'pnOrbit'

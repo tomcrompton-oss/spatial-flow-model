@@ -10,19 +10,20 @@ fraction $\kappa$. Run an orbit 200–600 Schwarzschild radii out, and light pas
 | $\lambda$ | $\kappa$ | Precession / GR's | Bending / GR's |
 | --- | --- | --- | --- |
 | 0 | 0 | 1.0000 | 1.0000 |
-| 1 | 0 | 0.667 | 0.500 |
-| 0.5 | 0 | 0.834 | 0.750 |
+| 1 | 0 | 0.3305 | 0.4988 |
+| 0.5 | 0 | 0.6653 | 0.7495 |
 | 0 | 1 | 2.35 | 1.51 |
 | 0.25 | 0.25 | 0.9996 | 1.0003 |
 | 0.5 | 0.5 | 0.9986 | 1.0002 |
 | 0.75 | 0.75 | 0.9968 | 0.9998 |
 | 1 | 1 | 0.9945 | 0.9990 |
 
-*(The rows with $\kappa = \lambda$ also have the lapse's $\Phi^2$ term below. The 0.1–0.5% left grows with $\lambda$,
-as the next order at 200 Schwarzschild radii should.)*
+*(Every row has the lapse's $\Phi^2$ term below. In the rows with $\kappa = \lambda$, the 0.1–0.5% left grows with
+$\lambda$, as the next order at 200 Schwarzschild radii should.)*
 
 These are the parametrized post-Newtonian parameters at work. A potential in the clocks alone ($\lambda = 1$,
-$\kappa = 0$) has PPN $\gamma = 0$, and light then bends half as much and orbits precess two thirds as much: so they do.
+$\kappa = 0$) has PPN $\gamma = 0$ and $\beta = 1$. Light then bends half as much and orbits precess a third as much, and the
+runs show both.
 Curving space to match ($\kappa = \lambda$) gives the light back, and the orbits need the lapse's $\Phi^2$ term too.
 With it,
 
