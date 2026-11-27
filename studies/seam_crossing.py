@@ -125,7 +125,7 @@ PATHS = [   #(label, start, direction, speed: None for light)
   ('light along the seam, 1,000 km beside it', (-1e6, -HALF), (0, 1), None),
   ('light crossing near a body, 20,000 km out', (-HALF, 2e7 + 0.0), (1, 0.08), None),
   ('a particle at 3,000 km/s, across the middle', (-2e8, 5e7), (1, 0), 3e6),
-  ('a particle at 3,000 km/s that stays on one side (the comparison\'s own noise)', (-5e7, -3e8), (0, 1), 3e6),
+  ('a particle at 3,000 km/s that stays on one side (never crossing the seam)', (-5e7, -3e8), (0, 1), 3e6),
   ('a particle at 10,000 km/s, across, 20,000 km off the line', (-3e8, 2e7), (1, 0), 1e7),
 ]
 

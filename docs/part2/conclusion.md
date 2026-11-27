@@ -36,15 +36,18 @@ Each model on each test. The first two are the obvious ways of combining two flo
 | Lunar laser ranging (measured: 2.8 ± 4.1 mm) | ❌ 1.07 m | ❌ 0.60 m | ❌ 0.12 m | ✅ 0.0 mm |
 | Light past Jupiter (measured: under 10 µas) | ❌ 6,400 µas | ❌ 760 µas | ❌ 410 µas | ✅ 0.35 µas |
 | Through a hollow sphere (the faller's clock) | | | 5.4% long | 0.27% long, the rest second order |
+| A mass at 3,000 km/s passing two Suns (general relativity's path) | | | | ❌ 8.7 km off (light: 34 m) |
 
 *(Lunar ranging: the term that follows the Moon's angle from the Sun, less general relativity's. Light past Jupiter:
 the bending with the Sun and Jupiter together less each alone, for light passing 1 Jupiter radius out, which general
-relativity makes 0.25 µas. Blank: not run. The along-g flow keeps clocks held still right, since its speed is the potential's;
+relativity makes 0.25 µas. A mass passing two Suns: two bodies of the Sun's mass at rest, 200,000 km apart, and a mass moving past them
+for about 900,000 km without crossing the seam, from [Seams](seams.md#paths-crossing). Light on a path beside it
+stays within 34 m of general relativity's. Blank: not run. The along-g flow keeps clocks held still right, since its speed is the potential's;
 for a moving clock the flow's direction matters too, and that wasn't run.)*
 
-Only the last model passes everything, and it passes as general relativity does: for bodies at rest, to the first
-order beyond Newton, it is general relativity, written as flowing space. (A mass moving among several bodies needs one
-further small correction to the flow.)
+Only the last model passes every test with light and with clocks, and it passes as general relativity does: for bodies at rest, to the first
+order beyond Newton, it is general relativity, written as flowing space. It fails the last row: a mass moving among several bodies needs one
+further small correction to the flow.
 
 ## What is left
 
