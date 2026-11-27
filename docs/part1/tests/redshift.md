@@ -41,16 +41,16 @@ largest for the densest bodies, so the player shows a neutron star: 1.4 solar ma
 *Distance from the star's centre across, the flow's time up. Blue: the emitter, held still on the surface. Grey: the
 receiver, 240 km out. Orange: a pulse sent every 0.1 ms of the emitter's clock. Each pulse takes the same time to
 climb, 0.986 ms, so they arrive as far apart as they were sent: 0.1235 ms of the flow's time. The emitter's clock
-counts 0.1 ms of that, the receiver's 0.1225 ms.*
+counts 0.1 ms of that, the receiver's 0.1224 ms.*
 [Open full screen](../../../viewer/index.html?run=../runs/redshift/redshift_star.full.json){ target=_blank }
 
 The same simulation for a white dwarf and for the Sun, each received at the Earth's distance, 1 AU:
 
 | Body | Sent every (emitter's clock) | Received every (receiver's clock) | $f_\text{received}/f_\text{emitted}$, simulated | General relativity |
 | --- | --- | --- | --- | --- |
-| Neutron star: 1.4 solar masses, 12 km | 0.1 ms | 0.122458 ms | 0.816604686605 | 0.816604686605 |
-| White dwarf: 1 solar mass, 6,000 km | 1 s | 1.00024626 s | 0.999753802349 | 0.999753802349 |
-| The Sun | 1 s | 1.0000021 s | 0.999997899781 | 0.999997899781 |
+| Neutron star: 1.4 solar masses, 12 km | 0.1 ms | 0.122449 ms | 0.816666254537 | 0.816666254537 |
+| White dwarf: 1 solar mass, 6,000 km | 1 s | 1.00024619 s | 0.999753875388 | 0.999753875388 |
+| The Sun | 1 s | 1.0000021 s | 0.999997900404 | 0.999997900404 |
 
 In each case the pulses arrive exactly as far apart as they were sent,
 to the precision of the arithmetic, and each pulse's climb agrees with general relativity's light travel time. The

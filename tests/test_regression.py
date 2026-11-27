@@ -258,6 +258,25 @@ class Engine(unittest.TestCase):
     x = P.bodies[1].at(0.0) + np.array([1e8, 0.0])
     self.assertAlmostEqual(P.lapseOffset(x, 0.0)/(1.5*G*MS/(AU*C*C)), -1.0, delta=1e-3)
 
+  def testSeamKeepsASlowParticlesEnergy(self):
+    """a particle at 1 km/s crossing the seam between the Sun's region and the Earth's keeps its energy across the
+    crossing step as well as across any other (crossSeam once kept it only to rounding in c^2: 13 J/kg here)"""
+    from engine.metric import MetricCalculator, FlowSpacetime
+    calc = MetricCalculator(FlowSpacetime(SpecialFlowCalculator([Body(MS, -AU, 0.0), Body(ME, 0.0, 0.0)]),
+                                          transverse='flow'))
+    S = calc.spacetime
+    p = Particle()
+    p.pos = np.array([-2.7e8, 5e7])
+    calc.initPV(p, np.array([1000.0, 30.0]))
+    before = calc.sideOf(p)
+    for _ in range(400):
+      E = S.energy(p.pos, p.q, p.t, False, p.region)
+      calc.move(p, 200.0)
+      if p.region != before:
+        break
+    self.assertNotEqual(p.region, before)
+    self.assertLess(abs(S.energy(p.pos, p.q, p.t, False, p.region) - E), 1e-2)
+
   def testSpaceFromTheFlow(self):
     """
     space curved across the flow by its own |u|^2/c^2, u relative to its body (FlowSpacetime transverse 'source'), on

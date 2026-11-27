@@ -26,6 +26,8 @@ def publish(run, name=None):
   run = os.path.abspath(run)
   name = name or os.path.basename(run).split('_')[0]
   target = os.path.join(RUNS, name)
+  if not os.path.isdir(run) or not any(os.path.isfile(os.path.join(run, entry)) for entry in os.listdir(run)):
+    sys.exit('no run to publish at %s: nothing was changed' % run)   #checked before the published copy is deleted
   if os.path.exists(target):
     shutil.rmtree(target)
   os.makedirs(target)

@@ -122,11 +122,11 @@ through and climb away on the far side.*
 
 | Option | In to the shell (s) | Across the inside: its clock (s) | Across the inside: the flow's time (s) | Out to the same distance (s) | The whole trip: its clock (s) |
 | --- | --- | --- | --- | --- | --- |
-| A | 0.002845382 | 0.000623216 | 0.000623216 | 0.002845382 | 0.006313980 |
-| B | 0.002845382 | 0.000623216 | 0.000761708 | 0.002845382 | 0.006313980 |
-| C | 0.002845382 | 0.000623216 | 0.000692462 | 0.002845382 | 0.006313980 |
-| D | 0.002845382 | 0.000623216 | 0.000692462 | 0.002845382 | 0.006313980 |
-| General relativity | 0.002845382 | 0.000591234 | | 0.002845382 | 0.006281999 |
+| A | 0.002844538 | 0.000623031 | 0.000623031 | 0.002844538 | 0.006312108 |
+| B | 0.002844538 | 0.000623031 | 0.000761482 | 0.002844538 | 0.006312108 |
+| C | 0.002844538 | 0.000623031 | 0.000692256 | 0.002844538 | 0.006312107 |
+| D | 0.002844538 | 0.000623031 | 0.000692256 | 0.002844538 | 0.006312107 |
+| General relativity | 0.002844538 | 0.000591059 | | 0.002844538 | 0.006280136 |
 
 *(From 6 shell radii out on one side to 6 on the other. The legs in and out agree with general relativity to a few
 parts in 10⁹.)*
@@ -159,7 +159,7 @@ place, but the space itself would have to disappear into it, or appear out of it
 open, and one that comes up again at the seams of [Potential Flow](potential-flow.md).
 
 !!! note "Reader's note"
-    The faller's clock across the inside, 0.000623216 s, is 5.4% more than general relativity's 0.000591234 s. That
+    The faller's clock across the inside, 0.000623031 s, is 5.4% more than general relativity's 0.000591059 s. That
     is a small additional complication, the same in all four options, and we will return to it in
     [Curved Space](curved-space.md).
 

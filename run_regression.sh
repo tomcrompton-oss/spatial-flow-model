@@ -1,5 +1,9 @@
 #!/bin/sh
-# the quick regression tests (tests/test_regression.py, about 20 seconds: 6 of them building the ray tables); these should always pass
+# the quick regression tests (tests/test_regression.py, about a minute); these should always pass
 # (the two field-equation tests need sympy, and are skipped without it)
 # usage: ./run_regression.sh [-v]        (KEEP_TEST_LOGS=1 ./run_regression.sh keeps their files in tests/logs/)
-cd "$(dirname "$0")" && exec python3 -m unittest tests.test_regression "$@"
+#        ./run_regression.sh --published [-v]   the slower tier (tests/test_published.py, about 5 minutes): the short
+#                                               studies rerun against docs/runs, and Part 4's binary by algebra
+cd "$(dirname "$0")" || exit 1
+if [ "$1" = "--published" ]; then shift; exec python3 -m unittest tests.test_published "$@"; fi
+exec python3 -m unittest tests.test_regression "$@"

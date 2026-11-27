@@ -79,8 +79,8 @@ formula:
 
 | Black hole | Peeling rate | Temperature from it | Hawking's temperature |
 | --- | --- | --- | --- |
-| 4 million solar masses (Sagittarius A\*) | 0.0127 per second | 1.542 × 10⁻¹⁴ K | 1.542 × 10⁻¹⁴ K |
-| One solar mass | 50,700 per second | 6.167 × 10⁻⁸ K | 6.168 × 10⁻⁸ K |
+| 4 million solar masses (Sagittarius A\*) | 0.0127 per second | 1.542 × 10⁻¹⁴ K | 1.543 × 10⁻¹⁴ K |
+| One solar mass | 50,750 per second | 6.169 × 10⁻⁸ K | 6.170 × 10⁻⁸ K |
 | 5 × 10¹¹ kg (microscopic) | 2.02 × 10²³ per second | 2.453 × 10¹¹ K | 2.454 × 10¹¹ K |
 
 Any wave sent out from near the horizon is stretched the same way, its wavelength growing exponentially. That is the

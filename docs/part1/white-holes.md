@@ -118,18 +118,18 @@ traveller crosses the horizon; into the white hole it never does, but its signal
 | Signal sent (traveller's clock, s) | From ($r_s$) | Sent, black hole's time (s) | Sent, white hole's time (s) | Arrives at $20\,r_s$, black hole (s) | Arrives, white hole (s) |
 | --- | --- | --- | --- | --- | --- |
 | 240 | 18.61 | 240 | 266.2 | 310.72 | 310.72 |
-| 960 | 14.09 | 960 | 1080.4 | 1267.67 | 1267.67 |
-| 1680 | 8.67 | 1680 | 1940.9 | 2292.98 | 2292.98 |
-| 2160 | 3.74 | 2160 | 2614.4 | 3104.25 | 3104.25 |
-| 2276.0 | 2 | 2276.0 | 2861.2 | 3394.12 | 3394.12 |
-| 2315.8 | 1.2 | 2315.8 | 3055.8 | 3606.27 | 3606.27 |
-| 2323.6 | 1.01 | 2323.6 | 3307.1 | 3861.44 | 3861.43 |
+| 960 | 14.09 | 960 | 1080.4 | 1267.68 | 1267.68 |
+| 1680 | 8.66 | 1680 | 1940.9 | 2293.06 | 2293.06 |
+| 2160 | 3.73 | 2160 | 2614.7 | 3104.66 | 3104.66 |
+| 2275.3 | 2 | 2275.3 | 2860.3 | 3393.11 | 3393.11 |
+| 2315.1 | 1.2 | 2315.1 | 3054.9 | 3605.20 | 3605.20 |
+| 2322.9 | 1.01 | 2322.9 | 3306.1 | 3860.29 | 3860.28 |
 
 *(Both simulations agree with exact general relativity to within 0.02 s.)*
 
 - **For the traveller**, nothing is different. Its clock reads the same at each distance in both. Into the black hole
-  it crosses the horizon at **2324.0 s**; into the white hole, by $t = 4000$ s of the white hole's time it is
-  $2\times10^{-6}\,r_s$ from the horizon, its clock reads **2324.0 s**, and it is running at less than a millionth of
+  it crosses the horizon at **2323.3 s**; into the white hole, by $t = 4000$ s of the white hole's time it is
+  $2\times10^{-6}\,r_s$ from the horizon, its clock reads **2323.3 s**, and it is running at less than a millionth of
   the white hole's time.
 - **For the observer**, nothing is different either. Each signal arrives at the same time, to a hundredth of a
   second: further and further apart, until they fade away.

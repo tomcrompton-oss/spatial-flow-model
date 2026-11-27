@@ -636,17 +636,19 @@ class MetricCalculator(Calculator):
     #across the seam: the jump's direction, where the seam is where the two sides' speeds are equal; else its own
     n = S.seamNormal(p.pos, p.t) if hasattr(S, 'seamNormal') else jump/length(jump)
     moving = S.seamVelocity(p.pos, p.t) if getattr(S, 'timedSeams', False) else self.seamVelocity(p.pos)
-    #in the seam's own frame H' = H - moving . p is what is kept
-    keepH = lambda q, side: S.reduced(p.pos, q, p.t, p.light, side) - moving @ q + (C*length(q) if p.light else
-                                                                                       C*math.sqrt(C*C + q @ q))
+    #in the seam's own frame H' = H - moving . p is what is kept. H is taken less the rest energy (S.energy), and the
+    #loop stops on the size of its last change to the momentum: with the rest energy in, and stopping at 1e-15 of it,
+    #a slow particle's kinetic energy was only kept to rounding in c^2 (a 1 km/s particle changed by about 2 cm/s)
+    keepH = lambda q, side: S.energy(p.pos, q, p.t, p.light, side) - moving @ q
     target = keepH(p.q, before)
     along, x = p.q - (p.q @ n)*n, p.q @ n
     for _ in range(30):
       q = along + x*n
       miss = keepH(q, after) - target
       slope = (S.velocity(p.pos, q, p.t, p.light, after) - moving) @ n
-      x -= miss/slope
-      if abs(miss) <= 1e-15*abs(target):
+      change = miss/slope
+      x -= change
+      if abs(change) <= 1e-15*max(abs(x), length(along)):
         break
     p.q = along + x*n
     self.keep(p)
