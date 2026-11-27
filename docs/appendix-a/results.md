@@ -12,7 +12,7 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | --- | --- | --- | --- |
 | Newton's apple | [Newtonian Gravity](../part1/mechanics/newtonian.md) | `newtonian_flow.py` | [viewer](../../viewer/index.html?run=../runs/newtonianFlow/newtonian_apple.full.json){ target=_blank } |
 | An orbit of the Earth | [Newtonian Gravity](../part1/mechanics/newtonian.md) | `newtonian_flow.py` | [viewer](../../viewer/index.html?run=../runs/newtonianFlow/newtonian_orbit.full.json){ target=_blank } |
-| Light crossing regions of moving space | [Special Relativity](../part1/mechanics/special-relativistic.md) | `special_flow.py` | [viewer](../../viewer/index.html?run=../runs/specialFlow/special_regions.full.json){ target=_blank } |
+| Light crossing a flow with swirl, by the procedure | [The Step and the Geodesic](../appendix-b/step-and-geodesic.md) | `special_flow.py` | [viewer](../../viewer/index.html?run=../runs/specialFlow/special_regions.full.json){ target=_blank } |
 | Light pulses climbing from a neutron star | [Redshift](../part1/tests/redshift.md) | `redshift_pulses.py` | [viewer](../../viewer/index.html?run=../runs/redshift/redshift_star.full.json){ target=_blank } |
 | Mercury's perihelion over a century | [Precession](../part1/tests/precession.md) | `four_tests.py` | [viewer](../../viewer/index.html?run=../runs/mercuryCentury/mercuryCentury.full.json){ target=_blank } |
 | A precessing orbit | [Precession](../part1/tests/precession.md) | `four_tests.py` | [viewer](../../viewer/index.html?run=../runs/strongOrbit/orbit.full.json){ target=_blank } |

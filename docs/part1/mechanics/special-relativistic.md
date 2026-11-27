@@ -36,22 +36,53 @@ $$
 Step 6 is the one local step: it changes the particle's velocity through the space it is in. The other steps deal
 with the velocities of different regions, which by definition are not local, so they need no relativistic formula.
 
-Back to particles moving between regions, now beyond the Newtonian limit: a photon at the speed of light, crossing
-regions of space that are themselves moving at a large fraction of $c$. As it moves between regions its local
-velocity changes. With Newtonian addition this exactly cancels the extra motion of the space, and the photon goes
-straight – but only by letting its local speed exceed $c$, which is why the relativistic formula is needed. With it,
-entering the first moving region slows its local velocity slightly, and as it crosses further regions this becomes a
-rotation: the photon's path curves.
+For light, the relativistic formula comes down to one rule: **light always moves at $c$ through the space it is in.**
+Add any velocity to $c$ with the relativistic formula and the answer is still $c$. The Newtonian formula does
+something different. It keeps the light's velocity as seen from outside, and lets its speed through space be
+whatever that needs.
 
-![Light crossing regions of space flowing downwards ever faster: its velocity through each region (green) turns while staying at c, and the path seen from outside (red) curves](images/regions.svg)
+Here is light crossing three regions of space, each one light-second wide. The first is still. The second flows
+forwards, the way the light is going, at $0.5c$. The third flows backwards at $0.5c$.
 
-This is an example of Thomas precession (Wigner rotation). It is **not** a direct effect of gravity on the particle —
-none of these regions is being accelerated by gravity — but an extra effect that applies only to particles moving
-at relativistic speeds.
+![Light crossing three regions of space: still, flowing forwards at 0.5c, and flowing backwards at 0.5c. With the Newtonian rule it moves at c seen from outside in all three, and crosses each in 1 second. With the relativistic rule it moves at c through each region's space, so seen from outside it moves at c, then 1.5c, then 0.5c, and crosses the regions in 1, 0.67 and 2 seconds](images/carried.svg)
 
-<iframe src="../../../viewer/index.html?player&run=../runs/specialFlow/special_regions.full.json" width="100%" height="480" loading="lazy" title="Light crossing regions of moving space"></iframe>
+| | Still | Flowing forwards at 0.5c | Flowing backwards at 0.5c |
+| --- | --- | --- | --- |
+| **Newtonian rule:** speed through space | $c$ | $0.5c$ | $1.5c$ |
+| speed seen from outside | $c$ | $c$ | $c$ |
+| time to cross | 1 s | 1 s | 1 s |
+| **Relativistic rule:** speed through space | $c$ | $c$ | $c$ |
+| speed seen from outside | $c$ | $1.5c$ | $0.5c$ |
+| time to cross | 1 s | 0.67 s | 2 s |
 
-*Light crossing space that flows downwards ever faster to the right, up to 0.8c (the arrows), by the procedure above.
-Dashed: the change in the flow added as plain vectors — the path stays straight, but $|w|$ grows to 1.28c. Solid:
-added relativistically — $|w|$ stays at $c$ and the path curves, ending at $v = (0.75c, -0.14c)$.*
-[Open full screen](../../../viewer/index.html?run=../runs/specialFlow/special_regions.full.json){ target=_blank }
+With the Newtonian rule the flow makes no difference to the light's journey, and the light has to move through space
+at $1.5c$ to manage it. With the relativistic rule the light is carried by the flow. It crosses the region flowing its
+way quickly, and takes three times as long to get through the region flowing against it.
+
+## Why flowing space turns light more than Newton does
+
+That one difference is enough to see why light passing a body is turned by more than Newton's gravity says. Space
+flows in towards the body from every side, faster closer in.
+
+![Light passing above a body, with space flowing in towards the body from every side. On the way in the flow is with the light, and the light's direction through space turns away from the body. On the way out the flow is against the light, and its direction turns back, for longer. The path under the relativistic rule ends up turned towards the body by twice as much as the path under the Newtonian rule](images/passing.svg)
+
+Two things happen to the light.
+
+**It falls with its space.** The space the light is in is accelerating towards the body, and carries the light with
+it. This is Newton's gravity, as on the [Newtonian](newtonian.md) page, and it bends the light's path by Newton's
+amount. It happens under both rules.
+
+**It is turned by the flow.** The flow has a part across the light's path, towards the body. On the way in, the light
+turns a little away from the body. It heads into the sideways flow, as a swimmer heads upstream to cross a river in a
+straight line. On the way out the sideways flow dies away, and the light turns back. How fast it turns depends only on
+where it is.
+
+- With the Newtonian rule, the light spends as long on the way in as on the way out. The turn away and the turn back
+  are equal, and they cancel. Only the fall is left.
+- With the relativistic rule, the flow is with the light on the way in and against it on the way out. It is carried
+  in quickly and leaves slowly, as in the three regions above. So it has less time to turn away than it has to turn
+  back, and it ends up turned towards the body.
+
+For the flow round a body, this extra turn comes out the same size as Newton's fall. So light is bent twice as much
+as Newton's gravity says. [The Bending of Light](../tests/bending.md) runs it: the Newtonian rule gives half the
+measured bending, and the relativistic rule gives all of it.

@@ -348,6 +348,66 @@ def regions():
   return W, H, shapes
 
 
+def carried():
+  """light crossing three regions of space - still, flowing forwards at 0.5c, flowing backwards at 0.5c - by the
+  Newtonian rule (it keeps v, seen from outside) and the relativistic one (it keeps w = c, through its space): with
+  the relativistic rule the flow carries it, quickly through the second region and slowly through the third"""
+  W, H = 760, 330
+  c = 80                                    #pixels for c
+  x0, top, width, height, gap = 130, 36, 200, 216, 10
+  flows = (0.0, 0.5, -0.5)
+  names = ('still space', 'flowing forwards at 0.5c', 'flowing backwards at 0.5c')
+  shapes = []
+  for k, (u, name) in enumerate(zip(flows, names)):
+    x = x0 + k*(width + gap)
+    shapes += [rect(x, top, width, height, fill='fill', radius=10), text(x + width/2, top + 20, name, 'ink', 0.85, anchor='middle')]
+    if u:
+      a, b = (x + width/2 - 20, x + width/2 + 20) if u > 0 else (x + width/2 + 20, x + width/2 - 20)
+      shapes.append(arrow((a, top + 36), (b, top + 36), 'u', 2.2))
+    for row, (y, rule) in enumerate(((top + 78, 'newton'), (top + 158, 'relativity'))):
+      w = 1.0 - u if rule == 'newton' else 1.0
+      v = u + w
+      px = x + 14
+      shapes += [arrow((px, y), (px + w*c, y), 'w', 2.4), text(px + w*c + 8, y + 5, 'w = %sc' % ('' if w == 1 else '%g' % w), 'w', 0.95, math_=True),
+                 arrow((px, y + 20), (px + v*c, y + 20), 'v', 2.4), text(px + v*c + 8, y + 25, 'v = %sc' % ('' if v == 1 else '%g' % v), 'v', 0.95, math_=True),
+                 text(px, y + 46, 'crosses in %s' % {1.0: '1 s', 1.5: '0.67 s', 0.5: '2 s'}[v], 'ink', 0.85)]
+  for y, a, b in ((top + 78, 'Newtonian', 'rule'), (top + 158, 'relativistic', 'rule')):
+    shapes += [text(20, y + 8, a, 'ink', 0.9), text(20, y + 26, b, 'ink', 0.9)]
+  shapes += key(300, ((40, 'u', 'u', 'the space'), (200, 'w', 'w', 'light, through its space'), (470, 'v', 'v', 'light, seen from outside')))
+  return W, H, shapes
+
+
+def passing():
+  """light passing a body. space flows in towards the body from every side: with the light on its way in, against it
+  on its way out. the light turns away from the body on the way in and back on the way out; with the relativistic
+  rule it is carried in quickly and leaves slowly, so it turns back for longer, and ends up turned towards the body
+  by twice Newton's fall (solid); the Newtonian rule leaves only the fall (dashed)"""
+  W, H = 760, 420
+  cx, cy, R = 380, 322, 34
+  y0, spread = 150, 90
+  bend = lambda x, slope: y0 + slope/2*((x - cx) + math.sqrt((x - cx)**2 + spread**2)) - slope/2*spread*spread/(2*abs(30 - cx))
+  full, half = 0.20, 0.10
+  solid = [(x, bend(x, full)) for x in range(30, 731, 10)]
+  dashed = [(x, bend(x, half)) for x in range(30, 731, 10)]
+  shapes = inflow(cx, cy, R, (60, 70, 700, 340), skip=lambda x, y: abs(y - bend(x, full)) < 34 or y < 100 or abs(x - cx) < 14, step=64)
+  shapes += [ellipse(cx, cy, R, R, 'sun', 0, 'sun'), text(cx, cy + 5, 'body', 'ink', 0.9, anchor='middle'),
+             line((cx, 60), (cx, cy - R - 8), 'faint', dash=True)]
+  shapes += poly(dashed, 'ink', 1.2, dash=True) + poly(solid, 'v', 1.8)
+  shapes.append(arrow(solid[-2], solid[-1], 'v', 1.8))
+  for x, tilt in ((170, -0.10), (cx, -0.20), (590, 0.12)):       #w, through its space: turned away on the way in, back on the way out
+    y = bend(x, full)
+    shapes += [arrow((x, y), (x + 62*math.cos(tilt), y + 62*math.sin(tilt)), 'w', 2.2), ellipse(x, y, 4, 4, 'ink')]
+  shapes += [text(cx - 16, 34, 'on the way in', 'ink', 1.0, anchor='end', bold=True), text(cx + 16, 34, 'on the way out', 'ink', 1.0, bold=True),
+             text(cx - 16, 54, 'the flow is with the light: it is carried in quickly', 'ink', 0.82, anchor='end'),
+             text(cx + 16, 54, 'the flow is against the light: it leaves slowly', 'ink', 0.82),
+             text(cx - 16, 72, 'it turns away from the body', 'w', 0.82, anchor='end'),
+             text(cx + 16, 72, 'it turns back, and for longer', 'w', 0.82),
+             text(734, bend(730, full) + 24, 'relativistic rule', 'v', 0.85, anchor='end'),
+             text(734, bend(730, half) - 10, 'Newtonian rule', 'ink', 0.85, anchor='end')]
+  shapes += key(404, ((40, 'w', 'w', 'light, through its space'), (330, 'v', 'v', 'its path, seen from outside')))
+  return W, H, shapes
+
+
 def spacefall():
   """the hypothesis: space falling into a body at the escape speed, faster closer in - the speed a particle falling
   from rest far away would have there"""
@@ -2208,7 +2268,7 @@ PART6 = os.path.join(ROOT, 'docs', 'part6', 'images')
 PART3 = os.path.join(ROOT, 'docs', 'part3', 'images')
 PART4 = os.path.join(ROOT, 'docs', 'part4', 'images')
 SIMS = os.path.join(ROOT, 'docs', 'appendix-a', 'images')
-DIAGRAMS = {'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'fourclocks': fourclocks,
+DIAGRAMS = {'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'fourclocks': fourclocks,
             'redshift': redshift, 'bending': bending, 'precession': precession, 'shapiro': shapiro,
             'funnel': funnel, 'falling': falling, 'spacetime': spacetime,
             'spacefall': spacefall, 'twister': twister, 'twobodies': twobodies, 'movingbodies': movingbodies, 'pipeline': pipeline, 'classes': classes, 'midpoint': midpoint, 'onepotential': onepotential, 'squeeze': squeeze, 'selfmoving': selfmoving, 'othersflow': othersflow, 'ownspace': ownspace, 'grazing': grazing, 'desitter': desitter, 'jupiterrays': jupiterrays, 'carrying': carrying, 'peeling': peeling, 'pairs': pairs, 'dumbhole': dumbhole, 'hollowsphere': hollowsphere, 'shelloptions': shelloptions, 'potentialflow': potentialflow, 'threebodies': threebodies, 'watershed': watershed, 'stretched': stretched, 'lunarranging': lunarranging, 'jupiterlight': jupiterlight, 'bounce': bounce, 'reverse': reverse, 'outflow': outflow, 'whitetime': whitetime}

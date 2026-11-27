@@ -2,7 +2,8 @@
 Part 1's special-relativistic mechanics of spatial flow (docs/part1/mechanics/special-relativistic.md): light crossing
 regions of space that flow downwards ever faster (u = (0, -k x), up to 0.8c), by the page's procedure. the change in
 the flow added to w as a plain vector (dashed) leaves the light going straight, but lets |w| pass c; added
-relativistically (solid), |w| stays at c and the path curves - Thomas precession (Wigner rotation)
+relativistically (solid), |w| stays at c and the path curves - the aberration of light (all the boosts are
+along one line, so there is no Wigner rotation: the turn is asin(tanh 0.8) = 41.6 degrees)
 
 the same example as studies/part1_examples.py's regions, without its third path (the flow's geodesic, which differs
 because this flow has curl - for a later page)

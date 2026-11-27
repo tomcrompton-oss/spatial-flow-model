@@ -5,8 +5,8 @@ then changes its velocity through space by the difference in the flow between th
 main text that is exactly the path a particle takes through flowing space, the geodesic of
 $ds^2 = -c^2dt^2 + |d\mathbf x - \mathbf u\,dt|^2$. But only because those flows have no swirl.
 
-Light crossing [regions of space flowing ever faster](../part1/mechanics/special-relativistic.md#movement-through-regions-of-space)
-is a flow with swirl: space flows downwards, faster to the right. Three ways of moving light through it:
+Here is a flow that does have swirl. Space flows downwards, ever faster to the right, and light crosses it from the
+left. Three ways of moving the light through it:
 
 <iframe src="../../viewer/index.html?player&run=../runs/curlRegions/part1_regions.full.json" width="100%" height="480" loading="lazy" title="Light crossing a flow with curl: the step and the geodesic"></iframe>
 
