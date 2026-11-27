@@ -98,6 +98,20 @@ have shown the model to differ from general relativity.
 The corrections are small, but the Moon needs them. Without them, the same Moon test leaves the model's Moon 98 km
 from general relativity's after the fit. With them it leaves 2.7 cm.
 
+## The flow's corrections
+
+There are three corrections. Each comes from general relativity's description of moving bodies, to the first order
+beyond Newton, written in the time kept by clocks falling with space. None is fitted to a test.
+
+| Correction | What it is | What fixes it |
+| --- | --- | --- |
+| The flow slowed slightly | Close to the bodies, the flow is a little slower than the escape speed: $u^2 = 2\Phi(1 - \Phi/c^2)$. Part 2 already had this for bodies at rest. | Clocks falling with space must keep the time. |
+| A correction that keeps clocks slowed only by their speed | With the bodies moving, the flow needs one more small change, so that a clock is still slowed only by its speed through space. | The same rule about clocks, now with the bodies moving. In Einstein's equations it is Raychaudhuri's equation. |
+| Each body's potential carried at its velocity | A moving body's potential moves with it. That adds a small flow along the body's velocity $\mathbf V$, of size $4GMV/rc^2$ at a distance $r$ from it. | Einstein's momentum constraint. |
+
+Together they take the Moon test from 98 km to 2.7 cm. Later pages call the third one "the moving potentials".
+Part 4 depends on it: without it, a binary of two equal masses turns a third as fast as it should.
+
 ## The tests it passes
 
 | Test | Measured to | The turning flow, space curved | One potential |
