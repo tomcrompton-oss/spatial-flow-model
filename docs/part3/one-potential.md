@@ -85,6 +85,15 @@ work with the bodies going round each other. They give Bernoulli's equation abov
 the same curved space, plus small corrections to the flow, of the first order beyond Newton, from the bodies' motion.
 For light those corrections are too small to matter; for the Moon's orbit over months, they are kept.
 
+So the tests below use two versions of the model. The light tests use the flow without the small corrections. The
+Moon test uses the flow with them. With them, the model is general relativity's own description of the same bodies,
+to the first order beyond Newton, with its time changed to the time kept by clocks falling with space. The Moon test
+therefore checks that this change of time was made correctly, and that the simulation runs it correctly. It could not
+have shown the model to differ from general relativity.
+
+The corrections are small, but the Moon needs them. Without them, the same Moon test leaves the model's Moon 98 km
+from general relativity's after the fit. With them it leaves 2.7 cm.
+
 ## The tests it passes
 
 | Test | Measured to | The turning flow, space curved | One potential |
@@ -123,5 +132,6 @@ Moon, a test body, moved by the flow. [Part 4](../part4/bodies-moved-by-the-flow
 *The code: studies/lapse_moon.py (the Moon's orbit, fitted as studies/de_sitter.py does; run with order=4, the
 Runge–Kutta rule, at 120 and 60 second steps; the plot from its residuals command), studies/light_two_rays.py
 (light past Jupiter), studies/lapse_moving.py (light past the Sun); the flows: engine/turning.py, and
-engine/carried.py's FreeFallTurning (general relativity in the one potential's time) and ChiTable (the table; the
+engine/carried.py's FreeFallTurning (general relativity in the one potential's time; the Moon without the
+corrections is the study's model "turning J = 0, Einstein's space") and ChiTable (the table; the
 finer one was run from notes/review/scratch/moon27/lapse_kept.py).*
