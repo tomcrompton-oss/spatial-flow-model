@@ -322,8 +322,9 @@ def describeFlow(calc):
   bodies = getattr(calc, 'bodies', None) or []
   if not bodies:
     return 'The flow of space u and its acceleration g.'
+  from engine.constants import MS
   mass = lambda m: '%.3g solar mass%s' % (m, '' if '%.3g' % m == '1' else 'es')
-  names = ', '.join('%s at (%.3g, %.3g) m' % (mass(b.mass/1.989e30), b.x, b.y) for b in bodies)
+  names = ', '.join('%s at (%.3g, %.3g) m' % (mass(b.mass/MS), b.x, b.y) for b in bodies)
   direction = getattr(calc, 'direction', None)
   how = {'eikonal-exact': ' Space flows down zero-energy paths out of each body (the eikonal flow, exact for two'
                           ' bodies), so each body has a region of its own; the regions meet at a seam.',

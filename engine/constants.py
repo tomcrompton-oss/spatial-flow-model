@@ -1,7 +1,7 @@
 #constants
 C = 299792458      #speed of light
 G = 6.6743E-11     #Gravitational constant
-MS = 1.989E30      #Solar mass
+MS = 1.98841E30    #Solar mass: G MS is the measured 1.32712e20 m^3/s^2 (1.989E30 made it 0.03% high)
 GM = G*MS          #Convenience
 ME = 5.972E24      #Earth mass
 RSUN = 700000000   #radius of sun

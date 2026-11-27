@@ -380,7 +380,7 @@ class Engine(unittest.TestCase):
       self.assertAlmostEqual(kerrPhotonOrbit(MS, spin, False)/M, photon[1], places=6)
       self.assertAlmostEqual(kerrISCO(MS, spin, True)/M, isco[0], places=6)
       self.assertAlmostEqual(kerrISCO(MS, spin, False)/M, isco[1], places=6)
-    self.assertAlmostEqual(kerrDeflectionExact(0.2*RSUN, MS, 0)/grDeflectionExact(0.2*RSUN), 1, delta=1e-12)
+    self.assertAlmostEqual(kerrDeflectionExact(0.2*RSUN, MS, 0)/grDeflectionExact(0.2*RSUN), 1, delta=1e-10)   #two quadratures: 1e-11 apart
     rp, ra = 465229.09, 712558.12
     self.assertAlmostEqual(kerrPrecessionExact(rp, ra, MS, 0)/grPrecessionExact(rp, ra), 1, delta=1e-9)
 
