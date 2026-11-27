@@ -3,8 +3,8 @@
 [Potential Flow](potential-flow.md) gave each body a region of its own, and a seam where the regions meet. Across the
 seam the flow's direction jumps, and something crossing it changes reference frame, as at the
 [Hollow Sphere](hollow-sphere.md)'s boundaries. This page looks at seams closely: why there has to be one, where it
-is and where else it could be, what happens to paths that cross it, with and without the crossing rule, what happens to
-it in other frames of reference, and what it means.
+is, what happens to paths that cross it, and what it means. [More on Seams](../appendix-b/more-on-seams.md) has the
+further tests.
 
 !!! note "Reader's note"
     This is conceptually the hardest part of the whole Spatial Flow model. Everywhere else, flowing space can be
@@ -15,7 +15,7 @@ it in other frames of reference, and what it means.
     find. That shapes how the rest of the model should be read: the flow is a faithful way of describing gravity, but
     not every feature of it is a physical thing. It is worth taking this page slowly, and coming back to it.
 
-Some of the comparisons here use the curved space of the [next page](curved-space.md). With it, for light, the model *is* general
+Some of the comparisons here use the curved space of [Curved Space](curved-space.md). With it, for light, the model *is* general
 relativity to the first order beyond Newton, only with its clocks set differently, so a path's shape in space should
 be general relativity's to that order, seam or no seam. That makes it the sharpest test of what a seam does to a path.
 
@@ -44,7 +44,7 @@ which makes a ridge where they cross, and the flow runs down $S$, away from the 
 
 ![S along the line through two equal bodies. The left body's S rises from zero at the left body; the right body's S rises from zero at the right body. The flow's S, a thick line, is the smaller of the two: it rises from each body and peaks where they cross, half way between, which is the seam. A copy of the right body's S raised by a constant c crosses the left body's further to the right: the seam moved. Arrows below show the flow running down S, away from the seam on both sides](images/seamprofile.svg)
 
-The seam is where the two bodies' $S$ are equal. In the engine, one body's $S$ carries a constant, chosen so that the
+The seam is where the two bodies' $S$ are equal. In the simulation, one body's $S$ carries a constant, chosen so that the
 seam passes through the point between the bodies where their pulls cancel and $g = 0$.
 
 - **Two equal bodies:** the plane half way between them.
@@ -54,42 +54,15 @@ seam passes through the point between the bodies where their pulls cancel and $g
 - **Three or more bodies:** a seam between each pair, meeting where all the pulls cancel, as
   [Multiple Bodies](multiple-bodies.md) shows.
 
-### Somewhere else?
-
-Nothing in the flow requires the constant to be that one. Adding any constant $c$ to one body's $S$ moves the seam,
-and the flow is still a flow with no swirl and the right speed everywhere: the seam is any curve where
-$S_0 = S_1 + c$.
-
-![Seams for two equal bodies (left) and for one body four times the other (right). The engine's seam, thick and dashed, passes through a dot between the bodies where g is zero. Either side of it, thinner dashed curves are other seams, each where the two bodies' S differ by another constant, bending round one body or the other. On the left, a grey circle round the right body, which crosses these curves, is marked as not a seam](images/seamlevels.svg)
-
-The simulation moves the seam between two solar masses 200,000 km apart, shifting the constant by up to 0.3 of $S$ at
-the point where $g = 0$, which moves the seam 23,000 km towards one body or the other. Light crosses each, with space
-curved:
-
-<iframe src="../../viewer/index.html?player&run=../runs/seams/placement.full.json" width="100%" height="520" loading="lazy" title="Light crossing seams in different places"></iframe>
-
-*The seam in three places (dotted): moved towards the left body (blue), the engine's (grey) and moved towards the
-right body (orange); light crossing each, in the same colour, and general relativity's path (dashed). They lie on top
-of each other.*
-[Open full screen](../../viewer/index.html?run=../runs/seams/placement.full.json){ target=_blank }
-
-| The constant (of $S$ at $g = 0$) | Where the seam crosses the line between the bodies | Light, furthest from general relativity's path |
-| --- | --- | --- |
-| −0.3 | 23,000 km towards the left body | 19–132 m |
-| −0.1 | 7,800 km towards the left body | 5–99 m |
-| 0, the engine's | half way | 9–81 m |
-| +0.1 | 7,800 km towards the right body | 20–62 m |
-| +0.3 | 23,000 km towards the right body | 20–48 m |
-
-*(Each over a path of about a million kilometres.)* Moving the seam changes each path by tens of metres in a million
-kilometres, about 1 part in 10⁷. That is no more than the paths already differ from general relativity's with the seam
-where the engine puts it.
+Nothing in the flow requires that constant. Any other constant gives a flow with no swirl and the right speed, with
+the seam in a different place. Moving the seam 23,000 km changes each path by only tens of metres in a million
+kilometres. [More on Seams](../appendix-b/more-on-seams.md#somewhere-else) shows the runs.
 
 ## Crossing the seam
 
 Something crossing the seam changes reference frame, as at the hollow sphere's boundaries. The seam is at rest and
 doesn't change with time, so the crosser's energy should be the same on both sides; and nothing changes along the
-seam, so its momentum along the seam should be too. The engine keeps both, and that fixes its momentum across the
+seam, so its momentum along the seam should be too. The simulation keeps both, and that fixes its momentum across the
 seam.
 
 ![Two panels, each a dashed seam with region 0 on the left and region 1 on the right; faint arrows show the flow running away from the seam on both sides, at the same speed and with the same part along it. A path crosses the seam. Left, with the rule: the path goes straight on; before the seam, its velocity v (red) is the flow u (blue) plus its velocity through space w (green); after it, v is the same, and w has changed by the jump in the flow. Right, without the rule: w is kept, so v jumps by the jump in the flow, and the path kinks away from general relativity's path (dashed)](images/seamrule.svg)
@@ -114,7 +87,7 @@ against general relativity from the same start:
 
 *Light crossing the seam: the model, space curved (solid), and general relativity (dashed), over the flow and its seam,
 across the middle (blue), at 45° to the seam (orange), close to a body (green) and well clear of both (purple). The
-model's paths lie on general relativity's. (The particles are in the player under [Without the rule](#without-the-rule).)*
+model's paths lie on general relativity's. (The particles are in the player under [Without the rule](../appendix-b/more-on-seams.md#without-the-rule).)*
 [Open full screen](../../viewer/index.html?run=../runs/seams/crossing.full.json){ target=_blank }
 
 | Path | Furthest from general relativity's path | Its turn at the seam |
@@ -133,59 +106,9 @@ For light, a path that crosses the seam follows general relativity as closely as
 correction to the flow, which is left out here. The one that crosses
 is within a few times the one that doesn't.
 
-### Round and round
-
-An orbit round both bodies crosses the seam twice a time round. Over 20,000 seconds it crosses 27 times:
-
-<iframe src="../../viewer/index.html?player&run=../runs/seams/orbit.full.json" width="100%" height="560" loading="lazy" title="An orbit round both bodies, crossing the seam"></iframe>
-
-*An orbit round both bodies: the model, space curved (blue), and general relativity (dashed).*
-[Open full screen](../../viewer/index.html?run=../runs/seams/orbit.full.json){ target=_blank }
-
-The seam should take nothing from the orbit and give it nothing, so its energy should stay the same at every crossing:
-
-<iframe src="../../viewer/index.html?player&run=../runs/seams/orbitEnergy.full.json" width="100%" height="400" loading="lazy" title="The orbit's energy over the run"></iframe>
-
-*The orbit's energy, its change from the start in parts in a million, over the run. It wanders by a few parts in 10⁷
-as the orbit goes round, and drifts by 16 parts in a million over the run, from the arithmetic's steps.*
-[Open full screen](../../viewer/index.html?run=../runs/seams/orbitEnergy.full.json){ target=_blank }
-
-Some of its wiggles fall at crossings, so the steps were measured one by one:
-
-| Steps taken | How many | Change in energy per step, on average |
-| --- | --- | --- |
-| across the seam (the crossing step itself) | 27 | at most 2.6 parts in 10¹⁰ |
-| within 1,000 km of the seam | 179 | 4.8 parts in 10¹⁰ |
-| 1,000–5,000 km from it | 789 | 4.2 parts in 10¹⁰ |
-| 5,000–20,000 km | 3,050 | 4.4 parts in 10¹⁰ |
-| 20,000–50,000 km | 6,430 | 4.9 parts in 10¹⁰ |
-| further away, nearer the bodies | 86,475 | 5.1 parts in 10¹⁰ |
-
-The energy changes no more at the seam, or near it, than anywhere else in the orbit.
-
-## Without the rule
-
-What if nothing changed at the seam: the crosser simply kept its velocity through space, $\mathbf w$, and found itself
-in the other side's flow? Then its velocity $\mathbf v = \mathbf u + \mathbf w$ would jump by the jump in the flow,
-which between two bodies is up to twice the flow's speed. The path would kink.
-
-<iframe src="../../viewer/index.html?player&run=../runs/seams/without.full.json" width="100%" height="560" loading="lazy" title="Crossing the seam without the rule"></iframe>
-
-*Two particles crossing the seam: with the crossing rule (blue, green), without it (pink, amber), and general
-relativity (grey, dashed). Without the rule, each kinks at the seam and leaves general relativity's path.*
-[Open full screen](../../viewer/index.html?run=../runs/seams/without.full.json){ target=_blank }
-
-| Path | With the rule: furthest from general relativity | Without: furthest | Without: its kink at the seam |
-| --- | --- | --- | --- |
-| light across the middle | 32 m | 15 km | 2.5 × 10⁻⁵ rad |
-| light at 45° to the seam | 81 m | 5,300 km | 9.4 × 10⁻³ rad |
-| light close to a body | 15 m | 617 km | 1.0 × 10⁻³ rad |
-| a particle at 3,000 km/s | 19 km | 35,500 km | 0.31 rad |
-| a particle at 10,000 km/s, close to a body | 24 km | 88,000 km | 0.04 rad |
-
-Light kinks a little, because the flow is a small part of its speed; a particle moving at about the flow's own speed is
-turned through 18°. And at the hollow sphere's walls, where space meets itself head on, something carried by its space
-couldn't cross at all.
+Two more tests are in [More on Seams](../appendix-b/more-on-seams.md). An orbit round both bodies crosses the seam 27
+times, and its energy changes no more at a crossing than at any other step. And without the crossing rule, paths
+kink at the seam: light by up to a hundredth of a radian, and a slow particle by 18°.
 
 ## What makes a seam
 
@@ -202,72 +125,10 @@ and something crossing carries its moment across. Three conditions follow.
   body's paths on the far side of the other body, where they don't go. It also makes the seam a place space flows
   away from, never into, so nothing carried by its space is carried into it.
 
-### The rule away from seams
-
-The rule isn't special to seams. It is what happens to a particle's momentum when the clock it is timed by changes, and
-it works on any boundary between two ways of setting clocks. To test this, the simulation joins two: the model's flow
-round one body inside a boundary, and general relativity's own coordinates outside it. With the body at rest, light
-crossing either way matches general relativity all the way, if the rule uses the direction of the jump:
-
-| Boundary, the body at rest | The rule, across the jump | The rule, across the boundary |
-| --- | --- | --- |
-| a circle round the body (the two times agree, up to a constant) | 8–26 m | the same |
-| a straight line beside it (they don't) | 4 m | 2,500 km, kinks of 4.6 × 10⁻³ rad |
-
-With the body at rest, nothing depends on time, so even a boundary where the times disagree works. With the body
-moving, it doesn't. Here a body moves at a tenth of the speed of light, its flow carried with it; inside, the model's
-time, and outside, general relativity's; light passes it, crossing a boundary that moves with the body:
-
-<iframe src="../../viewer/index.html?player&run=../runs/seams/moving.full.json" width="100%" height="560" loading="lazy" title="Light past a moving body, crossing a boundary between two times"></iframe>
-
-*Light passing a body moving up the page at 0.1 c (black): general relativity (dashed), crossing a boundary where the two
-times agree (green), and crossing a circle where they don't (pink). Each boundary is drawn dotted where it is as the
-light passes.*
-[Open full screen](../../viewer/index.html?run=../runs/seams/moving.full.json){ target=_blank }
-
-| Boundary, the body moving at 0.1 c | Light, furthest from general relativity | Its kink at the boundary |
-| --- | --- | --- |
-| where the two times agree | 0.7–2 km | 4 × 10⁻⁸ rad |
-| a circle round the body | 58,000–67,000 km | 0.1 rad |
-| a circle fixed in space | 77,000 km | 0.05–0.09 rad |
-
-Where the times disagree, the light carries the wrong moment across, and meets the body where it isn't. Where they
-agree, the light follows general relativity to a few millionths of its path. An earlier model ran into this at its
-own seams, with light past a moving Jupiter off by seconds of arc ([One Time or Many](../appendix-b/one-time-or-many.md)). (The kilometre or so left is tens of
-thousands of times smaller than the failures; it may be the next order, and wasn't chased.)
-
-## In other frames of reference
-
-Is the seam always in the same place? It depends on what moves.
-
-**The bodies and their space moving together.** This is how [Part 3](../part3/dynamic-models.md) moves bodies: each
-carries its flow with it. Seen from a frame in which the pair moves at a steady velocity, the whole flow is the flow at
-rest plus that velocity. Nothing changes but the frame, and the seam moves with the bodies, unchanged.
-
-**The bodies moving through space that is at rest far away.** Now, in the bodies' frame, space streams past. The
-observers whose paths the flow follows, falling from rest far away, now arrive from one direction rather than from
-every direction. That is a different family of observers, a different way of setting clocks in the same spacetime, and
-its seams are elsewhere. Even a single body has one.
-
-![Left: one body with observers falling straight in from every direction, along straight lines; there is no seam. Right: one body with observers arriving from rest far away on the left, on parabolas that come round the body; blue ones come round above it and red ones below, and they meet on a dashed half-line running from the body directly away from where they came from: their seam](images/seamframes.svg)
-
-For one body, observers arriving from rest far away along one direction travel on parabolas round it. With
-$\hat{\mathbf n}$ pointing the way they come from, their $S$ is $2\sqrt{GM(r + \hat{\mathbf n}\cdot\mathbf x)}$, against the model's $2\sqrt{2GMr}$; both give space the escape speed
-everywhere, and both have no swirl. But for these observers, every point behind the body is passed by one that came
-round above it and one that came round below, and the time switches from one to the other on the half-line behind the
-body. Across it, the flow's sideways part reverses: a seam, round a single body.
-
-<iframe src="../../viewer/index.html?player&run=../runs/seams/observers.full.json" width="100%" height="520" loading="lazy" title="Observers arriving from one side, round one body"></iframe>
-
-*Observers arriving from rest far away on the left, on parabolas round one solar mass: coming round above it (blue) and
-below it (orange). They cross on the half-line behind the body (pink, dashed), where the time switches from one family
-to the other.*
-[Open full screen](../../viewer/index.html?run=../runs/seams/observers.full.json){ target=_blank }
-
-So a seam belongs to the observers chosen to set the clocks, not to the bodies. The model's single body has none only
-because its observers fall straight in from every direction. (For two bodies with space streaming past, the observers'
-paths cross many times, and the seams are too tangled for the simulation to map cleanly. All that can be said is that
-they aren't the seam of the bodies at rest.)
+The rule is not special to seams. It works on any boundary between two ways of setting clocks, under the same three
+conditions. And a seam belongs to the observers who set the clocks, not to the bodies: observers arriving from one
+direction give even a single body a seam. [More on Seams](../appendix-b/more-on-seams.md#the-rule-away-from-seams) shows
+both.
 
 ## What a seam means
 
@@ -289,9 +150,9 @@ squeezes together, $\nabla\cdot\mathbf u = -\tfrac32|\mathbf u|/r$, and the body
 space was never conserved in the model, seam or no seam. The seam adds a source to a flow that already has sinks
 everywhere.
 
-But the amount isn't a property of anything measurable. Moving the seam (by the constant of the last section) changes
+But the amount isn't a property of anything measurable. Moving the seam (by changing its constant) changes
 what it makes within one $D$ from 3.24 to 3.05 × 10²³ m³/s, by 6%, and no path changes by more than those tens of metres. A different family of
-observers gives even a single body a seam, with space appearing on it. Nothing that light or matter does can tell how
+observers gives even a single body a seam, with space appearing on it ([More on Seams](../appendix-b/more-on-seams.md#in-other-frames-of-reference)). Nothing that light or matter does can tell how
 much space a seam makes, or whether it makes any.
 
 ### No conservation law broken
@@ -322,7 +183,7 @@ from or goes: it is the flow's account of a change of observers, and it has no e
 | Question | Answer |
 | --- | --- |
 | Why is there a seam? | Every point is on two paths of things falling from rest far away, one into each body; the flow must follow one, and can't turn round smoothly between the bodies |
-| Where is it? | Where the two bodies' $S$ are equal, up to a constant; the engine's constant puts it through the point where $g = 0$ |
+| Where is it? | Where the two bodies' $S$ are equal, up to a constant; the simulation's constant puts it through the point where $g = 0$ |
 | Could it be elsewhere? | Yes: any constant works, and moving it 23,000 km changes each path by tens of metres in a million kilometres |
 | What happens crossing it? | The crosser keeps its energy and its momentum along the seam, which to first order keeps its velocity; paths match general relativity's to a few parts in 10⁸ |
 | Without the rule? | Paths kink, light by up to 10⁻², particles by up to 0.3 rad |
@@ -331,6 +192,5 @@ from or goes: it is the flow's account of a change of observers, and it has no e
 | In other frames? | It moves with bodies that carry their space; observers arriving from one direction put seams elsewhere, even round one body |
 | What is it? | A fold in the flow's time, where it hands over from one body's observers to the other's; the space it appears to make is bookkeeping, and no conservation law is broken |
 
-*The code: studies/seam_crossing.py (paths crossing), studies/seam_energy.py (energy), studies/seam_rules.py
-(placement, and the rule away from seams), studies/seam_moving.py (a moving body), studies/seam_frames.py (other
-observers), studies/seam_space.py (space made at the seam), studies/seam_players.py (the players on this page).*
+*The code: studies/seam_crossing.py (paths crossing), studies/seam_space.py (space made at the seam),
+studies/seam_players.py (the players on this page).*

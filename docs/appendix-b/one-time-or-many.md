@@ -1,6 +1,6 @@
 # One Time or Many
 
-[Seams](../part2/seams.md) found that a boundary between two ways of setting clocks works only where the two times
+[More on Seams](more-on-seams.md#the-rule-away-from-seams) found that a boundary between two ways of setting clocks works only where the two times
 agree, once bodies move. An earlier model, the *carried flow*, ran into exactly this before that was understood.
 
 In the carried flow each body's region has its own flow, the slope of its own potential, $\mathbf u = \nabla\phi_k$,
