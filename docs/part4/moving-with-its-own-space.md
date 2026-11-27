@@ -44,15 +44,15 @@ $$
 \omega^2 = \frac{GM}{a^3}\left(1 + A\,\frac{GM}{ac^2}\right)
 $$
 
-$A$ depends on how alike the masses are, through $\eta = m_1m_2/M^2$: 0 for a light body, ¼ for equal masses.
-General relativity's own two-body equations (Einstein, Infeld and Hoffmann's) give $A = -3 + \eta$.
+$A$ depends on how alike the masses are, through $\nu = m_1m_2/M^2$: 0 for a light body, ¼ for equal masses.
+General relativity's own two-body equations (Einstein, Infeld and Hoffmann's) give $A = -3 + \nu$.
 
 | Each body moving with its averaged space in | $A$ | Equal masses |
 | --- | --- | --- |
-| **One potential, with all its corrections** | $\mathbf{-3 + \eta}$ | **−2.75** |
-| One potential, without each body's potential carried at its velocity | $-3 + 5\eta$ | −1.75 |
-| The other body's field alone | $-3 + 3\eta$ | −2.25 |
-| *General relativity's two-body equations* | $-3 + \eta$ | −2.75 |
+| **One potential, with all its corrections** | $\mathbf{-3 + \nu}$ | **−2.75** |
+| One potential, without each body's potential carried at its velocity | $-3 + 5\nu$ | −1.75 |
+| The other body's field alone | $-3 + 3\nu$ | −2.25 |
+| *General relativity's two-body equations* | $-3 + \nu$ | −2.75 |
 
 What the first row computes is general relativity's first post-Newtonian spacetime, rearranged. With time kept by
 clocks falling with space, one potential with all its corrections is that spacetime written another way: [Deriving
@@ -69,11 +69,11 @@ Two rows show which parts matter:
   term where a body's own field changes how the other's acts on it is exactly what averaging keeps.
 - **Each body's potential carried at its velocity** is one of the small corrections to the flow that Part 3 brought
   in from general relativity. The Moon hardly needed it. The binary does: without it, the orbit's closest point turns
-  by $2\pi(3 - 8\eta)\,GM/(c^2p)$ each orbit, with $p$ the orbit's size (its semi-latus rectum), where general
+  by $2\pi(3 - 8\nu)\,GM/(c^2p)$ each orbit, with $p$ the orbit's size (its semi-latus rectum), where general
   relativity has $2\pi \cdot 3\,GM/(c^2p)$: a third as fast at equal masses. (This comes from the pair's equations of
   motion, worked out the same way, not from a run.)
 
-| $\eta$ | The orbit's turning / general relativity's: one potential | Without the moving potentials |
+| $\nu$ | The orbit's turning / general relativity's: one potential | Without the moving potentials |
 | --- | --- | --- |
 | 0 (a light body) | 1 | 1.00 |
 | 0.1 | 1 | 0.73 |

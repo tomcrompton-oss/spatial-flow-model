@@ -73,7 +73,7 @@ $\mathbf u = \mathbf V + \mathbf u_\text{body}$. Taking only the flow's pattern 
 26–52 m/s².
 
 **3.2 One potential** ([One Potential](../part3/one-potential.md)). With the bodies moving, the flow keeps
-Bernoulli's equation, $\partial\phi/\partial t + u^2/2 = \Phi$, with no constant added: one potential over the
+Bernoulli's equation, $u^2/2 - \partial S/\partial t = \Phi$, with no constant added: one potential over the
 whole plane. The turning flow, which chose a constant so that the Earth's flow was its own, failed light past the Sun
 by 9.6 mas, and with space curved still failed the Moon and light past a moving Jupiter.
 

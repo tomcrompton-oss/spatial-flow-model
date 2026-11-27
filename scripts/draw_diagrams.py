@@ -2075,7 +2075,7 @@ def seamprofile():
   shapes += [text(P(0, 0)[0], base + 80, 'the flow runs down S, away from the seam on both sides', 'ink', 0.8, anchor='middle'),
              text(x0, top - 22, 'S along the line through two equal bodies', 'ink', 0.9),
              line((x0 + 360, top - 27), (x0 + 394, top - 27), 'u', dash=True, width=1.2), text(x0 + 402, top - 22, "the left body's S₀", 'ink', 0.8),
-             line((x0 + 360, top - 7), (x0 + 394, top - 7), 'v', dash=True, width=1.2), text(x0 + 402, top - 2, "the right body's S₁, and S₁ + c", 'ink', 0.8),
+             line((x0 + 360, top - 7), (x0 + 394, top - 7), 'v', dash=True, width=1.2), text(x0 + 402, top - 2, "the right body's S₁, and S₁ + a", 'ink', 0.8),
              line((x0, top - 7), (x0 + 34, top - 7), 'ink', width=2.2), text(x0 + 42, top - 2, 'the flow\'s S: the smaller', 'ink', 0.8)]
   return W, H, shapes
 

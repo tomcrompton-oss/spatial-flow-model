@@ -67,5 +67,6 @@ $\mathbf u$, as in $\mathbf v = \mathbf u + \mathbf w$.
 - It is a true velocity (unlike the classical escape velocity, which is a speed).
 - It always points directly at the body: round a body that doesn't spin, space only ever flows towards it. Unlike
   water down a drain, it does not spiral round it.
-- Its kinetic energy per unit mass is minus the Newtonian potential: $\tfrac12 u^2 = GM/r = -\Phi$. This is what makes
+- Its kinetic energy per unit mass is the Newtonian potential: $\tfrac12 u^2 = GM/r = \Phi$. This site takes the
+  potential $\Phi$ as positive throughout, larger nearer a body. This is what makes
   the [Newtonian](newtonian.md#why-this-is-newtons-gravity) mechanics come out as Newton's gravity.

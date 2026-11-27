@@ -3,13 +3,13 @@
 [More on Seams](more-on-seams.md#the-rule-away-from-seams) found that a boundary between two ways of setting clocks works only where the two times
 agree, once bodies move. An earlier model, the *carried flow*, ran into exactly this before that was understood.
 
-In the carried flow each body's region has its own flow, the slope of its own potential, $\mathbf u = \nabla\phi_k$,
-and that potential sets the region's time, $T + \phi_k/c^2$. Nothing made the potentials agree where two regions
-meet, so the time jumped at the seam by $\Delta\phi/c^2$. Light going into a region and out again picks up a delay
+In the carried flow each body's region has its own flow, minus the slope of its own potential, $\mathbf u = -\nabla S_k$,
+and that potential sets the region's time, $T - S_k/c^2$. Nothing made the potentials agree where two regions
+meet, so the time jumped at the seam by $\Delta S/c^2$. Light going into a region and out again picks up a delay
 that varies across the beam, and is turned by it, to first order in $u/c$:
 
 $$
-\delta\theta \approx \frac{1}{c}\,\frac{\partial}{\partial b}\Big[\Delta\phi(\text{in}) - \Delta\phi(\text{out})\Big]
+\delta\theta \approx \frac{1}{c}\,\frac{\partial}{\partial b}\Big[\Delta S(\text{out}) - \Delta S(\text{in})\Big]
 $$
 
 For a jump that is the same all over the seam, a jump across the ray cancels going in and coming out, and one along it
@@ -24,7 +24,7 @@ it on a huge scale:
 Seconds of arc where general relativity has fractions of a millionth.
 
 **What it taught.** A model's regions have to share one time, or meet only where their times agree. Part 3's one
-potential does the first: one $\phi$ for the whole plane, so the time can't jump. Seams does the second: a seam is
+potential does the first: one $S$ for the whole plane, so the time can't jump. Seams does the second: a seam is
 where two bodies' $S$ are equal up to a constant, so the times agree all along it.
 
 *The code: engine/carried.py; studies/light_two_rays.py.*

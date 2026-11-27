@@ -17,11 +17,11 @@ yet: this part of the story is about bodies at rest.) Each has its own gravitati
 potentials add:
 
 $$
-\Phi = -\frac{GM}{r_1} - \frac{GM}{r_2}
+\Phi = \frac{GM}{r_1} + \frac{GM}{r_2}
 $$
 
 where $r_1$ and $r_2$ are the distances to the two bodies. The hypothesis ties the speed of space to the potential:
-$\tfrac12 u^2 = -\Phi$, so that clocks held still are slowed as general relativity says. Space should flow at
+$\tfrac12 u^2 = \Phi$, so that clocks held still are slowed as general relativity says. Space should flow at
 
 $$
 u = \sqrt{\frac{2GM}{r_1} + \frac{2GM}{r_2}}

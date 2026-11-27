@@ -118,13 +118,13 @@ Burke–Thorne potential, $\Phi_{RR} = \frac{G}{5c^5}\,x_i x_j\,Q^{(5)}_{ij}$: a
 fifth time derivative of the quadrupole.
 
 In flowing space nothing pushes on the bodies; they move with their space. But space itself accelerates by
-Bernoulli's equation, $\partial\phi/\partial t + \tfrac12|\mathbf u|^2 = -\Phi$, with $\mathbf u = \nabla\phi$.
-Anything moving through a flow without curl then accelerates at $-\nabla\Phi$, whatever its speed through the space.
+Bernoulli's equation, $\tfrac12|\mathbf u|^2 - \partial S/\partial t = \Phi$, with $\mathbf u = -\nabla S$.
+Anything moving through a flow without curl then accelerates at $\nabla\Phi$, whatever its speed through the space.
 The model takes the reaction's potential from general relativity. It is not derived from the flow.
-So put the reaction's potential into $\Phi$ and the flow changes by a little,
+So take the reaction's potential away from $\Phi$ and the flow changes by a little,
 
 $$
-\delta\mathbf u = \nabla\delta\phi, \qquad \frac{\partial\,\delta\phi}{\partial t} + \mathbf u\cdot\nabla\delta\phi = -\Phi_{RR}
+\delta\mathbf u = -\nabla\delta S, \qquad \frac{\partial\,\delta S}{\partial t} + \mathbf u\cdot\nabla\delta S = \Phi_{RR}
 $$
 
 and everything in the flow feels $-\nabla\Phi_{RR}$: **the energy the waves carry off leaves through space's own

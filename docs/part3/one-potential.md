@@ -62,10 +62,10 @@ longer rays would test the simulation, not the model.
 
 Both tests point back to the constant the turning flow chose. In Parts 1 and 2 the flow's speed was set by one rule:
 $u^2/2 = \Phi$, the potential from all the bodies. With the bodies moving, the flow at each place changes with time,
-and the rule takes that in. With $\phi$ the flow's potential ($\mathbf u$ is its slope),
+and the rule takes that in. With $S$ the flow's potential, as in Part 2 (the flow is minus its slope, $\mathbf u = -\nabla S$),
 
 $$
-\frac{\partial\phi}{\partial t} + \frac{u^2}{2} = \Phi + J
+\frac{u^2}{2} - \frac{\partial S}{\partial t} = \Phi + J
 $$
 
 which is Bernoulli's equation for a flow with no swirl. With the bodies still, the first term is zero and this is Part

@@ -13,6 +13,7 @@ theme:
     - navigation.indexes
     - content.code.copy
     - search.highlight
+    - content.tooltips
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -75,6 +76,7 @@ nav:
       - Viewers: appendix-a/viewers.md
       - Results: appendix-a/results.md
       - File Formats: appendix-a/formats.md
+      - Symbols and Terms: appendix-a/symbols.md
   - Appendix B – Rabbit Holes:
       - appendix-b/index.md
       - How Much Gravity Can Go in the Clocks?: appendix-b/clocks.md
@@ -90,6 +92,7 @@ nav:
       - Prior Work: appendix-c/prior-work.md
 
 markdown_extensions:
+  - abbr
   - admonition
   - attr_list
   - tables
@@ -97,6 +100,12 @@ markdown_extensions:
   - pymdownx.arithmatex: {generic: true}
   - pymdownx.highlight
   - pymdownx.superfences
+
+hooks:
+  - scripts/mkdocs_hooks.py
+
+extra_css:
+  - stylesheets/symbols.css
 
 extra_javascript:
   - javascripts/mathjax.js

@@ -42,7 +42,7 @@ somewhere it must reverse, all at once. A flow with no swirl and the right speed
 Along the line through two equal bodies, each body's $S$ rises away from it. The flow's $S$ is the smaller of the two,
 which makes a ridge where they cross, and the flow runs down $S$, away from the ridge on both sides:
 
-![S along the line through two equal bodies. The left body's S rises from zero at the left body; the right body's S rises from zero at the right body. The flow's S, a thick line, is the smaller of the two: it rises from each body and peaks where they cross, half way between, which is the seam. A copy of the right body's S raised by a constant c crosses the left body's further to the right: the seam moved. Arrows below show the flow running down S, away from the seam on both sides](images/seamprofile.svg)
+![S along the line through two equal bodies. The left body's S rises from zero at the left body; the right body's S rises from zero at the right body. The flow's S, a thick line, is the smaller of the two: it rises from each body and peaks where they cross, half way between, which is the seam. A copy of the right body's S raised by a constant a crosses the left body's further to the right: the seam moved. Arrows below show the flow running down S, away from the seam on both sides](images/seamprofile.svg)
 
 The seam is where the two bodies' $S$ are equal. In the simulation, one body's $S$ carries a constant, chosen so that the
 seam passes through the point between the bodies where their pulls cancel and $g = 0$.

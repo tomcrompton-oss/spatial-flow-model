@@ -10,9 +10,9 @@ The last two use moving bodies, which the main text reaches in [Part 3](../part3
 ## Somewhere else?
 
 In the simulation, one body's $S$ carries a constant, chosen so that the seam passes through the point where $g = 0$.
-Nothing in the flow requires the constant to be that one. Adding any constant $c$ to one body's $S$ moves the seam,
+Nothing in the flow requires the constant to be that one. Adding any constant $a$ to one body's $S$ moves the seam,
 and the flow is still a flow with no swirl and the right speed everywhere: the seam is any curve where
-$S_0 = S_1 + c$.
+$S_0 = S_1 + a$.
 
 ![Seams for two equal bodies (left) and for one body four times the other (right). The engine's seam, thick and dashed, passes through a dot between the bodies where g is zero. Either side of it, thinner dashed curves are other seams, each where the two bodies' S differ by another constant, bending round one body or the other. On the left, a grey circle round the right body, which crosses these curves, is marked as not a seam](../part2/images/seamlevels.svg)
 

@@ -41,18 +41,18 @@ different gravity. The law sets how fast the convergence itself changes, which i
 ## What flat space gets right
 
 `studies/ball_law.py` checks exactly, with computer algebra, the flow model with flat space: clocks keeping the flow's
-time, and $\mathbf u = \nabla\phi$ for any $\phi(t, \mathbf x)$. The observers falling with the flow move along
+time, and $\mathbf u = -\nabla S$ for any $S(t, \mathbf x)$. The observers falling with the flow move along
 $n = \partial_t + \mathbf u\cdot\nabla$.
 
 | Check | Result |
 | --- | --- |
 | $R_{nn}$, the ball law for balls falling with the flow | exactly $-\nabla\cdot(D\mathbf u/Dt)$: minus the divergence of the flow's acceleration |
 | $R_{ni}$, its mixed part (the momentum constraint) | exactly 0 |
-| $G_{nn}$, the Hamiltonian constraint | exactly $\tfrac12(K^2 - K_{ij}K_{ij})$, $K_{ij} = \partial_i\partial_j\phi$ |
-| one body, $\phi = -2\sqrt{2GMr}$ | every component of $R_{\mu\nu}$ is 0 (to 3 × 10⁻¹⁷³ of $GM/r^3$ at three points) |
+| $G_{nn}$, the Hamiltonian constraint | exactly $\tfrac12(K^2 - K_{ij}K_{ij})$, $K_{ij} = -\partial_i\partial_j S$ |
+| one body, $S = 2\sqrt{2GMr}$ | every component of $R_{\mu\nu}$ is 0 (to 3 × 10⁻¹⁷³ of $GM/r^3$ at three points) |
 
-With Bernoulli's equation, $\partial_t\phi + |\mathbf u|^2/2 = U$, the flow's acceleration is $\nabla U$, so
-$R_{nn} = -\nabla^2 U = 4\pi G\rho$. That is the ball law for balls falling with the flow, to every order, not only
+With Bernoulli's equation, $|\mathbf u|^2/2 - \partial_t S = \Phi$, the flow's acceleration is $\nabla\Phi$, so
+$R_{nn} = -\nabla^2\Phi = 4\pi G\rho$. That is the ball law for balls falling with the flow, to every order, not only
 Newton's. So the flat flow of steps 1.1, 2.1 and 3.2 has no Newton in it: it is the ball law, exactly, for the
 observers who move with space.
 
@@ -80,7 +80,7 @@ to 10⁻¹⁰. It isn't a fix brought in from elsewhere.
 | 2.1: no swirl | Newton's $g$ | **Yes, at Newton's order. Argued.** Free fall keeps swirl at zero if it starts at zero (Kelvin's theorem), so space at rest far away stays free of it. Beyond Newton's order that is no longer true: moving and spinning matter give the flow a small swirl (steps 3.3 and 4.2). Einstein's momentum constraint then limits it. In empty flat space the swirl must have no curl of its own. |
 | 2.2: curved space | Einstein's Hamiltonian constraint | **Partly checked.** Curved space is what the ball law needs for balls moving through the flow: the $w^iw^jR_{ij}$ that flat space gets wrong. The model's curved space was taken from general relativity's metric. It was not solved for from the ball law. One part of the law, the Hamiltonian constraint, is checked (`studies/constraints.py`). The other parts are not. |
 | 3.1: a moving body carries its space | a change of frame | **Yes. Argued.** A body moving steadily is a body at rest seen from a moving frame. |
-| 3.2: Bernoulli's equation with no constant | Hamilton–Jacobi | **Yes. Checked** (`studies/ball_law.py`). It is the first integral of free fall for a flow with no swirl, and no constant is space at rest far away. $U$ isn't an input: it is the flow's head, and its Poisson equation is the ball law. |
+| 3.2: Bernoulli's equation with no constant | Hamilton–Jacobi | **Yes. Checked** (`studies/ball_law.py`). It is the first integral of free fall for a flow with no swirl, and no constant is space at rest far away. $\Phi$ isn't an input: it is the flow's head, and its Poisson equation is the ball law. |
 | 3.3: the corrections that keep clocks slowed only by their speed | general relativity's first post-Newtonian metric | **Argued, not derived.** They are the ball law for balls falling with the flow, at the first order beyond Newton (Raychaudhuri's equation). In the code they were taken from general relativity's first post-Newtonian metric. No study solves the ball law for them. |
 | 3.3: the corrections' source, the bodies' kinetic and binding energy | general relativity's potentials | **Yes, from one body's field. Checked** (`studies/field_from_bodies.py`, below). The kinetic part is the body's static field boosted to its velocity; the binding part is its static field set in the others' clocks and rulers. |
 | 3.3: each body's potential carried at its velocity | the first post-Newtonian vector potential | **Yes, by special relativity. Checked** (`studies/field_from_bodies.py`, below). It is a body's static field boosted to its velocity: half from its clocks and half from its curved space. It is also the momentum constraint, the ball law's mixed part. |
@@ -107,7 +107,7 @@ to 10⁻¹⁰. It isn't a fix brought in from elsewhere.
 
 `studies/field_from_bodies.py` checks, exactly, where the moving-body terms come from. They are three things in
 general relativity's first post-Newtonian metric in its usual (harmonic) coordinates: the curved space
-$(1 + 2U)\,\delta$, the vector potential $g_{0i} = -4U_i$, and the potential $\psi$ in the clocks' rate, with the
+$(1 + 2U)\,\delta$ (here $U$ is the potential $\Phi$, written as the literature on general relativity writes it), the vector potential $g_{0i} = -4U_i$, and the potential $\psi$ in the clocks' rate, with the
 bodies' kinetic and binding energy. Each is rebuilt from one body's static field, which is Part 1's one-body flow in
 these coordinates.
 

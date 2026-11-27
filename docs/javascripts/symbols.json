@@ -1,0 +1,507 @@
+{
+ "symbols": [
+  {
+   "mi": "u",
+   "bold": true,
+   "sub": null,
+   "name": "the flow",
+   "text": "The velocity of space at a place. Space flows in towards a body at the escape speed.",
+   "on": {}
+  },
+  {
+   "mi": "u",
+   "bold": false,
+   "sub": null,
+   "name": "the flow's speed",
+   "text": "The speed of space at a place: the size of the flow's velocity.",
+   "on": {}
+  },
+  {
+   "mi": "w",
+   "bold": true,
+   "sub": null,
+   "name": "velocity through space",
+   "text": "A thing's velocity through the space it is in. Light always has speed c through its space.",
+   "on": {}
+  },
+  {
+   "mi": "w",
+   "bold": false,
+   "sub": null,
+   "name": "speed through space",
+   "text": "A thing's speed through the space it is in.",
+   "on": {}
+  },
+  {
+   "mi": "v",
+   "bold": true,
+   "sub": null,
+   "name": "velocity",
+   "text": "A thing's velocity as a distant observer sees it: the flow plus its velocity through space, v = u + w.",
+   "on": {}
+  },
+  {
+   "mi": "v",
+   "bold": false,
+   "sub": null,
+   "name": "speed",
+   "text": "A thing's speed as a distant observer sees it.",
+   "on": {}
+  },
+  {
+   "mi": "V",
+   "bold": true,
+   "sub": null,
+   "name": "a body's velocity",
+   "text": "The velocity of a moving body, which carries its space with it.",
+   "on": {}
+  },
+  {
+   "mi": "V",
+   "bold": false,
+   "sub": null,
+   "name": "a body's speed",
+   "text": "The speed of a moving body.",
+   "on": {}
+  },
+  {
+   "mi": "g",
+   "bold": true,
+   "sub": null,
+   "name": "gravity's acceleration",
+   "text": "The acceleration of something falling freely: Newton's g.",
+   "on": {}
+  },
+  {
+   "mi": "g",
+   "bold": false,
+   "sub": null,
+   "name": "gravity's acceleration",
+   "text": "The acceleration of something falling freely: Newton's g.",
+   "on": {}
+  },
+  {
+   "mi": "c",
+   "bold": false,
+   "sub": null,
+   "name": "the speed of light",
+   "text": "The speed of light, 299,792,458 metres a second.",
+   "on": {}
+  },
+  {
+   "mi": "G",
+   "bold": false,
+   "sub": null,
+   "name": "Newton's constant",
+   "text": "Newton's constant of gravitation.",
+   "on": {}
+  },
+  {
+   "mi": "M",
+   "bold": false,
+   "sub": null,
+   "name": "mass",
+   "text": "The mass of a body.",
+   "on": {
+    "part5": "On this page, with N: the coordinate across a wave. Elsewhere, the mass of a body.",
+    "part4/spinning-bodies": "The mass of a body. Distances on this page are in units of GM/c², written M."
+   }
+  },
+  {
+   "mi": "m",
+   "bold": false,
+   "sub": null,
+   "name": "mass",
+   "text": "The mass of a body.",
+   "on": {}
+  },
+  {
+   "mi": "r",
+   "bold": false,
+   "sub": null,
+   "name": "distance",
+   "text": "Distance from a body's centre.",
+   "on": {}
+  },
+  {
+   "mi": "r",
+   "bold": false,
+   "sub": "s",
+   "name": "the Schwarzschild radius",
+   "text": "The Schwarzschild radius of a body, 2GM/c²: where space flows in at the speed of light.",
+   "on": {}
+  },
+  {
+   "mi": "d",
+   "bold": false,
+   "sub": null,
+   "name": "distance",
+   "text": "Distance from a body.",
+   "on": {}
+  },
+  {
+   "mi": "R",
+   "bold": false,
+   "sub": null,
+   "name": "radius",
+   "text": "The radius of a shell or sphere.",
+   "on": {}
+  },
+  {
+   "mi": "b",
+   "bold": false,
+   "sub": null,
+   "name": "impact parameter",
+   "text": "How far from a body a path would pass if it were not bent.",
+   "on": {}
+  },
+  {
+   "mi": "Φ",
+   "bold": false,
+   "sub": null,
+   "name": "the potential",
+   "text": "Newton's potential, taken as positive on this site: the sum of GM/d over the bodies. It is larger nearer a body.",
+   "on": {}
+  },
+  {
+   "mi": "Φ",
+   "bold": false,
+   "sub": "RR",
+   "name": "the reaction's potential",
+   "text": "The radiation reaction's potential (Burke and Thorne's): a tiny extra potential through which a pair of bodies loses the energy its waves carry away.",
+   "on": {}
+  },
+  {
+   "mi": "U",
+   "bold": false,
+   "sub": null,
+   "name": "the potential",
+   "text": "Newton's potential, as the literature on general relativity writes it. It is the same as Φ on this site.",
+   "on": {}
+  },
+  {
+   "mi": "S",
+   "bold": false,
+   "sub": null,
+   "name": "the flow's potential",
+   "text": "The flow's potential. The flow is minus its slope, u = −∇S. S is the flow's speed added up along a falling path from a body out to the point, and it sets the flow's time, T = t + S/c².",
+   "on": {}
+  },
+  {
+   "mi": "T",
+   "bold": false,
+   "sub": null,
+   "name": "the flow's time",
+   "text": "The time kept by clocks falling with space from rest far away. T = t + S/c², with t general relativity's usual time.",
+   "on": {}
+  },
+  {
+   "mi": "t",
+   "bold": false,
+   "sub": null,
+   "name": "time",
+   "text": "Time. In Part 1 it is the flow's time, kept by clocks falling with space. Where T also appears, t is general relativity's usual time and T is the flow's.",
+   "on": {}
+  },
+  {
+   "mi": "τ",
+   "bold": false,
+   "sub": null,
+   "name": "proper time",
+   "text": "The time a moving clock itself keeps.",
+   "on": {
+    "part5": "On this page: the source of the waves, which is the bodies' flow of momentum and the stress of the gravitational field."
+   }
+  },
+  {
+   "mi": "J",
+   "bold": false,
+   "sub": null,
+   "name": "Jacobi's constant",
+   "text": "The constant in Bernoulli's equation for a flow that turns with the bodies. The final model has J = 0.",
+   "on": {
+    "part4/spinning-bodies": "On this page: a spinning body's angular momentum.",
+    "conclusion/step-by-step": "In step 4.2: a spinning body's angular momentum."
+   }
+  },
+  {
+   "mi": "J",
+   "bold": true,
+   "sub": null,
+   "name": "angular momentum",
+   "text": "A spinning body's angular momentum.",
+   "on": {}
+  },
+  {
+   "mi": "γ",
+   "bold": false,
+   "sub": null,
+   "name": "space's metric",
+   "text": "The metric of space: it gives the distance between neighbouring points. Flat space has γ = δ.",
+   "on": {
+    "appendix-b/clocks": "On this page: the post-Newtonian parameter γ, which measures how much space is curved by a mass. General relativity has γ = 1.",
+    "appendix-b/step-and-geodesic": "On this page: the Lorentz factor, 1/√(1 − w²/c²)."
+   }
+  },
+  {
+   "mi": "δ",
+   "bold": false,
+   "sub": null,
+   "name": "flat space",
+   "text": "The metric of flat space, in which distances are those of ordinary geometry.",
+   "on": {}
+  },
+  {
+   "mi": "N",
+   "bold": false,
+   "sub": null,
+   "name": "the lapse",
+   "text": "The rate of the clocks that keep the model's time. In the flow model N = 1: those clocks fall freely.",
+   "on": {
+    "part5": "On this page, with M: the coordinate along a wave."
+   }
+  },
+  {
+   "mi": "k",
+   "bold": false,
+   "sub": null,
+   "name": "de Sitter fraction",
+   "text": "How much of de Sitter's turn of the Moon's orbit is missing: 0 is general relativity's turn, 1 is none.",
+   "on": {
+    "part5": "On this page: the coefficient of the first correction to how fast a circular orbit shrinks."
+   }
+  },
+  {
+   "mi": "h",
+   "bold": false,
+   "sub": null,
+   "name": "strain",
+   "text": "A gravitational wave's strain: the fraction by which it stretches and squeezes space.",
+   "on": {}
+  },
+  {
+   "mi": "Q",
+   "bold": false,
+   "sub": null,
+   "name": "quadrupole moment",
+   "text": "A pair of bodies' quadrupole moment: how its mass is spread about its centre. Its changes are what make waves.",
+   "on": {}
+  },
+  {
+   "mi": "K",
+   "bold": false,
+   "sub": null,
+   "name": "space's stretching rate",
+   "text": "The rate at which space is being stretched (its extrinsic curvature).",
+   "on": {}
+  },
+  {
+   "mi": "η",
+   "bold": false,
+   "sub": null,
+   "name": "Nordtvedt's parameter",
+   "text": "Nordtvedt's parameter: whether a body's own gravitational energy falls as the rest of it does. General relativity has η = 0.",
+   "on": {}
+  },
+  {
+   "mi": "ν",
+   "bold": false,
+   "sub": null,
+   "name": "the mass ratio",
+   "text": "How alike two bodies' masses are, m₁m₂/M²: 0 for one light body, ¼ for equal masses.",
+   "on": {}
+  },
+  {
+   "mi": "λ",
+   "bold": false,
+   "sub": null,
+   "name": "share in the clocks",
+   "text": "The fraction of gravity put into the clocks instead of the flow.",
+   "on": {}
+  },
+  {
+   "mi": "κ",
+   "bold": false,
+   "sub": null,
+   "name": "share in curved space",
+   "text": "The fraction by which space is curved.",
+   "on": {}
+  },
+  {
+   "mi": "p",
+   "bold": true,
+   "sub": null,
+   "name": "momentum",
+   "text": "A thing's momentum, per unit mass.",
+   "on": {}
+  },
+  {
+   "mi": "E",
+   "bold": false,
+   "sub": null,
+   "name": "energy",
+   "text": "A thing's energy, which a steady flow keeps constant along its path.",
+   "on": {}
+  },
+  {
+   "mi": "L",
+   "bold": false,
+   "sub": null,
+   "name": "angular momentum",
+   "text": "A thing's angular momentum about a body.",
+   "on": {}
+  },
+  {
+   "mi": "e",
+   "bold": false,
+   "sub": null,
+   "name": "eccentricity",
+   "text": "An orbit's eccentricity: 0 for a circle.",
+   "on": {}
+  },
+  {
+   "mi": "ρ",
+   "bold": false,
+   "sub": null,
+   "name": "density",
+   "text": "The density of matter.",
+   "on": {
+    "part2/curved-space": "On this page: the shell's radius in the flow's own coordinates."
+   }
+  },
+  {
+   "mi": "x",
+   "bold": true,
+   "sub": null,
+   "name": "position",
+   "text": "A position in space.",
+   "on": {}
+  },
+  {
+   "mi": "X",
+   "bold": true,
+   "sub": null,
+   "name": "position",
+   "text": "A position in space.",
+   "on": {}
+  },
+  {
+   "mi": "n",
+   "bold": true,
+   "sub": null,
+   "name": "direction",
+   "text": "A direction: a vector of length 1.",
+   "on": {}
+  },
+  {
+   "mi": "A",
+   "bold": false,
+   "sub": null,
+   "name": "the binary's coefficient",
+   "text": "The coefficient of the first correction to a circular binary's rate of turning. General relativity has A = −3 + ν.",
+   "on": {}
+  },
+  {
+   "mi": "Ω",
+   "bold": false,
+   "sub": null,
+   "name": "turning rate",
+   "text": "The rate at which the bodies go round each other.",
+   "on": {}
+  },
+  {
+   "mi": "ω",
+   "bold": false,
+   "sub": null,
+   "name": "turning rate",
+   "text": "The rate at which the bodies go round each other.",
+   "on": {}
+  }
+ ],
+ "terms": [
+  {
+   "term": "lapse",
+   "text": "The rate of the clocks that keep a model's time. In the flow model it is 1 everywhere: those clocks fall freely with space."
+  },
+  {
+   "term": "first post-Newtonian",
+   "text": "The first order of corrections to Newton's gravity, of size v²/c² or GM/rc²."
+  },
+  {
+   "term": "post-Newtonian",
+   "text": "Corrections to Newton's gravity in powers of v²/c² and GM/rc²."
+  },
+  {
+   "term": "geodesic",
+   "text": "The path of something falling freely."
+  },
+  {
+   "term": "eikonal",
+   "text": "The equation that sets the flow's speed everywhere to the escape speed from all the bodies."
+  },
+  {
+   "term": "Hamiltonian constraint",
+   "text": "One of Einstein's equations: a condition tying the curvature of space to how the flow converges, which must hold at every moment."
+  },
+  {
+   "term": "momentum constraint",
+   "text": "One of Einstein's equations: a condition on how the flow varies from place to place, which must hold at every moment."
+  },
+  {
+   "term": "Raychaudhuri's equation",
+   "text": "The equation for how a small ball of freely falling particles begins to shrink."
+  },
+  {
+   "term": "Bernoulli's equation",
+   "text": "The equation that sets a swirl-free flow's speed from the potential: u²/2 − ∂S/∂t = Φ."
+  },
+  {
+   "term": "quadrupole",
+   "text": "The simplest pattern of changing mass that can make gravitational waves."
+  },
+  {
+   "term": "swirl",
+   "text": "Rotation in a flow: its curl. A flow with no swirl is the slope of a single potential."
+  },
+  {
+   "term": "Schwarzschild radius",
+   "text": "2GM/c²: the distance from a body at which space flows in at the speed of light."
+  },
+  {
+   "term": "Gullstrand–Painlevé",
+   "text": "Coordinates for one body's spacetime in which space is flat and flows in at the escape speed."
+  },
+  {
+   "term": "Lense–Thirring",
+   "text": "The dragging of space round a spinning body, to the first order in its spin."
+  },
+  {
+   "term": "Shapiro delay",
+   "text": "The extra time light takes to pass a massive body."
+  },
+  {
+   "term": "impact parameter",
+   "text": "How far from a body a path would pass if it were not bent."
+  },
+  {
+   "term": "Hill radii",
+   "text": "The Hill radius is the distance within which a body's own gravity dominates over the larger body it orbits."
+  },
+  {
+   "term": "semi-latus rectum",
+   "text": "A measure of an orbit's size: a(1 − e²) for an ellipse."
+  },
+  {
+   "term": "EIH",
+   "text": "Einstein, Infeld and Hoffmann's equations: general relativity's equations of motion for several bodies, to the first order beyond Newton."
+  },
+  {
+   "term": "PPN",
+   "text": "Parametrized post-Newtonian: a standard set of numbers by which theories of gravity are compared with general relativity."
+  },
+  {
+   "term": "TT",
+   "text": "Transverse-traceless: the part of a disturbance in space that a gravitational wave carries."
+  }
+ ]
+}
