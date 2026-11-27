@@ -43,7 +43,8 @@ relativity makes 0.25 µas. Blank: not run. The along-g flow keeps clocks held s
 for a moving clock the flow's direction matters too, and that wasn't run.)*
 
 Only the last model passes everything, and it passes as general relativity does: for bodies at rest, to the first
-order beyond Newton, it is general relativity, written as flowing space.
+order beyond Newton, it is general relativity, written as flowing space. (A mass moving among several bodies needs one
+further small correction to the flow.)
 
 ## What is left
 

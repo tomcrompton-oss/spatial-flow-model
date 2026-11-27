@@ -15,7 +15,7 @@ it in other frames of reference, and what it means.
     find. That shapes how the rest of the model should be read: the flow is a faithful way of describing gravity, but
     not every feature of it is a physical thing. It is worth taking this page slowly, and coming back to it.
 
-Some of the comparisons here use the curved space of the [next page](curved-space.md). With it, the model *is* general
+Some of the comparisons here use the curved space of the [next page](curved-space.md). With it, for light, the model *is* general
 relativity to the first order beyond Newton, only with its clocks set differently, so a path's shape in space should
 be general relativity's exactly, seam or no seam. That makes it the sharpest test of what a seam does to a path.
 
@@ -128,8 +128,8 @@ model's paths lie on general relativity's. (The particles are in the player unde
 | a particle at 3,000 km/s, never crossing | 8.7 km | |
 
 For light, a path that crosses the seam follows general relativity as closely as one that never does, to a few parts in
-10⁸, and its turn at the seam is no bigger than an ordinary step's. For the particles, the comparison itself has
-kilometres of noise, from converting the starting velocity between the two ways of setting clocks; the one that crosses
+10⁸, and its turn at the seam is no bigger than an ordinary step's. For the particles, the kilometres are not the seam's: a mass moving between two bodies needs one further small
+correction to the flow, which is left out here. The one that crosses
 is within a few times the one that doesn't.
 
 ### Round and round

@@ -54,7 +54,8 @@ This isn't a guess. Take general relativity's description of bodies at rest, and
 rest far away, as the flow model does ([Deriving Curved Space](deriving-curved-space.md) shows the steps). To the first order beyond Newton (first post-Newtonian order), what comes out
 is exactly this: clocks slowed only by their speed through space, space flowing as the potential flow (very slightly
 slower, by a quarter of $u^2/c^2$), and space stretched across the flow by $u^2/c^2$. The flow's speed says how much,
-its direction which way, and nothing else goes in.
+its direction which way, and nothing else goes in. (A mass moving among several bodies needs one further
+small correction to the flow.)
 
 For a single body, this curved space is flat space in other coordinates. Part 1 is unchanged: every result there
 still stands. With two bodies it isn't flat, and the stretch is where the bodies' effects on each other go.
