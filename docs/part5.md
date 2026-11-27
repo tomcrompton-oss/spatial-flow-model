@@ -114,6 +114,7 @@ fifth time derivative of the quadrupole.
 In flowing space nothing pushes on the bodies; they move with their space. But space itself accelerates by
 Bernoulli's equation, $\partial\phi/\partial t + \tfrac12|\mathbf u|^2 = -\Phi$, with $\mathbf u = \nabla\phi$.
 Anything moving through a flow without curl then accelerates at $-\nabla\Phi$, whatever its speed through the space.
+The model takes the reaction's potential from general relativity. It is not derived from the flow.
 So put the reaction's potential into $\Phi$ and the flow changes by a little,
 
 $$

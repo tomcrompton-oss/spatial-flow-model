@@ -17,7 +17,7 @@ swirl, down the paths of things falling from rest far away. That gives each body
 the regions meet, crossed by the hollow sphere's rule. It gives Newton's gravity and general relativity's clocks
 exactly. It failed the first test beyond them, lunar laser ranging.
 
-[Curved space](curved-space.md) fixed that without changing anything else: the same flow, the same clocks, and space
+[Curved space](curved-space.md) fixed that with the same clocks, a flow that is only very slightly slower, and space
 stretched across the flow by $u^2/c^2$. That is not a guess. [Deriving Curved Space](deriving-curved-space.md) shows
 it is what general relativity gives for bodies at rest, with time kept by clocks falling from far away. For one body
 it is flat space in other coordinates, so Part 1 stands; with more, it carries the bodies' effects on each other.

@@ -4,7 +4,7 @@
 
 Part 3 set the bodies moving, on paths that were given: the Earth on a circle round the Sun, Jupiter on its orbit. It
 found the flow they carry. [One potential](../part3/one-potential.md) for the whole plane, with space curved across
-it and the small corrections that general relativity gives, is general relativity for bodies on given paths: light
+it and the small corrections that general relativity gives, is general relativity, to the first order beyond Newton, for bodies on given paths: light
 past the Sun and past Jupiter, and the Moon's slow turn, all come out right.
 
 Only the Moon moved by the flow, and the Moon is too light to matter to the others. In a real pair of stars nothing

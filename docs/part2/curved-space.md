@@ -64,6 +64,22 @@ Light sees why it works. For light, the stretch across the flow and the flow its
 same in every direction: only the flow's speed counts, not which way it points. The Sun's potential then changes the
 speed of light round the Earth evenly, in every direction, which changes no distance that can be measured nearby.
 
+## A second check: Einstein's constraint
+
+Einstein's equations include a condition that space and its flow must meet at every moment, whatever happens next.
+It is called the Hamiltonian constraint. It ties the curvature of space to how the flow converges. Outside the bodies
+the two must cancel.
+
+The simulation measures how far each space is from meeting it, at points round two bodies at rest:
+
+| Space | How far the constraint is from being met |
+| --- | --- |
+| Flat | 13% typically, and up to 82% between the two bodies |
+| Stretched across the flow by $u^2/c^2$ | 2 parts in 10¹⁰ typically, and at most 9 parts in 10¹⁰ |
+
+So the stretch is more than general relativity with its clocks reset. It is also what this condition demands of the
+potential flow. The code is `studies/constraints.py`.
+
 ## Lunar laser ranging again
 
 The same radar to the Moon's distance, in flat flowing space, in the potential flow with space stretched across it,

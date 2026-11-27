@@ -2,7 +2,7 @@
 
 ## Where we started
 
-Part 2 ended with a flow that is general relativity for any number of bodies at rest: space flowing with no swirl, at
+Part 2 ended with a flow that is general relativity, to the first order beyond Newton, for any number of bodies at rest: space flowing with no swirl, at
 the escape speed from all the bodies together, and stretched across the flow by $u^2/c^2$. Part 3 set the bodies
 moving, on paths that were given, and asked what flow a moving body carries.
 
@@ -21,7 +21,7 @@ only the flow's speed.
 [One Potential](one-potential.md) found where the constant can't be hidden: the Moon's de Sitter turn, and light
 past a moving Jupiter. Setting it to zero, as in Parts 1 and 2, gives one potential for the whole plane, keeping
 Bernoulli's equation with no constant added. With space curved across it, and the small corrections to the flow that
-general relativity gives with the bodies moving, it is general relativity in the time of clocks falling with space.
+general relativity gives with the bodies moving, it is general relativity, to the first order beyond Newton, in the time of clocks falling with space.
 
 ## The scorecard
 
@@ -41,7 +41,7 @@ radii and one at 100, less general relativity's. The Moon: $k = 0$ is general re
 Blank: not run.)*
 
 Only one potential passes every test it was run on, and, like curved space in Part 2, it does so because it is general
-relativity, re-timed by clocks falling with space. Its Moon turns as general relativity's does to within 1%. The fit leaves 2.7 cm over
+relativity to the first order beyond Newton, re-timed by clocks falling with space. Its Moon turns as general relativity's does to within 1%. The fit leaves 2.7 cm over
 90 days where general relativity, run the same way, leaves 0.5 mm, and that difference
 comes from the coarseness of a table the simulation uses: with a table twice as fine it leaves 0.8 cm.
 
