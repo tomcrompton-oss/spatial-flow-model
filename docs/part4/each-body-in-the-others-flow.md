@@ -25,9 +25,9 @@ tests of this part are a pair of comparable masses.
 
 General relativity's orbit of two bodies doesn't close: its closest point, the periastron, moves round a little each
 orbit. To the first order beyond Newton the rate is the same for any two masses with the same total:
-$6\pi\,(GMn)^{2/3}/(c^2(1-e^2))$ radians each orbit, with $M$ the total mass, $n$ the orbit's angular frequency and
+$6\pi\,(GMn)^{2/3}/(c^2(1-e^2))$ radians each orbit ([Robertson, 1938](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against)), with $M$ the total mass, $n$ the orbit's angular frequency and
 $e$ its eccentricity. Binary pulsars measure it precisely. In the double pulsar, whose two masses are nearly equal,
-it agrees with general relativity together with the pulsar's other timing effects.
+it agrees with general relativity together with the pulsar's other timing effects ([Kramer and others, 2021](../appendix-c/references.md#measurements)).
 
 The simulation runs the binary of [the opening page](bodies-moved-by-the-flow.md) for 12 orbits, at 2000 and 4000
 steps an orbit, taken to zero step:
@@ -60,7 +60,7 @@ relativistic parts don't balance:
 | 0.01 | accelerates at 0.07 m/s² | 0.07 m/s² |
 
 At mass ratio 0.1 the pair's centre moves 2,000 km in 13 orbits, about 80 minutes. A binary pulsar whose centre
-accelerated like that would change its observed period, which the pulsars rule out.
+accelerated like that would change its observed period, which the pulsars rule out ([Will, 2014](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against)).
 
 <iframe src="../../viewer/index.html?player&run=../runs/carriedBodies/binary_centre.full.json" width="100%" height="460" loading="lazy" title="A binary's centre of mass drifting off"></iframe>
 

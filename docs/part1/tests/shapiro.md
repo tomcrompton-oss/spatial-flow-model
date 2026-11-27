@@ -8,7 +8,7 @@ shows whose clocks keep the flow's time.
 
 ![A radar pulse from the Earth to Venus, on the far side of the Sun, and its echo back, both passing close to the Sun through space flowing in towards it: the round trip takes about 200 µs longer than at c in flat space](images/shapiro.svg)
 
-The delay was first seen by bouncing radio waves off Mercury and Venus when they were on the far side of the Sun. The
+The delay was first seen by bouncing radio waves off Mercury and Venus when they were on the far side of the Sun ([Shapiro and others, 1968](../../appendix-c/references.md#one-body-the-exact-results-it-is-checked-against)). The
 simulation sends radar from the Earth (1 AU from the Sun) past the Sun to Venus (0.723 AU) and back, the light passing
 1 to 30 solar radii from the Sun's centre. Each leg is aimed so that it arrives exactly at the other planet, and the
 planets are placed where exact general relativity's light ray with that closest approach would take it, so the two

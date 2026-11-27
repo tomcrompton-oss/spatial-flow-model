@@ -151,7 +151,7 @@ then moves by EIH plus the reaction:
 
 | Check | Result |
 | --- | --- |
-| PSR B1913+16, Hulse and Taylor's: the orbital period's rate | $-2.40225 \times 10^{-12}$, **1.0000 ± 0.0001 of general relativity's rate for this orbit** (observed: 0.9983 ± 0.0016 of general relativity) |
+| PSR B1913+16, Hulse and Taylor's: the orbital period's rate | $-2.40225 \times 10^{-12}$, **1.0000 ± 0.0001 of general relativity's rate for this orbit** (observed: 0.9983 ± 0.0016 of general relativity; [Weisberg and Huang, 2016](appendix-c/references.md#measurements)) |
 | An eccentric orbit, $e = 0.6$: energy and angular momentum lost | within 1.5% and 2.9% of Peters and Mathews at $GM/c^2a$ = 0.001 and 0.002, the first post-Newtonian size |
 | Circular orbits, $x = GM/c^2r$ from 0.001 to 0.01: how fast they shrink | Peters' rate × $(1 + kx)$, $k$ = 1.37–1.48, as this motion and reaction predict (1.5) |
 

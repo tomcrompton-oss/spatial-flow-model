@@ -53,5 +53,5 @@ are shown to move with their own space; but no eccentric binary has been run thr
 orbit, and neither has a falling pair. Those would turn the two "argued" rows into measurements.
 
 The second is energy. A real binary loses energy to gravitational waves, and its orbit shrinks: the Hulse–Taylor
-pulsar's by 3.5 metres a year. That is the order beyond what Parts 1 to 4 were built to, and it is where
+pulsar's by 3.5 metres a year, which follows from the measured change in its period ([Weisberg and Huang, 2016](../appendix-c/references.md#measurements)). That is the order beyond what Parts 1 to 4 were built to, and it is where
 [Part 5](../part5.md) begins.

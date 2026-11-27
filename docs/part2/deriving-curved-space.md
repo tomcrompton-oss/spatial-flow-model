@@ -89,4 +89,4 @@ coordinate $R$. That is why Part 1, which used flat space, is unchanged. With tw
 the stretch go away: there, it is a real curvature, and it carries the bodies' effects on each other.
 
 *The first post-Newtonian metric of bodies at rest is the standard one: see, for example, C. M. Will, Theory and
-Experiment in Gravitational Physics.*
+Experiment in Gravitational Physics (2nd edition, 2018).*

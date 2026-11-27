@@ -6,8 +6,8 @@ Earth and lunar laser ranging. This page starts with the test it fails.
 ## The test: light grazing the Sun
 
 The Cassini spacecraft, on its way to Saturn, measured how much radio signals passing close to the Sun were delayed
-and bent. It confirmed general relativity's bending to 2 parts in 10⁵: for light grazing the Sun at 2 solar radii, to
-about 0.01 milliarcseconds.
+and bent. It confirmed general relativity to 2 parts in 10⁵ ([Bertotti, Iess and Tortora, 2003](../appendix-c/references.md#measurements)). For light grazing the Sun at 2 solar radii, that is a
+bending good to about 0.01 milliarcseconds.
 
 ![A radio signal from a spacecraft passes 2 solar radii from the Sun's centre on its way to the Earth. Undeflected it would go straight on; general relativity bends it towards the Sun by 870 milliarcseconds; the turning flow bends it 9.6 milliarcseconds less. The bends are exaggerated](images/grazing.svg)
 

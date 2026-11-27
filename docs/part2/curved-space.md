@@ -5,7 +5,7 @@ rates. This page starts with the first test it fails, and the change that fixes 
 
 ## The test: lunar laser ranging
 
-Lunar laser ranging measures the distance to the Moon to millimetres, by timing laser pulses to reflectors left on its
+Lunar laser ranging measures the distance to the Moon to millimetres ([Murphy and others, 2012](../appendix-c/references.md#measurements)), by timing laser pulses to reflectors left on its
 surface. In general relativity, the Sun's relativistic effect on the measured range to the Moon comes only through its
 tide, and is about 25 micrometres. Any effect that follows the Moon's angle from the Sun as it goes round each month is tightly measured: it
 is (2.8 ± 4.1) mm (Williams, Turyshev and Boggs, 2004).
@@ -105,7 +105,7 @@ relativity's.
 ## Light past Jupiter
 
 A second test fails in flat space for the same reason. Radio telescopes measure the positions of distant sources
-near Jupiter to better than 10 microarcseconds. In general relativity, light passing Jupiter, with the Sun 5.2 AU
+near Jupiter to better than 10 microarcseconds ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)). In general relativity, light passing Jupiter, with the Sun 5.2 AU
 away, bends by the Sun's bending plus Jupiter's: the two simply add, to first order. In flat flowing space they
 don't.
 

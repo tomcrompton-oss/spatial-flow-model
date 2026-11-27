@@ -107,7 +107,7 @@ zero.*
 | In GPS orbit | rate out by 2.6 parts in 10⁹: 20 µs a day | agrees, to the rounding of the arithmetic |
 
 Added as vectors, the two flows' cross term puts the clocks out by microseconds a day; GPS would notice within
-seconds. The potential flow keeps them exactly.
+seconds, by this site's own estimate from the timing that GPS relies on ([Ashby, 2003](../appendix-c/references.md#measurements)). The potential flow keeps them exactly.
 
 ## Where it stops
 

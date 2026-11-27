@@ -1,7 +1,7 @@
 # References
 
 The sources the model, the results it is checked against, the measurements and the numerical methods rest on. Each
-entry says where on the site it is used.
+entry says where on the site or in the code it is used.
 
 ## The model: space as a flowing river
 
@@ -13,7 +13,8 @@ river by the rules of special relativity. For a rotating hole the river also twi
 `engine/kerr.py` follows the paper's equations for that, including its equation 77.
 [Black Holes](../part1/black-holes.md), [Rotating Black Holes](../part1/rotating-black-holes.md).
 
-**Gullstrand–Painlevé coordinates** (P. Painlevé, 1921; A. Gullstrand, 1922).
+**P. Painlevé, "La mécanique classique et la théorie de la relativité", *Comptes Rendus de l'Académie des Sciences* 173, 677–680 (1921)** · **A. Gullstrand, "Allgemeine Lösung des statischen Einkörperproblems in der Einsteinschen Gravitationstheorie", *Arkiv för Matematik, Astronomi och Fysik* 16(8), 1–15 (1922).**
+**Gullstrand–Painlevé coordinates.**
 [Overview](https://en.wikipedia.org/wiki/Gullstrand%E2%80%93Painlev%C3%A9_coordinates)
 The form of the Schwarzschild metric, $ds^2 = -c^2dt^2 + |d\mathbf x - \mathbf u\,dt|^2$ with
 $|\mathbf u| = \sqrt{2GM/r}$, that makes space flat and flowing. The one-body model is this metric, and the time the
@@ -25,7 +26,7 @@ General-relativistic black hole visualizations and explanations, by one of the r
 ## Rotating holes
 
 **C. Doran, "A new form of the Kerr solution", *Physical Review D* 61, 067503 (2000).**
-[arXiv:gr-qc/9910099](https://arxiv.org/abs/gr-qc/9910099)
+[arXiv:gr-qc/9910099](https://arxiv.org/abs/gr-qc/9910099) · [doi:10.1103/PhysRevD.61.067503](https://doi.org/10.1103/PhysRevD.61.067503)
 The Kerr metric in coordinates where space flows in, the rotating counterpart of Gullstrand–Painlevé, on which the
 river model of a rotating hole is built. `engine/kerr.py` uses its radius $r = \sqrt{R^2 - a^2}$ from the flat
 distance $R$. [Rotating Black Holes](../part1/rotating-black-holes.md).
@@ -52,8 +53,12 @@ extraction, and scalar synchrotron radiation", *The Astrophysical Journal* 178, 
 Formulae for orbits round a Kerr hole, including the innermost stable circular orbit and the circular photon orbit
 that the viewers draw, and that a regression test checks.
 
+**R. P. Kerr, "Gravitational field of a spinning mass as an example of algebraically special metrics", *Physical Review Letters* 11, 237–238 (1963).** [doi:10.1103/PhysRevLett.11.237](https://doi.org/10.1103/PhysRevLett.11.237)
 **The Kerr metric.** [Overview](https://en.wikipedia.org/wiki/Kerr_metric)
 Background on the rotating-hole solution: horizons, the ergosphere and the ring singularity that the viewers mark.
+
+**J. Lense and H. Thirring, "Über den Einfluss der Eigenrotation der Zentralkörper auf die Bewegung der Planeten und Monde nach der Einsteinschen Gravitationstheorie", *Physikalische Zeitschrift* 19, 156–163 (1918).** 
+The turning of an orbit round a slowly spinning body, to the first order in the spin. [Spinning Bodies](../part4/spinning-bodies.md).
 
 ## One body: the exact results it is checked against
 
@@ -67,6 +72,9 @@ from its apsides, both in `engine/exact.py`, and the leading-order precession $6
 [doi:10.1103/PhysRevLett.13.789](https://doi.org/10.1103/PhysRevLett.13.789)
 The delay of radar echoes passing the Sun, and the formula the simulation's round trips are compared with.
 [The Shapiro Time Delay](../part1/tests/shapiro.md).
+
+**I. I. Shapiro and others, "Fourth test of general relativity: preliminary results", *Physical Review Letters* 20, 1265–1269 (1968).** [doi:10.1103/PhysRevLett.20.1265](https://doi.org/10.1103/PhysRevLett.20.1265)
+The delay first measured, with radar echoes from Mercury and Venus. [The Shapiro Time Delay](../part1/tests/shapiro.md).
 
 ## Several bodies, and bodies moving
 
@@ -91,7 +99,7 @@ these, all with one value of it. [Carrying the Flow](../part3/carrying-the-flow.
 [Curving the Turning Flow](../part3/curving-the-turning-flow.md).
 
 **R. Arnowitt, S. Deser and C. W. Misner, "The dynamics of general relativity", in *Gravitation: An Introduction to
-Current Research*, ed. L. Witten (Wiley, 1962).** [arXiv:gr-qc/0405109](https://arxiv.org/abs/gr-qc/0405109)
+Current Research*, ed. L. Witten (Wiley, 1962), chapter 7, pages 227–265.** [arXiv:gr-qc/0405109](https://arxiv.org/abs/gr-qc/0405109) · [doi:10.1007/s10714-008-0661-1](https://doi.org/10.1007/s10714-008-0661-1) (reprinted 2008)
 The 3+1 (ADM) form of general relativity, $ds^2 = -N^2c^2dt^2 + \gamma_{ij}(dx^i - u^i dt)(dx^j - u^j dt)$: the lapse,
 the flow (general relativity's shift, with the sign changed) and the metric of space, with Einstein's equations as
 constraints and evolution. [Deriving Curved Space](../part2/deriving-curved-space.md), `engine/metric.py`.
@@ -100,13 +108,16 @@ constraints and evolution. [Deriving Curved Space](../part2/deriving-curved-spac
 
 **C. M. Will, *Theory and Experiment in Gravitational Physics* (Cambridge University Press, 2nd edition 2018).**
 [Publisher](https://doi.org/10.1017/9781316338612)
-General relativity's first post-Newtonian metric for several bodies, which `engine/metric.py`'s `PostNewtonian` is,
-and the framework for its tests. [Deriving Curved Space](../part2/deriving-curved-space.md), Parts 2 and 3.
+The framework for testing general relativity at the first order beyond Newton, and its metric for several bodies in the standard post-Newtonian gauge. [Deriving Curved Space](../part2/deriving-curved-space.md), Parts 2 and 3.
+
+**E. Poisson and C. M. Will, *Gravity: Newtonian, Post-Newtonian, Relativistic* (Cambridge University Press, 2014).** [doi:10.1017/CBO9781139507486](https://doi.org/10.1017/CBO9781139507486)
+General relativity's first post-Newtonian metric of moving point bodies in harmonic coordinates (chapters 7 to 9), which `engine/metric.py`'s `PostNewtonian` is. Parts 2 to 4.
 
 **C. M. Will, "The confrontation between general relativity and experiment", *Living Reviews in Relativity* 17, 4
 (2014).** [arXiv:1403.7377](https://arxiv.org/abs/1403.7377) ·
 [doi:10.12942/lrr-2014-4](https://doi.org/10.12942/lrr-2014-4)
 The measurements the site's tests quote, and their precision: Cassini, lunar laser ranging, binary pulsars.
+[Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md).
 
 **A. Einstein, L. Infeld and B. Hoffmann, "The gravitational equations and the problem of motion", *Annals of
 Mathematics* 39, 65–100 (1938).** [doi:10.2307/1968714](https://doi.org/10.2307/1968714)
@@ -114,9 +125,12 @@ General relativity's equations of motion for several bodies to the first order b
 orbit is fitted with, and what a binary of comparable masses is compared with.
 [One Potential](../part3/one-potential.md), [Part 4](../part4/bodies-moved-by-the-flow.md).
 
+**H. P. Robertson, "Note on the preceding paper: the two body problem in general relativity", *Annals of Mathematics* 39, 101–104 (1938).** [doi:10.2307/1968715](https://doi.org/10.2307/1968715)
+The turning of a binary's orbit from the Einstein, Infeld and Hoffmann equations: the same for any two masses with the same total. [Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md).
+
 **L. Blanchet, "Gravitational radiation from post-Newtonian sources and inspiralling compact binaries", *Living
 Reviews in Relativity* 17, 2 (2014).** [arXiv:1310.1528](https://arxiv.org/abs/1310.1528) ·
-[doi:10.12942/lrr-2014-2](https://doi.org/10.12942/lrr-2014-2)
+[doi:10.12942/lrr-2014-2](https://doi.org/10.12942/lrr-2014-2) (the 2014 article; the arXiv listing now opens its 2024 revision)
 How point masses are moved in post-Newtonian theory, with Hadamard's finite part averaging away each body's own
 field, and the radiation that follows. [Moving With Its Own Space](../part4/moving-with-its-own-space.md),
 [Part 5](../part5.md).
@@ -127,22 +141,28 @@ field, and the radiation that follows. [Moving With Its Own Space](../part4/movi
 [doi:10.1103/PhysRevLett.4.337](https://doi.org/10.1103/PhysRevLett.4.337)
 The gravitational redshift measured over 22.5 m of height. [The Gravitational Redshift](../part1/tests/redshift.md).
 
+**N. Ashby, "Relativity in the Global Positioning System", *Living Reviews in Relativity* 6, 1 (2003).** [doi:10.12942/lrr-2003-1](https://doi.org/10.12942/lrr-2003-1)
+The relativistic corrections to GPS clocks, and the timing GPS needs. [Potential Flow](../part2/potential-flow.md).
+
 **B. Bertotti, L. Iess and P. Tortora, "A test of general relativity using radio links with the Cassini
 spacecraft", *Nature* 425, 374–376 (2003).** [doi:10.1038/nature01997](https://doi.org/10.1038/nature01997)
 Light's bending and delay past the Sun, to 2 parts in 10⁵. [Curving the Turning Flow](../part3/curving-the-turning-flow.md).
 
 **J. G. Williams, S. G. Turyshev and D. H. Boggs, "Progress in lunar laser ranging tests of relativistic gravity",
-*Physical Review Letters* 93, 261101 (2004).** [arXiv:gr-qc/0411113](https://arxiv.org/abs/gr-qc/0411113)
+*Physical Review Letters* 93, 261101 (2004).** [arXiv:gr-qc/0411113](https://arxiv.org/abs/gr-qc/0411113) · [doi:10.1103/PhysRevLett.93.261101](https://doi.org/10.1103/PhysRevLett.93.261101)
 De Sitter's precession of the Moon's orbit, the Nordtvedt effect, and the lunar range terms the site's tests compare
 with. [Curved Space](../part2/curved-space.md), [One Potential](../part3/one-potential.md),
 [Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md).
 
-**E. B. Fomalont and S. M. Kopeikin, "The measurement of the light deflection from Jupiter: experimental results",
-*The Astrophysical Journal* 598, 704–711 (2003).** [arXiv:astro-ph/0302294](https://arxiv.org/abs/astro-ph/0302294)
-Jupiter passing a quasar on 8 September 2002: the bending's part that comes from Jupiter's motion.
-[One Potential](../part3/one-potential.md).
+**T. W. Murphy and others, "APOLLO: millimeter lunar laser ranging", *Classical and Quantum Gravity* 29, 184005 (2012).** [doi:10.1088/0264-9381/29/18/184005](https://doi.org/10.1088/0264-9381/29/18/184005)
+Ranging to the Moon to millimetres. [Curved Space](../part2/curved-space.md).
 
-**W. de Sitter, "On Einstein's theory of gravitation and its astronomical consequences", *Monthly Notices of the
+**E. B. Fomalont and S. M. Kopeikin, "The measurement of the light deflection from Jupiter: experimental results",
+*The Astrophysical Journal* 598, 704–711 (2003).** [arXiv:astro-ph/0302294](https://arxiv.org/abs/astro-ph/0302294) · [doi:10.1086/378785](https://doi.org/10.1086/378785)
+Jupiter passing a quasar on 8 September 2002: the bending's part that comes from Jupiter's motion.
+[One Potential](../part3/one-potential.md), [Curved Space](../part2/curved-space.md).
+
+**W. de Sitter, "On Einstein's theory of gravitation and its astronomical consequences. Second paper", *Monthly Notices of the
 Royal Astronomical Society* 77, 155–184 (1916).** [doi:10.1093/mnras/77.2.155](https://doi.org/10.1093/mnras/77.2.155)
 The precession of a gyroscope, or an orbit, carried round the Sun. [One Potential](../part3/one-potential.md).
 
@@ -151,16 +171,25 @@ The precession of a gyroscope, or an orbit, carried round the Sun. [One Potentia
 Whether a body bound by its own gravity falls as a single body of its mass does: 0 in general relativity.
 [Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md).
 
+**K. Nordtvedt, "Testing relativity with laser ranging to the Moon", *Physical Review* 170, 1186–1187 (1968).** [doi:10.1103/PhysRev.170.1186](https://doi.org/10.1103/PhysRev.170.1186)
+The proposal to test it with the Moon's orbit.
+
 **R. A. Hulse and J. H. Taylor, "Discovery of a pulsar in a binary system", *The Astrophysical Journal* 195,
 L51–L53 (1975).** [doi:10.1086/181708](https://doi.org/10.1086/181708) ·
 **J. M. Weisberg and Y. Huang, "Relativistic measurements from timing the binary pulsar PSR B1913+16",
-*The Astrophysical Journal* 829, 55 (2016).** [arXiv:1606.02744](https://arxiv.org/abs/1606.02744)
-The binary pulsar, and the shrinking of its orbit as it loses energy to gravitational waves. [Part 5](../part5.md).
+*The Astrophysical Journal* 829, 55 (2016).** [arXiv:1606.02744](https://arxiv.org/abs/1606.02744) · [doi:10.3847/0004-637X/829/1/55](https://doi.org/10.3847/0004-637X/829/1/55)
+The binary pulsar, and the shrinking of its orbit as it loses energy to gravitational waves. [Part 5](../part5.md), [Part 4's conclusion](../part4/conclusion.md).
 
 **M. Kramer et al., "Strong-field gravity tests with the double pulsar", *Physical Review X* 11, 041050 (2021).**
-[arXiv:2112.06795](https://arxiv.org/abs/2112.06795)
+[arXiv:2112.06795](https://arxiv.org/abs/2112.06795) · [doi:10.1103/PhysRevX.11.041050](https://doi.org/10.1103/PhysRevX.11.041050)
 Two pulsars of nearly equal mass: their orbit's turning and decay, and general relativity's other timing effects.
 [Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md).
+
+**I. Ciufolini and E. C. Pavlis, "A confirmation of the general relativistic prediction of the Lense–Thirring effect", *Nature* 431, 958–960 (2004).** [doi:10.1038/nature03007](https://doi.org/10.1038/nature03007)
+Frame dragging tilting the orbits of the LAGEOS satellites. [Spinning Bodies](../part4/spinning-bodies.md).
+
+**C. W. F. Everitt and others, "Gravity Probe B: final results of a space experiment to test general relativity", *Physical Review Letters* 106, 221101 (2011).** [doi:10.1103/PhysRevLett.106.221101](https://doi.org/10.1103/PhysRevLett.106.221101)
+Frame dragging and de Sitter's precession turning gyroscopes in orbit round the Earth. [Spinning Bodies](../part4/spinning-bodies.md).
 
 ## Gravitational waves
 
@@ -180,7 +209,13 @@ The energy and angular momentum a binary loses to waves, and how fast its orbit 
 expansions", *Journal of Mathematical Physics* 12, 401–418 (1971).** [doi:10.1063/1.1665603](https://doi.org/10.1063/1.1665603)
 The radiation-reaction potential (Burke–Thorne) that the model puts into its flow. [Part 5](../part5.md).
 
+**K. S. Thorne, "Nonradial pulsation of general-relativistic stellar models. IV. The weak-field limit", *The Astrophysical Journal* 158, 997 (1969).** [doi:10.1086/150259](https://doi.org/10.1086/150259)
+The other half of the Burke–Thorne potential's name. [Part 5](../part5.md).
+
 ## Hawking and Unruh radiation
+
+**S. W. Hawking, "Black hole explosions?", *Nature* 248, 30–31 (1974).** [doi:10.1038/248030a0](https://doi.org/10.1038/248030a0)
+The first announcement that black holes glow. [Part 6](../part6/index.md).
 
 **S. W. Hawking, "Particle creation by black holes", *Communications in Mathematical Physics* 43, 199–220
 (1975).** [doi:10.1007/BF02345020](https://doi.org/10.1007/BF02345020)
@@ -194,21 +229,76 @@ An accelerating observer sees empty space as warm; and a fluid flowing faster th
 same way a hole gives off light. [Part 6](../part6/index.md).
 
 **M. Visser, "Acoustic black holes: horizons, ergospheres and Hawking radiation", *Classical and Quantum Gravity*
-15, 1767–1791 (1998).** [arXiv:gr-qc/9712010](https://arxiv.org/abs/gr-qc/9712010)
+15, 1767–1791 (1998).** [arXiv:gr-qc/9712010](https://arxiv.org/abs/gr-qc/9712010) · [doi:10.1088/0264-9381/15/6/024](https://doi.org/10.1088/0264-9381/15/6/024)
 Sound in a moving fluid sees a metric of the Gullstrand–Painlevé form, and its horizon's temperature is set by the
 flow's gradient there. [Part 6](../part6/index.md).
+
+**J. R. Muñoz de Nova, K. Golubkov, V. I. Kolobov and J. Steinhauer, "Observation of thermal Hawking radiation and its temperature in an analogue black hole", *Nature* 569, 688–691 (2019).** [doi:10.1038/s41586-019-1241-0](https://doi.org/10.1038/s41586-019-1241-0)
+Thermal sound from a sonic horizon in an ultracold gas. [Part 6](../part6/index.md).
 
 ## Where the model's rules come from
 
 **J. C. Baez and E. F. Bunn, "The meaning of Einstein's equation", *American Journal of Physics* 73, 644–652
-(2005).** [arXiv:gr-qc/0103044](https://arxiv.org/abs/gr-qc/0103044)
+(2005).** [arXiv:gr-qc/0103044](https://arxiv.org/abs/gr-qc/0103044) · [doi:10.1119/1.1852541](https://doi.org/10.1119/1.1852541)
 Einstein's equation as a statement about small balls of freely falling particles: the "ball law" of
 [What Comes From Outside](../conclusion/from-outside.md).
 
 **T. Jacobson, "Thermodynamics of spacetime: the Einstein equation of state", *Physical Review Letters* 75,
-1260–1263 (1995).** [arXiv:gr-qc/9504004](https://arxiv.org/abs/gr-qc/9504004)
+1260–1263 (1995).** [arXiv:gr-qc/9504004](https://arxiv.org/abs/gr-qc/9504004) · [doi:10.1103/PhysRevLett.75.1260](https://doi.org/10.1103/PhysRevLett.75.1260)
 Einstein's equation derived from light rays converging and the thermodynamics of horizons.
 [What Comes From Outside](../conclusion/from-outside.md).
+
+## Prior work
+
+The papers that [Prior Work](prior-work.md) compares the model with, apart from those already listed above.
+
+**M. Visser, "Heuristic approach to the Schwarzschild geometry", *International Journal of Modern Physics D* 14, 2051 (2005).** [arXiv:gr-qc/0309072](https://arxiv.org/abs/gr-qc/0309072)
+The one-body flow built from Newton's gravity and freely falling frames.
+
+**X. Jaén and A. Molina, "Rigid motions and generalized Newtonian gravitation", *General Relativity and Gravitation* 45, 1531 (2013).** [arXiv:1210.1137](https://arxiv.org/abs/1210.1137) · "On the meaning of Painlevé–Gullstrand synchronization", [arXiv:1505.01291](https://arxiv.org/abs/1505.01291)
+Newton's gravity rewritten as a velocity field in the flat, flowing form.
+
+**S. Braeck and Ø. Grøn, "A river model of space", *European Physical Journal Plus* 128, 24 (2013).** [arXiv:1204.0419](https://arxiv.org/abs/1204.0419)
+The river picture for one body and for an expanding universe.
+
+**J. Natário, "Warp drive with zero expansion", *Classical and Quantum Gravity* 19, 1157–1166 (2002).** [arXiv:gr-qc/0110086](https://arxiv.org/abs/gr-qc/0110086)
+Flat space with clocks keeping the flow's time, for a flow that can be any vector field.
+
+**J. Natário, "Painlevé–Gullstrand coordinates for the Kerr solution", *General Relativity and Gravitation* 41, 2579–2586 (2009).** [arXiv:0805.0206](https://arxiv.org/abs/0805.0206)
+A flowing form of the rotating hole.
+
+**A. Garat and R. H. Price, "Nonexistence of conformally flat slices of the Kerr spacetime", *Physical Review D* 61, 124011 (2000).** [arXiv:gr-qc/0002013](https://arxiv.org/abs/gr-qc/0002013)
+No conformally flat slices of Kerr among those that share its symmetry about the axis and become Schwarzschild's when the spin goes to zero.
+
+**J. A. Valiente Kroon, "On the nonexistence of conformally flat slices in the Kerr and other stationary spacetimes", *Physical Review Letters* 92, 041101 (2004).** [arXiv:gr-qc/0310048](https://arxiv.org/abs/gr-qc/0310048)
+The same for maximal slices that are not boosted, in any stationary vacuum spacetime with angular momentum.
+
+**A. De Felice, F. Larrouturou, S. Mukohyama and M. Oliosi, "On the absence of conformally flat slicings of the Kerr spacetime", *Physical Review D* 100, 124044 (2019).** [arXiv:1908.03456](https://arxiv.org/abs/1908.03456)
+The same question worked order by order in the spin.
+
+**M. Visser and S. Liberati, "Painlevé–Gullstrand coordinates versus Kerr spacetime geometry", *General Relativity and Gravitation* (2022).** [arXiv:2210.11057](https://arxiv.org/abs/2210.11057) · [doi:10.1007/s10714-022-03025-z](https://doi.org/10.1007/s10714-022-03025-z)
+How close a form of Kerr with clocks keeping free-fall time can come.
+
+**R. A. Matzner, M. F. Huq and D. Shoemaker, "Initial data and coordinates for multiple black hole systems".** [arXiv:gr-qc/9805023](https://arxiv.org/abs/gr-qc/9805023)
+Single-hole solutions added together as a starting point for a binary, before the constraints are solved.
+
+**D. Bini, A. Geralico and R. T. Jantzen, "Separable geodesic action slicing in stationary spacetimes", *General Relativity and Gravitation* 44, 603 (2012).** [arXiv:1408.5259](https://arxiv.org/abs/1408.5259)
+Slicing by observers falling freely from rest far away, for stationary spacetimes whose geodesics separate.
+
+**S. Matarrese and D. Terranova, "Post-Newtonian cosmological dynamics in Lagrangian coordinates", *Monthly Notices of the Royal Astronomical Society* 283, 400–418 (1996).** [arXiv:astro-ph/9511093](https://arxiv.org/abs/astro-ph/9511093)
+The first order beyond Newton for dust with no vorticity, in coordinates moving with the matter.
+
+**S. M. Kopeikin and Y. Xie, "Post-Newtonian reference frames for advanced theory of the lunar motion and a new generation of lunar laser ranging", *Acta Physica Slovaca* 60, 393–495 (2010).** [arXiv:0902.2416](https://arxiv.org/abs/0902.2416) · Y. Xie and S. M. Kopeikin, "Reference frames, gauge transformations and gravitomagnetism in the post-Newtonian theory of the lunar motion", [arXiv:0905.2424](https://arxiv.org/abs/0905.2424)
+A family of gauges for the Sun, Earth and Moon, one case of which they call Gullstrand–Painlevé.
+
+**T. W. Baumgarte and S. L. Shapiro, "Numerical relativity and compact binaries", *Physics Reports* 376, 41–131 (2003).** [arXiv:gr-qc/0211028](https://arxiv.org/abs/gr-qc/0211028)
+A review of numerical relativity, cited for the failure of free-fall slicing where paths cross.
+
+**M. K. Parikh and F. Wilczek, "Hawking radiation as tunneling", *Physical Review Letters* 85, 5042–5045 (2000).** [arXiv:hep-th/9907001](https://arxiv.org/abs/hep-th/9907001)
+Hawking's radiation derived in Painlevé's coordinates.
+
+**R. T. Cahill, "Dynamical 3-space: a review", in *Ether Space-time and Cosmology*, eds. M. C. Duffy and J. Levy (Apeiron, 2009), 135–200.** [arXiv:0705.4146](https://arxiv.org/abs/0705.4146)
+A different flowing-space theory, an alternative to general relativity.
 
 ## Numerical methods
 

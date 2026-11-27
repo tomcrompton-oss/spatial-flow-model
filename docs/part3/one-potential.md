@@ -10,7 +10,7 @@ A spinning gyroscope carried round the Sun doesn't keep pointing the same way. G
 slowly, by an amount that depends on its speed through the Sun's field: de Sitter's precession. The Earth and Moon
 together are such a gyroscope, and the Moon's orbit is its spin. Going round the Sun once a year, the Moon's orbit
 turns by 19.2 milliarcseconds a year more than Newton says. Lunar laser ranging, timing laser pulses to the Moon
-and back for fifty years, measures that to better than 1%.
+and back for fifty years, measures that to better than 1% ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)).
 
 ![The Sun with the Earth's orbit round it, and the Earth at four places a quarter of a year apart. At each, the Moon's orbit is drawn as an ellipse with its long axis marked, against a fixed direction; the axis has turned a little further at each place: de Sitter's precession, hugely exaggerated](images/desitter.svg)
 
@@ -39,7 +39,7 @@ ranging would see it at once.
 
 On 8 September 2002, Jupiter passed 3.7 arcminutes from a distant quasar, about 14 of its own radii. Radio telescopes across the
 Earth timed the quasar's signal and measured how far Jupiter bent it, including the small part that comes from
-Jupiter's motion, about 50 microarcseconds, with positions good to about 10.
+Jupiter's motion, about 50 microarcseconds, with positions good to about 10 ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)).
 
 ![A quasar far away on the left and radio telescopes on the right. Two rays travel between them: one passing close to Jupiter, which moves across at 13 km/s, bent towards it; and a reference ray passing 100 Jupiter radii out. The telescopes measure the angle between the two rays where they arrive](images/jupiterrays.svg)
 
