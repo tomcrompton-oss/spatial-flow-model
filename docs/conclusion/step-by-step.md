@@ -18,7 +18,7 @@ stay are listed: each adds one thing and keeps everything before it.
 | 3.2 | One potential | the bodies' flows solved together, keeping Bernoulli's equation with no constant | free fall in a field that changes with time; space at rest far away | light past the Sun and past a moving Jupiter |
 | 3.3 | Corrections | the flow's first post-Newtonian corrections, including each body's potential carried at its velocity | general relativity's first post-Newtonian metric in this time; Einstein's momentum constraint and Raychaudhuri's equation | the Moon's orbit, de Sitter's turn included |
 | **4. Bodies moving each other** | | | | |
-| 4.1 | Moving with its own space | each body moves with the space round it, averaged over a small sphere | Hadamard's finite part, as in post-Newtonian theory | a circular binary of any masses, exactly general relativity's |
+| 4.1 | Moving with its own space | each body moves with the space round it, averaged over a small sphere | Hadamard's finite part, as in post-Newtonian theory | a circular binary of any masses, exactly general relativity's (computed using general relativity's time) |
 | 4.2 | Spinning bodies | spin for several bodies, through 3.3's moving potentials of each body's own rotating matter | general relativity's first post-Newtonian frame dragging | orbits with and against the spin, as exact Kerr's (equatorial) |
 | **5. Waves** | | | | |
 | 5.1 | Radiation reaction | the waves' reaction put into the flow, through Bernoulli's equation | the Burke–Thorne potential; space's own evolution equation | the Hulse–Taylor pulsar's orbital decay |
@@ -88,7 +88,9 @@ general relativity run the same way leaves 0.5 mm, and the difference shrinks as
 **4.1 Moving with its own space** ([Moving With Its Own Space](../part4/moving-with-its-own-space.md)). Each body
 moves with the space round it, averaged over a small sphere: Hadamard's finite part. Moving each body in the others'
 flow alone instead fails a binary of comparable masses three ways. With this rule a circular binary's orbit is
-general relativity's exactly; without step 3.3's moving potentials it turns a third as fast at equal masses.
+general relativity's exactly; without step 3.3's moving potentials it turns a third as fast at equal masses. The
+orbit was worked out using general relativity's time. That the model's own time gives the same orbit is argued, not
+computed.
 
 **4.2 Spinning bodies** ([Spinning Bodies](../part4/spinning-bodies.md)). Spin for bodies that move each other
 enters through step 3.3's moving potentials: each body's

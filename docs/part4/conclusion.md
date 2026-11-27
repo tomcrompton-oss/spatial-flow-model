@@ -19,7 +19,8 @@ it.
 round it, averaged over a small sphere: the rule general relativity's own two-body equations are worked out with. Round
 the Earth, and round either body of a binary on any orbit tried, the averaged space moves with the body. For a
 circular binary the rule gives general relativity's orbit exactly, as long as the flow keeps one correction the Moon
-hardly needed: each body's potential carried at its velocity.
+hardly needed: each body's potential carried at its velocity. The orbit was worked out using general relativity's
+time. That the model's own time gives the same orbit is argued, not computed.
 
 [Spinning Bodies](spinning-bodies.md) added spin, through the same moving potentials applied to a body's own
 rotating matter: a swirl in the flow round it. Orbits with and against the spin turn by exact Kerr's amount, the same

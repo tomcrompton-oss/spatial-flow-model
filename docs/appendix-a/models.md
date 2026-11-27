@@ -64,7 +64,7 @@ post-Newtonian metric. The studies tried these and the pages don't use them.
 | The turning flow | `SpecialFlowCalculator(bodies, 2, combine='turning')` | two bodies, each with `circling=Ω`; `calc.jacobi`, the paths' constant (by default chosen for the lighter body) | [Carrying the Flow](../part3/carrying-the-flow.md), [Curving the Turning Flow](../part3/curving-the-turning-flow.md) |
 | The turning flow, space curved | `MetricCalculator(FlowSpacetime(flow, transverse='source'))` | `'source'`: stretched by the flow relative to the body it belongs to | [Curving the Turning Flow](../part3/curving-the-turning-flow.md), [One Potential](../part3/one-potential.md) |
 | One potential, space curved | `flow.jacobi = 0.0`, then `MetricCalculator(FlowSpacetime(flow, transverse='constraint'))` | `'constraint'`: space from Einstein's constraint, $(2\Phi\,\delta - \mathbf u\mathbf u)/c^2$ | [One Potential](../part3/one-potential.md): light |
-| One potential, with its first post-Newtonian corrections | `MetricCalculator(FreeFallTurning(bodies, lapse=False, chi=1, jacobi=0.0))` from `engine/carried.py` | `lapse=False`: clocks slowed only by their speed through space; `chi=1`: the flow's correction that makes that exact | [One Potential](../part3/one-potential.md): the Moon |
+| One potential, with its first post-Newtonian corrections | `MetricCalculator(FreeFallTurning(bodies, lapse=False, chi=1, jacobi=0.0))` from `engine/carried.py` | `lapse=False`: clocks slowed only by their speed through space; `chi=1`: which body's surroundings get the flow's correction that makes that exact (body 1, the Earth) | [One Potential](../part3/one-potential.md): the Moon |
 
 ```python
 V = 29780.0                                                       #the Earth's orbital speed

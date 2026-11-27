@@ -59,8 +59,9 @@ clocks falling with space, one potential with all its corrections is that spacet
 Curved Space](../part2/deriving-curved-space.md) showed it for bodies at rest, and the same steps give the
 corrections of [One Potential](../part3/one-potential.md) with the bodies moving. The change of time doesn't change
 the averaged motion, because the model's time runs at the same rate as general relativity's at each body, so averaging
-in either gives the same pair. That step is argued, not computed. The rows below it are computed in the model's own
-form.
+in either gives the same pair. That step is argued, not computed. The second and third rows are worked
+out the same way, using general relativity's time: the second without each body's potential carried at its velocity,
+the third with the other body's field alone.
 
 Two rows show which parts matter:
 
