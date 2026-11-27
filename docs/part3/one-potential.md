@@ -37,22 +37,26 @@ ranging would see it at once.
 
 ## A second test: light past a moving Jupiter
 
-On 8 September 2002, Jupiter passed within a few of its own radii of a distant quasar. Radio telescopes across the
+On 8 September 2002, Jupiter passed 3.7 arcminutes from a distant quasar, about 14 of its own radii. Radio telescopes across the
 Earth timed the quasar's signal and measured how far Jupiter bent it, including the small part that comes from
 Jupiter's motion, about 50 microarcseconds, with positions good to about 10.
 
 ![A quasar far away on the left and radio telescopes on the right. Two rays travel between them: one passing close to Jupiter, which moves across at 13 km/s, bent towards it; and a reference ray passing 100 Jupiter radii out. The telescopes measure the angle between the two rays where they arrive](images/jupiterrays.svg)
 
 The simulation sends two rays from far away past Jupiter, on its orbit round the Sun, to one observer: one close to
-Jupiter and one 100 Jupiter radii out. It compares the angle between them with general relativity's.
+Jupiter and one 100 Jupiter radii out. Each ray starts 0.6 AU before Jupiter and ends 0.6 AU beyond it. It compares the angle between them with general relativity's.
 
 | Light passing Jupiter at | Jupiter held still, space curved | Jupiter moving, the turning flow, space curved |
 | --- | --- | --- |
-| 1 Jupiter radius | 2.1 µas off | 2.7 µas off |
-| 10 Jupiter radii | 1.6 µas off | 22.0 µas off |
+| 1 Jupiter radius | 0.1 µas off | 9.1 µas off |
+| 10 Jupiter radii | 0.1 µas off | 23.4 µas off |
 
 With Jupiter held still, Part 2's flow passes. With Jupiter moving, the turning flow is off by twice the radio
-telescopes' precision at 10 Jupiter radii.
+telescopes' precision at 10 Jupiter radii, and is only just inside it at 1 Jupiter radius.
+
+Rays of 0.6 AU are as long as the simulation can take. With rays of 2 AU, general relativity itself, written in the
+model's time and run through the same simulation, comes out 13 µas from general relativity at 1 Jupiter radius. So
+longer rays would test the simulation, not the model.
 
 ## Why: the constant
 
@@ -99,8 +103,8 @@ from general relativity's after the fit. With them it leaves 2.7 cm.
 | Test | Measured to | The turning flow, space curved | One potential |
 | --- | --- | --- | --- |
 | Light grazing the Sun, at 2 solar radii | 0.01 mas | ✅ 0.0012 mas over | ✅ 0.0000 mas |
-| Light past moving Jupiter, at 1 Jupiter radius | about 10 µas | ✅ 2.7 µas off | ✅ 4.1 µas off |
-| Light past moving Jupiter, at 10 Jupiter radii | about 10 µas | ❌ 22.0 µas off | ✅ 2.5 µas off |
+| Light past moving Jupiter, at 1 Jupiter radius | about 10 µas | ✅ 9.1 µas off | ✅ 0.4 µas off |
+| Light past moving Jupiter, at 10 Jupiter radii | about 10 µas | ❌ 23.4 µas off | ✅ 0.1 µas off |
 | The Moon's de Sitter turn, $k$ | under 0.01 (the method resolves about 0.001) | ❌ +0.48 | ✅ −0.009 |
 | The Moon over 90 days, left after the fit | the method's floor, 0.0005 m | 0.28 m | 0.027 m |
 
@@ -131,7 +135,7 @@ Moon, a test body, moved by the flow. [Part 4](../part4/bodies-moved-by-the-flow
 
 *The code: studies/lapse_moon.py (the Moon's orbit, fitted as studies/de_sitter.py does; run with order=4, the
 Runge–Kutta rule, at 120 and 60 second steps; the plot from its residuals command), studies/light_two_rays.py
-(light past Jupiter), studies/lapse_moving.py (light past the Sun); the flows: engine/turning.py, and
+(light past Jupiter; run as light_two_rays.py 0.6 0.0005, the ray length in AU and the step), studies/lapse_moving.py (light past the Sun); the flows: engine/turning.py, and
 engine/carried.py's FreeFallTurning (general relativity in the one potential's time; the Moon without the
 corrections is the study's model "turning J = 0, Einstein's space") and ChiTable (the table; the
 finer one was run from notes/review/scratch/moon27/lapse_kept.py).*

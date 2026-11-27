@@ -1,0 +1,12 @@
+H 2.0 AU, fraction 0.002
+light past Jupiter, the Sun 5.2 AU away: the angle at one observer between a ray passing Jupiter at b and one at 100 R_J, the emitters and the observer 2.0 AU either side; the model's against GR's for the same observer (moving with the model's space there); VLBI to 10 uas
+  the rays reach the observer to 0.03 m
+  eikonal, flat, at rest                 1 R_J: +40.74 uas off GR (GR -4878329666.1)   10 R_J: +36.03 uas off GR (GR -4434995512.0)
+  eikonal, space from u, at rest         1 R_J: +0.52 uas off GR (GR -4878329666.1)   10 R_J: +0.42 uas off GR (GR -4434995512.0)
+  turning, flat, on its orbit            1 R_J: +601291.30 uas off GR (GR -4878625792.2)   10 R_J: +573615.82 uas off GR (GR -4435264523.9)
+  turning, space from u, on its orbit    1 R_J: +601293.39 uas off GR (GR -4878625792.2)   10 R_J: +573617.82 uas off GR (GR -4435264523.9)
+  turning J = 0, flat, on its orbit      1 R_J: +5.40 uas off GR (GR -4878287011.3)   10 R_J: +12.13 uas off GR (GR -4434956479.9)
+  turning J = 0, Einstein's space, on its orbit 1 R_J: -11.55 uas off GR (GR -4878287011.3)   10 R_J: -3.93 uas off GR (GR -4434956479.9)
+  carried, flat, on its orbit            1 R_J: +782745.24 uas off GR (GR -4878329627.0)   10 R_J: +710032.29 uas off GR (GR -4434995475.8)
+  carried, space from u, on its orbit    1 R_J: +782783.26 uas off GR (GR -4878329627.1)   10 R_J: +710066.81 uas off GR (GR -4434995475.8)
+written to /Users/tom/code/logs/modelChecks/lightTwoRays_2026-11-27_17-01-21

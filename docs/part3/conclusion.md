@@ -33,7 +33,7 @@ Each model on each test.
 | Clocks on the moving Earth | ❌ 3.7 parts in 10⁹ | ✅ | | | |
 | Lunar laser ranging's Sun term (measured: 2.8 ± 4.1 mm) | | | ✅ | | |
 | Light grazing the Sun (Cassini: 0.01 mas) | | | ❌ 9.60 mas short | ✅ 0.0012 mas | ✅ 0.0000 mas |
-| Light past moving Jupiter, at 10 Jupiter radii (about 10 µas) | | | ❌ 21.8 µas | ❌ 22.0 µas | ✅ 2.5 µas |
+| Light past moving Jupiter, at 10 Jupiter radii (about 10 µas) | | | ❌ 23.2 µas | ❌ 23.4 µas | ✅ 0.1 µas |
 | The Moon's de Sitter turn, $k$ (measured: under 0.01) | | | ❌ 0.47 | ❌ 0.48 | ✅ −0.009 |
 
 *(Space carried: one body moving at a steady speed. Light past Jupiter: the angle between a ray passing at 10 Jupiter
