@@ -17,7 +17,7 @@ Each body moves as a light body would in the flow the *other* bodies make, its o
 each moves in the other's flow, carried with it: seen from the other body, that is the one-body flow of Part 1.
 
 This flow has a cost. Built from each body's own flow, it has no single potential, and the Moon,
-moving in it round the Earth for 90 days, turns only about half as much as general relativity's: $k = +0.47$, as for
+moving in it round the Earth for 90 days, turns only about half as much as general relativity's: $k = +0.45$, as for
 the turning flow. Here it is tried anyway, because it is the simplest way to leave a body's own flow out, and the
 tests of this part are a pair of comparable masses.
 

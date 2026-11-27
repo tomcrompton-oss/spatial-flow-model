@@ -1,0 +1,11 @@
+Peters, nominal P,e, repo constants (G*MS=1.327518e+20): -2.40329e-12
+Peters, nominal P,e, IAU GM_sun 1.32712440e20:        -2.40210e-12
+published GR (Weisberg & Huang 2016):                 -2.40263e-12
+steps 20000: own P 27911.349 e 0.6171704 a/a0-1 9.501e-05
+   Pdot(work) -2.40378e-12  /Peters(own P,e) 1.000145  /Peters(nominal P,e) 1.000205  /published 1.000480
+   Pdot(EIH energy drain) -2.40384e-12  /Peters(own) 1.000166
+   with nominal a0,P0: -2.40318e-12 /Peters(nominal) 0.999954
+steps 40000: own P 27911.219 e 0.6171704 a/a0-1 9.502e-05
+   Pdot(work) -2.40344e-12  /Peters(own P,e) 0.999993  /Peters(nominal P,e) 1.000061  /published 1.000336
+   Pdot(EIH energy drain) -2.40349e-12  /Peters(own) 1.000014
+   with nominal a0,P0: -2.40284e-12 /Peters(nominal) 0.999814

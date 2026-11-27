@@ -272,7 +272,7 @@ def eihParticle(x, v, xs, vs, accs, gms):
     F = sum(gms[c]/length(x - xs[c]) for c in range(len(gms)) if c != b)
     S = sum(gms[c]/length(xs[b] - xs[c]) for c in range(len(gms)) if c != b)
     bracket = (1 - 4*gms[b]/(r*c2) - 4*F/c2 - S/c2 + v @ v/c2 + 2*(vb @ vb)/c2 - 4*(v @ vb)/c2 - 1.5*(vb @ -nBA)**2/c2
-               + 0.5*(-d @ ab)/c2)
+               + 0.5*(d @ ab)/c2)
     acc += gms[b]*nBA/r**2*bracket + gms[b]/(c2*r*r)*(-nBA @ (4*v - 3*vb))*(v - vb) + 3.5*gms[b]*ab/(c2*r)
   return acc
 

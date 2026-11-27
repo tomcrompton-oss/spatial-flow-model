@@ -1,0 +1,25 @@
+a binary's waves from their equation: the retarded solution of the wave equation for space's TT part in the model's slicing, with Newton's source, against the quadrupole formula
+
+SOURCE: its integral over all space against (1/2) Q'', error / |Q''/2|, worst of 5 moments
+  binary                                grid 16x12x8 grid 32x24x16 grid 64x48x24   matter alone
+  m2/m1 = 1, v = 0.03c                       2.0e-04      1.4e-05      9.2e-07           1.00
+  m2/m1 = 0.3, v = 0.03c                     2.0e-04      1.4e-05      9.2e-07           1.00
+
+NEAR TO FAR: equal masses, v = 0.01c (wavelength 1.299e+07 km, separation 4.136e+04 km); error of (h+, hx) / amplitude, worst over a wave period
+  D/lambda      on the axis        edge on
+  0.3              1.70e-05       6.87e-05
+  1                1.73e-05       7.24e-05
+  3                1.74e-05       7.46e-05
+  10               1.75e-05       7.49e-05
+  30               1.75e-05       7.49e-05
+  100              1.75e-05       7.49e-05
+  1000             1.75e-05       7.49e-05
+
+FLOOR at 1000 wavelengths: error / amplitude by orbital speed
+  v/c           equal, axis   equal, edge on m2 = 0.3 m1, axis     0.3, edge on
+  0.01             1.75e-05         7.49e-05         1.75e-05         6.84e-03
+  0.03             1.48e-04         6.72e-04         1.48e-04         2.05e-02
+  0.1              1.57e-03         7.37e-03         1.57e-03         7.27e-02
+
+MATTER ALONE, on the axis at 1000 wavelengths: the bodies' momentum flux gives 0.5000 of the wave; the field's stress the rest
+written to /Users/tom/code/logs/waveSource/waveSource_2026-11-27_11-30-41

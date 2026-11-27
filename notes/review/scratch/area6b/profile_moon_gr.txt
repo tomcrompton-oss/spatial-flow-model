@@ -1,0 +1,52 @@
+setup + first step 0.0 s
+GR: 300 steps of 120 s, order 4: 8.04 s wall, 26.80 ms a step; a 90-day run at 120 s = 64800 steps = 1737 s
+         4266001 function calls (4170001 primitive calls) in 8.041 seconds
+
+   Ordered by: internal time
+   List reduced from 66 to 16 due to restriction <16>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    46500    2.440    0.000    5.376    0.000 metric.py:408(terms)
+   327600    0.955    0.000    1.349    0.000 flow.py:101(turn)
+    93000    0.462    0.000    1.135    0.000 metric.py:380(bodyVelocityAt)
+   420600    0.413    0.000    0.413    0.000 {built-in method numpy.array}
+    93000    0.335    0.000    0.762    0.000 metric.py:370(bodyAcceleration)
+    23100    0.279    0.000    0.607    0.000 _linalg.py:557(inv)
+    69300    0.252    0.000    0.365    0.000 _twodim_base_impl.py:176(eye)
+    23400    0.242    0.000    2.937    0.000 metric.py:428(flow)
+    23100    0.209    0.000    2.894    0.000 metric.py:422(lapseOffset)
+   327600    0.194    0.000    1.543    0.000 flow.py:133(at)
+    19200    0.192    0.000    6.463    0.000 metric.py:104(reduced)
+   186000    0.188    0.000    0.298    0.000 metric.py:416(<genexpr>)
+    21900    0.188    0.000    0.188    0.000 metric.py:97(norm2)
+    23100    0.167    0.000    7.363    0.000 metric.py:90(parts)
+   234900    0.143    0.000    0.236    0.000 vectors.py:7(length)
+118500/22500    0.137    0.000    6.722    0.000 {built-in method builtins.sum}
+
+
+
+         4266001 function calls (4170001 primitive calls) in 8.041 seconds
+
+   Ordered by: cumulative time
+   List reduced from 66 to 16 due to restriction <16>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      300    0.000    0.000    8.041    0.027 metric.py:583(move)
+      300    0.000    0.000    8.040    0.027 flow.py:401(seamStep)
+      300    0.001    0.000    8.039    0.027 metric.py:586(step)
+      300    0.074    0.000    8.038    0.027 metric.py:603(step4)
+     1200    0.003    0.000    7.430    0.006 metric.py:608(<lambda>)
+    23100    0.167    0.000    7.363    0.000 metric.py:90(parts)
+     1200    0.002    0.000    7.003    0.006 metric.py:125(force)
+     1200    0.008    0.000    7.001    0.006 metric.py:148(wideForce)
+118500/22500    0.137    0.000    6.722    0.000 {built-in method builtins.sum}
+    12000    0.109    0.000    6.587    0.001 metric.py:161(<genexpr>)
+    19200    0.014    0.000    6.478    0.000 metric.py:156(<lambda>)
+    19200    0.192    0.000    6.463    0.000 metric.py:104(reduced)
+    46500    2.440    0.000    5.376    0.000 metric.py:408(terms)
+    23400    0.242    0.000    2.937    0.000 metric.py:428(flow)
+    23100    0.209    0.000    2.894    0.000 metric.py:422(lapseOffset)
+   327600    0.194    0.000    1.543    0.000 flow.py:133(at)
+
+
+

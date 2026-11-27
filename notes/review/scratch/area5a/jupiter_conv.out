@@ -1,0 +1,6 @@
+GR (first post-Newtonian)        fraction 0.004: both-sun-jup +0.2465 uas  (jupiter alone 16266.2560 uas, sun alone 1388.6181)
+GR (first post-Newtonian)        fraction 0.002: both-sun-jup +0.2526 uas  (jupiter alone 16266.2759 uas, sun alone 1388.6181)
+GR (first post-Newtonian)        fraction 0.001: both-sun-jup +0.3895 uas  (jupiter alone 16266.2768 uas, sun alone 1388.4805)
+eikonal, N = 1, space from u     fraction 0.004: both-sun-jup +0.2360 uas  (jupiter alone 16266.6900 uas, sun alone 1388.6187)
+eikonal, N = 1, space from u     fraction 0.002: both-sun-jup +0.3509 uas  (jupiter alone 16266.3400 uas, sun alone 1388.6187)
+eikonal, N = 1, space from u     fraction 0.001: both-sun-jup +0.4422 uas  (jupiter alone 16266.2911 uas, sun alone 1388.4744)

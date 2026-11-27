@@ -79,8 +79,8 @@ by 9.6 mas, and with space curved still failed the Moon and light past a moving 
 **3.3 Corrections** ([One Potential](../part3/one-potential.md)). The flow's first post-Newtonian corrections, from
 general relativity in this time: the flow slowed slightly, a correction that keeps clocks slowed only by their speed,
 and each body's potential carried at its velocity. Einstein's momentum constraint and Raychaudhuri's equation are
-what fix them. The Moon then turns as general relativity's does, $k = +0.01$, with 3.6 cm left over 90 days, at
-the method's floor.
+what fix them. The Moon then turns as general relativity's does to within 1%, $k = -0.009$, with 2.7 cm left over 90 days;
+general relativity run the same way leaves 0.5 mm, and the difference shrinks as the simulation's table is refined.
 
 ## 4. Bodies moving each other
 

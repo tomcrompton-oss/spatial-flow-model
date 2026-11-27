@@ -1,0 +1,14 @@
+  r 1e+06 m   |w|  58816 m/s   its average round the circle (-3.4e-11, -1.6e-10) m/s
+  r 1e+07 m   |w|  52363 m/s   its average round the circle (+1.1e-09, -2.0e-10) m/s
+  r 1e+08 m   |w|  51673 m/s   its average round the circle (+1.2e-06, -4.6e-11) m/s
+  r 3e+08 m   |w|  51622 m/s   its average round the circle (+3.2e-05, +8.8e-09) m/s
+  GR, the whole metric: the J = 0 rules, all five k = -3 + 1 eta    (Newton 1, across the line 0; exactly -(3*q**2 + 5*q + 3)/(q + 1)**2)
+  J = 0 rules without rule 5: GR less 4 U_j      k = -3 + 5 eta    (Newton 1, across the line 0; exactly -(3*q**2 + q + 3)/(q + 1)**2)
+  the other body alone                           k = -3 + 3 eta    (Newton 1, across the line 0; exactly -3*(q**2 + q + 1)/(q + 1)**2)
+  the other body alone, with its binding term    k = -3 + 1 eta    (Newton 1, across the line 0; exactly -(3*q**2 + 5*q + 3)/(q + 1)**2)
+  the other body alone, less 4 U_j               k = -3 + 7 eta    (Newton 1, across the line 0; exactly -(3*q**2 - q + 3)/(q + 1)**2)
+  eta 0.00   GR 3.000   without rule 5 3.000 (1.00 of GR's)
+  eta 0.10   GR 3.000   without rule 5 2.200 (0.73 of GR's)
+  eta 0.20   GR 3.000   without rule 5 1.400 (0.47 of GR's)
+  eta 0.25   GR 3.000   without rule 5 1.000 (0.33 of GR's)
+written to /Users/tom/code/logs/modelChecks/binaryRegularized_2026-11-27_11-14-37

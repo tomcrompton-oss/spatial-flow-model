@@ -1,0 +1,91 @@
+11:15:55  12 runs of 90 days on 8 workers (GR, GR in the turning time, chi, no lapse, GR in the turning time, chi, no lapse, no moving); progress in /Users/tom/code/logs/modelChecks/lapseMoon_90d_differenced_2026-11-27_11-15-55/progress.log
+11:16:14  GR                                           step 480 s, c x 1000:  10% (day 10 of 90), 0 min so far, about 3 min left
+11:16:14  GR                                           step 480 s, c x 1:  10% (day 10 of 90), 0 min so far, about 3 min left
+11:16:32  GR                                           step 480 s, c x 1000:  20% (day 18 of 90), 1 min so far, about 2 min left
+11:16:32  GR                                           step 480 s, c x 1:  20% (day 18 of 90), 1 min so far, about 2 min left
+11:16:34  GR                                           step 240 s, c x 1:  10% (day 10 of 90), 1 min so far, about 6 min left
+11:16:34  GR                                           step 240 s, c x 1000:  10% (day 10 of 90), 1 min so far, about 6 min left
+11:16:49  GR                                           step 480 s, c x 1000:  30% (day 27 of 90), 1 min so far, about 2 min left
+11:16:49  GR                                           step 480 s, c x 1:  30% (day 27 of 90), 1 min so far, about 2 min left
+11:17:07  GR                                           step 480 s, c x 1000:  40% (day 36 of 90), 1 min so far, about 2 min left
+11:17:07  GR                                           step 480 s, c x 1:  40% (day 36 of 90), 1 min so far, about 2 min left
+11:17:08  GR                                           step 240 s, c x 1:  20% (day 18 of 90), 1 min so far, about 5 min left
+11:17:08  GR                                           step 240 s, c x 1000:  20% (day 18 of 90), 1 min so far, about 5 min left
+11:17:25  GR                                           step 480 s, c x 1000:  50% (day 45 of 90), 1 min so far, about 1 min left
+11:17:25  GR                                           step 480 s, c x 1:  50% (day 45 of 90), 1 min so far, about 1 min left
+11:17:44  GR                                           step 480 s, c x 1000:  60% (day 54 of 90), 2 min so far, about 1 min left
+11:17:44  GR                                           step 480 s, c x 1:  60% (day 54 of 90), 2 min so far, about 1 min left
+11:17:45  GR                                           step 240 s, c x 1:  30% (day 27 of 90), 2 min so far, about 4 min left
+11:17:46  GR                                           step 240 s, c x 1000:  30% (day 27 of 90), 2 min so far, about 4 min left
+11:18:05  GR                                           step 480 s, c x 1000:  70% (day 63 of 90), 2 min so far, about 1 min left
+11:18:05  GR                                           step 480 s, c x 1:  70% (day 63 of 90), 2 min so far, about 1 min left
+11:18:28  GR                                           step 480 s, c x 1000:  80% (day 72 of 90), 3 min so far, about 1 min left
+11:18:28  GR                                           step 480 s, c x 1:  80% (day 72 of 90), 3 min so far, about 1 min left
+11:18:29  GR                                           step 240 s, c x 1:  40% (day 36 of 90), 3 min so far, about 4 min left
+11:18:31  GR                                           step 240 s, c x 1000:  40% (day 36 of 90), 3 min so far, about 4 min left
+11:18:52  GR                                           step 480 s, c x 1000:  90% (day 80 of 90), 3 min so far, about 0 min left
+11:18:52  GR                                           step 480 s, c x 1:  90% (day 80 of 90), 3 min so far, about 0 min left
+11:19:20  GR                                           step 480 s, c x 1000: 100% (day 89 of 90), 3 min so far, about 0 min left
+11:19:20  done 1 of 12: GR, step 480 s, c x 1000 (3 min in all)
+11:19:21  GR                                           step 480 s, c x 1: 100% (day 89 of 90), 3 min so far, about 0 min left
+11:19:21  done 2 of 12: GR, step 480 s, c x 1 (3 min in all)
+11:19:21  GR                                           step 240 s, c x 1:  50% (day 45 of 90), 3 min so far, about 3 min left
+11:19:24  GR                                           step 240 s, c x 1000:  50% (day 45 of 90), 3 min so far, about 3 min left
+11:20:32  GR                                           step 240 s, c x 1:  60% (day 54 of 90), 5 min so far, about 3 min left
+11:20:37  GR                                           step 240 s, c x 1000:  60% (day 54 of 90), 5 min so far, about 3 min left
+11:21:29  GR in the turning time, chi, no lapse        step 480 s, c x 1:  10% (day 10 of 90), 3 min so far, about 30 min left
+11:21:35  GR in the turning time, chi, no lapse        step 480 s, c x 1000:  10% (day 10 of 90), 3 min so far, about 30 min left
+11:21:55  GR                                           step 240 s, c x 1:  70% (day 63 of 90), 6 min so far, about 3 min left
+11:22:01  GR                                           step 240 s, c x 1000:  70% (day 63 of 90), 6 min so far, about 3 min left
+11:23:22  GR                                           step 240 s, c x 1:  80% (day 72 of 90), 7 min so far, about 2 min left
+11:23:29  GR                                           step 240 s, c x 1000:  80% (day 72 of 90), 8 min so far, about 2 min left
+11:24:52  GR                                           step 240 s, c x 1:  90% (day 80 of 90), 9 min so far, about 1 min left
+11:25:00  GR                                           step 240 s, c x 1000:  90% (day 80 of 90), 9 min so far, about 1 min left
+11:25:38  GR in the turning time, chi, no lapse        step 480 s, c x 1:  20% (day 18 of 90), 8 min so far, about 30 min left
+11:25:46  GR in the turning time, chi, no lapse        step 480 s, c x 1000:  20% (day 18 of 90), 8 min so far, about 30 min left
+11:26:04  GR in the turning time, chi, no lapse        step 240 s, c x 1:  10% (day 10 of 90), 8 min so far, about 1h10m left
+11:26:19  GR                                           step 240 s, c x 1: 100% (day 89 of 90), 10 min so far, about 0 min left
+Process SpawnPoolWorker-3:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/connection.py", line 420, in _send_bytes
+    self._send(header)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/connection.py", line 420, in _send_bytes
+    self._send(header)
+    ~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-ns_2_swz', '/mp-wumqep58', '/mp-i89al7q5', '/mp-x5_bfimq', '/mp-lg6sx_c0', '/mp-r3jg8dt2'}
+  warnings.warn(

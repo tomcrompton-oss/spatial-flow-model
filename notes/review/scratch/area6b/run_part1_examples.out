@@ -1,0 +1,95 @@
+bodies: 1
+body 1: mass 5.972000e+24 kg (3.00251e-06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the apple, at rest 11 m up, falls 10 m (steps of 1e-4 s)
+apple_flow: fell 10 m in 1.4272 s, at 14.0150 m/s
+bodies: 1
+body 1: mass 5.972000e+24 kg (3.00251e-06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the apple, at rest 11 m up, falls 10 m (steps of 1e-4 s)
+apple_newton: fell 10 m in 1.4271 s, at 14.0141 m/s
+open with: python3 viewer/csv_viewer.py logs/part1/part1_2026-11-27_11-18-11/part1_apple.full.json
+apple_flow: fell 10 m in 1.4272 s, at 14.0150 m/s
+apple_newton: fell 10 m in 1.4271 s, at 14.0141 m/s
+bodies: 0
+light from (0, 0) along +x through u = (0, -k x), k = 0.8c over 1e+09 m; the change in the flow added as plain vectors
+regions_plain: crossed 1000107640 m in 3.336 s, w turned 38.66 degrees, v (1.0000c, 0.0000c), |w| 1.280625c
+bodies: 0
+light from (0, 0) along +x through u = (0, -k x), k = 0.8c over 1e+09 m; the change in the flow added relativistically
+regions_relativistic: crossed 1000031832 m in 3.703 s, w turned 41.61 degrees, v (0.7477c, -0.1360c), |w| 1.000000c
+bodies: 0
+light from (0, 0) along +x through the same flow: the true geodesic of its metric, ds^2 = -c^2 dt^2 + |dx - u dt|^2
+regions_geodesic: crossed 1000107640 m in 3.336 s, w turned 0.00 degrees, v (1.0000c, -0.8000c), |w| 1.000000c
+open with: python3 viewer/csv_viewer.py logs/part1/part1_2026-11-27_11-18-11/part1_regions.full.json
+regions_plain: crossed 1000107640 m in 3.336 s, w turned 38.66 degrees, v (1.0000c, 0.0000c), |w| 1.280625c
+regions_relativistic: crossed 1000031832 m in 3.703 s, w turned 41.61 degrees, v (0.7477c, -0.1360c), |w| 1.000000c
+regions_geodesic: crossed 1000107640 m in 3.336 s, w turned 0.00 degrees, v (1.0000c, -0.8000c), |w| 1.000000c
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs at y = 4 rs along +x: the flow model
+b = 4 rs, flow: bent 57.48 degrees
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs at y = 4 rs along +x: Newtonian gravity, starting at c
+b = 4 rs, newton: bent 14.29 degrees
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs at y = 6 rs along +x: the flow model
+b = 6 rs, flow: bent 29.15 degrees
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs at y = 6 rs along +x: Newtonian gravity, starting at c
+b = 6 rs, newton: bent 9.55 degrees
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs at y = 10 rs along +x: the flow model
+b = 10 rs, flow: bent 15.15 degrees
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs at y = 10 rs along +x: Newtonian gravity, starting at c
+b = 10 rs, newton: bent 5.73 degrees
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs at y = 20 rs along +x: the flow model
+b = 20 rs, flow: bent 7.31 degrees
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs at y = 20 rs along +x: Newtonian gravity, starting at c
+b = 20 rs, newton: bent 2.85 degrees
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs at y = 30 rs along +x: the flow model
+b = 30 rs, flow: bent 5.20 degrees
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs at y = 30 rs along +x: Newtonian gravity, starting at c
+b = 30 rs, newton: bent 1.88 degrees
+open with: python3 viewer/csv_viewer.py logs/part1/part1_2026-11-27_11-18-11/part1_bending.full.json
+b = 4 rs, flow: bent 57.48 degrees
+b = 4 rs, newton: bent 14.29 degrees
+b = 6 rs, flow: bent 29.15 degrees
+b = 6 rs, newton: bent 9.55 degrees
+b = 10 rs, flow: bent 15.15 degrees
+b = 10 rs, newton: bent 5.73 degrees
+b = 20 rs, flow: bent 7.31 degrees
+b = 20 rs, newton: bent 2.85 degrees
+b = 30 rs, flow: bent 5.20 degrees
+b = 30 rs, newton: bent 1.88 degrees
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+an orbit from apoapsis at 60 rs with the Newtonian ellipse's speed there (periapsis 20 rs): the flow model
+orbit_flow: six times round in 0.1258 s (Newtonian period 0.0222 s)
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+an orbit from apoapsis at 60 rs with the Newtonian ellipse's speed there (periapsis 20 rs): Newtonian gravity
+orbit_newton: six times round in 0.1323 s (Newtonian period 0.0222 s)
+open with: python3 viewer/csv_viewer.py logs/part1/part1_2026-11-27_11-18-11/part1_orbit.full.json
+orbit_flow: six times round in 0.1258 s (Newtonian period 0.0222 s)
+orbit_newton: six times round in 0.1323 s (Newtonian period 0.0222 s)
+bodies: 1
+body 1: mass 1.989000e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from x = -150 rs (y = 15 rs) to a mirror at x = +60 rs and back
+out 0.002032 s, back 0.002220 s (flat space: 0.002069 s each way); out - back -0.000189 s; the clock offset between the ends, 2 x 0.000088 s = 0.000176 s; round trip 0.004252 s, 0.000113 s more than flat space
+open with: python3 viewer/csv_viewer.py logs/part1/part1_2026-11-27_11-18-11/part1_radar.full.json
+out 0.002032 s, back 0.002220 s (flat space: 0.002069 s each way); out - back -0.000189 s; the clock offset between the ends, 2 x 0.000088 s = 0.000176 s; round trip 0.004252 s, 0.000113 s more than flat space
+real 43.18
+user 21.16
+sys 0.15

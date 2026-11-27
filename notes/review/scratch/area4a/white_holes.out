@@ -1,0 +1,193 @@
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+falling from rest at infinity into a white hole, from 20 rs (t = 0), against the outflow
+fall: from rest at infinity against the outflow, passing START = 20 rs at t = 0; at t 4000.0 s it is at 1.000002 rs, its clock at 2324.017 s (exact 2324.016 s; a black hole fall reaches the horizon at 2324.017 s), running at 7.69e-07 of the white hole's time
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 266.226 s from 18.6142 rs by the falling observer
+  1      240.000   18.61418   18.61418    266.226    266.226      310.721      310.721      310.721               -1.50e-09
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 534.647 s from 17.1747 rs by the falling observer
+  2      480.000   17.17467   17.17467    534.647    534.647      625.031      625.031      625.031    314.310    -2.25e-09
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 805.781 s from 15.6720 rs by the falling observer
+  3      720.000   15.67205   15.67205    805.781    805.781      943.668      943.668      943.668    318.637    -3.13e-09
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 1080.38 s from 14.0935 rs by the falling observer
+  4      960.000   14.09352   14.09352   1080.377   1080.377     1267.671     1267.671     1267.671    324.003    -4.22e-09
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 1359.57 s from 12.4209 rs by the falling observer
+  5     1200.000   12.42094   12.42094   1359.570   1359.570     1598.581     1598.581     1598.581    330.910    -5.54e-09
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 1645.24 s from 10.6268 rs by the falling observer
+  6     1440.000   10.62681   10.62681   1645.241   1645.241     1938.869     1938.869     1938.869    340.288    -7.23e-09
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 1940.89 s from 8.6655 rs by the falling observer
+  7     1680.000    8.66547    8.66547   1940.889   1940.889     2292.980     2292.980     2292.980    354.112    -9.56e-09
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 2254.49 s from 6.4485 rs by the falling observer
+  8     1920.000    6.44850    6.44850   2254.494   2254.494     2670.622     2670.622     2670.622    377.642    -1.31e-08
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 2614.39 s from 3.7431 rs by the falling observer
+  9     2160.000    3.74310    3.74310   2614.390   2614.390     3104.254     3104.254     3104.254    433.632    -2.02e-08
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 2861.19 s from 2.0000 rs by the falling observer
+  10    2275.971    2.00000    2.00000   2861.190   2861.190     3394.118     3394.118     3394.118    289.864    -2.89e-08
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 2958.87 s from 1.5000 rs by the falling observer
+  11    2302.020    1.50000    1.50000   2958.866   2958.866     3503.009     3503.010     3503.010    108.891    -3.29e-08
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 3055.78 s from 1.2000 rs by the falling observer
+  12    2315.751    1.20000    1.20000   3055.775   3055.776     3606.271     3606.271     3606.271    103.261    -3.60e-08
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 3177.07 s from 1.0500 rs by the falling observer
+  13    2322.021    1.05000    1.05000   3177.066   3177.069     3730.604     3730.607     3730.607    124.333    -3.79e-08
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 3307.09 s from 1.0100 rs by the falling observer
+  14    2323.621    1.01000    1.01000   3307.094   3307.108     3861.426     3861.440     3861.440    130.823    -3.85e-08
+open with: python3 viewer/csv_viewer.py logs/whiteHoles/whiteHoles_2026-11-27_11-14-36/whiteHoles_fall.full.json
+fall: from rest at infinity against the outflow, passing START = 20 rs at t = 0; at t 4000.0 s it is at 1.000002 rs, its clock at 2324.017 s (exact 2324.016 s; a black hole fall reaches the horizon at 2324.017 s), running at 7.69e-07 of the white hole's time
+  ray    sent pt     r (rs)    exact r     sent t    exact t    back at t        exact   black hole        gap    ratio - 1
+  1      240.000   18.61418   18.61418    266.226    266.226      310.721      310.721      310.721               -1.50e-09
+  2      480.000   17.17467   17.17467    534.647    534.647      625.031      625.031      625.031    314.310    -2.25e-09
+  3      720.000   15.67205   15.67205    805.781    805.781      943.668      943.668      943.668    318.637    -3.13e-09
+  4      960.000   14.09352   14.09352   1080.377   1080.377     1267.671     1267.671     1267.671    324.003    -4.22e-09
+  5     1200.000   12.42094   12.42094   1359.570   1359.570     1598.581     1598.581     1598.581    330.910    -5.54e-09
+  6     1440.000   10.62681   10.62681   1645.241   1645.241     1938.869     1938.869     1938.869    340.288    -7.23e-09
+  7     1680.000    8.66547    8.66547   1940.889   1940.889     2292.980     2292.980     2292.980    354.112    -9.56e-09
+  8     1920.000    6.44850    6.44850   2254.494   2254.494     2670.622     2670.622     2670.622    377.642    -1.31e-08
+  9     2160.000    3.74310    3.74310   2614.390   2614.390     3104.254     3104.254     3104.254    433.632    -2.02e-08
+  10    2275.971    2.00000    2.00000   2861.190   2861.190     3394.118     3394.118     3394.118    289.864    -2.89e-08
+  11    2302.020    1.50000    1.50000   2958.866   2958.866     3503.009     3503.010     3503.010    108.891    -3.29e-08
+  12    2315.751    1.20000    1.20000   3055.775   3055.776     3606.271     3606.271     3606.271    103.261    -3.60e-08
+  13    2322.021    1.05000    1.05000   3177.066   3177.069     3730.604     3730.607     3730.607    124.333    -3.79e-08
+  14    2323.621    1.01000    1.01000   3307.094   3307.108     3861.426     3861.440     3861.440    130.823    -3.85e-08
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+falling from rest at infinity into a white hole, from 4 rs in
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 0 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 30 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 60 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 90 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 120 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 150 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 180 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 210 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 240 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 270 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 300 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 3.00 rs at t 2713.72 s, at 330 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 0 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 30 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 60 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 90 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 120 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 150 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 180 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 210 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 240 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 270 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 300 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.50 rs at t 2958.87 s, at 330 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 0 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 30 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 60 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 90 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 120 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 150 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 180 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 210 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 240 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 270 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 300 degrees
+bodies: 1
+body 1: mass 7.956000e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light from 1.10 rs at t 3118.45 s, at 330 degrees
+open with: python3 viewer/csv_viewer.py logs/whiteHoles/whiteHoles_2026-11-27_11-14-36/whiteHoles_flashes.full.json
+flash at 3.00 rs (space flowing out at 0.577c): 9 of 12 rays further out after 15.77 s
+flash at 1.50 rs (space flowing out at 0.816c): 9 of 12 rays further out after 15.77 s
+flash at 1.10 rs (space flowing out at 0.953c): 11 of 12 rays further out after 15.77 s
+written to /Users/tom/code/logs/whiteHoles/whiteHoles_2026-11-27_11-14-36

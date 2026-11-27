@@ -1,0 +1,8 @@
+shares: the one-body flow with lambda of gravity in the lapse and space curved by kappa (FlowSpacetime); the close orbit's precession and light's bending (at 300 rs from 100 AU) against GR's, and a clock at rest at 200 rs
+  lambda 0.00 kappa 0.00: precession / GR's (for its apsides, in its own r) 1.0000; bending / GR's 1.0000; clock at rest +2.2e-16 of GR's; E kept to 8e-08
+  lambda 1.00 kappa 0.00: precession / GR's (for its apsides, in its own r) 0.3305; bending / GR's 0.4988; clock at rest +6.3e-06 of GR's; E kept to 3e-08
+  lambda 1.00 kappa 1.00: precession / GR's (for its apsides, in its own r) 0.9945; bending / GR's 0.9990; clock at rest +6.3e-06 of GR's; E kept to 3e-08
+  lambda 0.00 kappa 1.00: precession / GR's (for its apsides, in its own r) 2.3472; bending / GR's 1.5055; clock at rest -1.3e-05 of GR's; E kept to 8e-08
+  lambda 0.50 kappa 0.50: precession / GR's (for its apsides, in its own r) 0.9986; bending / GR's 1.0002; clock at rest +3.1e-06 of GR's; E kept to 8e-08
+  lambda 0.50 kappa 0.00: precession / GR's (for its apsides, in its own r) 0.6653; bending / GR's 0.7495; clock at rest +3.1e-06 of GR's; E kept to 8e-08
+written to /Users/tom/code/logs/modelChecks/metricChecks_2026-11-27_11-47-58

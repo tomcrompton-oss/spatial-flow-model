@@ -1,0 +1,3 @@
+  own field kept (Hadamard), NO binding term in psi k = -3 + 3 eta    (Newton 1, across the line 0; exactly -3*(q**2 + q + 1)/(q + 1)**2)
+  own field kept, no binding, less 4U_j          k = -3 + 7 eta    (Newton 1, across the line 0; exactly -(3*q**2 - q + 3)/(q + 1)**2)
+  other body alone, WITH binding term (no self field at all) k = -3 + 1 eta    (Newton 1, across the line 0; exactly -(3*q**2 + 5*q + 3)/(q + 1)**2)

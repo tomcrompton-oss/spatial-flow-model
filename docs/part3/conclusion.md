@@ -34,15 +34,16 @@ Each model on each test.
 | Lunar laser ranging's Sun term (measured: 2.8 ± 4.1 mm) | | | ✅ | | |
 | Light grazing the Sun (Cassini: 0.01 mas) | | | ❌ 9.60 mas short | ✅ 0.0012 mas | ✅ 0.0000 mas |
 | Light past moving Jupiter, at 10 Jupiter radii (about 10 µas) | | | ❌ 21.8 µas | ❌ 22.0 µas | ✅ 2.5 µas |
-| The Moon's de Sitter turn, $k$ (measured: under 0.01) | | | ❌ 0.49 | ❌ 0.49 | ✅ 0.01 |
+| The Moon's de Sitter turn, $k$ (measured: under 0.01) | | | ❌ 0.47 | ❌ 0.48 | ✅ −0.009 |
 
 *(Space carried: one body moving at a steady speed. Light past Jupiter: the angle between a ray passing at 10 Jupiter
 radii and one at 100, less general relativity's. The Moon: $k = 0$ is general relativity's de Sitter turn, $k = 1$ none.
 Blank: not run.)*
 
 Only one potential passes every test it was run on, and, like curved space in Part 2, it does so because it is general
-relativity, re-timed by clocks falling with space. Its Moon matches general relativity's to the method's floor, a few
-centimetres over 90 days.
+relativity, re-timed by clocks falling with space. Its Moon turns as general relativity's does to within 1%. The fit leaves 2.7 cm over
+90 days where general relativity, run the same way, leaves 0.5 mm, and that difference
+comes from the coarseness of a table the simulation uses: with a table twice as fine it leaves 0.8 cm.
 
 ## What is left
 

@@ -1,0 +1,6 @@
+curl: the vorticity a flow needs to carry B from 0 (the Sun's) to J = -1.3311e+09 m^2/s^2 (the Earth's) across a layer, and its cost
+  layer                               width (m)  |w| (m/s)  omega (1/s)        rho w_m   x solar wind -w x omega, 1 km/s
+  round the Earth (its Hill sphere)     1.5e+09   3.65e+04     2.44e-05       4.36e+11       1.36e+26      0.0244 m/s^2
+  the gap, 0.63 to 1 AU                5.54e+10   3.81e+04      6.3e-07       3.05e+08       9.53e+22     0.00063 m/s^2
+  (rho w_m in kg/m^2/s; the solar wind carries about 3e-15. the Earth's pull on the Moon is 0.0027 m/s^2; the turning frame's own vorticity, 2 Omega = 4e-07/s, is the uniform kind and costs nothing)
+  GR has curl in the river too - frame dragging - but sourced by matter moving through space, so of order G M w_m/(c^2 r^2): 3e-12/s round the Earth from its orbital motion, against the 2e-05/s needed

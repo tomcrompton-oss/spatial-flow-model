@@ -23,14 +23,14 @@ fraction $k$ of de Sitter's rate, also free.
 
 What the fit can't take up is left over, in metres. To see the relativistic part alone, each model is run twice, with
 the speed of light as it is and a thousand times larger, and the difference is added to Newton's Moon: any error in
-the model's Newtonian part cancels. General relativity run through the same pipeline gives $k = 0.02$ and 2.9 cm left:
+the model's Newtonian part cancels. General relativity run through the same pipeline gives $k = -0.001$ and 0.5 mm left:
 that is the floor of the method.
 
 | The Moon over 90 days | $k$ (0 = general relativity) | Left after the fit |
 | --- | --- | --- |
-| General relativity (the check) | +0.02 | 0.029 m |
-| The turning flow, flat | +0.49 | 0.26 m |
-| The turning flow, space curved | +0.49 | 0.26 m |
+| General relativity (the check) | −0.001 | 0.0005 m |
+| The turning flow, flat | +0.47 | 0.28 m |
+| The turning flow, space curved | +0.48 | 0.28 m |
 
 The turning flow's Moon turns about half as much as it should, and curving space doesn't change that. Lunar laser
 ranging would see it at once.
@@ -92,15 +92,18 @@ For light those corrections are too small to matter; for the Moon's orbit over m
 | Light grazing the Sun, at 2 solar radii | 0.01 mas | ✅ 0.0012 mas over | ✅ 0.0000 mas |
 | Light past moving Jupiter, at 1 Jupiter radius | about 10 µas | ✅ 2.7 µas off | ✅ 4.1 µas off |
 | Light past moving Jupiter, at 10 Jupiter radii | about 10 µas | ❌ 22.0 µas off | ✅ 2.5 µas off |
-| The Moon's de Sitter turn, $k$ | under 0.01 (the method resolves about 0.02) | ❌ +0.49 | ✅ +0.01 |
-| The Moon over 90 days, left after the fit | the method's floor, 0.029 m | ❌ 0.26 m | ✅ 0.036 m |
+| The Moon's de Sitter turn, $k$ | under 0.01 (the method resolves about 0.001) | ❌ +0.48 | ✅ −0.009 |
+| The Moon over 90 days, left after the fit | the method's floor, 0.0005 m | 0.28 m | 0.027 m |
 
 One potential passes everything the turning flow passed, and the two tests it failed. The Moon turns as general
-relativity's does: $k = +0.01$, within the method's own check ($+0.02$ for general relativity itself), against the
-turning flow's half. That is a pass to the method's resolution, about ±0.02 over 90 days, which is coarser than lunar
-laser ranging's 1% over fifty years: the simulation shows the turn is general relativity's to a couple of per cent,
-not to the measurement's full precision. And what the fit leaves over, 3.6 cm over 90 days, is at the method's floor: general relativity,
-run the same way, leaves 2.9 cm. Over the months the simulation covers, the model's Moon is general relativity's.
+relativity's does to within lunar laser ranging's 1%: $k = -0.009$, against the turning flow's half. That is a pass,
+though only just. General relativity itself, run the same way, gives $k = -0.001$, and leaves 0.5 mm after the fit
+where one potential leaves 2.7 cm.
+
+That difference comes from the simulation, not from the model. One of the flow's small corrections is read from a
+table worked out beforehand, and the table's coarseness leaves a little of the correction out. With a table twice as
+fine, run at the 120 second step alone, one potential gives $k = -0.0005$ and leaves 0.8 cm. So over the months the
+simulation covers, the model's Moon is general relativity's as closely as the table allows.
 
 The difference shows plainly if general relativity's Moon, with its full de Sitter turn, is fitted to each model's
 Moon, its start free, and the distance between them is followed day by day:
@@ -108,8 +111,8 @@ Moon, its start free, and the distance between them is followed day by day:
 <iframe src="../../viewer/index.html?player&run=../runs/lapseMoonResiduals/lapseMoon_residuals.full.json" width="100%" height="480" loading="lazy" title="The Moon in each model against general relativity's"></iframe>
 
 *How far each model's Moon is from general relativity's, with its de Sitter turn, over 90 days. The turning flow, flat
-or with space curved (orange), is up to 1.9 m off: no start can make up for the turn it lacks. One potential (blue)
-stays within 10 cm, as close as general relativity itself run the same way (grey, dotted).*
+or with space curved (orange), is up to 1.8 m off: no start can make up for the turn it lacks. One potential (blue)
+stays within 9 cm. General relativity itself, run the same way (grey, dotted), stays within 3 mm.*
 [Open full screen](../../viewer/index.html?run=../runs/lapseMoonResiduals/lapseMoon_residuals.full.json){ target=_blank }
 
 ## Where it stops
@@ -120,4 +123,5 @@ Moon, a test body, moved by the flow. [Part 4](../part4/bodies-moved-by-the-flow
 *The code: studies/lapse_moon.py (the Moon's orbit, fitted as studies/de_sitter.py does; run with order=4, the
 Runge–Kutta rule, at 120 and 60 second steps; the plot from its residuals command), studies/light_two_rays.py
 (light past Jupiter), studies/lapse_moving.py (light past the Sun); the flows: engine/turning.py, and
-engine/carried.py's FreeFallTurning (general relativity in the one potential's time).*
+engine/carried.py's FreeFallTurning (general relativity in the one potential's time) and ChiTable (the table; the
+finer one was run from notes/review/scratch/moon27/lapse_kept.py).*
