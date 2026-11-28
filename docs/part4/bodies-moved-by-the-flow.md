@@ -14,6 +14,8 @@ gives the bodies their paths. Each moves by the space round it, and the paths ar
 
 ![Two bodies, A and B, going round each other, each with space flowing in towards it and an arrow for its velocity. Much of the space round each body is its own flow, falling in faster the closer it gets: how does a body move in its own flow?](images/selfmoving.svg)
 
+*Two bodies going round each other. Much of the space round each is its own flow, so how does a body move in its own flow?*
+
 A light body is easy: it moves with the space it is in. That rule is all of Part 1. A body with a field of its own is
 harder. Much of the space round it is its own flow, falling in faster and faster the closer it gets: at a point mass,
 infinitely fast. "Move with the space where it is" has no answer at the body itself.

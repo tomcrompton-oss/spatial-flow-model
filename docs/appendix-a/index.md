@@ -18,6 +18,8 @@ and numpy; the desktop viewer also needs tkinter.
 
 ![A flow chart. A study (studies/*.py) sets up the bodies, starts and models, and makes a calculator (engine/), which gives the flow or a spacetime and its step. The run loop steps until an end condition and writes a log folder (logs/<study>/<run>/, with .log, .csv, summary.log and .backgrounds.json files), and viewer files (.full.json, .prefs.json, .config.json). The desktop viewer reads any run in logs/. publish_run.py copies a run to docs/runs, where the browser viewer reads it, and a page embeds it as a player](images/pipeline.svg)
 
+*From a study to a page: the study makes a calculator, the run loop writes a log folder and viewer files, and publish_run.py copies a run to where a page can embed it.*
+
 The code is in three parts, kept apart on purpose:
 
 | Folder | What it holds |

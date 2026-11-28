@@ -20,6 +20,8 @@ body spins.
 
 ![Three panels. Left, the inflow round a body as in Part 1: arrows straight in, longer close in. Middle, the swirl from the body's spin: arrows going round it anticlockwise, the way a red arrow shows it spinning, long close in and dwindling quickly further out. Right, the two together: space spiralling in, the spiral tighter close to the body](images/spinswirl.svg)
 
+*Left, the inflow round a body. Middle, the swirl from its spin. Right, the two together: space spiralling in. The swirl is drawn much larger than it is.*
+
 The swirl falls off as $1/r^2$, much faster than the inflow, so it matters only close in. Clocks are slowed only by
 their speed through space, and space is flat, as in Part 1: for one body at rest, the model's curved space and
 corrections reduce to Part 1's flat river in other coordinates. Nothing else is added: no twist.

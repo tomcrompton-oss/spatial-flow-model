@@ -8,6 +8,8 @@ shortened from `engine/`.
 
 ![Two families of classes. Left, the flow model in engine/flow.py: Body and Particle; Calculator, which gives the flow u; NewtonianCalculator, SpecialFlowCalculator (the flow model, dx/dt = u + w, the momentum step) and GeodesicCalculator are kinds of Calculator, and KerrFlowCalculator, for a rotating hole, is a kind of SpecialFlowCalculator. Right, spacetimes in engine/metric.py and carried.py: Spacetime gives the lapse, the flow and the curved space; FlowSpacetime, PostNewtonian, CarriedSpacetime and FreeFallTurning are kinds of Spacetime. FlowSpacetime holds a flow calculator and uses its flow. MetricCalculator, a kind of Calculator, moves a particle through any Spacetime by Hamilton's equations](images/classes.svg)
 
+*The two families of classes: flow calculators on the left, and spacetimes on the right.*
+
 There are two families. **Flow calculators** (`engine/flow.py`) are the flow model of Parts 1 and 2: flat space,
 clocks slowed only by their speed through it, and a flow $\mathbf u$. **Spacetimes** (`engine/metric.py`,
 `engine/carried.py`) add a lapse and a curved space, for curved space in Parts 2 and 3 and for general relativity's
@@ -85,6 +87,8 @@ flow changes from place to place. These are the true paths of the flow's metric 
 ### The step
 
 ![The midpoint step. From the start, x and p, half a step is taken at the start's rates, to the middle. The rates there, dx/dt and dp/dt, then take the whole step from the start to the end](images/midpoint.svg)
+
+*The midpoint step: half a step at the start's rates to reach the middle, then the whole step at the middle's rates.*
 
 Each step is the midpoint rule: the rates at the start take the particle half a step on, and the rates at that middle
 take the whole step from the start. The error over a run falls as the square of the step.

@@ -12,6 +12,8 @@ is (2.8 ± 4.1) mm (Williams, Turyshev and Boggs, 2004).
 
 ![Lunar laser ranging: laser pulses from the Earth to the Moon and back, the Moon at angle D from the direction of the Sun, 1 AU away. A dashed seam between the Earth's region of the flow and the Sun's crosses the Moon's orbit about 60 degrees either side of the Sun's direction; on the Sun's side of it, in flat flowing space, the range comes out shorter](images/lunarranging.svg)
 
+*Laser pulses from the Earth to the Moon and back, with the Moon at angle D from the Sun's direction. The dashed seam between the Earth's region and the Sun's crosses the Moon's orbit.*
+
 The simulation runs the same measurement in the potential flow: radar from the Earth's surface to a mirror at the
 Moon's distance and back, with the Sun held 1 AU away, at each angle of the Moon from the Sun, against the same with
 the Earth alone.
@@ -45,6 +47,8 @@ Pythagoras', the same in every direction. The last term, $\mathbf u\,\mathbf u$,
 and takes the stretch away again along it.
 
 ![Small circles of space round two bodies at rest, each stretched across the potential flow and not along it, more strongly where the flow is faster, close to the bodies. A key enlarges one: the dashed circle of flat space, and the ellipse it becomes, stretched across the flow by u squared over c squared and unchanged along it; the stretch is much exaggerated](images/stretched.svg)
+
+*Small circles of space round two bodies, each stretched across the flow and not along it, more where the flow is faster. The stretch is much exaggerated.*
 
 Compared with across the flow, space along it is shorter by $u^2/c^2$: the same amount as special relativity's
 length contraction for something moving at the flow's speed, to this order. Moving space is contracted along its
@@ -112,6 +116,8 @@ away, bends by the Sun's bending plus Jupiter's: the two simply add, to first or
 don't.
 
 ![Light from a distant source passing close to Jupiter, bent slightly towards it, and light from a reference source far from Jupiter, both reaching radio telescopes on the Earth, which measure the angle between them; the Sun is 5.2 AU away. In general relativity the bending with the Sun and Jupiter together is each one's bending added; in flat flowing space it is 300 to 400 microarcseconds more](images/jupiterlight.svg)
+
+*Radio telescopes measure the angle between light that passes close to Jupiter and light from a reference source far from it.*
 
 Each model's bending with both bodies, less its bending with each alone:
 

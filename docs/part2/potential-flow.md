@@ -34,6 +34,8 @@ one body. (This is the eikonal, or zero-energy Hamilton–Jacobi, equation; for 
 
 ![The potential flow round two bodies. Left, two equal bodies: the flow comes in from far away and falls straight into each body; a dashed seam runs up the line half way between them; between the bodies, the flow leaves the seam on both sides and runs to each body. Right, one body four times the other: the seam curves round the lighter body](images/potentialflow.svg)
 
+*The potential flow round two bodies. Space falls into each body, and a dashed seam runs between their regions, with the flow leaving it on both sides.*
+
 No flow like this can be smooth everywhere round two bodies. Each body has a region of its own, filled by the flow
 that runs into it, and the two regions meet at a **seam**. The seam passes through the point between the bodies
 where their pulls cancel and $g$ is zero. For equal bodies it is the line half way between them; for unequal ones it
@@ -48,6 +50,8 @@ Across the seam, the flow's direction jumps; along it, the flow is the same on b
 The seam is the hollow sphere's boundary again: a place where space flows two ways at once, one on each side.
 
 ![Two rows along a line. Top, the hollow sphere in option D: space flows in towards the shell from outside, and inside it flows out from the centre both ways, so space splits at the centre. Bottom, two bodies in the potential flow: space flows in towards each body from outside, and between them it flows away from the seam towards each body, so space splits at the seam, where g is zero](images/watershed.svg)
+
+*Space splits in both cases: at the centre of the hollow sphere in option D, and at the seam between two bodies.*
 
 Along the line between two bodies, the potential flow looks just like the hollow sphere's option D at its centre:
 space splits, flowing away on both sides. And the seam is crossed the same way. Something reaching the seam changes

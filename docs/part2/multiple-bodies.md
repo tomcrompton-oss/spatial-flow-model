@@ -33,6 +33,8 @@ Take three black holes of one solar mass each, held at the corners of a triangle
 
 ![The potential flow round three equal bodies at the corners of a triangle: the flow comes in from far away and falls into each body; three dashed seams run out from the centre, between each pair of bodies, and meet at the centre; between the bodies, the flow leaves the seams on both sides and runs to each body](images/threebodies.svg)
 
+*The potential flow round three equal bodies. Space falls into each, and three dashed seams run out from the centre, one between each pair.*
+
 The three seams run out between each pair of bodies and meet at the centre, where the three pulls cancel and $g$ is
 zero. Between the bodies, as with two, space flows out of the seams on both sides, towards each body.
 

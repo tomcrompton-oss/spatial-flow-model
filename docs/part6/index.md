@@ -21,6 +21,8 @@ hole's horizon is carried in.
 
 ![A fluid flowing through a channel that narrows, speeding up as it goes. A dashed line marks the sonic horizon, where the flow reaches the speed of sound. Upstream of it, sound sent upstream gets away; downstream of it, sound sent upstream is swept down](images/dumbhole.svg)
 
+*A fluid speeding up through a narrowing channel. Upstream of the sonic horizon, sound sent upstream gets away. Downstream of it, the sound is swept down.*
+
 Unruh showed that such a fluid should give off sound with a thermal spectrum, at a temperature set by how fast the
 flow speeds up as it crosses the sonic horizon:
 
@@ -62,6 +64,8 @@ So the light's distance from the horizon grows exponentially, by a factor of $e$
 very close to the horizon lingers there for a long time, then peels away:
 
 ![Outgoing light near a black hole's horizon, against the flow's time: space falling in (faint lines); light sent out from just outside the horizon rising almost vertically beside it at first, then curving away, the closer it starts the longer it lingers; light sent out from just inside is carried in](images/peeling.svg)
+
+*Light sent out from just outside the horizon rises beside it for a while, then curves away. The closer it starts, the longer it lingers. Light sent out from just inside is carried in.*
 
 The simulation sends light straight out from just outside the horizon of a solar-mass hole, starting from a tenth of
 a Schwarzschild radius out down to a millionth, and follows it to three Schwarzschild radii:
@@ -118,6 +122,8 @@ flow separates a pair. One member, just outside, slowly peels away and escapes. 
 in.
 
 ![A pair from the vacuum's fluctuations just outside a black hole's horizon: one member escapes outward, with positive energy; its partner is carried in, with negative energy as measured far away, so the hole's mass falls by what escapes](images/pairs.svg)
+
+*A pair just outside the horizon. One member escapes with positive energy. Its partner is carried in with negative energy, so the hole's mass falls by what escapes.*
 
 Measured by an observer far away, the escaping member has positive energy and its partner negative energy, which is
 possible only where space flows faster than light can travel through it. Each pair adds up to nothing: energy is

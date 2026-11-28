@@ -16,6 +16,8 @@ $S_0 = S_1 + a$.
 
 ![Seams for two equal bodies (left) and for one body four times the other (right). The engine's seam, thick and dashed, passes through a dot between the bodies where g is zero. Either side of it, thinner dashed curves are other seams, each where the two bodies' S differ by another constant, bending round one body or the other. On the left, a grey circle round the right body, which crosses these curves, is marked as not a seam](../part2/images/seamlevels.svg)
 
+*The simulation's seam (thick, dashed) passes through the point between the bodies where g is zero. The thinner dashed curves are other possible seams. The grey circle is not one.*
+
 The simulation moves the seam between two solar masses 200,000 km apart, shifting the constant by up to 0.3 of $S$ at
 the point where $g = 0$, which moves the seam 23,000 km towards one body or the other. Light crosses each, with space
 curved:
@@ -141,6 +143,8 @@ every direction. That is a different family of observers, a different way of set
 its seams are elsewhere. Even a single body has one.
 
 ![Left: one body with observers falling straight in from every direction, along straight lines; there is no seam. Right: one body with observers arriving from rest far away on the left, on parabolas that come round the body; blue ones come round above it and red ones below, and they meet on a dashed half-line running from the body directly away from where they came from: their seam](../part2/images/seamframes.svg)
+
+*Left, observers falling straight in to one body: no seam. Right, observers arriving from rest far away on one side: they come round the body above and below, and meet on a seam behind it.*
 
 For one body, observers arriving from rest far away along one direction travel on parabolas round it. With
 $\hat{\mathbf n}$ pointing the way they come from, their $S$ is $2\sqrt{GM(r + \hat{\mathbf n}\cdot\mathbf x)}$, against the model's $2\sqrt{2GMr}$; both give space the escape speed

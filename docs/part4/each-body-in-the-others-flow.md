@@ -11,6 +11,8 @@ another. So this page goes back to a flow built from each body's own: the *carri
 
 ![Two panels of the same pair of bodies. Left, A moves in B's flow: B's flow is drawn solid, A's own flow dashed and left out. Right, B moves in A's flow, its own flow left out](images/othersflow.svg)
 
+*Left, A moves in B's flow, with A's own flow left out. Right, B moves in A's flow, with its own left out.*
+
 Each body moves as a light body would in the flow the *other* bodies make, its own flow left out. For two bodies,
 each moves in the other's flow, carried with it: seen from the other body, that is the one-body flow of Part 1.
 

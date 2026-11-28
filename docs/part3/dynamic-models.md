@@ -13,6 +13,8 @@ other. Parts 3 and 4 let the bodies move.
 
 ![Two panels. Left, the Sun and the Earth held still: space flows in towards each, a dashed seam surrounds the Earth's region of the flow, and nothing changes with time. Right, the Earth moving round the Sun: an arrow, v, runs along its orbit from a faint copy showing where the Earth and its region were a little earlier to where they are now; the Earth carries its region of flow and its seam with it](images/movingbodies.svg)
 
+*Left, the Sun and the Earth held still. Right, the Earth moving round the Sun, carrying its region of flow and its seam with it.*
+
 With the bodies held still, the flow never changes: at each place, space always flows the same way at the same speed.
 Once they move, three things change.
 

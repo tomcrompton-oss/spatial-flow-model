@@ -17,6 +17,8 @@ in two and a half minutes, and Newton's $g$ beside the Earth is out by 26–52 m
 
 ![Two panels, each seen from the Earth, which moves up the page at V. Left, the flow's pattern taken along: the space streams down past the Earth, bent in towards it, and a ball let go at rest beside the Earth is thrown forward and over the top. Right, the space carried: from the Earth, space falls straight in from every side, and the ball falls straight down](images/carrying.svg)
 
+*Seen from the moving Earth. Left, with the flow's pattern taken along, a ball let go beside the Earth is thrown forward and over the top. Right, with the space carried, the ball falls straight down.*
+
 The fix is that a body carries its space with it, not just the pattern. The space round the Earth moves at the
 Earth's velocity, $\mathbf V$, plus its fall towards the Earth:
 

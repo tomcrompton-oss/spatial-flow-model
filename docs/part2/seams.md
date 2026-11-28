@@ -27,6 +27,8 @@ each falling in the pull of both.
 
 ![Left: two families of paths of things falling from rest far away, in the pull of two equal bodies. Blue paths end at the left body, red ones at the right body, and they cross everywhere; at a point P, one blue and one red path pass through, pointing in different directions. Right: the flow following one path at each point. Each body's region is filled by the paths into it, and a dashed seam runs up between the bodies, where the flow switches from one family to the other; between the bodies the flow leaves the seam on both sides](images/seamwhy.svg)
 
+*Left, the paths of things falling from rest far away into each of two bodies: they cross everywhere. Right, the flow follows one path at each point, and a seam runs where it switches from one family to the other.*
+
 The flow can only go one way at a point, so it has to pick one. Each body's path has its own $S$, the flow's speed
 added up along the path from that body out to the point; it grows with distance from the body. The flow takes the
 path with the smaller $S$. That keeps each body in a region of its own, filled by the paths that run into it, and the
@@ -43,6 +45,8 @@ Along the line through two equal bodies, each body's $S$ rises away from it. The
 which makes a ridge where they cross, and the flow runs down $S$, away from the ridge on both sides:
 
 ![S along the line through two equal bodies. The left body's S rises from zero at the left body; the right body's S rises from zero at the right body. The flow's S, a thick line, is the smaller of the two: it rises from each body and peaks where they cross, half way between, which is the seam. A copy of the right body's S raised by a constant a crosses the left body's further to the right: the seam moved. Arrows below show the flow running down S, away from the seam on both sides](images/seamprofile.svg)
+
+*S along the line through two equal bodies. The flow's S (thick) is the smaller of the two bodies' own, and the seam is where they cross. Raising one by a constant moves the seam.*
 
 The seam is where the two bodies' $S$ are equal. In the simulation, one body's $S$ carries a constant, chosen so that the
 seam passes through the point between the bodies where their pulls cancel and $g = 0$.
@@ -66,6 +70,8 @@ seam, so its momentum along the seam should be too. The simulation keeps both, a
 seam.
 
 ![Two panels, each a dashed seam with region 0 on the left and region 1 on the right; faint arrows show the flow running away from the seam on both sides, at the same speed and with the same part along it. A path crosses the seam. Left, with the rule: the path goes straight on; before the seam, its velocity v (red) is the flow u (blue) plus its velocity through space w (green); after it, v is the same, and w has changed by the jump in the flow. Right, without the rule: w is kept, so v jumps by the jump in the flow, and the path kinks away from general relativity's path (dashed)](images/seamrule.svg)
+
+*A path crossing a seam. Left, with the rule, its velocity v is kept and the path goes straight on. Right, without the rule, its velocity through space w is kept, and the path kinks.*
 
 
 
@@ -172,6 +178,8 @@ $S$ from one body on one side of the seam and from the other on the other side, 
 seam:
 
 ![Space across, time up. Two bodies are still, so their world lines are vertical. The flow's moments, surfaces of constant T, are drawn as curves across: each rises towards each body, and dips to a sharp crease at the seam, half way between, where it switches from one body's S to the other's](images/seamfold.svg)
+
+*Space across, time up. The flow's moments rise towards each body and dip to a sharp crease at the seam, where the time switches from one body's to the other's.*
 
 The spacetime itself is smooth at the seam: nothing there is different from anywhere else. Only the way the clocks are
 set has a crease in it. The flow is the motion of the observers who set those clocks, two families of them, one falling
