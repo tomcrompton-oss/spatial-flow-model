@@ -35,10 +35,7 @@ Kerr river still flows straight in, with no swirl at all. What it has instead is
 At each point the river has not only a velocity but a rotation. A fish carried in it is boosted by changes in the
 river's velocity, as before, and also turned by changes in its twist. Velocity and twist together make six numbers
 at each point, three for the boost and three for the rotation, and that one field describes everything about the
-spinning hole. Unlike the non-spinning case, space at one moment is no longer flat: it is sheared. The twist and the shear go
-together, each needing the other, and between them they keep a small falling frame moving with the things around it.
-The background the river flows through is still flat, but in a subtler sense: the river's whole effect on a fish
-comes from the plain differences in its velocity and twist from place to place, as if measured with an ordinary ruler.
+spinning hole. Unlike the non-spinning case, space at one moment is no longer flat: it is sheared. But the river's effect on a fish still comes only from how its velocity and twist differ from place to place.
 The authors suggest this is a special property of black holes that don't change with time.
 
 Two surfaces mark a spinning hole:
@@ -75,8 +72,7 @@ hole with no spin (grey). The markers are each orbit's closest and furthest poin
 <iframe src="../../viewer/index.html?player&run=../runs/kerrPaths/kerrPaths_orbits.full.json" width="100%" height="520" loading="lazy" title="Orbits round a spinning black hole"></iframe>
 
 *The hole turns the way it spins (not at its real speed). Grey arrows: the river, flowing straight in. Green arcs: the
-twist, how fast the river's twist turns something falling straight in through it, the way it is turned. Zoom in on the
-hole to see its horizon (dotted circle) and ergosphere (dashed). In full screen, tick "colour map" to see the twist
+twist, how fast the river's twist turns something falling straight in through it, the way it is turned. In full screen, zoom in on the hole to see its horizon (dotted circle) and ergosphere (dashed). In full screen, tick "colour map" to see the twist
 itself.*
 [Open full screen](../../viewer/index.html?run=../runs/kerrPaths/kerrPaths_orbits.full.json){ target=_blank }
 

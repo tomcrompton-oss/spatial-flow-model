@@ -25,9 +25,8 @@ At 2 solar radii it is 1% short: a thousand times what Cassini allows.
 ## Why: the constant chosen for the Earth
 
 The turning flow's paths share one constant, chosen so that the Earth's flow is its own. But the Sun's flow follows
-paths with the same constant. Round the Sun they leave it with no spin, so their energy is that constant, not zero, and
-space round the Sun falls a little slower than its escape speed: $u^2 = 2GM/r + 2J$, with $J$ below zero. The Sun's
-space is squeezed, and light passing through it is bent less, by the same amount at every distance.
+paths with the same constant. Round the Sun they leave it moving straight out, so their energy is that constant, not zero, and
+space round the Sun falls a little slower than its escape speed: $u^2 = 2GM/r + 2J$, with $J$ below zero. The Sun's space is slowed, and light passing through it is bent less, by nearly the same amount at every distance.
 
 ![A graph of the speed of space squared against distance from the Sun. A dashed curve shows the escape speed squared, 2GM/r; a solid curve, the turning flow's, lies below it by the same amount, 2J, everywhere, and reaches zero at two thirds of an astronomical unit, where the Sun's flow stops](images/squeeze.svg)
 
