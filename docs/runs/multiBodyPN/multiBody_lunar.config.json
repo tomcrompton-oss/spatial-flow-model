@@ -3,14 +3,14 @@
   "version": 1,
   "results": [
     {
-      "relative": "lunar_range_2026-11-15_14-13-46.csv",
+      "relative": "lunar_range_2026-11-28_07-33-09.csv",
       "visible": true,
       "straight": false,
       "ends": false,
       "periapsis": false,
       "apoapsis": false,
       "styles": {
-        "D / range_m": [
+        "angle from the Sun (degrees) / extra range (m)": [
           "#2a78d6",
           "solid",
           "#2a78d6"
@@ -18,8 +18,8 @@
       },
       "selection": [
         [
-          "D",
-          "range_m"
+          "angle from the Sun (degrees)",
+          "extra range (m)"
         ]
       ],
       "group": null,

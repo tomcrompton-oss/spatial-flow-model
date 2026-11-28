@@ -3,14 +3,14 @@
   "version": 1,
   "results": [
     {
-      "relative": "clock_equator_vectors_2026-11-15_13-51-03.csv",
+      "relative": "clock_equator_vectors_2026-11-28_07-29-44.csv",
       "visible": true,
       "straight": false,
       "ends": false,
       "periapsis": false,
       "apoapsis": false,
       "styles": {
-        "t / rate_ppb": [
+        "t / rate against general relativity (parts in 10^9)": [
           "#2a78d6",
           "solid",
           "#2a78d6"
@@ -19,21 +19,21 @@
       "selection": [
         [
           "t",
-          "rate_ppb"
+          "rate against general relativity (parts in 10^9)"
         ]
       ],
       "group": null,
       "hiddenOrbits": []
     },
     {
-      "relative": "clock_equator_squares_2026-11-15_13-51-03.csv",
+      "relative": "clock_equator_squares_2026-11-28_07-29-45.csv",
       "visible": true,
       "straight": false,
       "ends": false,
       "periapsis": false,
       "apoapsis": false,
       "styles": {
-        "t / rate_ppb": [
+        "t / rate against general relativity (parts in 10^9)": [
           "#eb6834",
           "solid",
           "#eb6834"
@@ -42,21 +42,21 @@
       "selection": [
         [
           "t",
-          "rate_ppb"
+          "rate against general relativity (parts in 10^9)"
         ]
       ],
       "group": null,
       "hiddenOrbits": []
     },
     {
-      "relative": "clock_GPS_vectors_2026-11-15_13-51-03.csv",
+      "relative": "clock_GPS_vectors_2026-11-28_07-29-45.csv",
       "visible": true,
       "straight": false,
       "ends": false,
       "periapsis": false,
       "apoapsis": false,
       "styles": {
-        "t / rate_ppb": [
+        "t / rate against general relativity (parts in 10^9)": [
           "#1baf7a",
           "solid",
           "#1baf7a"
@@ -65,21 +65,21 @@
       "selection": [
         [
           "t",
-          "rate_ppb"
+          "rate against general relativity (parts in 10^9)"
         ]
       ],
       "group": null,
       "hiddenOrbits": []
     },
     {
-      "relative": "clock_GPS_squares_2026-11-15_13-51-04.csv",
+      "relative": "clock_GPS_squares_2026-11-28_07-29-46.csv",
       "visible": true,
       "straight": false,
       "ends": false,
       "periapsis": false,
       "apoapsis": false,
       "styles": {
-        "t / rate_ppb": [
+        "t / rate against general relativity (parts in 10^9)": [
           "#eda100",
           "solid",
           "#eda100"
@@ -88,7 +88,7 @@
       "selection": [
         [
           "t",
-          "rate_ppb"
+          "rate against general relativity (parts in 10^9)"
         ]
       ],
       "group": null,

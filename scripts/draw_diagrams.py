@@ -775,20 +775,21 @@ def bounce():
     shapes += [line((left, floor), (left + 320, floor), 'ink', width=1.0), text(left + 160, 40, title, 'ink', 1.0, anchor='middle')]
     for k in range(8):
       shapes.append(line((left + 8 + 40*k, floor), (left + 40*k, floor + 8), 'faint', width=0.8))
-    arcs = ((x0, x0 + 110, 120), (x0 + 110, x0 + 200, 80), (x0 + 200, x0 + 270, 52))
+    arcs = [(x0 + 90*k, x0 + 90*(k + 1), 100) for k in range(3)]   #equal bounces: friction and the loss at each bounce are ignored
     pts = []
     for a, b, h in arcs:
       pts += [(a + (b - a)*j/30, floor - 9 - h*4*(j/30)*(1 - j/30)) for j in range(31)]
     if sense < 0:
-      pts = [(2*left + 320 - x, y) for x, y in pts]
+      pts = pts[::-1]                     #the same arcs, travelled the other way: not a mirror image
+    pts = pts[:-6]                        #the ball is caught coming down its last arc
     shapes += poly(pts, 'u', 1.4)
-    for j in (15, 45, 72):
-      a, b = pts[j], pts[j + 2]
-      shapes.append(arrow(a, (a[0] + (b[0] - a[0])*3, a[1] + (b[1] - a[1])*3), 'u', 1.6))
-    bx, by = pts[-1]
+    (ax, ay), (bx, by) = pts[-3], pts[-1]
+    n = math.hypot(bx - ax, by - ay)
+    dx, dy = (bx - ax)/n, (by - ay)/n
+    shapes.append(arrow((bx - dx*24, by - dy*24), (bx - dx*10, by - dy*10), 'u', 1.6))   #one arrowhead, just before the ball
     shapes.append(ellipse(bx, by, 8, 8, 'v'))
-    for gx in (left + 140, left + 290):
-      shapes += [arrow((gx, 62), (gx, 92), 'w', 1.6), text(gx + 8, 84, 'g', 'w', 1.0, math_=True)]
+    gx = left + 300
+    shapes += [arrow((gx, 62), (gx, 92), 'w', 1.6), text(gx + 8, 84, 'g', 'w', 1.0, math_=True)]
   shapes += [text(W/2, 304, 'The same arcs, either way: gravity pulls down in both, and the film run backwards is a motion that could happen.',
                   'ink', 0.85, anchor='middle')]
   return W, H, shapes

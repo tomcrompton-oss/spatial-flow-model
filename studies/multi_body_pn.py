@@ -153,10 +153,10 @@ def lunar(folder):
     lines.append('  check, D = %d: light run in the model gives %.4f m (the straight line %.4f); its round trips'
                  ' differ from the line\'s by %.2e and %.2e s' % (D, run, extra(AU, D, calc)[0],
                                                                     checks[0][0] - checks[0][1], checks[1][0] - checks[1][1]))
-  path = write(folder, 'lunar_range', calc, rows, ['D', 'range_m'],
+  path = write(folder, 'lunar_range', calc, rows, ['angle from the Sun (degrees)', 'extra range (m)'],
                ['the extra lunar range (m) the Sun\'s potential makes in the flow, by angle D from the Sun'] + lines[-6:])
-  writeViewerFiles(folder, 'multiBody_lunar', [(path, COLOURS[0])], selection=(('D', 'range_m'),),
-                   styles=lambda colour, style='solid': {'D / range_m': [colour, style, colour]},
+  writeViewerFiles(folder, 'multiBody_lunar', [(path, COLOURS[0])], selection=(('angle from the Sun (degrees)', 'extra range (m)'),),
+                   styles=lambda colour, style='solid': {'angle from the Sun (degrees) / extra range (m)': [colour, style, colour]},
                    preferences={'equalAspect': False, 'showBodies': False, 'showFlow': False})
   return lines
 

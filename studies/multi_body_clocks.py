@@ -97,11 +97,11 @@ def rates(folder):
       found[(clockName, rule)] = (swing, timeSwing)
       lines.append('  %-22s %-20s %16.3e %16.3f %14.3f' % (clockName, title, swing, timeSwing*1e9, timeSwing*C))
       rows = [(t, d*1e9, k*1e9) for t, d, k in zip(ts, diff, kept)]
-      made.append((write(folder, 'clock_%s_%s' % (clockName, rule), calc, rows, ['t', 'rate_ppb', 'time_ns'],
+      made.append((write(folder, 'clock_%s_%s' % (clockName, rule), calc, rows, ['t', 'rate against general relativity (parts in 10^9)', 'time against general relativity (ns)'],
                          ['the %s clock\'s rate (parts in 10^9) and time (ns) against GR over a day, flows combined as'
                           ' %s; the steady part taken out' % (clockName, title), lines[-1]]), colour))
-  writeViewerFiles(folder, 'multiBody_clocks', made, selection=(('t', 'rate_ppb'),),
-                   styles=lambda colour, style='solid': {'t / rate_ppb': [colour, style, colour]},
+  writeViewerFiles(folder, 'multiBody_clocks', made, selection=(('t', 'rate against general relativity (parts in 10^9)'),),
+                   styles=lambda colour, style='solid': {'t / rate against general relativity (parts in 10^9)': [colour, style, colour]},
                    preferences={'mode': 'xy', 'equalAspect': False, 'showBodies': False, 'showFlow': False,
                                 'showPathLegend': False})
   lines.append('  the cross term u_E . u_S/c^2 at the surface: %.3e; at GPS: %.3e'

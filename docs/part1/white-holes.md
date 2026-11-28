@@ -9,10 +9,10 @@
 The laws of physics, as far as we know them, don't care which way time runs. Film almost any motion and run the film
 backwards, and what you see is also a motion the laws allow. A ball bouncing under gravity is the simplest example:
 
-![A ball bouncing to the right, its bounces getting lower, and the same film run backwards: the ball bouncing to the left with its bounces getting higher. The arcs are the same shapes, and gravity pulls down in both](images/bounce.svg)
+![A ball bouncing to the right in three equal bounces, and the same film run backwards: the ball bouncing to the left along the same arcs. One arrowhead on each path shows which way the ball is going, and gravity pulls down in both](images/bounce.svg)
 
-Run backwards, the bounces get higher instead of lower, which only looks odd because we have left out friction and the
-energy lost at each bounce. Leave those aside and the reversed film is a perfectly good motion. In particular, gravity
+The picture ignores friction and the energy lost at each bounce, so every bounce is as high as the last. Run
+backwards, the ball follows the same arcs the other way, and that is a perfectly good motion. In particular, gravity
 still pulls *down*: the ball still slows as it rises and speeds up as it falls. Gravity is attractive whichever way the
 film runs.
 

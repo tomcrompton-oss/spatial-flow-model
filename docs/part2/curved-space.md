@@ -93,7 +93,7 @@ and in general relativity:
 
 | Model | The term following the Moon's angle | Its difference from general relativity |
 | --- | --- | --- |
-| Potential flow, flat space | −0.1112 m | −0.1208 m |
+| Potential flow, flat space | −0.1111 m | −0.1207 m |
 | Potential flow, space stretched across it | +0.0096 m | 0.0000 m |
 | General relativity (first post-Newtonian) | +0.0096 m | |
 | Measured | | (2.8 ± 4.1) mm |
@@ -117,7 +117,7 @@ Each model's bending with both bodies, less its bending with each alone:
 | --- | --- | --- | --- |
 | Potential flow, flat space | +408 µas | +397 µas | +312 µas |
 | Potential flow, space stretched across it | +0.35 µas | −0.04 µas | −0.09 µas |
-| General relativity (first post-Newtonian) | +0.25 µas | −0.01 µas | −0.08 µas |
+| General relativity (first post-Newtonian) | +0.25 µas | −0.02 µas | −0.08 µas |
 | Measured | | positions to under 10 µas | |
 
 In flat space the mismatch is 40 times what radio telescopes would see. With space stretched across the flow, it
