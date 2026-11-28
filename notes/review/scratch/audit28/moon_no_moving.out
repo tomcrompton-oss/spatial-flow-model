@@ -1,0 +1,49 @@
+14:57:40  4 runs of 90 days on 8 workers (GR in the turning time, chi, no lapse, no moving); progress in /Users/tom/code/logs/modelChecks/lapseMoon_90d_differenced_2026-11-28_14-57-40/progress.log
+15:09:09  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1000:  10% (day 10 of 90), 9 min so far, about 1h17m left
+15:09:10  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1:  10% (day 10 of 90), 9 min so far, about 1h17m left
+15:16:04  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1000:  20% (day 18 of 90), 16 min so far, about 1h02m left
+15:16:05  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1:  20% (day 18 of 90), 16 min so far, about 1h02m left
+15:16:38  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1:  10% (day 10 of 90), 16 min so far, about 2h23m left
+15:16:41  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1000:  10% (day 10 of 90), 16 min so far, about 2h23m left
+15:21:09  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1:  30% (day 27 of 90), 21 min so far, about 48 min left
+15:21:09  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1000:  30% (day 27 of 90), 21 min so far, about 48 min left
+15:25:02  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1:  40% (day 36 of 90), 25 min so far, about 37 min left
+15:25:04  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1000:  40% (day 36 of 90), 25 min so far, about 37 min left
+15:25:18  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1:  20% (day 18 of 90), 25 min so far, about 1h39m left
+15:25:23  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1000:  20% (day 18 of 90), 25 min so far, about 1h39m left
+15:29:29  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1:  50% (day 45 of 90), 29 min so far, about 29 min left
+15:29:35  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1000:  50% (day 45 of 90), 29 min so far, about 29 min left
+15:35:40  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1:  60% (day 54 of 90), 35 min so far, about 23 min left
+15:35:44  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1000:  60% (day 54 of 90), 35 min so far, about 24 min left
+15:36:01  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1:  30% (day 27 of 90), 36 min so far, about 1h23m left
+15:36:08  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1000:  30% (day 27 of 90), 36 min so far, about 1h23m left
+15:40:00  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1:  70% (day 63 of 90), 40 min so far, about 17 min left
+15:40:04  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1000:  70% (day 63 of 90), 40 min so far, about 17 min left
+15:44:54  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1:  80% (day 72 of 90), 44 min so far, about 11 min left
+15:45:05  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1000:  80% (day 72 of 90), 45 min so far, about 11 min left
+15:45:30  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1:  40% (day 36 of 90), 45 min so far, about 1h07m left
+15:45:44  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1000:  40% (day 36 of 90), 45 min so far, about 1h07m left
+15:51:40  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1:  90% (day 80 of 90), 51 min so far, about 6 min left
+15:51:51  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1000:  90% (day 80 of 90), 51 min so far, about 6 min left
+15:58:24  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1: 100% (day 89 of 90), 58 min so far, about 0 min left
+15:58:24  done 1 of 4: GR in the turning time, chi, no lapse, no moving, step 120 s, c x 1 (1h01m in all)
+15:58:35  GR in the turning time, chi, no lapse, no moving step 120 s, c x 1000: 100% (day 89 of 90), 58 min so far, about 0 min left
+15:58:35  done 2 of 4: GR in the turning time, chi, no lapse, no moving, step 120 s, c x 1000 (1h01m in all)
+15:58:50  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1:  50% (day 45 of 90), 58 min so far, about 58 min left
+15:59:03  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1000:  50% (day 45 of 90), 59 min so far, about 58 min left
+16:08:45  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1:  60% (day 54 of 90), 1h08m so far, about 45 min left
+16:08:55  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1000:  60% (day 54 of 90), 1h08m so far, about 46 min left
+16:16:24  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1:  70% (day 63 of 90), 1h16m so far, about 32 min left
+16:16:32  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1000:  70% (day 63 of 90), 1h16m so far, about 32 min left
+16:22:32  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1:  80% (day 72 of 90), 1h22m so far, about 20 min left
+16:22:41  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1000:  80% (day 72 of 90), 1h22m so far, about 20 min left
+16:28:59  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1:  90% (day 80 of 90), 1h29m so far, about 10 min left
+16:29:07  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1000:  90% (day 80 of 90), 1h29m so far, about 10 min left
+16:34:47  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1: 100% (day 89 of 90), 1h34m so far, about 0 min left
+16:34:47  done 3 of 4: GR in the turning time, chi, no lapse, no moving, step 60 s, c x 1 (1h37m in all)
+16:34:55  GR in the turning time, chi, no lapse, no moving step 60 s, c x 1000: 100% (day 89 of 90), 1h34m so far, about 0 min left
+16:34:55  done 4 of 4: GR in the turning time, chi, no lapse, no moving, step 60 s, c x 1000 (1h37m in all)
+16:34:55  all runs done; fitting GR to each model
+  GR in the turning time, chi, no lapse, no moving step 120 s     k +0.8088   stretch along +2.94, across +2.63 V^2/2c^2   rms 0.6227 m
+  GR in the turning time, chi, no lapse, no moving to zero step   k +0.8079   stretch along +2.94, across +2.63 V^2/2c^2   rms 0.6235 m
+written to /Users/tom/code/logs/modelChecks/lapseMoon_90d_differenced_2026-11-28_14-57-40

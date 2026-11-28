@@ -1,0 +1,3 @@
+  rules 3 and 5  (1/3, 1/2, -1/4)   O(1) 0.0   O(eps) [+2.099336e-140, -1.312085e-141, -6.560426e-142]   -2 grad dU/dt [+3.732877e+00, +9.738096e-01, -2.358514e-01]
+written to /Users/tom/code/logs/modelChecks/flowFieldEquations_2026-11-28_17-06-44
+exit 0 seconds 410

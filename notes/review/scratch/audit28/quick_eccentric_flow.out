@@ -1,0 +1,4 @@
+check, circles (q = 0.1): phi at t = 1 turned back, less phi at t = 0, median over the bins / max |phi|: 7.6e-04, 1.3e-03 (the bins' own scatter)
+q 1.0  e 0.6  periastron           one-valued 0.753  won by folded paths 0.247 (nearest 2.03 separations from a body)  no flow 0.000   seam on the line at 0.499 |du| 6.55 of |u| 3.28, 0.501 |du| 6.55 of |u| 3.28 (saddle 0.500, from the lighter body)
+written to /Users/tom/code/logs/modelChecks/eccentricFlow_2026-11-28_16-58-04
+exit 0 seconds 521

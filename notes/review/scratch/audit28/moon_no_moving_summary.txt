@@ -1,0 +1,7 @@
+the Moon without the moving potentials (each body's potential carried at its velocity), 28 November 2026
+command: python3 studies/lapse_moon.py 90 differenced order=4 'steps=120|60' 'models=GR in the turning time, chi, no lapse, no moving'
+log: the latest logs/modelChecks/lapseMoon_90d_differenced_2026-11-28_* folder (summary.log, tracks.npz)
+integrator: Runge-Kutta, order 4, steps 120 and 60 s, taken to zero step (the page's settings)
+  step 120 s     k +0.8088   rms 0.6227 m
+  to zero step   k +0.8079   rms 0.6235 m       (converged: the two agree to 0.001 in k)
+with the moving potentials (published, docs/runs/lapseMoonResiduals): k -0.009, 2.7 cm
