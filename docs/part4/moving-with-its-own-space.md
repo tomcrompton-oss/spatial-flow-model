@@ -61,7 +61,7 @@ clocks falling with space, one potential with all its corrections is that spacet
 Curved Space](../part2/deriving-curved-space.md) showed it for bodies at rest, and the same steps give the
 corrections of [One Potential](../part3/one-potential.md) with the bodies moving. The change of time doesn't change
 the averaged motion, because the model's time runs at the same rate as general relativity's at each body, so averaging
-in either gives the same pair. That step is argued, not computed. The second and third rows are worked
+in either gives the same pair. That step has been worked out as well. Each body's acceleration was computed in the model's own time and in general relativity's time, for any mass ratio and any velocity, and the two agree exactly. As a control, the model's clocks were set fast by a known amount, and the orbit's frequency then changed by exactly the amount that such a change must give. The working takes the model's clock near each body to be the clock of the body's own inflow, carried along at the body's velocity. It leaves out the small change the other body's tide makes to that clock. The second and third rows are worked
 out the same way, using general relativity's time: the second without each body's potential carried at its velocity,
 the third with the other body's field alone.
 
@@ -102,15 +102,22 @@ the cases tried.*
 
 Further out it grows, as the other body's tide does, and close in it goes to zero: each body moves with its own space
 on the orbits tried. A body moving that way is a body moving by general relativity's two-body equations, which give the
-orbit's turning for every eccentricity, keep the pair's centre still, and have no Nordtvedt effect. Those three are
-argued from the equations here, not run as orbits.
+orbit's turning for every eccentricity, keep the pair's centre still, and have no Nordtvedt effect. The first two have been checked with the first post-Newtonian corrections in. On any orbit the rule gives each body exactly the acceleration of general relativity's two-body equations, and the pair's centre does not accelerate. An eccentric binary followed with those accelerations for 20 orbits turns by general relativity's amount:
+
+| Eccentricity | Turning per orbit / general relativity's, at mass ratios from very unequal to equal |
+| --- | --- |
+| 0.2 | 1.000004 to 1.000012 |
+| 0.6 | 1.000003 to 1.000014 |
+| 0.9 | 0.999994 to 1.000033 |
+
+These are for $GM/ac^2 = 10^{-5}$. The differences from 1 are the next order beyond the first, and they fall tenfold when $GM/ac^2$ does. Halving the step does not change any figure shown. The Nordtvedt effect needs a pair falling in a third body's field, which has not been run, so it is still argued.
 
 ## The tests it passes
 
 | Test | Each body in the others' flow | Moving with its own space |
 | --- | --- | --- |
-| A binary's orbit turning, equal masses (general relativity: 1) | ❌ 1.166 | ✅ 1, worked out exactly for circles |
-| The pair's centre (general relativity: stays put) | ❌ 0.17 m/s² at mass ratio 0.1 | stays put by general relativity's equations: argued, not run |
+| A binary's orbit turning, equal masses (general relativity: 1) | ❌ 1.166 | ✅ 1, worked out exactly for circles, and within 0.004% on eccentric orbits followed with the rule's accelerations |
+| The pair's centre (general relativity: stays put) | ❌ 0.17 m/s² at mass ratio 0.1 | ✅ stays put: its acceleration is worked out to be exactly zero on any orbit |
 | Nordtvedt's $\eta$ (lunar laser ranging: (4.4 ± 4.5) × 10⁻⁴) | ❌ −0.76 | 0 by general relativity's equations: argued, not run |
 | A light body: the Moon's de Sitter turn, $k$ (Part 3) | ❌ +0.45 | ✅ −0.009 |
 
@@ -122,4 +129,4 @@ metres a year. [Part 5](../part5.md) asks whether flowing space can carry those 
 
 *The code: studies/binary_regularized.py (the flow round the Earth, the circular binary worked out exactly, and the
 orbit's turning); studies/eccentric_bodies.py (each body's space off circles, on the flow of
-studies/eccentric_flow.py).*
+studies/eccentric_flow.py); studies/binary_model_time.py (the circular binary in the model's own time, and the control); studies/binary_any_orbit.py and studies/binary_centre.py (each body's acceleration and the pair's centre on any orbit); studies/binary_eccentric_orbit.py (the eccentric binary followed, with fourth-order Runge–Kutta at 4,000 and 8,000 steps an orbit).*

@@ -8,8 +8,11 @@ An audit of the review's area files against the pages and code as they stand on 
 Settled and committed on 28 November, after this list was written: findings 1, 2, 3, 4, 6, 8, 9, 10, 14, 15, 16, 17,
 19, 20, 22, 23 and 24 of the major list, with tests for lunar ranging's Sun term and the seam rule (11) and a quick
 argument for the five long studies (12). Findings 5, 7 and 18 were already fixed when the audit was made. Finding 21
-(phone layouts) is left as it is by choice. Still open from the major list: the rest of 11 (the slow results), and 13
-(an eccentric binary run as an orbit, and a binary worked out in the model's own time). The minor findings below are
+(phone layouts) is left as it is by choice. Finding 13 is settled too: a binary worked out in the model's own time, on any orbit, an eccentric binary followed
+as an orbit, and light past the Sun with the corrections (`studies/binary_model_time.py`, `binary_any_orbit.py`,
+`binary_centre.py`, `binary_eccentric_orbit.py`; outputs in `notes/review/scratch/audit28/`). Not done under 13: a
+binary stepped through the flow itself, and a falling pair for the Nordtvedt effect. Still open from the major list:
+the rest of 11 (the slow results). The minor findings below are
 as the audit left them, except where one of the fixes above happened to settle them.
 
 ## How this was checked

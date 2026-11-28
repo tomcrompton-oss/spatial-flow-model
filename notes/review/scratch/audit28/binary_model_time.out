@@ -1,0 +1,16 @@
+GR's whole metric (all five rules) - in harmonic time
+    body 0 done 20:37:21
+    body 1 done 20:37:39
+  k = -3 + 1 eta   (Newton 1, across the line 0; exactly -(3*q**2 + 5*q + 3)/(q + 1)**2)
+GR's whole metric (all five rules) - in the model's time
+    body 0 done 20:41:01
+    body 1 done 20:43:34
+  k = -3 + 1 eta   (Newton 1, across the line 0; exactly -(3*q**2 + 5*q + 3)/(q + 1)**2)
+without rule 5 (less 4 U_j) - in harmonic time
+    body 0 done 20:43:46
+    body 1 done 20:43:59
+  k = -3 + 5 eta   (Newton 1, across the line 0; exactly -(3*q**2 + q + 3)/(q + 1)**2)
+without rule 5 (less 4 U_j) - in the model's time
+    body 0 done 20:46:40
+    body 1 done 20:49:11
+  k = -3 + 5 eta   (Newton 1, across the line 0; exactly -(3*q**2 + q + 3)/(q + 1)**2)

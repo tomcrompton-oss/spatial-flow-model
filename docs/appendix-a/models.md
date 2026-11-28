@@ -87,7 +87,7 @@ The `combine='turning'` flow is only for two bodies going round their centre of 
 | Model | Python | Parameters | Used in |
 | --- | --- | --- | --- |
 | Each body in the others' flow | `CarriedBodies(masses, places, velocities, transverse=False)` from `engine/carried.py`, stepped with `sim.step(dt)` | `transverse`: `False` for flat space, `'source'` for space curved by the flow relative to its body | [Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md) |
-| Moving with its own space | worked out exactly, not stepped: `studies/binary_regularized.py` (sympy), each body a geodesic of general relativity's first post-Newtonian metric in its usual time, with its own singular terms averaged away. The step from the model's time to that time is argued on the page, not computed. | which of the flow's corrections to keep | [Moving With Its Own Space](../part4/moving-with-its-own-space.md) |
+| Moving with its own space | worked out exactly, not stepped: `studies/binary_regularized.py` (sympy), each body a geodesic of general relativity's first post-Newtonian metric in its usual time, with its own singular terms averaged away. The step from the model's time to that time is worked out in `studies/binary_model_time.py` for circles and `studies/binary_any_orbit.py` for any orbit. | which of the flow's corrections to keep | [Moving With Its Own Space](../part4/moving-with-its-own-space.md) |
 | A spinning body: the inflow with a swirl | `MetricCalculator(SpinningBody(chi))`, with `SpinningBody` in `studies/frame_dragging.py` | `chi`: the spin, $cJ/GM^2$, positive anticlockwise | [Spinning Bodies](../part4/spinning-bodies.md) |
 
 ```python

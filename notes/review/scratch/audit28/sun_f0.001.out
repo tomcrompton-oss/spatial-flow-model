@@ -1,0 +1,7 @@
+fraction 0.001
+sun: light passing the Sun, 0.5 AU either side, the Sun and the Earth going round each other: the bending less the same family's with the Sun alone, against GR's the same way (Cassini: 2.3e-5 of the bending, 0.0200 mas at 2 R_sun)
+  turning J = 0, Einstein's space  2 R_sun: +0.0000 mas (GR's -0.0000)   10 R_sun: +0.0001 mas (GR's -0.0000)   50 R_sun: +0.0000 mas (GR's -0.0000)
+  J = 0 with its corrections       2 R_sun: +0.0000 mas (GR's -0.0000)   10 R_sun: +0.0001 mas (GR's -0.0000)   50 R_sun: +0.0000 mas (GR's -0.0000)
+  J = 0, GR in the turning time    2 R_sun: -0.0010 mas (GR's -0.0000)   10 R_sun: +0.0000 mas (GR's -0.0000)   50 R_sun: +0.0000 mas (GR's -0.0000)
+  GR (first post-Newtonian)        2 R_sun: -0.0000 mas (GR's -0.0000)   10 R_sun: -0.0000 mas (GR's -0.0000)   50 R_sun: -0.0000 mas (GR's -0.0000)
+written to /Users/tom/code/logs/modelChecks/lapseMoving_2026-11-28_20-33-30

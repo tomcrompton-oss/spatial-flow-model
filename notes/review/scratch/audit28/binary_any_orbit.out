@@ -1,0 +1,8 @@
+harmonic time body 0 done 20:56:30
+harmonic time body 1 done 20:57:26
+the model's time body 0 done 21:39:15
+the model's time body 1 done 22:35:30
+body 0: the model's time less harmonic time: 1PN part (x, y) = (0, 0); Newtonian part (x, y) = (0, 0)
+body 1: the model's time less harmonic time: 1PN part (x, y) = (0, 0); Newtonian part (x, y) = (0, 0)
+relative 1PN acceleration in harmonic time less EIH's: (0, 0)
+  (it is: x (6*q**2*v_r**2 - 2*q**2*v_t**2 + 8*q**2 + 5*q*v_r**2 - 10*q*v_t**2 + 20*q + 6*v_r**2 - 2*v_t**2 + 8)/(2*(q + 1)**2); y 2*v_r*v_t*(2*q**2 + 3*q + 2)/(q + 1)**2)
