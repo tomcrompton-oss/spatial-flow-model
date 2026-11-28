@@ -12,6 +12,8 @@ http://localhost:8000/web/index.html?run=../logs/<study>/<run>/<view>.full.json)
 
 const G = 6.6743e-11, C = 299792458, AU = 1.495978707e11, MS = 1.989e30;
 const TIME_COLUMN = /^(t|time|pt|proper_t|tau)$/;   //columns of time: against them bodies and horizons are lines
+//columns of length, shown in the chosen unit: positions, and the added results (DERIVED) that are distances
+const LENGTH_COLUMN = /^(pos_[xyz]|[xyzr]|height|radius|range|.*\bdistance\b.*|difference in [xy]|semi-major axis)$/i;
 const UNITS = [['m', 1], ['km', 1e3], ['AU', AU], ['light-seconds', C]];
 const SPEEDS = ['0.1', '0.2', '0.5', '1', '2', '5', '10'];
 const speedName = s => '×' + s;   //×0.1 ... ×10
@@ -594,6 +596,8 @@ function axes() {
   const one = name => {
     if (TIME_COLUMN.test(name || '')) return {label: name + ' (s)', scale: 1, kind: 'time'};
     if (/\(.+\)\s*$/.test(name || '')) return {label: name, scale: 1, kind: 'other'};     //a column that names its own unit
+    //a column that is not known to be a length gets no unit: its name is all that is known about it
+    if (name && !LENGTH_COLUMN.test(name)) return {label: name, scale: 1, kind: 'other'};
     return {label: ({pos_x: 'x', pos_y: 'y'}[name] || name || 'x') + ' (' + unit + ')', scale, kind: 'position'};
   };
   return [tag(one(path ? path.xName : 'pos_x'), logX), tag(one(path ? path.yName : 'pos_y'), logY)];

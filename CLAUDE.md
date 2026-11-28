@@ -48,5 +48,5 @@ own git worktree.
 ## Checking the viewer
 
 - After changing `web/viewer.js` or `web/index.html`, check that the site's embedded players look the same as
-  before. Serve the project with the `web-viewer` launch configuration (port 8765), then compare each run in
-  `/site/viewer/index.html?player&run=...` (the published viewer) with `/web/index.html?player&run=...`.
+  before: run `python3 scripts/check_players.py` (against HEAD's viewer, or `--base <ref>`). It lists the players
+  that differ; `--serve` shows each pair side by side in a browser.
