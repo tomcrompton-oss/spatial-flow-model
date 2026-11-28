@@ -32,7 +32,7 @@ only a change of frame.
 *Balls let go at rest one Earth radius above the moving Earth, from eight places round it, seen from the Earth, until
 they land. Orange: the flow's pattern taken along; the balls are thrown off, some forward over the top, some away
 altogether. Blue (dashed): the space carried with the Earth; every ball falls straight down and lands after 35
-minutes. The background is the space as the Earth sees it (the Background menu has both).*
+minutes. The background is the space as the Earth sees it (in full screen, the Background menu has both).*
 [Open full screen](../../viewer/index.html?run=../runs/movingBodies/multiBody_moving.full.json){ target=_blank }
 
 | Test, the Earth moving at 29.8 km/s | Pattern taken along | Space carried |

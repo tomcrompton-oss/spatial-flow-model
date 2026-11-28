@@ -66,8 +66,7 @@ the simulation matches exact general relativity to 3 parts in 10⁸.
 
 <iframe src="../../../viewer/index.html?player&run=../runs/strongOrbit/orbit.full.json" width="100%" height="520" loading="lazy" title="A precessing orbit"></iframe>
 
-*An orbit between about 20 and 60 Schwarzschild radii of a one-solar-mass hole, twelve times round, each earlier orbit
-fainter ("shade earlier orbits", under View). The flow model's orbit (solid) precesses about 20° an orbit – exact
+*An orbit between about 20 and 60 Schwarzschild radii of a one-solar-mass hole, twelve times round. The flow model's orbit (solid) precesses about 20° an orbit – exact
 general relativity gives 19.5° for those apsides – while the Newtonian ellipse (dashed) stays closed. Press Play to
 watch the orbits build up.* [Open full screen](../../../viewer/index.html?run=../runs/strongOrbit/orbit.full.json){ target=_blank }
 

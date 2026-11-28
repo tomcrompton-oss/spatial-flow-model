@@ -29,16 +29,16 @@ Each model on each test.
 
 | Test | Pattern taken along | Space carried | Turning flow | Turning flow, space curved | One potential |
 | --- | --- | --- | --- | --- | --- |
-| A ball let go beside the moving Earth (Newton's $g$) | ❌ out by 26–52 m/s² | ✅ | ✅ | | |
-| Clocks on the moving Earth | ❌ 3.7 parts in 10⁹ | ✅ | | | |
-| Lunar laser ranging's Sun term (measured: 2.8 ± 4.1 mm) | | | ✅ | | |
-| Light grazing the Sun (Cassini: 0.01 mas) | | | ❌ 9.59 mas short | ✅ 0.0012 mas | ✅ 0.0000 mas |
-| Light past moving Jupiter, at 10 Jupiter radii (about 10 µas) | | | ❌ 23.2 µas | ❌ 23.4 µas | ✅ 0.1 µas |
-| The Moon's de Sitter turn, $k$ (measured: under 0.01) | | | ❌ 0.47 | ❌ 0.48 | ✅ −0.009 |
+| A ball let go beside the moving Earth (Newton's $g$) | ❌ out by 26–52 m/s² | ✅ | ✅ | not run  | not run  |
+| Clocks on the moving Earth | ❌ 3.7 parts in 10⁹ | ✅ | not run  | not run  | not run  |
+| Lunar laser ranging's Sun term (measured: 2.8 ± 4.1 mm) | not run  | not run  | ✅ | not run  | not run  |
+| Light grazing the Sun (Cassini: 0.01 mas) | not run  | not run  | ❌ 9.59 mas short | ✅ 0.0012 mas | ✅ 0.0000 mas |
+| Light past moving Jupiter, at 10 Jupiter radii (about 10 µas) | not run  | not run  | ❌ 23.2 µas | ❌ 23.4 µas | ✅ 0.1 µas |
+| The Moon's de Sitter turn, $k$ (measured: under 0.01) | not run  | not run  | ❌ 0.47 | ❌ 0.48 | ✅ −0.009 |
 
 *(Space carried: one body moving at a steady speed. Light past Jupiter: the angle between a ray passing at 10 Jupiter
 radii and one at 100, less general relativity's. The Moon: $k = 0$ is general relativity's de Sitter turn, $k = 1$ none.
-Blank: not run.)*
+)*
 
 Only one potential passes every test it was run on, and, like curved space in Part 2, it does so because it is general
 relativity to the first order beyond Newton, re-timed by clocks falling with space. Its Moon turns as general relativity's does to within 1%. The fit leaves 2.7 cm over

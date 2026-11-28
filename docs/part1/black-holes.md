@@ -71,8 +71,7 @@ with the space. Each light cone is the same cone, tipped inward by the flow, the
 tipped downstream:
 
 - Far out, space falls slowly, and light goes out and in at nearly $c$.
-- At $r = 1.7\,r_s$ space falls at $0.77c$. Light sent outward still gains on the hole, but slowly: it moves at only
-  $0.23c$ relative to someone holding still.
+- At $r = 1.7\,r_s$ space falls at $0.77c$. Light sent outward still gains on the hole, but slowly: in the flow's time it moves outward at only $0.23c$. Someone holding still there still measures it passing at $c$.
 - At the horizon space falls at exactly $c$, and light sent outward holds still. The outward edge of the cone is
   vertical.
 - Inside, space falls faster than $c$, and even light sent outward is carried inward. Every direction leads to the

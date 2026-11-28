@@ -14,6 +14,9 @@ The third item is Einstein's equation itself. So none of this derives general re
 general relativity's content. In the table below, "Checked" means a study confirms the row with computer algebra,
 and "Argued" means the row rests on a short argument that no study tests.
 
+!!! note "Reader's note"
+    This page is background. It puts the model in context, and nothing else on the site depends on it. It is also the hardest page on the site. The opening above, the section on the ball law and "What is left" give the answer in words. The rest uses the notation of general relativity's equations, and is for readers who know them.
+
 ## The ball law
 
 Baez and Bunn ("The meaning of Einstein's equation", *American Journal of Physics* 73, 644, 2005) put Einstein's

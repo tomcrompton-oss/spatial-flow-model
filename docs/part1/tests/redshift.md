@@ -54,8 +54,7 @@ The same simulation for a white dwarf and for the Sun, each received at the Eart
 | The Sun | 1 s | 1.0000021 s | 0.999997900404 | 0.999997900404 |
 
 In each case the pulses arrive exactly as far apart as they were sent,
-to the precision of the arithmetic, and each pulse's climb agrees with general relativity's light travel time. The
-simulated ratio matches general relativity's to 1 part in 10¹³ or better. For the neutron star, the light arrives with
+to the precision of the arithmetic, and each pulse's climb agrees with general relativity's light travel time. The last two columns are the same formula: each clock's rate is set from the flow's speed, and that is general relativity's rate. What the simulation checks is that the pulses arrive as far apart as they were sent. For the neutron star, the light arrives with
 82% of the frequency it left with; for the Sun, the shift is two parts in a million.
 
 **Test — passed**

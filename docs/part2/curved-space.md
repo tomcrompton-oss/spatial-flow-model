@@ -23,7 +23,7 @@ the Earth alone.
 
 Most of the extra 3.6 m is constant, and would disappear into the Earth's measured mass. But part of it follows the
 Moon's angle from the Sun: an 11 cm term, shorter when the Moon is on the Sun's side. That is 27 times lunar laser
-ranging's uncertainty.
+ranging's uncertainty. The graph shows more than that term. On the Sun's side, the extra range falls as the Moon moves away from the Sun's direction, from 3.74 m to 3.33 m at 50°. It then jumps back to 3.73 m between 60° and 70°, where the Moon crosses the seam. Lunar laser ranging tests the part of this that goes as the cosine of the angle, and that part is the 11 cm.
 
 The cause is the Sun's potential. It goes into the speed of space round the Earth as well as the Earth's own: at the
 Earth's surface space falls at 43.6 km/s, not 11.2. In general relativity a uniform potential like the Sun's changes
@@ -56,6 +56,8 @@ is exactly this: clocks slowed only by their speed through space, space flowing 
 slower, by a quarter of $u^2/c^2$), and space stretched across the flow by $u^2/c^2$. The flow's speed says how much,
 its direction which way, and nothing else goes in. (A mass moving among several bodies needs one further
 small correction to the flow.)
+
+"The first order beyond Newton" has a size. Newton's gravity is what general relativity gives when everything moves slowly and gravity is weak. The corrections to it come in steps, each smaller than the last by about $v^2/c^2$. For the Earth going round the Sun, that is 1 part in 10⁸. The first order beyond Newton is the first of those steps.
 
 For a single body, this curved space is flat space in other coordinates. Part 1 is unchanged: every result there
 still stands. With two bodies it isn't flat, and the stretch is where the bodies' effects on each other go.
