@@ -27,6 +27,8 @@ the horizon:
 
 ![General relativity's usual picture of a black hole: the space around it drawn as a funnel-shaped sheet, narrowing to a ring at the horizon, with a marble rolling down the slope](images/funnel.svg)
 
+*General relativity's usual picture of a black hole: space as a funnel, with a marble rolling down it.*
+
 The drawing is accurate about one thing: the distances in space around the hole, at one moment of Schwarzschild's
 time (the time of an observer holding still far away). Near the horizon, two circles around the hole are further apart,
 measured outward, than their circumferences suggest, and the funnel's slope shows by how much. But the picture
@@ -46,6 +48,8 @@ faster closer in:
 
 ![Space falling into a black hole from all directions, the arrows longer closer in, with the horizon as a dashed circle where space falls at c. On the right, light sent outward at 4, 2, 1 and 0.6 Schwarzschild radii: space falls in at 0.5c, 0.71c, c and 1.29c, so the light gains ground at 0.5c, gains slowly at 0.29c, holds still, and is carried in at 0.29c](images/falling.svg)
 
+*Space falls in faster closer to the hole. Light sent outward gains ground outside the horizon, holds still on it, and is carried inward inside it.*
+
 Space falls in at $u = c\sqrt{r_s/r}$: half the speed of light at $4\,r_s$, $c$ at the horizon, and faster than $c$
 inside it. Light moves at $c$ through the space it is in, so light sent outward, seen from outside, moves out at
 $c - u$. Far out it escapes easily. Closer in it gains ground more and more slowly. At the horizon it holds still, and
@@ -59,6 +63,8 @@ follows it. Then add light cones: the two directions light can go from each poin
 the space there.
 
 ![Lines of falling space and light cones near a black hole, drawn against Schwarzschild's time on the left and the flow's time on the right. On the left the cones close up at the horizon and the falling observer never reaches it. On the right the cones are tipped inward by the flow, the outward edge is vertical at the horizon and points inward inside it, and the falling observer crosses the horizon and reaches the centre](images/spacetime.svg)
+
+*Left, Schwarzschild's time: the light cones close up at the horizon, and the faller never arrives. Right, the flow's time: the cones tip inward, and the faller crosses the horizon and reaches the centre.*
 
 The left panel uses Schwarzschild's time, the time of an observer holding still far away and the usual way of drawing
 a black hole. The light cones narrow as they approach the horizon and close up at it, and the falling observer (blue)

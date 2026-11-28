@@ -10,6 +10,8 @@ distance would see each ant moving at a combination of its own velocity and the 
 
 ![Ants on a sheet of paper, first still, then moved: each ant keeps its own velocity w on the paper, the paper moves at u, and from outside each ant is seen moving at v = u + w](images/ants.svg)
 
+*Each ant keeps its own velocity on the paper while the paper is moved. From outside, each ant's velocity is the paper's plus its own.*
+
 Real ants would notice a small jolt when we start or stop moving the paper. But if space itself were accelerated,
 its occupants would not be aware of it. Objects have no inertia against the motion of the very space they sit in:
 space is not like the tablecloth in the party trick, where a hard enough pull leaves the vase standing on the table.
@@ -21,6 +23,8 @@ Conventions:
 - $w$ — the particle's velocity relative to that space
 
 ![A particle in a patch of flowing space: the space's velocity u, the particle's velocity w relative to it, and their sum v = u + w, the velocity a distant observer sees](images/vectors.svg)
+
+*The space moves at u, the particle moves through it at w, and a distant observer sees their sum, v.*
 
 The word "flow" brings a river to mind, and any flotsam and jetsam that falls into a river is carried to its
 destination. But space is empty. A river quickly speeds a floating object up to its own speed, and still water slows

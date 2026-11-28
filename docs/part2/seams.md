@@ -67,10 +67,14 @@ seam.
 
 ![Two panels, each a dashed seam with region 0 on the left and region 1 on the right; faint arrows show the flow running away from the seam on both sides, at the same speed and with the same part along it. A path crosses the seam. Left, with the rule: the path goes straight on; before the seam, its velocity v (red) is the flow u (blue) plus its velocity through space w (green); after it, v is the same, and w has changed by the jump in the flow. Right, without the rule: w is kept, so v jumps by the jump in the flow, and the path kinks away from general relativity's path (dashed)](images/seamrule.svg)
 
-To the first order, this keeps the crosser's velocity $v$ as a distant observer sees it. Its energy is
-$\tfrac12|\mathbf v|^2 - \tfrac12|\mathbf u|^2$, and the flow's speed is the same on both sides of the seam, so the
-energy keeps the size of $\mathbf v$; the flow's part along the seam is the same on both sides too, so keeping the
-momentum along it keeps that part of $\mathbf v$. The path goes straight on. What changes is the crosser's velocity
+
+
+To the first order, this keeps the crosser's velocity $\mathbf v$ as a distant observer sees it, in two steps.
+
+1. **Its speed.** The crosser's energy is its kinetic energy plus its potential energy, $\tfrac12|\mathbf v|^2 - \tfrac12|\mathbf u|^2$, since the potential is $-\tfrac12|\mathbf u|^2$. The flow's speed is the same on both sides of the seam, so keeping the energy keeps the size of $\mathbf v$.
+2. **Its direction.** The flow's part along the seam is the same on both sides too, so keeping the momentum along the seam keeps the part of $\mathbf v$ along it.
+
+With its size and its part along the seam both kept, $\mathbf v$ is unchanged, and the path goes straight on. What changes is the crosser's velocity
 *through space*, $\mathbf w = \mathbf v - \mathbf u$: it changes by the jump in the flow, because the space it is in
 has changed. That is the hollow sphere's rule: keep the velocity relative to the boundary.
 

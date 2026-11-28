@@ -20,6 +20,8 @@ of light in the same space moves through it at $c$, and so at $1.8c$ as the dist
 
 ![Space flowing at 0.8c. A particle moving through it at 0.6c is seen from outside moving at v = u + w = 1.4c; light moving through it at c is seen moving at 1.8c. A bar shows the length of c](images/parallel.svg)
 
+*Seen from outside, something moving through flowing space has the space's velocity added to its own, so it can be seen moving faster than c.*
+
 Nothing here breaks special relativity: locally, the particle and the light are each moving through their own space
 at no more than $c$, and nothing overtakes a light pulse in the same place. Space does flow this fast near a black
 hole: the flow reaches $c$ at the horizon and goes faster inside it (see [Black Holes](../black-holes.md)).
@@ -46,6 +48,8 @@ forwards, the way the light is going, at $0.5c$. The third flows backwards at $0
 
 ![Light crossing three regions of space: still, flowing forwards at 0.5c, and flowing backwards at 0.5c. With the Newtonian rule it moves at c seen from outside in all three, and crosses each in 1 second. With the relativistic rule it moves at c through each region's space, so seen from outside it moves at c, then 1.5c, then 0.5c, and crosses the regions in 1, 0.67 and 2 seconds](images/carried.svg)
 
+*Light crossing three regions of space. With the relativistic rule it moves at c through each region's own space, so from outside it is seen at c, then 1.5c, then 0.5c.*
+
 | | Still | Flowing forwards at 0.5c | Flowing backwards at 0.5c |
 | --- | --- | --- | --- |
 | **Newtonian rule:** speed through space | $c$ | $0.5c$ | $1.5c$ |
@@ -65,6 +69,8 @@ That one difference is enough to see why light passing a body is turned by more 
 flows in towards the body from every side, faster closer in.
 
 ![Light passing above a body, with space flowing in towards the body from every side. On the way in the flow is with the light, and the light's direction through space turns away from the body. On the way out the flow is against the light, and its direction turns back, for longer. The path under the relativistic rule ends up turned towards the body by twice as much as the path under the Newtonian rule](images/passing.svg)
+
+*Light passing a body turns away from it on the way in, and back towards it for longer on the way out. Under the relativistic rule it ends up turned towards the body by twice as much as under the Newtonian rule.*
 
 Two things happen to the light.
 

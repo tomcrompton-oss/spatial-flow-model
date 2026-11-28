@@ -5,9 +5,7 @@ of its own sits at the centre of its own flow, where that flow is infinitely fas
 answer. This page tries the simplest way round that: leave each body's own flow out.
 
 One potential can't do that. It is one flow for the whole plane, and no part of it belongs to one body more than
-another. So this page goes back to a flow built from each body's own: the flow of
-[Carrying the Flow](../part3/carrying-the-flow.md), where each body carries its own one-body flow with it at its
-velocity, and the others' flows are added where they reach.
+another. So this page goes back to a flow built from each body's own: the *carried flow*. It starts from the second idea of [Carrying the Flow](../part3/carrying-the-flow.md), space carried with its body, but it is a new flow, not one that page built. Each body has a region, where its own pull is stronger than the others' tides. In that region space flows in to the body as in Part 1, carried along at the body's velocity, with the other bodies' tides added. The others add only their tides, not their whole flows, so this is not the sum of flows that Part 2 rejected. And it is not the turning flow, which is one potential flow for both bodies, built in the frame turning with them.
 
 ## The model: leave each body's own flow out
 
@@ -17,8 +15,7 @@ Each body moves as a light body would in the flow the *other* bodies make, its o
 each moves in the other's flow, carried with it: seen from the other body, that is the one-body flow of Part 1.
 
 This flow has a cost. Built from each body's own flow, it has no single potential, and the Moon,
-moving in it round the Earth for 90 days, turns only about half as much as general relativity's: $k = +0.45$, as for
-the turning flow. Here it is tried anyway, because it is the simplest way to leave a body's own flow out, and the
+moving in it round the Earth for 90 days, turns only about half as much as general relativity's: $k = +0.45$, about the same as the turning flow's. That figure comes from running the Moon study of Part 3 with this flow. Here it is tried anyway, because it is the simplest way to leave a body's own flow out, and the
 tests of this part are a pair of comparable masses.
 
 ## The test: a binary's orbit turning

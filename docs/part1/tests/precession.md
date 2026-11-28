@@ -8,6 +8,8 @@ slowly round the Sun. Mercury's precesses faster than these effects explain: Le 
 
 ![An orbit whose perihelion, its closest point to the Sun, moves on a little each time round (much exaggerated), against the Newtonian ellipse, which stays fixed](images/precession.svg)
 
+*An orbit whose closest point to the Sun moves on a little each time round, against Newton's ellipse, which stays fixed. Much exaggerated.*
+
 From here, "the precession of Mercury" means only the part Newtonian mechanics can't explain. 43″ per century is:
 
 - 0.000208 radians per century

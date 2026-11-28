@@ -7,6 +7,8 @@ Pound and Rebka first measured it, in 1960, over 22.5 m of a tower ([Pound and R
 
 ![Light emitted by a clock deep in a gravitational well, where clocks run slow, and received by a clock far out: the same crests arrive further apart, at a lower frequency](images/redshift.svg)
 
+*The same crests leave a slow clock deep in the well and reach a faster clock far out, which counts a longer time between them.*
+
 ## The clocks
 
 As [clock 3 of The Four Clocks](../mechanics/four-clocks.md#clock-3-held-still-on-the-surface) shows, a clock

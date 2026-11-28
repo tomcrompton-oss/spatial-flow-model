@@ -52,6 +52,14 @@ There is one thing to choose. In the turning frame, the paths that the flow foll
 they have in that frame, called $J$ (Jacobi's constant, after the mathematician who found it for the same paths). It
 is chosen so that the Earth's own flow is just its own, as if the Sun weren't there.
 
+$J$ comes into the rule for the flow's speed. In Parts 1 and 2 that rule was $u^2/2 = \Phi$, with $\Phi$ the potential from all the bodies. With the bodies moving, the flow at each place changes with time, and the rule takes that in. With $S$ the flow's potential, as in Part 2 (the flow is minus its slope, $\mathbf u = -\nabla S$),
+
+$$
+\frac{u^2}{2} - \frac{\partial S}{\partial t} = \Phi + J
+$$
+
+which is Bernoulli's equation for a flow with no swirl. The term $\partial S/\partial t$ is how fast the flow's potential is changing at a fixed place. $J$ is one number, the same everywhere. With the bodies still, that term is zero, and $J = 0$ gives Part 2's rule. The turning flow takes $J$ below zero, because that is what makes the Earth's flow its own.
+
 | Test | Expected | The turning flow |
 | --- | --- | --- |
 | Newton's $g$ at the moving Earth's surface | Newton's | to 9 × 10⁻⁵ m/s², the accuracy of the flow's tables |

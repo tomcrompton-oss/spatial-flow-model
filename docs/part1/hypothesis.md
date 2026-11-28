@@ -17,6 +17,8 @@ $$
 
 ![Space falling into a body from every direction, faster closer in, at the escape speed u = √(2GM/r); a particle that has fallen from rest far away moves just as the space around it does](images/spacefall.svg)
 
+*Space falls into a body from every side, faster closer in. Something that has fallen from rest far away moves exactly as the space round it does.*
+
 Special relativity introduces time dilation: a clock moving at any speed $v$ runs slow, recording a time $\tau$
 while a time $t$ passes for a clock at rest,
 

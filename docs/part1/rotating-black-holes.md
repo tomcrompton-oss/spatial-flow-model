@@ -32,6 +32,8 @@ Kerr river still flows straight in, with no swirl at all. What it has instead is
 
 ![A spinning hole seen from above its equator: the river's arrows point straight in, with no swirl; small green arcs show its twist, turning whatever it carries round with the spin, more strongly close in; a dashed circle marks the horizon, and a fainter dashed circle outside it the ergosphere](images/twister.svg)
 
+*The river round a spinning hole, looking down on its equator. The arrows point straight in, and the green arcs show the twist, which turns whatever the river carries.*
+
 At each point the river has not only a velocity but a rotation. A fish carried in it is boosted by changes in the
 river's velocity, as before, and also turned by changes in its twist. Velocity and twist together make six numbers
 at each point, three for the boost and three for the rotation, and that one field describes everything about the

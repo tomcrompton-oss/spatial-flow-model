@@ -11,6 +11,8 @@ backwards, and what you see is also a motion the laws allow. A ball bouncing und
 
 ![A ball bouncing to the right in three equal bounces, and the same film run backwards: the ball bouncing to the left along the same arcs. One arrowhead on each path shows which way the ball is going, and gravity pulls down in both](images/bounce.svg)
 
+*The same bounces, filmed and then run backwards. Gravity pulls down in both.*
+
 The picture ignores friction and the energy lost at each bounce, so every bounce is as high as the last. Run
 backwards, the ball follows the same arcs the other way, and that is a perfectly good motion. In particular, gravity
 still pulls *down*: the ball still slows as it rises and speeds up as it falls. Gravity is attractive whichever way the
@@ -20,6 +22,8 @@ General relativity is the same: run any of its solutions backwards and you get a
 hole, run backwards?
 
 ![A black hole, with space flowing in and a traveller crossing the horizon inwards; and the same film run backwards, with space flowing out and the traveller crossing the horizon outwards](images/reverse.svg)
+
+*A black hole, and the same film run backwards: space flows out, and the traveller comes out through the horizon.*
 
 The film shows things coming *out* of the horizon, and a black hole can't do that: nothing that crosses its horizon
 ever comes back. So the reversed film isn't a black hole at all. It is a different object, which the theory has to
@@ -46,6 +50,8 @@ In flowing space, a white hole is a black hole with the flow reversed. Space flo
 $u = \sqrt{2GM/r}$: at the speed of light at the horizon, faster inside, and slower further out.
 
 ![Space flowing out of a white hole in all directions, faster closer in, with green arrows of g pointing back in. On the right, something falling in from far away: at 4 Schwarzschild radii space flows out at 0.5c and the faller moves in through it at 0.8c, its clock at 0.6; at 2, 0.71c and 0.943c, clock 0.33; at 1.1, 0.953c and 0.999c, clock 0.05; at the horizon space flows out at c, and the faller can't make headway: its clock has stopped](images/outflow.svg)
+
+*Space flows out of a white hole, but its pull, g, still points in. A faller moves in through the outflowing space faster and faster, and its clock slows towards a stop at the horizon.*
 
 This picture is much easier to understand:
 
@@ -79,6 +85,8 @@ the space and crosses the horizon; into the white hole it moves against it, and 
 towards the horizon for ever:
 
 ![The same fall drawn against each hole's own time. Left, a black hole: lines of space fall in, the light cones tip inward, and the faller crosses the horizon and reaches the centre. Right, a white hole: lines of space flow out, the light cones tip outward, the inward edge is vertical at the horizon, and the faller bends up towards the horizon without reaching it](images/whitetime.svg)
+
+*The same fall against each hole's own time. Into the black hole, the faller crosses the horizon. Towards the white hole, its path bends up beside the horizon and never reaches it.*
 
 ### Light near a white hole
 
