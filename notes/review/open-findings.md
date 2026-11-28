@@ -11,8 +11,11 @@ argument for the five long studies (12). Findings 5, 7 and 18 were already fixed
 (phone layouts) is left as it is by choice. Finding 13 is settled too: a binary worked out in the model's own time, on any orbit, an eccentric binary followed
 as an orbit, and light past the Sun with the corrections (`studies/binary_model_time.py`, `binary_any_orbit.py`,
 `binary_centre.py`, `binary_eccentric_orbit.py`; outputs in `notes/review/scratch/audit28/`). Not done under 13: a
-binary stepped through the flow itself, and a falling pair for the Nordtvedt effect. Still open from the major list:
-the rest of 11 (the slow results). The minor findings below are
+binary stepped through the flow itself, and a falling pair for the Nordtvedt effect. Finding 11's remainder is settled as well: `tests/test_published.py` now holds the Moon's quick case, the binary's
+1.166 and 1.333, the Hulse–Taylor rate, a binary's wave from the wave equation and fast particles in a wave, which
+between them run `FreeFallTurning`, `CarriedBodies`, the fourth-order step, `engine/radiation.py`,
+`engine/wave_source.py` and `WaveSpacetime`. The Moon's 90-day figure, −0.009, is still held by no test (about an
+hour), and `FreeFallPN` is still run by no test. Nothing else is left open on the major list. The minor findings below are
 as the audit left them, except where one of the fixes above happened to settle them.
 
 ## How this was checked
