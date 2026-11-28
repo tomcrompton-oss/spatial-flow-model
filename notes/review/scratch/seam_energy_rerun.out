@@ -1,0 +1,26 @@
+orbits round both bodies, crossing the seam: the energy's change across each crossing step, against an ordinary step's (as a share of the energy)
+  curved starting at 1.4e+06 m/s: 27 crossings in 20000 s; across a crossing at most 2.6e-10; an ordinary step typically 3.6e-10, at most 2.2e-09; the drift over the run 1.6e-05
+      steps 0-1000 km from the seam: 179, changing the energy by 4.8e-10 on average
+      steps 1000-5000 km from the seam: 789, changing the energy by 4.2e-10 on average
+      steps 5000-20000 km from the seam: 3050, changing the energy by 4.4e-10 on average
+      steps 20000-50000 km from the seam: 6430, changing the energy by 4.9e-10 on average
+      steps further than 50000 km from the seam: 86475, changing the energy by 5.1e-10 on average
+  curved starting at 1.6e+06 m/s: 6 crossings in 20001 s; across a crossing at most 1.6e-09; an ordinary step typically 1.1e-09, at most 1.1e-08; the drift over the run 2.0e-05
+      steps 0-1000 km from the seam: 28, changing the energy by 2.7e-09 on average
+      steps 1000-5000 km from the seam: 132, changing the energy by 2.3e-09 on average
+      steps 5000-20000 km from the seam: 498, changing the energy by 2.4e-09 on average
+      steps 20000-50000 km from the seam: 1034, changing the energy by 2.5e-09 on average
+      steps further than 50000 km from the seam: 21185, changing the energy by 1.8e-09 on average
+  flat   starting at 1.4e+06 m/s: 27 crossings in 20000 s; across a crossing at most 3.9e-10; an ordinary step typically 3.6e-10, at most 2.2e-09; the drift over the run 1.6e-05
+      steps 0-1000 km from the seam: 179, changing the energy by 4.6e-10 on average
+      steps 1000-5000 km from the seam: 796, changing the energy by 4.3e-10 on average
+      steps 5000-20000 km from the seam: 3043, changing the energy by 4.4e-10 on average
+      steps 20000-50000 km from the seam: 6427, changing the energy by 4.9e-10 on average
+      steps further than 50000 km from the seam: 86486, changing the energy by 5.1e-10 on average
+  flat   starting at 1.6e+06 m/s: 6 crossings in 20000 s; across a crossing at most 1.5e-09; an ordinary step typically 1.1e-09, at most 1.1e-08; the drift over the run 2.0e-05
+      steps 0-1000 km from the seam: 29, changing the energy by 2.7e-09 on average
+      steps 1000-5000 km from the seam: 131, changing the energy by 2.4e-09 on average
+      steps 5000-20000 km from the seam: 496, changing the energy by 2.4e-09 on average
+      steps 20000-50000 km from the seam: 1036, changing the energy by 2.5e-09 on average
+      steps further than 50000 km from the seam: 21188, changing the energy by 1.8e-09 on average
+written to /Users/tom/code/logs/modelChecks/seamEnergy_2026-11-27_20-49-57

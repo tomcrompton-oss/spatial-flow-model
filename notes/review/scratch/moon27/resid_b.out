@@ -1,0 +1,6 @@
+GR in the turning time, chi: k -0.0013 rms 0.0039 (per axis, as the study)  radial rms 0.0026  along-track rms 0.0049
+   radial: strongest periods (amp m, days): ['0.0022@54.25', '0.0022@54.00', '0.0022@54.50', '0.0022@53.75']  drift -6.35e-05 m/day
+   along: strongest periods (amp m, days): ['0.0057@48.50', '0.0057@48.75', '0.0057@48.25', '0.0057@49.00']  drift 3.43e-06 m/day
+GR in the turning time, chi, no lapse: k -0.0005 rms 0.0081 (per axis, as the study)  radial rms 0.0041  along-track rms 0.0107
+   radial: strongest periods (amp m, days): ['0.0047@59.75', '0.0047@59.50', '0.0047@59.25', '0.0047@59.00']  drift 7.48e-05 m/day
+   along: strongest periods (amp m, days): ['0.0133@59.75', '0.0132@59.50', '0.0132@59.25', '0.0131@59.00']  drift -6.41e-06 m/day

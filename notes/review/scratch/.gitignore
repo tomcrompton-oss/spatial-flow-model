@@ -1,0 +1,3 @@
+# built copies of the site and saved tracks: large, and remade by the scripts here
+site/
+*.npz

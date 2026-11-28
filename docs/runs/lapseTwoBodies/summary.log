@@ -1,13 +1,26 @@
 lunar: radar Earth -> Moon's distance -> Earth, the Sun 1 AU away, less the Earth alone, as a range: its cos D part (lunar laser ranging (2.8 +- 4.1) mm), mean and swing over the month
-  eikonal, lambda 0                  cos D -0.1112 m   mean +3.6486 m   swing 0.2035 m
-  eikonal, lambda 0.5                cos D -0.0508 m   mean +3.6906 m   swing 0.1026 m
-  eikonal, lambda 1                  cos D +0.0096 m   mean +3.7325 m   swing 0.0096 m
-  eikonal, N = 1, transverse space   cos D +0.0096 m   mean +3.7325 m   swing 0.0096 m
-  eikonal, N = 1, space from u       cos D +0.0096 m   mean +3.7325 m   swing 0.0096 m
-  vectors, N = 1, space from u       cos D +1.0874 m   mean +3.7327 m   swing 1.0874 m
-  along g, N = 1, space from u       cos D +0.0096 m   mean +3.7325 m   swing 0.0096 m
-  vectors, flat                      cos D +1.0838 m   mean +1.8664 m   swing 2.4463 m
-  along g, flat                      cos D -0.5869 m   mean +2.8604 m   swing 0.8361 m
+  eikonal, lambda 0                  cos D -0.1111 m   mean +3.6475 m   swing 0.2035 m
+  eikonal, lambda 0.5                cos D -0.0508 m   mean +3.6895 m   swing 0.1026 m
+  eikonal, lambda 1                  cos D +0.0096 m   mean +3.7314 m   swing 0.0096 m
+  eikonal, N = 1, transverse space   cos D +0.0096 m   mean +3.7314 m   swing 0.0096 m
+  eikonal, N = 1, space from u       cos D +0.0096 m   mean +3.7314 m   swing 0.0096 m
+  vectors, N = 1, space from u       cos D +1.0873 m   mean +3.7316 m   swing 1.0873 m
+  along g, N = 1, space from u       cos D +0.0096 m   mean +3.7314 m   swing 0.0096 m
+  vectors, flat                      cos D +1.0836 m   mean +1.8659 m   swing 2.4457 m
+  along g, flat                      cos D -0.5867 m   mean +2.8597 m   swing 0.8358 m
   carried, flat                      cos D +0.0000 m   mean +0.0000 m   swing 0.0000 m
   carried, N = 1, space from u       cos D +0.0000 m   mean +0.0000 m   swing 0.0000 m
-  GR (first post-Newtonian)          cos D +0.0096 m   mean +3.7325 m   swing 0.0096 m
+  GR (first post-Newtonian)          cos D +0.0096 m   mean +3.7314 m   swing 0.0096 m
+jupiter: light past Jupiter, the Sun 5.2 AU away: the bending with both less each alone (GR: 0 to first order; VLBI positions to under 10 uas)
+  eikonal, lambda 0                  1 R_J: +407.67 uas (of 16266)   10 R_J: +396.83 uas (of 1627)   100 R_J: +312.27 uas (of 163)
+  eikonal, lambda 0.5                1 R_J: +204.00 uas (of 16266)   10 R_J: +198.40 uas (of 1627)   100 R_J: +156.13 uas (of 163)
+  eikonal, lambda 1                  1 R_J: +0.33 uas (of 16266)   10 R_J: -0.02 uas (of 1627)   100 R_J: -0.01 uas (of 163)
+  eikonal, N = 1, transverse space   1 R_J: +0.35 uas (of 16266)   10 R_J: -0.01 uas (of 1627)   100 R_J: -0.02 uas (of 163)
+  eikonal, N = 1, space from u       1 R_J: +0.35 uas (of 16266)   10 R_J: -0.01 uas (of 1627)   100 R_J: -0.02 uas (of 163)
+  vectors, N = 1, space from u       1 R_J: -12938.78 uas (of 16266)   10 R_J: -3884.66 uas (of 1627)   100 R_J: -1002.33 uas (of 163)
+  along g, N = 1, space from u       1 R_J: -1128.37 uas (of 16266)   10 R_J: -787.79 uas (of 1627)   100 R_J: -1071.75 uas (of 163)
+  vectors, flat                      1 R_J: -6416.74 uas (of 16266)   10 R_J: -1887.33 uas (of 1627)   100 R_J: -439.65 uas (of 163)
+  along g, flat                      1 R_J: +759.14 uas (of 16266)   10 R_J: +1031.60 uas (of 1627)   100 R_J: -7.93 uas (of 163)
+  carried, flat                      1 R_J: -1223.90 uas (of 16266)   10 R_J: -237.90 uas (of 1627)   100 R_J: -348.99 uas (of 163)
+  carried, N = 1, space from u       1 R_J: -1222.95 uas (of 16266)   10 R_J: -243.51 uas (of 1627)   100 R_J: -418.27 uas (of 163)
+  GR (first post-Newtonian)          1 R_J: +0.33 uas (of 16266)   10 R_J: -0.02 uas (of 1627)   100 R_J: -0.01 uas (of 163)

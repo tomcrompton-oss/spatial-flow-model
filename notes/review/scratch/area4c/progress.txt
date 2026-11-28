@@ -1,0 +1,24 @@
+start horizon_peeling Fri Nov 27 11:14:13 AEDT 2026
+start binary_inspiral Fri Nov 27 11:14:13 AEDT 2026
+done horizon_peeling rc=0 Fri Nov 27 11:14:31 AEDT 2026
+start ball_law Fri Nov 27 11:14:31 AEDT 2026
+done ball_law rc=0 Fri Nov 27 11:14:33 AEDT 2026
+start field_from_bodies Fri Nov 27 11:14:33 AEDT 2026
+done field_from_bodies rc=0 Fri Nov 27 11:15:01 AEDT 2026
+start constraints Fri Nov 27 11:15:01 AEDT 2026
+done constraints rc=0 Fri Nov 27 11:15:35 AEDT 2026
+start curl_flows Fri Nov 27 11:15:35 AEDT 2026
+done curl_flows rc=0 Fri Nov 27 11:15:41 AEDT 2026
+start flow_reaction Fri Nov 27 11:15:41 AEDT 2026
+start metric_checks river isotropic shares Fri Nov 27 11:18:03 AEDT 2026
+done binary_inspiral rc=142 Fri Nov 27 11:29:13 AEDT 2026
+start frame_dragging Fri Nov 27 11:29:13 AEDT 2026
+done flow_reaction rc=142 Fri Nov 27 11:30:41 AEDT 2026
+start wave_source Fri Nov 27 11:30:41 AEDT 2026
+done wave_source rc=0 Fri Nov 27 11:31:52 AEDT 2026
+done metric_checks river isotropic shares rc=142 Fri Nov 27 11:33:03 AEDT 2026
+start metric_checks pn Fri Nov 27 11:33:03 AEDT 2026
+done metric_checks pn rc=0 Fri Nov 27 11:35:35 AEDT 2026
+done frame_dragging rc=0 Fri Nov 27 11:38:14 AEDT 2026
+start grav_wave_curved Fri Nov 27 11:38:14 AEDT 2026
+done grav_wave_curved rc=0 Fri Nov 27 11:44:54 AEDT 2026

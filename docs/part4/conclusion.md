@@ -17,12 +17,10 @@ it.
 
 [Moving With Its Own Space](moving-with-its-own-space.md) kept each body's flow, and moved each body with the space
 round it, averaged over a small sphere: the rule general relativity's own two-body equations are worked out with. Round
-the Earth, and round either body of a binary on any orbit tried, the averaged space moves with the body. For a
-circular binary the rule gives general relativity's orbit exactly, as long as the flow keeps one correction the Moon
-hardly needed: each body's potential carried at its velocity.
+the Earth, and round either body of a binary on any orbit tried, the averaged space moves with the body. On any orbit the rule gives each body the acceleration that general relativity's two-body equations give it, exactly, as long as the flow keeps one of Part 3's corrections, which the Moon needs too: each body's potential carried at its velocity. The answer is the same whether it is worked out in the model's own time or in general relativity's usual time. An eccentric binary followed with those equations turns by general relativity's amount, and the pair's centre stays put.
 
 [Spinning Bodies](spinning-bodies.md) added spin, through the same moving potentials applied to a body's own
-rotating matter: a swirl in the flow round it. Orbits with and against the spin turn by exact Kerr's amount, the same
+rotating matter: a swirl in the flow round it. Orbits with and against the spin turn by exact Kerr's amount, to the first order in the spin, the same
 frame dragging Part 1's river model gave with its twist.
 
 ## The scorecard
@@ -30,27 +28,23 @@ frame dragging Part 1's river model gave with its twist.
 | Test | Each body in the others' flow | … space curved | Moving with its own space, without the moving potentials | Moving with its own space |
 | --- | --- | --- | --- | --- |
 | A binary's orbit turning, equal masses (general relativity: 1; binary pulsars) | ❌ 1.166 | ❌ 1.333 | ❌ 0.33 | ✅ 1 |
-| The pair's centre, mass ratio 0.1 (general relativity: stays put) | ❌ 0.17 m/s² | ❌ 0.18 m/s² | | ✅ argued |
-| Nordtvedt's $\eta$ (lunar laser ranging: under 10⁻⁴) | ❌ −0.76 | ❌ −1.56 | | ✅ argued |
-| Each body moving with its own space, any orbit (the rule's own check) | | | | ✅ to 3 × 10⁻⁸ of its speed |
-| A light body: the Moon's de Sitter turn, $k$ (measured: under 0.01) | ❌ +0.47 | | | ✅ +0.01 (Part 3) |
-| Orbits with and against a spinning body's spin, in its equator (exact Kerr: 1) | | | | ✅ 1.0000, one body at rest |
+| The pair's centre, mass ratio 0.1 (general relativity: stays put) | ❌ 0.17 m/s² | ❌ 0.18 m/s² | not run  | ✅ stays put, worked out exactly for any orbit |
+| Nordtvedt's $\eta$ (lunar laser ranging: (4.4 ± 4.5) × 10⁻⁴) | ❌ −0.76 | ❌ −1.56 | not run  | argued, not run |
+| Each body moving with its own space, the orbits tried, at Newton's order (the rule's own check) | not run  | not run  | not run  | ✅ to 3 × 10⁻⁸ of its speed |
+| A light body: the Moon's de Sitter turn, $k$ (measured: under 0.01) | ❌ +0.45 | not run  | ❌ +0.81  | ✅ −0.009 (Part 3) |
+| Orbits with and against a spinning body's spin, in its equator (exact Kerr: 1) | not run  | not run  | not run  | ✅ 1.0000 at spin 0.1, 0.9997 at spin 0.5, one body at rest |
 
-*(The orbit's turning for the last two columns is worked out exactly for circular orbits, not run; for the last, its
-equality with general relativity's spacetime is argued. "Argued": it follows from general relativity's two-body
-equations, which the model's bodies follow, but wasn't run. Blank: not run.)*
+*(The orbit's turning for the last two columns is worked out exactly for circular orbits. For the last column each body's acceleration is also worked out exactly for any orbit, in the model's own time, and it is general relativity's. An eccentric binary followed with it, at eccentricities 0.2, 0.6 and 0.9, turns by general relativity's amount to within a few parts in 100,000. "Argued" means the row follows from general relativity's two-body equations, which the model's bodies follow, but no falling pair was run.)*
 
 So the model that passed Part 3, with the bodies moving by it, is general relativity's two-body motion to the first
-order beyond Newton: worked out exactly for a circular binary, and argued for the rest.
+order beyond Newton. That is worked out exactly for two bodies on any orbit, and argued for a pair falling in a third body's field.
 
 ## What is left
 
 Two things.
 
-The first is to run it. The binary's turning is worked out exactly for circles, and on eccentric orbits the bodies
-are shown to move with their own space; but no eccentric binary has been run through the whole model, orbit after
-orbit, and neither has a falling pair. Those would turn the two "argued" rows into measurements.
+The first is to run the rest of it. Each body's acceleration is worked out exactly on any orbit, and an eccentric binary has been followed with it. That working takes the model's clock near each body to be the clock of the body's own inflow, carried along at the body's velocity, and leaves out the small change the other body's tide makes to that clock. No binary has been stepped through the flow itself, orbit after orbit, and no falling pair has been run. A falling pair would turn the "argued" row into a measurement.
 
 The second is energy. A real binary loses energy to gravitational waves, and its orbit shrinks: the Hulse–Taylor
-pulsar's by 3.5 metres a year. That is the order beyond what Parts 1 to 4 were built to, and it is where
+pulsar's by 3.5 metres a year, which follows from the measured change in its period ([Weisberg and Huang, 2016](../appendix-c/references.md#measurements)). That is the order beyond what Parts 1 to 4 were built to, and it is where
 [Part 5](../part5.md) begins.

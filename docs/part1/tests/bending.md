@@ -8,6 +8,8 @@ the Sun.
 
 ![Starlight grazing the Sun bends towards it, through space flowing in towards the Sun, so from the Earth the star is seen a small angle δφ away from its true direction; b is the closest approach (the angle much exaggerated)](images/bending.svg)
 
+*Starlight passing the Sun bends towards it, so the star is seen a small angle from its true direction. The angle is much exaggerated.*
+
 The simulation can use different calculators:
 
 - **Newtonian** — Newton's law of gravitation. The particle's mass doesn't enter, so light is bent, but $c$ is no

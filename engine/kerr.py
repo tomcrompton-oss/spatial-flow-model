@@ -33,8 +33,9 @@ _ZT, _ZW = (_ZX + 1)/2, _ZW/2   #on 0 to 1
 class KerrFlowCalculator(SpecialFlowCalculator):
   """
   the river model of one rotating hole, in its equatorial plane (see the module notes): the body's spin (-1 to 1,
-  positive anticlockwise) sets a = spin GM/c^2. order as SpecialFlowCalculator (2 by default). the hole must be
-  black; there is one body
+  positive anticlockwise) sets a = spin GM/c^2. order as SpecialFlowCalculator (2 by default), but its steps are on
+  the velocity and converge at first order whichever is chosen: the error halves with the step (measured in
+  notes/review/06a-code-engine.md). the hole must be black; there is one body
   """
 
   def __init__(self, bodies=None, order=2, twist=1.0):

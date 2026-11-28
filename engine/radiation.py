@@ -33,7 +33,7 @@ space as GR says, and that the orbit can lose energy to them
 import bisect
 import math
 import numpy as np
-from engine.constants import C, G
+from engine.constants import C, G, MS
 
 
 # --- truncated power series: the coefficients of a quantity's Taylor series in time, f(t0 + s) = sum f_k s^k ---------
@@ -245,7 +245,7 @@ class Binary:
 
   def describe(self):
     return ('binary: %.4g + %.4g solar masses, a = %g m, e = %g, %s radiation reaction'
-            % (self.m1/1.989e30, self.m2/1.989e30, self.a0, self.e0, 'with' if self.reaction else 'no'))
+            % (self.m1/MS, self.m2/MS, self.a0, self.e0, 'with' if self.reaction else 'no'))
 
 
 class EIHBinary(Binary):
@@ -602,7 +602,7 @@ class ReactionFlow:
 
   def describe(self):
     return ('the radiation reaction in the flow: a %.4g solar-mass body on a near-circular orbit round a %.4g solar-mass'
-            ' one' % (self.m/1.989e30, self.body.mass/1.989e30))
+            ' one' % (self.m/MS, self.body.mass/MS))
 
 
 # --- the binary's waves across its own plane (for the viewer's colour map and rings of particles) -------------------

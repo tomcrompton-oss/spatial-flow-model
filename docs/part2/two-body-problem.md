@@ -17,11 +17,11 @@ yet: this part of the story is about bodies at rest.) Each has its own gravitati
 potentials add:
 
 $$
-\Phi = -\frac{GM}{r_1} - \frac{GM}{r_2}
+\Phi = \frac{GM}{r_1} + \frac{GM}{r_2}
 $$
 
 where $r_1$ and $r_2$ are the distances to the two bodies. The hypothesis ties the speed of space to the potential:
-$\tfrac12 u^2 = -\Phi$, so that clocks held still are slowed as general relativity says. Space should flow at
+$\tfrac12 u^2 = \Phi$, so that clocks held still are slowed as general relativity says. Space should flow at
 
 $$
 u = \sqrt{\frac{2GM}{r_1} + \frac{2GM}{r_2}}
@@ -30,6 +30,8 @@ $$
 and fall towards where the pull is, along Newton's $g$:
 
 ![Two equal bodies at rest. Grey lines join points of equal potential: rings round each body close in, a figure eight through the point midway between them, and rings round both further out. Blue arrows show space falling at the speed the potential sets, along g: straight in towards the pair far away, straight in towards each body close to it, and near the centre coming in from above and below and leaving towards each body along the line between them. At the centre itself there is a question mark](images/twobodies.svg)
+
+*Space falling at the speed the potential sets, along g, round two equal bodies. At the point midway between them it has a speed but no direction.*
 
 ## Far away, or close to either body
 

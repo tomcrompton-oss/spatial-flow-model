@@ -1,0 +1,4 @@
+GR's whole metric (all five rules) - in the model's time
+    body 0 done 20:52:19
+    body 1 done 20:54:58
+  k = -3 + 2*kappa*q + 4*kappa + 2*kappa/q + 1 eta   (Newton 1, across the line 0; exactly (2*kappa*q**2 + 4*kappa*q + 2*kappa - 3*q**2 - 5*q - 3)/(q + 1)**2)

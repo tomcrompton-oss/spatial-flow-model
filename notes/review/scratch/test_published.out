@@ -1,0 +1,625 @@
+testCircularBinary (tests.test_published.Algebra.testCircularBinary)
+Part 4's result: a circular binary's omega^2 = (GM/a^3)(1 + k GM/(a c^2)) has k = -3 + eta, general ...   GR, the whole metric: the J = 0 rules, all five k = -3 + 1 eta    (Newton 1, across the line 0; exactly -(3*q**2 + 5*q + 3)/(q + 1)**2)
+  J = 0 rules without rule 5: GR less 4 U_j      k = -3 + 5 eta    (Newton 1, across the line 0; exactly -(3*q**2 + q + 3)/(q + 1)**2)
+ok
+test_black_holes (tests.test_published.Published.test_black_holes) ... bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+falling from rest at infinity, from 20 rs (t = 0) into the hole, moving with the flow (w = 0)
+fall: from rest at infinity, passing START = 20 rs at t = 0; the horizon at proper time 2323.33 s (exact), 26.27 s more to the centre; reached 0.050 rs at t 2349.303 s, proper time 2349.303 s (exact to there 2349.303 s)
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 240 s from 18.6138 rs by the falling observer
+  1      240.000   18.61376   18.61376      310.722      310.722                 -2.19e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 480 s from 17.1738 rs by the falling observer
+  2      480.000   17.17380   17.17380      625.033      625.033      314.312     8.61e-08
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 720 s from 15.6707 rs by the falling observer
+  3      720.000   15.67068   15.67068      943.674      943.674      318.641     5.82e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 960 s from 14.0916 rs by the falling observer
+  4      960.000   14.09160   14.09160     1267.683     1267.683      324.009     6.58e-08
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 1200 s from 12.4184 rs by the falling observer
+  5     1200.000   12.41837   12.41837     1598.603     1598.603      330.920    -1.87e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 1440 s from 10.6235 rs by the falling observer
+  6     1440.000   10.62348   10.62348     1938.910     1938.910      340.306     3.83e-08
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 1680 s from 8.6612 rs by the falling observer
+  7     1680.000    8.66117    8.66117     2293.055     2293.055      354.145     1.53e-08
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 1920 s from 6.4428 rs by the falling observer
+  8     1920.000    6.44280    6.44280     2670.769     2670.769      377.714     3.40e-08
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2160 s from 3.7347 rs by the falling observer
+  9     2160.000    3.73469    3.73469     3104.660     3104.660      433.891    -1.78e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2275.3 s from 2.0000 rs by the falling observer
+  10    2275.296    2.00000    2.00000     3393.112     3393.112      288.452     7.06e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2301.34 s from 1.5000 rs by the falling observer
+  11    2301.337    1.50000    1.50000     3501.970     3501.970      108.859     7.06e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2315.06 s from 1.2000 rs by the falling observer
+  12    2315.065    1.20000    1.20000     3605.201     3605.201      103.231     6.88e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2321.33 s from 1.0500 rs by the falling observer
+  13    2321.333    1.05000    1.05000     3729.499     3729.499      124.298     8.26e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2322.93 s from 1.0100 rs by the falling observer
+  14    2322.932    1.01000    1.01000     3860.290     3860.290      130.791     1.70e-08
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2327.17 s from 0.9000 rs by the falling observer
+  15    2327.167    0.90000    0.90000   inside: reaches 0.050 rs at t 2450.626 s (exact 2450.626 s): it never comes out
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2340.31 s from 0.5000 rs by the falling observer
+  16    2340.309    0.50000    0.50000   inside: reaches 0.050 rs at t 2361.300 s (exact 2361.300 s): it never comes out
+open with: python3 viewer/csv_viewer.py tests/logs/published_xfe7lgfe/blackHoles/blackHoles_2026-11-27_21-56-32/blackHoles_fall.full.json
+fall: from rest at infinity, passing START = 20 rs at t = 0; the horizon at proper time 2323.33 s (exact), 26.27 s more to the centre; reached 0.050 rs at t 2349.303 s, proper time 2349.303 s (exact to there 2349.303 s)
+  ray    sent pt     r (rs)    exact r    back at t        exact          gap    ratio - 1
+  1      240.000   18.61376   18.61376      310.722      310.722                 -2.19e-09
+  2      480.000   17.17380   17.17380      625.033      625.033      314.312     8.61e-08
+  3      720.000   15.67068   15.67068      943.674      943.674      318.641     5.82e-09
+  4      960.000   14.09160   14.09160     1267.683     1267.683      324.009     6.58e-08
+  5     1200.000   12.41837   12.41837     1598.603     1598.603      330.920    -1.87e-09
+  6     1440.000   10.62348   10.62348     1938.910     1938.910      340.306     3.83e-08
+  7     1680.000    8.66117    8.66117     2293.055     2293.055      354.145     1.53e-08
+  8     1920.000    6.44280    6.44280     2670.769     2670.769      377.714     3.40e-08
+  9     2160.000    3.73469    3.73469     3104.660     3104.660      433.891    -1.78e-09
+  10    2275.296    2.00000    2.00000     3393.112     3393.112      288.452     7.06e-09
+  11    2301.337    1.50000    1.50000     3501.970     3501.970      108.859     7.06e-09
+  12    2315.065    1.20000    1.20000     3605.201     3605.201      103.231     6.88e-09
+  13    2321.333    1.05000    1.05000     3729.499     3729.499      124.298     8.26e-09
+  14    2322.932    1.01000    1.01000     3860.290     3860.290      130.791     1.70e-08
+  15    2327.167    0.90000    0.90000   inside: reaches 0.050 rs at t 2450.626 s (exact 2450.626 s): it never comes out
+  16    2340.309    0.50000    0.50000   inside: reaches 0.050 rs at t 2361.300 s (exact 2361.300 s): it never comes out
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+falling from rest at infinity, from 4 rs in
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 0 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 30 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 60 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 90 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 120 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 150 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 180 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 210 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 240 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 270 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 300 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 3.00 rs at t 2213.1 s, at 330 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 0 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 30 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 60 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 90 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 120 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 150 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 180 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 210 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 240 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 270 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 300 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.50 rs at t 2301.34 s, at 330 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 0 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 30 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 60 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 90 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 120 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 150 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 180 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 210 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 240 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 270 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 300 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 1.00 rs at t 2323.33 s, at 330 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 0 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 30 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 60 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 90 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 120 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 150 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 180 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 210 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 240 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 270 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 300 degrees
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light from 0.60 rs at t 2337.39 s, at 330 degrees
+open with: python3 viewer/csv_viewer.py tests/logs/published_xfe7lgfe/blackHoles/blackHoles_2026-11-27_21-56-32/blackHoles_flashes.full.json
+flash at 3.00 rs (space flowing in at 0.577c): 3 of 12 rays further out after 15.76 s
+flash at 1.50 rs (space flowing in at 0.816c): 3 of 12 rays further out after 15.76 s
+flash at 1.00 rs (space flowing in at 1.000c): 1 of 12 rays further out after 15.76 s
+flash at 0.60 rs (space flowing in at 1.291c): 0 of 12 rays further out after 15.76 s
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the probe: down from 20 rs to 1.5625 rs, held there, and back out
+probe: fell from 20 rs to 1.5625 rs (exact 1.5625) in 2298.289 s (exact 2298.289 s) by its clock and the flow's; held at 1.5625 rs for 2298.289 s of its clock (3830.482 s of the flow's: its clock at 0.6000); launched at w = 0.97561c outward (v = 0.17561c)
+  climbed back to 20.0033 rs: 2298.864 s by its clock (exact 2298.865 s; the fall took 2298.289 s), 2944.093 s of the flow's time (exact 2944.093 s); back at t 9072.864 s, its clock 6895.442 s
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 300 s from 18.2591 rs by the probe (down)
+  1   down      300.0    300.00    300.00   18.25913   18.25913      388.94      388.94             2.12e-10
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 600 s from 16.4308 rs by the probe (down)
+  2   down      600.0    600.00    600.00   16.43084   16.43084      783.76      783.76    394.82  -1.56e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 900 s from 14.4944 rs by the probe (down)
+  3   down      900.0    900.00    900.00   14.49437   14.49437     1186.10     1186.10    402.35   2.97e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 1200 s from 12.4184 rs by the probe (down)
+  4   down     1200.0   1200.00   1200.00   12.41837   12.41837     1598.60     1598.60    412.50  -1.82e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 1500 s from 10.1510 rs by the probe (down)
+  5   down     1500.0   1500.00   1500.00   10.15102   10.15102     2025.90     2025.90    427.30   7.32e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 1800 s from 7.5927 rs by the probe (down)
+  6   down     1800.0   1800.00   1800.00    7.59271    7.59271     2477.93     2477.93    452.03   1.93e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2100 s from 4.4860 rs by the probe (down)
+  7   down     2100.0   2100.00   2100.00    4.48601    4.48601     2986.14     2986.14    508.21  -4.33e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2467.81 s from 1.5625 rs by the probe (held)
+  8   held     2400.0   2467.81   2467.81    1.56250    1.56250     3655.60     3655.60    669.45   2.15e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 2967.81 s from 1.5625 rs by the probe (held)
+  9   held     2700.0   2967.81   2967.81    1.56250    1.56250     4155.60     4155.60    500.00   1.89e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 3467.81 s from 1.5625 rs by the probe (held)
+  10  held     3000.0   3467.81   3467.81    1.56250    1.56250     4655.60     4655.60    500.00   1.69e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 3967.81 s from 1.5625 rs by the probe (held)
+  11  held     3300.0   3967.81   3967.81    1.56250    1.56250     5155.60     5155.60    500.00   1.53e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 4467.81 s from 1.5625 rs by the probe (held)
+  12  held     3600.0   4467.81   4467.81    1.56250    1.56250     5655.60     5655.60    500.00   1.39e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 4967.81 s from 1.5625 rs by the probe (held)
+  13  held     3900.0   4967.81   4967.81    1.56250    1.56250     6155.60     6155.60    500.00   1.28e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 5467.81 s from 1.5625 rs by the probe (held)
+  14  held     4200.0   5467.81   5467.81    1.56250    1.56250     6655.60     6655.60    500.00   1.18e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 5967.81 s from 1.5625 rs by the probe (held)
+  15  held     4500.0   5967.81   5967.81    1.56250    1.56250     7155.60     7155.60    500.00   1.10e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 6564.26 s from 4.5473 rs by the probe (up)
+  16  up       4800.0   6564.26   6564.26    4.54729    4.54729     7445.84     7445.84    290.24   1.22e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 6984.26 s from 7.6399 rs by the probe (up)
+  17  up       5100.0   6984.26   6984.26    7.63991    7.63991     7659.27     7659.27    213.44   1.90e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 7360.43 s from 10.1919 rs by the probe (up)
+  18  up       5400.0   7360.43   7360.43   10.19186   10.19186     7883.99     7883.99    224.71   7.74e-11
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 7718.67 s from 12.4553 rs by the probe (up)
+  19  up       5700.0   7718.67   7718.67   12.45531   12.45531     8115.25     8115.25    231.26  -6.93e-10
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 8066.76 s from 14.5286 rs by the probe (up)
+  20  up       6000.0   8066.76   8066.76   14.52856   14.52856     8351.04     8351.04    235.80  -7.79e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 8408.19 s from 16.4630 rs by the probe (up)
+  21  up       6300.0   8408.19   8408.19   16.46296   16.46296     8590.26     8590.27    239.22  -9.11e-09
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 8744.85 s from 18.2896 rs by the probe (up)
+  22  up       6600.0   8744.85   8744.85   18.28960   18.28960     8832.22     8832.22    241.95  -8.09e-09
+open with: python3 viewer/csv_viewer.py tests/logs/published_xfe7lgfe/blackHoles/blackHoles_2026-11-27_21-56-32/blackHoles_probe.full.json
+probe: fell from 20 rs to 1.5625 rs (exact 1.5625) in 2298.289 s (exact 2298.289 s) by its clock and the flow's; held at 1.5625 rs for 2298.289 s of its clock (3830.482 s of the flow's: its clock at 0.6000); launched at w = 0.97561c outward (v = 0.17561c)
+  climbed back to 20.0033 rs: 2298.864 s by its clock (exact 2298.865 s; the fall took 2298.289 s), 2944.093 s of the flow's time (exact 2944.093 s); back at t 9072.864 s, its clock 6895.442 s
+  ray leg     sent pt    sent t   exact t     r (rs)    exact r   back at t       exact       gap  ratio - 1
+  1   down      300.0    300.00    300.00   18.25913   18.25913      388.94      388.94             2.12e-10
+  2   down      600.0    600.00    600.00   16.43084   16.43084      783.76      783.76    394.82  -1.56e-09
+  3   down      900.0    900.00    900.00   14.49437   14.49437     1186.10     1186.10    402.35   2.97e-09
+  4   down     1200.0   1200.00   1200.00   12.41837   12.41837     1598.60     1598.60    412.50  -1.82e-09
+  5   down     1500.0   1500.00   1500.00   10.15102   10.15102     2025.90     2025.90    427.30   7.32e-09
+  6   down     1800.0   1800.00   1800.00    7.59271    7.59271     2477.93     2477.93    452.03   1.93e-09
+  7   down     2100.0   2100.00   2100.00    4.48601    4.48601     2986.14     2986.14    508.21  -4.33e-09
+  8   held     2400.0   2467.81   2467.81    1.56250    1.56250     3655.60     3655.60    669.45   2.15e-09
+  9   held     2700.0   2967.81   2967.81    1.56250    1.56250     4155.60     4155.60    500.00   1.89e-09
+  10  held     3000.0   3467.81   3467.81    1.56250    1.56250     4655.60     4655.60    500.00   1.69e-09
+  11  held     3300.0   3967.81   3967.81    1.56250    1.56250     5155.60     5155.60    500.00   1.53e-09
+  12  held     3600.0   4467.81   4467.81    1.56250    1.56250     5655.60     5655.60    500.00   1.39e-09
+  13  held     3900.0   4967.81   4967.81    1.56250    1.56250     6155.60     6155.60    500.00   1.28e-09
+  14  held     4200.0   5467.81   5467.81    1.56250    1.56250     6655.60     6655.60    500.00   1.18e-09
+  15  held     4500.0   5967.81   5967.81    1.56250    1.56250     7155.60     7155.60    500.00   1.10e-09
+  16  up       4800.0   6564.26   6564.26    4.54729    4.54729     7445.84     7445.84    290.24   1.22e-09
+  17  up       5100.0   6984.26   6984.26    7.63991    7.63991     7659.27     7659.27    213.44   1.90e-09
+  18  up       5400.0   7360.43   7360.43   10.19186   10.19186     7883.99     7883.99    224.71   7.74e-11
+  19  up       5700.0   7718.67   7718.67   12.45531   12.45531     8115.25     8115.25    231.26  -6.93e-10
+  20  up       6000.0   8066.76   8066.76   14.52856   14.52856     8351.04     8351.04    235.80  -7.79e-09
+  21  up       6300.0   8408.19   8408.19   16.46296   16.46296     8590.26     8590.27    239.22  -9.11e-09
+  22  up       6600.0   8744.85   8744.85   18.28960   18.28960     8832.22     8832.22    241.95  -8.09e-09
+FAIL
+test_frame_dragging (tests.test_published.Published.test_frame_dragging) ... written to /Users/tom/code/tests/logs/published_xfe7lgfe/blackHoles/blackHoles_2026-11-27_21-56-32
+step 4.3 for one body: the river plus 2GJ x r/c^2 r^3, N = 1, flat space; a 4e+06 solar-mass body, sizes in M = GM/c^2
+precession per orbit (rad): with the spin, against it; the odd part, half the difference, against Lense-Thirring
+and against exact Kerr's odd part for each orbit's own apsides
+
+from 100 M at 0.085 c; no spin: 2.834846e-01, exact Schwarzschild for its apsides 2.834846e-01 (peri 55.1 M, apo 100.0 M)
+  chi 0.1: with 2.785219e-01, against 2.884705e-01; odd part -4.9743e-03; Lense-Thirring -4.1929e-03 (odd/LT 1.1864); Kerr -4.9744e-03 (odd/Kerr 1.0000)
+  chi 0.5: with 2.588988e-01, against 3.086499e-01; odd part -2.4876e-02; Lense-Thirring -2.0890e-02 (odd/LT 1.1908); Kerr -2.4884e-02 (odd/Kerr 0.9997)
+
+from 400 M at 0.043 c; no spin: 6.494170e-02, exact Schwarzschild for its apsides 6.494174e-02 (peri 233.4 M, apo 400.0 M)
+  chi 0.1: with 6.442544e-02, against 6.545821e-02; odd part -5.1639e-04; Lense-Thirring -4.9654e-04 (odd/LT 1.0400); Kerr -5.1639e-04 (odd/Kerr 1.0000)
+  chi 0.5: with 6.236297e-02, against 6.752684e-02; odd part -2.5819e-03; Lense-Thirring -2.4817e-03 (odd/LT 1.0404); Kerr -2.5820e-03 (odd/Kerr 1.0000)
+ok
+test_hollow_sphere (tests.test_published.Published.test_hollow_sphere) ... open with: python3 viewer/csv_viewer.py tests/logs/published_1v3jl15o/modelChecks/frameDragging_2026-11-27_21-56-40/frameDragging.full.json
+written to /Users/tom/code/tests/logs/published_1v3jl15o/modelChecks/frameDragging_2026-11-27_21-56-40
+  A  stalled at x = 1.0005001 R, moving at 2.9e-07 c, with w 0.0000 c; 448470 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+     across the inside: proper time 0.000623031 s (the model's 2R/u_R - 1 -3.0e-08; GR - 1 5.41e-02), flow time 0.000623031 s
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+option A: falling from rest far away through a hollow shell
+  A  stalled at x = 1.0005001 R, moving at 2.9e-07 c, with w 0.0000 c; 448470 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+     across the inside: proper time 0.000623031 s (the model's 2R/u_R - 1 -3.0e-08; GR - 1 5.41e-02), flow time 0.000623031 s
+  B  stalled at x = -1.0005001 R, moving at 3.0e-07 c, with w 0.0000 c; 112157 steps
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+option B: falling from rest far away through a hollow shell
+  B  stalled at x = -1.0005001 R, moving at 3.0e-07 c, with w 0.0000 c; 112157 steps
+  C  stalled at x = -0.0000000 R, moving at 3.1e-07 c, with w 0.0000 c; 280372 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+option C: falling from rest far away through a hollow shell
+  C  stalled at x = -0.0000000 R, moving at 3.1e-07 c, with w 0.0000 c; 280372 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+  D  stalled at x = -1.0005001 R, moving at 3.0e-07 c, with w 0.0000 c; 112157 steps
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+option D: falling from rest far away through a hollow shell
+  D  stalled at x = -1.0005001 R, moving at 3.0e-07 c, with w 0.0000 c; 112157 steps
+  A  reached +START; 560511 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+     across the inside: proper time 0.000623031 s (the model's 2R/u_R - 1 -3.0e-08; GR - 1 5.41e-02), flow time 0.000623031 s
+     out from the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -4.7e-09)
+     the whole trip: proper time 0.006312108 s (GR 0.006280136, - 1 5.09e-03; the model with 2R/u_R inside, - 1 -8.3e-09), flow time 0.006501 s
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+option A: falling from rest far away through a hollow shell
+  A  reached +START; 560511 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+     across the inside: proper time 0.000623031 s (the model's 2R/u_R - 1 -3.0e-08; GR - 1 5.41e-02), flow time 0.000623031 s
+     out from the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -4.7e-09)
+     the whole trip: proper time 0.006312108 s (GR 0.006280136, - 1 5.09e-03; the model with 2R/u_R inside, - 1 -8.3e-09), flow time 0.006501 s
+  B  reached +START; 560511 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+     across the inside: proper time 0.000623031 s (the model's 2R/u_R - 1 -3.0e-08; GR - 1 5.41e-02), flow time 0.000761482 s
+     out from the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -4.7e-09)
+     the whole trip: proper time 0.006312108 s (GR 0.006280136, - 1 5.09e-03; the model with 2R/u_R inside, - 1 -8.3e-09), flow time 0.006639 s
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+option B: falling from rest far away through a hollow shell
+  B  reached +START; 560511 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+     across the inside: proper time 0.000623031 s (the model's 2R/u_R - 1 -3.0e-08; GR - 1 5.41e-02), flow time 0.000761482 s
+     out from the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -4.7e-09)
+     the whole trip: proper time 0.006312108 s (GR 0.006280136, - 1 5.09e-03; the model with 2R/u_R inside, - 1 -8.3e-09), flow time 0.006639 s
+  C  reached +START; 560510 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+     across the inside: proper time 0.000623031 s (the model's 2R/u_R - 1 -5.5e-08; GR - 1 5.41e-02), flow time 0.000692256 s
+     out from the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -4.7e-09)
+     the whole trip: proper time 0.006312107 s (GR 0.006280136, - 1 5.09e-03; the model with 2R/u_R inside, - 1 -1.1e-08), flow time 0.006570 s
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+option C: falling from rest far away through a hollow shell
+  C  reached +START; 560510 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+     across the inside: proper time 0.000623031 s (the model's 2R/u_R - 1 -5.5e-08; GR - 1 5.41e-02), flow time 0.000692256 s
+     out from the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -4.7e-09)
+     the whole trip: proper time 0.006312107 s (GR 0.006280136, - 1 5.09e-03; the model with 2R/u_R inside, - 1 -1.1e-08), flow time 0.006570 s
+  D  reached +START; 560510 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+     across the inside: proper time 0.000623031 s (the model's 2R/u_R - 1 -5.5e-08; GR - 1 5.41e-02), flow time 0.000692256 s
+     out from the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -4.7e-09)
+     the whole trip: proper time 0.006312107 s (GR 0.006280136, - 1 5.09e-03; the model with 2R/u_R inside, - 1 -1.1e-08), flow time 0.006570 s
+FAIL
+test_horizon_peeling (tests.test_published.Published.test_horizon_peeling) ... FAIL
+test_redshift_pulses (tests.test_published.Published.test_redshift_pulses) ... bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+option D: falling from rest far away through a hollow shell
+  D  reached +START; 560510 steps
+     in to the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -7.0e-09)
+     across the inside: proper time 0.000623031 s (the model's 2R/u_R - 1 -5.5e-08; GR - 1 5.41e-02), flow time 0.000692256 s
+     out from the shell: proper time 0.002844538 s (exact 0.002844538, - 1 -4.7e-09)
+     the whole trip: proper time 0.006312107 s (GR 0.006280136, - 1 5.09e-03; the model with 2R/u_R inside, - 1 -1.1e-08), flow time 0.006570 s
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the shell's wall at x = -1 R
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the shell's wall at x = +1 R
+open with: python3 viewer/csv_viewer.py tests/logs/published_u8bmdu4_/hollowSphere/hollowSphere_2026-11-27_21-59-08/hollowSphere_smooth.full.json
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the shell's wall at x = -1 R
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the shell's wall at x = +1 R
+open with: python3 viewer/csv_viewer.py tests/logs/published_u8bmdu4_/hollowSphere/hollowSphere_2026-11-27_21-59-08/hollowSphere_boundary.full.json
+a hollow shell of 1 solar mass, radius 29532.5 m = 10 rs; space inside at u_R = 0.316228 c
+the faller from rest far away, from -6 R to +6 R
+exact GR: in to the shell 0.002844538 s, across the inside 0.000591059 s, out again 0.002844538 s, in all 0.006280136 s (proper time)
+the flow model across the inside: 2R/u_R = 0.000623031 s, 5.4093% longer than GR
+written to /Users/tom/code/tests/logs/published_u8bmdu4_/hollowSphere/hollowSphere_2026-11-27_21-59-08
+open with: python3 viewer/csv_viewer.py tests/logs/published_9ivftwmh/horizonPeeling/horizonPeeling_2026-11-27_22-00-24/horizonPeeling.full.json
+light straight out from just outside the horizon of a 1.98841e+30 kg hole (rs 2953 m, rs/c 9.851e-06 s), to 3 rs
+  expected growth of ln(r - rs) near the horizon: |du/dr| = c/(2 rs) = 0.5000 c/rs
+
+  from rs (1 + 0.1): reaches 3 rs at 8.682361 rs/c (exact GR 8.682361, - 1 2.9e-09); ln(r - rs) grows at nan c/rs while within 0.001 rs (- 0.5000: nan)
+  from rs (1 + 0.01): reaches 3 rs at 13.421932 rs/c (exact GR 13.421932, - 1 4.0e-09); ln(r - rs) grows at nan c/rs while within 0.001 rs (- 0.5000: nan)
+  from rs (1 + 0.001): reaches 3 rs at 18.040596 rs/c (exact GR 18.040596, - 1 6.8e-09); ln(r - rs) grows at nan c/rs while within 0.001 rs (- 0.5000: nan)
+  from rs (1 + 0.0001): reaches 3 rs at 22.647116 rs/c (exact GR 22.647116, - 1 6.5e-09); ln(r - rs) grows at 0.499865 c/rs while within 0.001 rs (- 0.5000: -2.7e-04)
+  from rs (1 + 1e-05): reaches 3 rs at 27.252421 rs/c (exact GR 27.252421, - 1 6.4e-09); ln(r - rs) grows at 0.499938 c/rs while within 0.001 rs (- 0.5000: -1.2e-04)
+  from rs (1 + 1e-06): reaches 3 rs at 31.857605 rs/c (exact GR 31.857605, - 1 6.5e-09); ln(r - rs) grows at 0.499966 c/rs while within 0.001 rs (- 0.5000: -6.7e-05)
+
+  the growth rate, all rays: 0.499923 c/rs (expected 0.5000)
+
+the temperature that rate gives, k T = hbar (rate)/(2 pi), against Hawking's, hbar c^3/(8 pi G M k):
+  supermassive (4e6 solar masses)  rate 0.01269 /s: T 1.542e-14 K; Hawking 1.543e-14 K (- 1 -1.5e-04)
+  the Sun's mass                   rate 5.075e+04 /s: T 6.169e-08 K; Hawking 6.17e-08 K (- 1 -1.5e-04)
+  microscopic (5e11 kg)            rate 2.018e+23 /s: T 2.453e+11 K; Hawking 2.454e+11 K (- 1 -1.5e-04)
+written to /Users/tom/code/tests/logs/published_9ivftwmh/horizonPeeling/horizonPeeling_2026-11-27_22-00-24
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 0, sent at 0 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 1, sent at 0.0001 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 2, sent at 0.0002 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 3, sent at 0.0003 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 4, sent at 0.0004 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 5, sent at 0.0005 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 6, sent at 0.0006 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 7, sent at 0.0007 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the emitter, held still at 12000 m: its clock at 0.809601 of the flow's time
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the receiver, held still at 240000 m: its clock at 0.991349 of the flow's time
+open with: python3 viewer/csv_viewer.py tests/logs/published_2_jb04d7/redshift/redshift_2026-11-27_22-00-36/redshift_star.full.json
+neutron star: 2.784e+30 kg, rs 4134.55 m; emitter at 12000 m (2.902 rs), clock 0.809601220; receiver at 240000 m, clock 0.991348933
+  pulses every 0.0001 s of the emitter's clock = 0.0001235176 s of the flow's time; they arrive every 0.0001235176 s of the flow's time (spread 3.9e-18 s), = 0.000122449041 s of the receiver's clock
+  each takes 0.000985509656 s to climb (exact 0.000985509655 s); received / emitted frequency 0.816666254537, exact 0.816666254537, ratio - 1 -1.4e-15; redshift z = 2.244904e-01
+
+white dwarf: 1.988e+30 kg, rs 2953.25 m; emitter at 6e+06 m (2032 rs), clock 0.999753866; receiver at 1.49598e+11 m, clock 0.999999990
+  pulses every 1 s of the emitter's clock = 1.0002462 s of the flow's time; they arrive every 1.0002462 s of the flow's time (spread 2.3e-13 s), = 1.00024619 s of the receiver's clock
+  each takes 499.124304 s to climb (exact 499.124304 s); received / emitted frequency 0.999753875388, exact 0.999753875388, ratio - 1 1.0e-14; redshift z = 2.461852e-04
+
+the Sun: 1.988e+30 kg, rs 2953.25 m; emitter at 7e+08 m (2.37e+05 rs), clock 0.999997891; receiver at 1.49598e+11 m, clock 0.999999990
+  pulses every 1 s of the emitter's clock = 1.00000211 s of the flow's time; they arrive every 1.00000211 s of the flow's time (spread 1.1e-13 s), = 1.0000021 s of the receiver's clock
+  each takes 496.800618 s to climb (exact 496.800618 s); received / emitted frequency 0.999997900404, exact 0.999997900404, ratio - 1 -2.7e-14; redshift z = 2.099601e-06
+
+FAIL
+
+======================================================================
+FAIL: test_black_holes (tests.test_published.Published.test_black_holes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tom/code/tests/test_published.py", line 59, in <lambda>
+    return lambda self: self.rerun(study, name)
+                        ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/tom/code/tests/test_published.py", line 54, in rerun
+    self.assertEqual(summary(fresh[0]), summary(os.path.join(ROOT, 'docs', 'runs', name, 'summary.log')),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     '%s no longer gives its published run, docs/runs/%s' % (study, name))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['a 4[25 chars]1.181300e+10 m, rs/c 39.4039 s; the observer w[5316 chars]-09'] != ['a 4[25 chars]1.181651e+10 m, rs/c 39.4156 s; the observer w[5316 chars]-09']
+
+First differing element 0:
+'a 4e[24 chars]1.181300e+10 m, rs/c 39.4039 s; the observer w[35 chars]7468'
+'a 4e[24 chars]1.181651e+10 m, rs/c 39.4156 s; the observer w[35 chars]7468'
+
+Diff is 18533 characters long. Set self.maxDiff to None to see it. : black_holes no longer gives its published run, docs/runs/blackHoles
+
+======================================================================
+FAIL: test_hollow_sphere (tests.test_published.Published.test_hollow_sphere)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tom/code/tests/test_published.py", line 59, in <lambda>
+    return lambda self: self.rerun(study, name)
+                        ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/tom/code/tests/test_published.py", line 54, in rerun
+    self.assertEqual(summary(fresh[0]), summary(os.path.join(ROOT, 'docs', 'runs', name, 'summary.log')),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     '%s no longer gives its published run, docs/runs/%s' % (study, name))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['a h[34 chars]s 29532.5 m = 10 rs; space inside at u_R = 0.3[3022 chars]0 s'] != ['a h[34 chars]s 29541.3 m = 10 rs; space inside at u_R = 0.3[3022 chars]2 s']
+
+First differing element 0:
+'a ho[24 chars]ss, radius 29532.5 m = 10 rs; space inside at u_R = 0.316228 c'
+'a ho[24 chars]ss, radius 29541.3 m = 10 rs; space inside at u_R = 0.316228 c'
+
+Diff is 10066 characters long. Set self.maxDiff to None to see it. : hollow_sphere no longer gives its published run, docs/runs/hollowSphere
+
+======================================================================
+FAIL: test_horizon_peeling (tests.test_published.Published.test_horizon_peeling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tom/code/tests/test_published.py", line 59, in <lambda>
+    return lambda self: self.rerun(study, name)
+                        ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/tom/code/tests/test_published.py", line 54, in rerun
+    self.assertEqual(summary(fresh[0]), summary(os.path.join(ROOT, 'docs', 'runs', name, 'summary.log')),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     '%s no longer gives its published run, docs/runs/%s' % (study, name))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['lig[50 chars] 1.98841e+30 kg hole (rs 2953 m, rs/c 9.851e-0[1574 chars]04)'] != ['lig[50 chars] 1.989e+30 kg hole (rs 2954 m, rs/c 9.854e-06 [1573 chars]04)']
+
+First differing element 0:
+'ligh[46 chars]f a 1.98841e+30 kg hole (rs 2953 m, rs/c 9.851e-06 s), to 3 rs'
+'ligh[46 chars]f a 1.989e+30 kg hole (rs 2954 m, rs/c 9.854e-06 s), to 3 rs'
+
+Diff is 2865 characters long. Set self.maxDiff to None to see it. : horizon_peeling no longer gives its published run, docs/runs/horizonPeeling
+
+======================================================================
+FAIL: test_redshift_pulses (tests.test_published.Published.test_redshift_pulses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tom/code/tests/test_published.py", line 59, in <lambda>
+    return lambda self: self.rerun(study, name)
+                        ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/tom/code/tests/test_published.py", line 54, in rerun
+    self.assertEqual(summary(fresh[0]), summary(os.path.join(ROOT, 'docs', 'runs', name, 'summary.log')),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     '%s no longer gives its published run, docs/runs/%s' % (study, name))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['neutron star: 2.784e+30 kg, rs 4134.55 m; emitter at 12000 [1456 chars]-06'] != ['neutron star: 2.785e+30 kg, rs 4135.78 m; emitter at 12000 [1462 chars]-06']
+
+First differing element 0:
+'neutron star: 2.784e+30 kg, rs 4134.55 m; emitter at 12000 [68 chars]8933'
+'neutron star: 2.785e+30 kg, rs 4135.78 m; emitter at 12000 [68 chars]6355'
+
+Diff is 5241 characters long. Set self.maxDiff to None to see it. : redshift_pulses no longer gives its published run, docs/runs/redshift
+
+----------------------------------------------------------------------
+Ran 6 tests in 307.179s
+
+FAILED (failures=4)
+written to /Users/tom/code/tests/logs/published_2_jb04d7/redshift/redshift_2026-11-27_22-00-36

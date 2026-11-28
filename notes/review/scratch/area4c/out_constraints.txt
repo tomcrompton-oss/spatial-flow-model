@@ -1,0 +1,19 @@
+  one body  flat               Hamiltonian / its flow term: median 1.3e-12, max 1.5e-12    momentum: median 4.6e-11, max 9.2e-11
+  one body  from u, its body   Hamiltonian / its flow term: median 2.3e-10, max 6.9e-10    momentum: median 4.6e-11, max 9.2e-11
+  one body  GR's, 2 Phi - u u  Hamiltonian / its flow term: median 1.3e-10, max 4.4e-10    momentum: median 4.6e-11, max 9.2e-11
+  vectors   flat               Hamiltonian / its flow term: median 1.8e-02, max 5.4e-01    momentum: median 5.5e-11, max 1.5e-10
+  vectors   from u, its body   Hamiltonian / its flow term: median 5.7e-01, max 4.2e+00    momentum: median 5.5e-11, max 1.5e-10
+  vectors   GR's, 2 Phi - u u  Hamiltonian / its flow term: median 2.3e-10, max 1.0e-09    momentum: median 5.5e-11, max 1.5e-10
+  along g   flat               Hamiltonian / its flow term: median 6.6e-02, max 4.9e-01    momentum: median 1.7e-02, max 7.9e-01
+  along g   from u, its body   Hamiltonian / its flow term: median 6.1e-02, max 1.3e+00    momentum: median 1.7e-02, max 7.9e-01
+  along g   GR's, 2 Phi - u u  Hamiltonian / its flow term: median 6.1e-02, max 1.3e+00    momentum: median 1.7e-02, max 7.9e-01
+  eikonal   flat               Hamiltonian / its flow term: median 1.3e-01, max 8.2e-01    momentum: median 1.6e-10, max 4.6e-10
+  eikonal   from u, its body   Hamiltonian / its flow term: median 2.1e-10, max 8.5e-10    momentum: median 2.0e-10, max 7.0e-10
+  eikonal   GR's, 2 Phi - u u  Hamiltonian / its flow term: median 3.2e-10, max 1.3e-09    momentum: median 2.0e-10, max 7.0e-10
+  carried   flat               Hamiltonian / its flow term: median 4.7e-03, max 3.4e-01    momentum: median 5.5e-11, max 1.7e-10
+  carried   from u, its body   Hamiltonian / its flow term: median 4.3e-05, max 1.2e-01    momentum: median 5.5e-11, max 1.7e-10
+  carried   GR's, 2 Phi - u u  Hamiltonian / its flow term: median 1.3e-10, max 1.7e-09    momentum: median 5.5e-11, max 1.7e-10
+  carried   flat               Hamiltonian / its flow term: median 4.7e-03, max 3.4e-01    momentum: median 6.6e-11, max 1.8e-10
+  carried   from u, its body   Hamiltonian / its flow term: median 4.3e-05, max 1.2e-01    momentum: median 6.6e-11, max 1.8e-10
+  carried   GR's, 2 Phi - u u  Hamiltonian / its flow term: median 2.6e-10, max 1.2e-09    momentum: median 6.6e-11, max 1.8e-10
+written to /Users/tom/code/logs/modelChecks/constraints_2026-11-27_11-15-01

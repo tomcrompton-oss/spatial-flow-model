@@ -59,7 +59,8 @@ Each kind of term has to match the flowing-space form above.
 - **The $dT^2$ term** gives the lapse. For it to be exactly 1, clocks falling with space must keep the time $T$, which
   needs $|\nabla S|^2 = 2\Phi$: the flow's speed is the escape speed from all the bodies together. That is the
   potential flow's equation, the eikonal equation. At the next order, the $\Phi^2$ term makes the flow very slightly
-  slower: $u^2 = 2\Phi(1 - \Phi/c^2)$.
+  slower: $u^2 = 2\Phi(1 - \Phi/c^2)$. (A mass moving among several bodies needs one further small
+  correction to the flow.)
 - **The $dx\,dx$ term** gives the metric of space:
 
 $$
@@ -88,4 +89,4 @@ coordinate $R$. That is why Part 1, which used flat space, is unchanged. With tw
 the stretch go away: there, it is a real curvature, and it carries the bodies' effects on each other.
 
 *The first post-Newtonian metric of bodies at rest is the standard one: see, for example, C. M. Will, Theory and
-Experiment in Gravitational Physics.*
+Experiment in Gravitational Physics (2nd edition, 2018).*

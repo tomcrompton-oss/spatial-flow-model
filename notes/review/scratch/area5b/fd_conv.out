@@ -1,0 +1,6 @@
+frac 0.0006 no spin 2.83484456e-01 exact 2.83484640e-01
+frac 0.0006 chi 0.5 odd -2.487554e-02 kerr -2.488417e-02 ratio 0.99965 | apsides with (55.3529, 100.0000) against (54.8374, 100.0000) M | Schw share of odd -9.1564e-04 | even: model 2.837742e-01 kerr 2.842762e-01 schw 2.834952e-01
+frac 0.0003 no spin 2.83484586e-01 exact 2.83484632e-01
+frac 0.0003 chi 0.5 odd -2.487555e-02 kerr -2.488417e-02 ratio 0.99965 | apsides with (55.3529, 100.0000) against (54.8374, 100.0000) M | Schw share of odd -9.1564e-04 | even: model 2.837744e-01 kerr 2.842762e-01 schw 2.834952e-01
+frac 0.00015 no spin 2.83484618e-01 exact 2.83484630e-01
+frac 0.00015 chi 0.5 odd -2.487555e-02 kerr -2.488417e-02 ratio 0.99965 | apsides with (55.3529, 100.0000) against (54.8374, 100.0000) M | Schw share of odd -9.1564e-04 | even: model 2.837744e-01 kerr 2.842762e-01 schw 2.834952e-01

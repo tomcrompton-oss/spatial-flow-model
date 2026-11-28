@@ -4,7 +4,7 @@
 
 Part 3 set the bodies moving, on paths that were given: the Earth on a circle round the Sun, Jupiter on its orbit. It
 found the flow they carry. [One potential](../part3/one-potential.md) for the whole plane, with space curved across
-it and the small corrections that general relativity gives, is general relativity for bodies on given paths: light
+it and the small corrections that general relativity gives, is general relativity, to the first order beyond Newton, for bodies on given paths: light
 past the Sun and past Jupiter, and the Moon's slow turn, all come out right.
 
 Only the Moon moved by the flow, and the Moon is too light to matter to the others. In a real pair of stars nothing
@@ -13,6 +13,8 @@ gives the bodies their paths. Each moves by the space round it, and the paths ar
 ## A body in its own flow
 
 ![Two bodies, A and B, going round each other, each with space flowing in towards it and an arrow for its velocity. Much of the space round each body is its own flow, falling in faster the closer it gets: how does a body move in its own flow?](images/selfmoving.svg)
+
+*Two bodies going round each other. Much of the space round each is its own flow, so how does a body move in its own flow?*
 
 A light body is easy: it moves with the space it is in. That rule is all of Part 1. A body with a field of its own is
 harder. Much of the space round it is its own flow, falling in faster and faster the closer it gets: at a point mass,

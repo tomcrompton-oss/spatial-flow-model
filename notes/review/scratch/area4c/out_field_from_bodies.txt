@@ -1,0 +1,19 @@
+A. one body's static field, Lorentz-boosted to v, less the harmonic metric for a body moving at v
+   (psi = (m/r) 3/2 v^2 + 1/2 d_t^2 (m r), g_0i = -4 m v_i / r), largest at three points, m = 3/2, v = 2/7:
+   g_00  to eps^4: 0.0e+00
+   g_0x  to eps^3: 0.0e+00
+   g_0y  to eps^3: 0.0e+00
+   g_xx  to eps^2: 0.0e+00
+   g_yy  to eps^2: 0.0e+00
+   g_xy  to eps^2: 0.0e+00
+B. body 2's static field in body 1's clocks and rulers (U_1 = a at body 2), less the harmonic metric near body 2
+   (psi = -(m_2/r_2) a, the binding part):
+   g_00 to eps^4: 0
+   g_xx to eps^2: 0
+   the m_2 a / r_2 term of g_00: -6 (from -2U^2: -4; from 2 psi: -2)
+C. the vacuum ball law for observers at rest, lap_gamma N = 0, gamma = (1 + 2U) delta, two bodies at rest,
+   g_00 = -(1 - 2U + k U^2 - 2 psi), psi = c_1/r_1 + c_2/r_2 (any c_b), largest residual at three points to eps^4:
+   k = 2 (GR's -2U^2): 0.0e+00
+   k = 1: 2.8e-01
+   k = 3: 2.8e-01
+written to /Users/tom/code/logs/modelChecks/fieldFromBodies_2026-11-27_11-14-33

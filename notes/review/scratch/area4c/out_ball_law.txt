@@ -1,0 +1,8 @@
+flat space, N = 1, u = grad phi, phi(t, x, y, z) arbitrary; n = d_t + u.grad:
+  1. R_nn + div(Du/Dt)            = 0
+  2. R_nx                          = 0
+  2. R_ny                          = 0
+  2. R_nz                          = 0
+  3. G_nn - (K^2 - K_ij K_ij)/2   = 0
+  4. one body (Painleve-Gullstrand): the largest R_mu nu at three points, as a fraction of M/r^3: 3.2e-173
+written to /Users/tom/code/logs/modelChecks/ballLaw_2026-11-27_11-14-31

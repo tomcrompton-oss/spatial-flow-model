@@ -17,6 +17,8 @@ in two and a half minutes, and Newton's $g$ beside the Earth is out by 26–52 m
 
 ![Two panels, each seen from the Earth, which moves up the page at V. Left, the flow's pattern taken along: the space streams down past the Earth, bent in towards it, and a ball let go at rest beside the Earth is thrown forward and over the top. Right, the space carried: from the Earth, space falls straight in from every side, and the ball falls straight down](images/carrying.svg)
 
+*Seen from the moving Earth. Left, with the flow's pattern taken along, a ball let go beside the Earth is thrown forward and over the top. Right, with the space carried, the ball falls straight down.*
+
 The fix is that a body carries its space with it, not just the pattern. The space round the Earth moves at the
 Earth's velocity, $\mathbf V$, plus its fall towards the Earth:
 
@@ -32,7 +34,7 @@ only a change of frame.
 *Balls let go at rest one Earth radius above the moving Earth, from eight places round it, seen from the Earth, until
 they land. Orange: the flow's pattern taken along; the balls are thrown off, some forward over the top, some away
 altogether. Blue (dashed): the space carried with the Earth; every ball falls straight down and lands after 35
-minutes. The background is the space as the Earth sees it (the Background menu has both).*
+minutes. The background is the space as the Earth sees it (in full screen, the Background menu has both).*
 [Open full screen](../../viewer/index.html?run=../runs/movingBodies/multiBody_moving.full.json){ target=_blank }
 
 | Test, the Earth moving at 29.8 km/s | Pattern taken along | Space carried |
@@ -51,6 +53,14 @@ goes round with it.
 There is one thing to choose. In the turning frame, the paths that the flow follows all share one constant, the energy
 they have in that frame, called $J$ (Jacobi's constant, after the mathematician who found it for the same paths). It
 is chosen so that the Earth's own flow is just its own, as if the Sun weren't there.
+
+$J$ comes into the rule for the flow's speed. In Parts 1 and 2 that rule was $u^2/2 = \Phi$, with $\Phi$ the potential from all the bodies. With the bodies moving, the flow at each place changes with time, and the rule takes that in. With $S$ the flow's potential, as in Part 2 (the flow is minus its slope, $\mathbf u = -\nabla S$),
+
+$$
+\frac{u^2}{2} - \frac{\partial S}{\partial t} = \Phi + J
+$$
+
+which is Bernoulli's equation for a flow with no swirl. The term $\partial S/\partial t$ is how fast the flow's potential is changing at a fixed place. $J$ is one number, the same everywhere. With the bodies still, that term is zero, and $J = 0$ gives Part 2's rule. The turning flow takes $J$ below zero, because that is what makes the Earth's flow its own.
 
 | Test | Expected | The turning flow |
 | --- | --- | --- |

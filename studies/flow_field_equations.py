@@ -20,8 +20,12 @@ everything exact (sympy), at three points, t = 0: G = 1, two bodies (masses 1 an
 phi an arbitrary smooth function at t = 0, its rates from Bernoulli. nothing here is the J = 0 flow's own table: the
 results hold for every flow with Bernoulli's equation
 
-run: python3 studies/flow_field_equations.py     (needs sympy: pip install sympy; about two minutes. prints, and
-     writes logs/modelChecks/flowFieldEquations_<datetime>/summary.log)
+run: python3 studies/flow_field_equations.py     (needs sympy: pip install sympy; an hour or more - the first of its
+     four cases alone takes over 20 minutes. prints, and writes
+     logs/modelChecks/flowFieldEquations_<datetime>/summary.log)
+     python3 studies/flow_field_equations.py quick     (about 7 minutes: the momentum constraint with rules 3 and 5,
+     at the first point only, and no trace. its O(1) part should be 0.0 and each O(eps) part under 1e-139, against
+     -2 grad dU/dt of order 1)
 """
 import os
 import sys
@@ -121,20 +125,22 @@ def main():
   import sympy as sp
   s = setup()
   lines = ['momentum constraint, O(eps), at three points (each a vector); -2 grad dU/dt for comparison']
-  for label, r3, r5 in (('rules 3 and 5', 1, 1), ('rule 3 alone', 1, 0), ('rule 5 alone', 0, 1), ('neither', 0, 0)):
+  quick = 'quick' in sys.argv[1:]   #a short case with a known answer (see the notes above): rules 3 and 5, one point
+  for label, r3, r5 in (('rules 3 and 5', 1, 1), ('rule 3 alone', 1, 0), ('rule 5 alone', 0, 1), ('neither', 0, 0))[:1 if quick else 4]:
     M = momentum(s, r3, r5)
-    for p in POINTS:
+    for p in POINTS[:1 if quick else len(POINTS)]:
       ref = [at(-2*sp.diff(sp.diff(s['U'], s['t']), c), s, p, 0) for c in s['X']]
       lines.append('  %-14s %s   O(1) %s   O(eps) [%s]   -2 grad dU/dt [%s]'
                    % (label, '(%d/%d, %d/%d, %d/%d)' % p, max(abs(at(Mi, s, p, 0)) for Mi in M),
                       ', '.join('%+.6e' % at(Mi, s, p, 1) for Mi in M), ', '.join('%+.6e' % q for q in ref)))
       print(lines[-1], flush=True)
-  lines.append('trace of the evolution equation (rules 2, 3, 5; N = 1, no chi), O(eps), against -lap Q')
-  E, lq, lq0 = trace(s)
-  for p in POINTS:
-    lines.append('  %s   O(1) %+.1e   O(eps) %+.12e   -lap Q %+.12e   -lap Q, psi without its 1/r parts %+.12e'
-                 % ('(%d/%d, %d/%d, %d/%d)' % p, at(E, s, p, 0), at(E, s, p, 1), -at(lq, s, p, 0), -at(lq0, s, p, 0)))
-    print(lines[-1], flush=True)
+  if not quick:
+    lines.append('trace of the evolution equation (rules 2, 3, 5; N = 1, no chi), O(eps), against -lap Q')
+    E, lq, lq0 = trace(s)
+    for p in POINTS:
+      lines.append('  %s   O(1) %+.1e   O(eps) %+.12e   -lap Q %+.12e   -lap Q, psi without its 1/r parts %+.12e'
+                   % ('(%d/%d, %d/%d, %d/%d)' % p, at(E, s, p, 0), at(E, s, p, 1), -at(lq, s, p, 0), -at(lq0, s, p, 0)))
+      print(lines[-1], flush=True)
   with open(os.path.join(folder, 'summary.log'), 'w') as f:
     f.write('\n'.join(lines) + '\n')
   print('written to', folder)

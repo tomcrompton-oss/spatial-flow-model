@@ -1,0 +1,12 @@
+de Sitter (freefall frames, the Earth's orbit near): the Moon (start eccentric) round the Earth on its orbit for 10 days; GR fitted to the model's track (taken to harmonic coordinates), its start and k free, GR turning at k times the de Sitter rate (19.2 mas a year): k = 0 the model has GR's de Sitter precession, k = 1 none
+  step 20 s:                          k +0.6419, fit rms 0.040 m
+  step 10 s:                          k +0.2046, fit rms 0.011 m
+  extrapolated:                       k +0.0402, fit rms 0.001 m
+  extrapolated:                       k +0.1670, GM_Earth +3.34e-10, fit rms 0.002 m
+  extrapolated, not mapped:           k -8.7857, fit rms 0.146 m
+  extrapolated:              c x 1000 k -0.0000, fit rms 0.000 m
+  calibration:                        k +1.0000, fit rms 0.000 m
+  calibration:                        k +0.9045, GM_Earth -2.41e-10, fit rms 0.001 m
+  (calibration: GR fitted to GR turning at the de Sitter rate, which must give k = 1)
+written to /Users/tom/code/logs/multiBody/deSitter_10d_eccentric_2026-11-28_16-54-10
+exit 0 seconds 201

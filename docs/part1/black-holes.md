@@ -27,6 +27,8 @@ the horizon:
 
 ![General relativity's usual picture of a black hole: the space around it drawn as a funnel-shaped sheet, narrowing to a ring at the horizon, with a marble rolling down the slope](images/funnel.svg)
 
+*General relativity's usual picture of a black hole: space as a funnel, with a marble rolling down it.*
+
 The drawing is accurate about one thing: the distances in space around the hole, at one moment of Schwarzschild's
 time (the time of an observer holding still far away). Near the horizon, two circles around the hole are further apart,
 measured outward, than their circumferences suggest, and the funnel's slope shows by how much. But the picture
@@ -46,6 +48,8 @@ faster closer in:
 
 ![Space falling into a black hole from all directions, the arrows longer closer in, with the horizon as a dashed circle where space falls at c. On the right, light sent outward at 4, 2, 1 and 0.6 Schwarzschild radii: space falls in at 0.5c, 0.71c, c and 1.29c, so the light gains ground at 0.5c, gains slowly at 0.29c, holds still, and is carried in at 0.29c](images/falling.svg)
 
+*Space falls in faster closer to the hole. Light sent outward gains ground outside the horizon, holds still on it, and is carried inward inside it.*
+
 Space falls in at $u = c\sqrt{r_s/r}$: half the speed of light at $4\,r_s$, $c$ at the horizon, and faster than $c$
 inside it. Light moves at $c$ through the space it is in, so light sent outward, seen from outside, moves out at
 $c - u$. Far out it escapes easily. Closer in it gains ground more and more slowly. At the horizon it holds still, and
@@ -60,6 +64,8 @@ the space there.
 
 ![Lines of falling space and light cones near a black hole, drawn against Schwarzschild's time on the left and the flow's time on the right. On the left the cones close up at the horizon and the falling observer never reaches it. On the right the cones are tipped inward by the flow, the outward edge is vertical at the horizon and points inward inside it, and the falling observer crosses the horizon and reaches the centre](images/spacetime.svg)
 
+*Left, Schwarzschild's time: the light cones close up at the horizon, and the faller never arrives. Right, the flow's time: the cones tip inward, and the faller crosses the horizon and reaches the centre.*
+
 The left panel uses Schwarzschild's time, the time of an observer holding still far away and the usual way of drawing
 a black hole. The light cones narrow as they approach the horizon and close up at it, and the falling observer (blue)
 takes forever to get there. It looks as if the horizon is a place where time stops.
@@ -71,8 +77,7 @@ with the space. Each light cone is the same cone, tipped inward by the flow, the
 tipped downstream:
 
 - Far out, space falls slowly, and light goes out and in at nearly $c$.
-- At $r = 1.7\,r_s$ space falls at $0.77c$. Light sent outward still gains on the hole, but slowly: it moves at only
-  $0.23c$ relative to someone holding still.
+- At $r = 1.7\,r_s$ space falls at $0.77c$. Light sent outward still gains on the hole, but slowly: in the flow's time it moves outward at only $0.23c$. Someone holding still there still measures it passing at $c$.
 - At the horizon space falls at exactly $c$, and light sent outward holds still. The outward edge of the cone is
   vertical.
 - Inside, space falls faster than $c$, and even light sent outward is carried inward. Every direction leads to the
@@ -102,7 +107,7 @@ back out to the observer at $20\,r_s$. Purple: signals sent from inside the hori
 hole, and the dotted lines either side are its horizon.*
 [Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_fall.full.json){ target=_blank }
 
-For the traveller, the trip is uneventful. It reaches the horizon after **2324.0 s** (38.7 minutes) on its own clock,
+For the traveller, the trip is uneventful. It reaches the horizon after **2323.3 s** (38.7 minutes) on its own clock,
 and the centre **26.3 s** later. With w = 0 throughout, its clock keeps the flow's time exactly. The observer sees
 something quite different:
 
@@ -111,19 +116,19 @@ something quite different:
 | 240 | 18.61 | 310.72 | 310.72 | |
 | 480 | 17.17 | 625.03 | 625.03 | 314.3 |
 | 720 | 15.67 | 943.67 | 943.67 | 318.6 |
-| 960 | 14.09 | 1267.67 | 1267.67 | 324.0 |
-| 1200 | 12.42 | 1598.58 | 1598.58 | 330.9 |
-| 1440 | 10.63 | 1938.87 | 1938.87 | 340.3 |
-| 1680 | 8.67 | 2292.98 | 2292.98 | 354.1 |
-| 1920 | 6.45 | 2670.62 | 2670.62 | 377.6 |
-| 2160 | 3.74 | 3104.25 | 3104.25 | 433.6 |
-| 2276.0 | 2 | 3394.12 | 3394.12 | |
-| 2302.0 | 1.5 | 3503.01 | 3503.01 | |
-| 2315.8 | 1.2 | 3606.27 | 3606.27 | |
-| 2322.0 | 1.05 | 3730.61 | 3730.61 | |
-| 2323.6 | 1.01 | 3861.44 | 3861.44 | |
-| 2327.9 | 0.9 | never: reaches the centre at 2451.35 | 2451.35 | |
-| 2341.0 | 0.5 | never: reaches the centre at 2362.00 | 2362.00 | |
+| 960 | 14.09 | 1267.68 | 1267.68 | 324.0 |
+| 1200 | 12.42 | 1598.60 | 1598.60 | 330.9 |
+| 1440 | 10.62 | 1938.91 | 1938.91 | 340.3 |
+| 1680 | 8.66 | 2293.06 | 2293.06 | 354.1 |
+| 1920 | 6.44 | 2670.77 | 2670.77 | 377.7 |
+| 2160 | 3.73 | 3104.66 | 3104.66 | 433.9 |
+| 2275.3 | 2 | 3393.11 | 3393.11 | |
+| 2301.3 | 1.5 | 3501.97 | 3501.97 | |
+| 2315.1 | 1.2 | 3605.20 | 3605.20 | |
+| 2321.3 | 1.05 | 3729.50 | 3729.50 | |
+| 2322.9 | 1.01 | 3860.29 | 3860.29 | |
+| 2327.2 | 0.9 | never: reaches the centre at 2450.63 | 2450.63 | |
+| 2340.3 | 0.5 | never: reaches the centre at 2361.30 | 2361.30 | |
 
 *(Times are the flow's time. The observer's own clock, holding still at $20\,r_s$, runs at 0.975 of it. An observer
 further out sees the same gaps, a constant time later. The simulation agrees with exact general relativity to better
@@ -188,10 +193,10 @@ to the observer at $20\,r_s$. Solid line: the hole. Dotted: its horizon.*
 
 | Stage | Probe's clock (s) | Flow's time (s) | Exact GR (s) |
 | --- | --- | --- | --- |
-| Down, $20 \to 1.5625\,r_s$ | 2299.0 | 2299.0 | 2299.0 |
-| Held at $1.5625\,r_s$ | 2299.0 | 3831.6 | 2299.0 by its clock, 3831.6 of the flow's |
-| Up, back to $20\,r_s$ | 2299.5 | 2944.9 | 2299.5 and 2944.9 |
-| The whole trip | 6897.5 (1 h 55 min) | 9075.5 (2 h 31 min) | |
+| Down, $20 \to 1.5625\,r_s$ | 2298.3 | 2298.3 | 2298.3 |
+| Held at $1.5625\,r_s$ | 2298.3 | 3830.5 | 2298.3 by its clock, 3830.5 of the flow's |
+| Up, back to $20\,r_s$ | 2298.9 | 2944.1 | 2298.9 and 2944.1 |
+| The whole trip | 6895.4 (1 h 55 min) | 9072.9 (2 h 31 min) | |
 
 *(The climb ends a step past $20\,r_s$, at $20.003\,r_s$, which is why it takes 0.5 s more than the fall. Exact GR is
 taken to the same point.)*
@@ -201,7 +206,7 @@ with no time dilation and climbs with a lot. On the way up it moves through spac
 slow, but by the same factor the distance it covers is contracted, and the two cancel. The climb is the fall run
 backwards.
 
-**For the flow's time, it is not.** The fall takes 2299 s and the climb 2945 s. The flow's time treats in and out
+**For the flow's time, it is not.** The fall takes 2298 s and the climb 2944 s. The flow's time treats in and out
 differently: it is the time of clocks falling *in* with the space.
 
 **For the observer at $20\,r_s$, it is not symmetrical either**, and this is what the signals show:
@@ -212,8 +217,8 @@ differently: it is the time of clocks falling *in* with the space.
 | Held | 300 s | 500.0 |
 | Up | 300 s | 213 → 242 |
 
-The light from the landing arrives at 3487 s, the light from the launch at 7319 s, and the probe itself is back at
-9075 s. So the observer *sees* the descent take 3487 s, the stay 3832 s, and the climb only 1756 s. The descent is
+The light from the landing arrives at 3486 s, the light from the launch at 7317 s, and the probe itself is back at
+9073 s. So the observer *sees* the descent take 3486 s, the stay 3830 s, and the climb only 1756 s. The descent is
 stretched out and the climb compressed, by the same Doppler shift as anything moving away and then coming back,
 added to the gravitational redshift. The held stage is the simplest: signals sent every 300 s arrive every 500 s, the
 probe's clock rate of 0.6 exactly. That is the [gravitational redshift](tests/redshift.md) as a stream of pulses.
@@ -221,7 +226,7 @@ probe's clock rate of 0.6 exactly. That is the [gravitational redshift](tests/re
 You might expect the distant observer to see the two legs as mirror images. There is a sense in which
 they are. Schwarzschild's time, the time an observer far away would assign to each event after allowing for the light
 travel time, differs from the flow's time by an amount that depends only on distance. In Schwarzschild's time the
-fall and the climb take **2621.7 s each**, exactly. Which way of setting distant clocks shows the symmetry is a choice.
+fall and the climb take **2620.9 s each**, exactly. Which way of setting distant clocks shows the symmetry is a choice.
 What arrives when is not, and the simulation agrees with exact general relativity on every arrival to a
 ten-thousandth of a second.
 

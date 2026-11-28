@@ -20,6 +20,9 @@ fits GR to GR run turning at the de Sitter rate, which must give k = 1
 run: DESITTER_ORBIT=near|reverse|far python3 studies/de_sitter.py [days [start [boost]]]      (default 90 eccentric freefall; start eccentric or lunar
      (studies/lunar_orbit.py's), boost any of engine/split.py's (e.g. heavier-only, potential); prints, and writes
      logs/multiBody/deSitter_<days>d_<start>[_<boost>]_<datetime>/summary.log)
+     python3 studies/de_sitter.py quick     (about 3 minutes: 10 days at 20 and 10 s steps. it should give, extrapolated,
+     k +0.0402 with fit rms 0.001 m, k -0.0000 at c x 1000, and the calibration's k +1.0000. ten days and these steps
+     are too coarse to measure k: this checks that the study still runs and gives what it gave)
 """
 import math
 import os
@@ -116,6 +119,10 @@ def turned(job):
 
 
 def main():
+  global DTS
+  if 'quick' in sys.argv[1:]:   #a short case with a known answer (see the notes above): 10 days at 20 and 10 s steps
+    sys.argv[1:] = ['10']
+    DTS = (20.0, 10.0)
   days = float(sys.argv[1]) if len(sys.argv) > 1 else 90.0
   start = sys.argv[2] if len(sys.argv) > 2 else 'eccentric'
   boost = sys.argv[3] if len(sys.argv) > 3 else 'freefall'

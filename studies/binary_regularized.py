@@ -72,8 +72,9 @@ def flowAtBody(lines):
     print(lines[-1], flush=True)
 
 
-def regularized(lines):
-  """part 2: omega^2 = 1 + eps k for each metric, exactly in the mass ratio q = m2/m1"""
+def regularized(lines, only=None):
+  """part 2: omega^2 = 1 + eps k for each metric, exactly in the mass ratio q = m2/m1. returns each metric's k by its
+  name, and eta (for tests/test_regression.py, which runs only the first two: only=2)"""
   import sympy as sp
   x, y, z, t, eps = sp.symbols('x y z t epsilon', real=True)
   r = sp.Symbol('r', positive=True)
@@ -133,9 +134,10 @@ def regularized(lines):
     e = sp.expand(sp.series(sp.expand(e)*r**5, r, 0, 6).removeO())
     return sphereAverage(e.coeff(r, 5))
 
+  found = {}                                       #each metric's k, exactly (returned: tests/test_regression.py)
   lines.append('part 2: omega^2 = (GM/a^3)(1 + k GM/(a c^2)), each body its metric\'s regularized geodesic '
                '(GR: k = -(3 - eta))')
-  for name, g, own, binding in METRICS:
+  for name, g, own, binding in METRICS[:only]:
     parts = []
     for body in (0, 1):
       L = lagrangian(g, (0, 1) if own else (1 - body,), binding)
@@ -147,6 +149,8 @@ def regularized(lines):
     lines.append('  %-46s k = -3 + %s eta    (Newton %s, across the line %s; exactly %s)'
                  % (name, sp.simplify((k + 3)/eta), newton, across, sp.factor(k)))
     print(lines[-1], flush=True)
+    found[name] = k
+  return found, eta
 
 
 def advance(lines):

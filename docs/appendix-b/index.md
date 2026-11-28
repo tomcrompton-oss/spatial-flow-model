@@ -16,6 +16,8 @@ answered a question the main text doesn't need to ask. They are collected here.
   space fall at Newton's $g$? The two checks pull opposite ways.
 - **[Flows With Curl](flows-with-curl.md)** The other way out of Part 3's problem of one constant for every body, and
   why Einstein's equations close it.
+- **[More on Seams](more-on-seams.md)** The further tests behind Part 2's Seams page: the seam moved, an orbit crossing
+  it many times, crossing without the rule, the rule on other boundaries, and seams for other observers.
 - **[One Time or Many](one-time-or-many.md)** What goes wrong at a moving seam when the two sides' times don't agree.
 - **[The Step and the Geodesic](step-and-geodesic.md)** Where the flow has curl, Part 1's procedure and the true path
   through flowing space part company.

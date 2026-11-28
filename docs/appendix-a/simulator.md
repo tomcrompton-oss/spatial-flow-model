@@ -8,6 +8,8 @@ shortened from `engine/`.
 
 ![Two families of classes. Left, the flow model in engine/flow.py: Body and Particle; Calculator, which gives the flow u; NewtonianCalculator, SpecialFlowCalculator (the flow model, dx/dt = u + w, the momentum step) and GeodesicCalculator are kinds of Calculator, and KerrFlowCalculator, for a rotating hole, is a kind of SpecialFlowCalculator. Right, spacetimes in engine/metric.py and carried.py: Spacetime gives the lapse, the flow and the curved space; FlowSpacetime, PostNewtonian, CarriedSpacetime and FreeFallTurning are kinds of Spacetime. FlowSpacetime holds a flow calculator and uses its flow. MetricCalculator, a kind of Calculator, moves a particle through any Spacetime by Hamilton's equations](images/classes.svg)
 
+*The two families of classes: flow calculators on the left, and spacetimes on the right.*
+
 There are two families. **Flow calculators** (`engine/flow.py`) are the flow model of Parts 1 and 2: flat space,
 clocks slowed only by their speed through it, and a flow $\mathbf u$. **Spacetimes** (`engine/metric.py`,
 `engine/carried.py`) add a lapse and a curved space, for curved space in Parts 2 and 3 and for general relativity's
@@ -85,6 +87,8 @@ flow changes from place to place. These are the true paths of the flow's metric 
 ### The step
 
 ![The midpoint step. From the start, x and p, half a step is taken at the start's rates, to the middle. The rates there, dx/dt and dp/dt, then take the whole step from the start to the end](images/midpoint.svg)
+
+*The midpoint step: half a step at the start's rates to reach the middle, then the whole step at the middle's rates.*
 
 Each step is the midpoint rule: the rates at the start take the particle half a step on, and the rates at that middle
 take the whole step from the start. The error over a run falls as the square of the step.
@@ -243,9 +247,9 @@ Three kinds of check keep the engine honest:
   which should fall as the square of the step.
 - **The same spacetime two ways.** `studies/metric_checks.py` runs one body's spacetime as Part 1's flow and again in
   isotropic coordinates, with no flow at all, only slowed clocks and curved space. The two give the same physics: an
-  orbit's ends agree to 2 parts in 10¹⁰ of the distance, its precession is within 1.7 × 10⁻⁶ of exact general
+  orbit's ends agree to 1 part in 10⁸ of the distance, its precession is within 1.7 × 10⁻⁶ of exact general
   relativity, light's bending within 1–2 × 10⁻⁸, and a fall from rest within 4 × 10⁻⁷ of the exact fall time.
-  General relativity's own first post-Newtonian metric for the Sun and the Earth runs a Moon-like orbit to within 1 mm
+  General relativity's own first post-Newtonian metric for the Sun and the Earth runs a Moon-like orbit to within 2 mm
   of its equations of motion after 5 days.
 
 The regression tests (`./run_regression.sh`) check the engine against exact results and earlier runs in about 20

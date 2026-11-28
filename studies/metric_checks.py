@@ -272,7 +272,7 @@ def pnOrbit():
           " whose end is %.3g m from Newton's: %.1e" % (length(p.pos - xg), length(xg - xn), length(p.pos - xg)/length(xg - xn))]
 
 
-SHARES = ((0, 0), (1, 0), (1, 1), (0, 1), (0.5, 0.5), (0.5, 0))
+SHARES = ((0, 0), (1, 0), (0.5, 0), (0, 1), (0.25, 0.25), (0.5, 0.5), (0.75, 0.75), (1, 1))
 def transverse():
   """the one-body flow with N = 1 and space curved across the flow (FlowSpacetime transverse), with and without the
   flow slowed by sqrt(1 - Phi/c^2)"""

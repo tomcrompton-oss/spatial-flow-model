@@ -32,13 +32,12 @@ Kerr river still flows straight in, with no swirl at all. What it has instead is
 
 ![A spinning hole seen from above its equator: the river's arrows point straight in, with no swirl; small green arcs show its twist, turning whatever it carries round with the spin, more strongly close in; a dashed circle marks the horizon, and a fainter dashed circle outside it the ergosphere](images/twister.svg)
 
+*The river round a spinning hole, looking down on its equator. The arrows point straight in, and the green arcs show the twist, which turns whatever the river carries.*
+
 At each point the river has not only a velocity but a rotation. A fish carried in it is boosted by changes in the
 river's velocity, as before, and also turned by changes in its twist. Velocity and twist together make six numbers
 at each point, three for the boost and three for the rotation, and that one field describes everything about the
-spinning hole. Unlike the non-spinning case, space at one moment is no longer flat: it is sheared. The twist and the shear go
-together, each needing the other, and between them they keep a small falling frame moving with the things around it.
-The background the river flows through is still flat, but in a subtler sense: the river's whole effect on a fish
-comes from the plain differences in its velocity and twist from place to place, as if measured with an ordinary ruler.
+spinning hole. Unlike the non-spinning case, space at one moment is no longer flat: it is sheared. But the river's effect on a fish still comes only from how its velocity and twist differ from place to place.
 The authors suggest this is a special property of black holes that don't change with time.
 
 Two surfaces mark a spinning hole:
@@ -60,6 +59,9 @@ exact Kerr (distances in $r_s = 2GM/c^2$, the Schwarzschild radius of a hole of 
 | Light passing at 6 $r_s$: bend | 23.4° | 30.5° | 26.4° |
 | An orbit from 20 $r_s$: its closest point moves on, each orbit | 37° | 74° | about 50° |
 | The model against exact Kerr | 2 parts in 10⁵ (light), 2 in 10⁴ (orbits) | the same | |
+
+The two figures in the last row are the simulation's step error, not a difference between the model and Kerr. They
+shrink in proportion to the step.
 
 Leave the twist out and the results are wrong: light bends a few per cent too much or too little, and the orbit
 against the spin falls into the hole.

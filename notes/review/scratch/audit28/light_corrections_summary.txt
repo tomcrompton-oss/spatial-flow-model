@@ -1,0 +1,11 @@
+light past a moving Jupiter, with and without one potential's first post-Newtonian corrections
+study: notes/review/scratch/audit28/light_corrections.py (studies/light_two_rays.py's two-ray test), 28 November 2026
+rays 0.6 AU either side of Jupiter; MetricCalculator's midpoint step, each step a fraction of the distance to the nearest body
+microarcseconds off GR, at 1 and 10 Jupiter radii:
+fraction   without corrections   with corrections    GR in the model's time   with less without
+0.002      +4.04  +2.57          +3.04  +3.22        +3.03  +3.22             -1.00  +0.65
+0.001      +1.10  +0.35          +0.56  +0.14        +0.56  +0.14             -0.54  -0.21
+0.0005     +0.37  -0.13          -0.40  -0.15        -0.40  -0.15             -0.77  -0.02
+0.00025    +0.17  -0.30          -0.61  -0.32        -0.62  -0.32             -0.78  -0.02
+the corrections' effect (last column) is converged at the two finest steps: -0.8 uas at 1 R_J, -0.02 uas at 10 R_J
+each model's own distance from GR is not: it still moves by about 0.2 uas for each halving of the step

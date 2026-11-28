@@ -8,16 +8,18 @@ Two quick checks tell a lot about a candidate model before any measurement is si
 2. **The flow against $g$.** Space moving with the flow should speed up at Newton's $g$, so the flow's change along
    itself should be $g$. Is it?
 
-Scored out of 10 for the models of Part 2 and the [split model](each-body-separately.md):
+Measured for the models of Part 2 and the [split model](each-body-separately.md):
 
-| Model | Conserved quantities | The flow against $g$ |
+| Model | Conserved quantities: how far the energy wanders | The flow against $g$: the typical error |
 | --- | --- | --- |
-| One body | 10 | 10 |
-| Flows added as vectors | 10 | 1 |
-| Speed from the potential, along $g$ | 10 | 2 |
-| The potential flow | 10 | 9 |
-| Each body carrying its flow (turning) | 10 | 4 |
-| Each body separately, any frame rule | 2–3 | 10 |
+| One body | 2 parts in 10⁷ | 3 parts in 10¹² |
+| Flows added as vectors | 1 part in 10⁵ | 70% |
+| Speed from the potential, along $g$ | 6 parts in 10⁷ to 5 parts in 10⁶ | 17% |
+| The potential flow | 1 to 7 parts in 10⁶ | 6 parts in 10¹² |
+| Each body carrying its flow (turning) | 1 part in 10⁶ | 8%, and it covers under half the plane |
+| Each body separately, any frame rule | 0.2 to 58 times | under 1 part in 10¹¹ |
+
+*(The first column is how far a particle's energy wanders over a run of five orbits, taken to zero step, as a share of the size of general relativity's first correction to that energy. A model that keeps the energy at that order wanders by far less than 1. For the turning flow the quantity is the Jacobi constant. The second column is the typical error in how fast space speeds up, as a share of the bodies' combined pull, round two equal bodies.)*
 
 The two checks pull opposite ways. A model with one flow is one spacetime, $ds^2 = -c^2dt^2 + |d\mathbf x - \mathbf u\,dt|^2$,
 and anything following its paths keeps whatever its symmetries say, whatever the flow. So every single-flow model

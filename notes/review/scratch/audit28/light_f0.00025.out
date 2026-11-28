@@ -1,0 +1,7 @@
+H 0.6 AU, fraction 0.00025
+light past Jupiter, the Sun 5.2 AU away: the angle at one observer between a ray passing Jupiter at b and one at 100 R_J, the emitters and the observer 0.6 AU either side; the model's against GR's for the same observer (moving with the model's space there); VLBI to 10 uas
+  the rays reach the observer to 0.05 m
+  turning J = 0, Einstein's space, on its orbit 1 R_J: +0.17 uas off GR (GR -16230401453.6)   10 R_J: -0.30 uas off GR (GR -14760199610.1)
+  one potential with its corrections, on its orbit 1 R_J: -0.61 uas off GR (GR -16230401453.6)   10 R_J: -0.32 uas off GR (GR -14760199610.1)
+  GR in the turning time, on its orbit   1 R_J: -0.62 uas off GR (GR -16230401453.6)   10 R_J: -0.32 uas off GR (GR -14760199610.1)
+written to /Users/tom/code/logs/modelChecks/lightTwoRays_2026-11-28_15-42-23

@@ -10,7 +10,7 @@
       "periapsis": false,
       "apoapsis": false,
       "styles": {
-        "D / range_m": [
+        "angle from the Sun (degrees) / extra range (m)": [
           "#e34948",
           "solid",
           "#e34948"
@@ -18,8 +18,8 @@
       },
       "selection": [
         [
-          "D",
-          "range_m"
+          "angle from the Sun (degrees)",
+          "extra range (m)"
         ]
       ],
       "group": null,
@@ -33,7 +33,7 @@
       "periapsis": false,
       "apoapsis": false,
       "styles": {
-        "D / range_m": [
+        "angle from the Sun (degrees) / extra range (m)": [
           "#2a78d6",
           "solid",
           "#2a78d6"
@@ -41,8 +41,8 @@
       },
       "selection": [
         [
-          "D",
-          "range_m"
+          "angle from the Sun (degrees)",
+          "extra range (m)"
         ]
       ],
       "group": null,
@@ -56,7 +56,7 @@
       "periapsis": false,
       "apoapsis": false,
       "styles": {
-        "D / range_m": [
+        "angle from the Sun (degrees) / extra range (m)": [
           "#52514e",
           "dashed",
           "#52514e"
@@ -64,8 +64,8 @@
       },
       "selection": [
         [
-          "D",
-          "range_m"
+          "angle from the Sun (degrees)",
+          "extra range (m)"
         ]
       ],
       "group": null,

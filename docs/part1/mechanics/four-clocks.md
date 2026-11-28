@@ -12,6 +12,8 @@ that means:
 
 ![Four clocks round a body with space falling into it. Clock 1 is far away, at rest in still space. Clock 2 falls in from far away with the space, so it is at rest in its space (w = 0). Clock 3 is held still on the surface, so space falls past it and it moves up through its space at w = u. Clock 4 has been thrown up from the surface at the escape speed, and moves up through its space at about 2u](images/fourclocks.svg)
 
+*Four clocks: far away in still space; falling with the space; held still on the surface; and thrown up from the surface at the escape speed.*
+
 ## Clock 1: far away, at rest
 
 Far from the body, space is at rest, and so is clock 1. It moves through no space, and its time is the base time the

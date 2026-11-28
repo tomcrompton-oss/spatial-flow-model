@@ -1,0 +1,68 @@
+the flow against g: the flow's change along itself, [u(x + u h/2, t + h/2) - u(x - u h/2, t - h/2)]/h, against Newton's g; errors |a - g| as fractions of the sum of the bodies' pulls there (grid and rings)
+
+== one
+  one body               median 3.0e-12  90% 6.3e-12  max 1.2e-11  matching (< 0.001) 100%  rings max 7.4e-12  covered 100%  worst at (-1.00, -0.60) AU [grid]
+
+== equal
+  vectors                median 7.0e-01  90% 8.9e-01  max 1.8e+00  matching (< 0.001)   0%  rings max 1.2e+00  covered 100%  worst at (0.00, 0.30) AU [grid]
+  along g                median 1.7e-01  90% 6.2e-01  max 4.7e+04  matching (< 0.001)   7%  rings max 1.2e+00  covered 100%  worst at (0.00, 0.00) AU [grid]
+  eikonal                median 6.2e-12  90% 1.5e-11  max 1.8e-10  matching (< 0.001) 100%  rings max 1.8e-10  covered 100%  worst at (-0.51, 0.01) AU [ring 0 0.01]
+  split galilean         median 2.5e-12  90% 6.2e-12  max 7.9e-11  matching (< 0.001) 100%  rings max 7.9e-11  covered 100%  worst at (-0.52, 0.02) AU [ring 0 0.03]
+  split lorentz          median 4.9e-16  90% 1.1e-15  max 2.5e-15  matching (< 0.001) 100%  rings max 1.6e-15  covered 100%  worst at (0.90, 0.70) AU [grid]
+  split local            median 2.2e-08  90% 7.4e-08  max 5.8e-07  matching (< 0.001) 100%  rings max 5.8e-07  covered 100%  worst at (0.49, 0.00) AU [ring 1 0.01]
+  split freefall         median 2.6e-08  90% 6.9e-08  max 6.3e-07  matching (< 0.001) 100%  rings max 6.3e-07  covered 100%  worst at (-0.49, 0.00) AU [ring 0 0.01]
+  split carried          median 8.5e-09  90% 5.8e-08  max 6.3e-07  matching (< 0.001) 100%  rings max 6.3e-07  covered 100%  worst at (-0.49, -0.00) AU [ring 0 0.01]
+  split heavier          median 2.6e-08  90% 6.9e-08  max 6.3e-07  matching (< 0.001) 100%  rings max 6.3e-07  covered 100%  worst at (-0.49, 0.00) AU [ring 0 0.01]
+  split heavier-only     median 4.9e-16  90% 1.1e-15  max 2.5e-15  matching (< 0.001) 100%  rings max 1.6e-15  covered 100%  worst at (0.90, 0.70) AU [grid]
+  split heavier-centre   median 4.9e-16  90% 1.1e-15  max 2.5e-15  matching (< 0.001) 100%  rings max 1.6e-15  covered 100%  worst at (0.90, 0.70) AU [grid]
+
+== unequal
+  vectors                median 3.7e-01  90% 9.6e-01  max 2.2e+00  matching (< 0.001)   0%  rings max 2.0e+00  covered 100%  worst at (0.40, -0.20) AU [grid]
+  along g                median 7.0e-02  90% 4.7e-01  max 1.2e+01  matching (< 0.001)   5%  rings max 8.9e+00  covered 100%  worst at (0.30, -0.10) AU [grid]
+  eikonal                median 7.9e-12  90% 2.2e-11  max 2.6e-10  matching (< 0.001) 100%  rings max 2.6e-10  covered 100%  worst at (0.51, -0.01) AU [ring 1 0.01]
+  split galilean         median 2.7e-12  90% 7.0e-12  max 8.0e-11  matching (< 0.001) 100%  rings max 8.0e-11  covered 100%  worst at (-0.52, 0.02) AU [ring 0 0.03]
+  split lorentz          median 5.2e-16  90% 1.2e-15  max 2.3e-15  matching (< 0.001) 100%  rings max 1.6e-15  covered 100%  worst at (-1.70, -0.20) AU [grid]
+  split local            median 5.5e-09  90% 2.2e-08  max 1.8e-07  matching (< 0.001) 100%  rings max 1.8e-07  covered 100%  worst at (-0.49, 0.00) AU [ring 0 0.01]
+  split freefall         median 1.4e-08  90% 2.2e-08  max 2.3e-07  matching (< 0.001) 100%  rings max 2.3e-07  covered 100%  worst at (0.49, -0.00) AU [ring 1 0.01]
+  split carried          median 5.7e-09  90% 2.0e-08  max 2.3e-07  matching (< 0.001) 100%  rings max 2.3e-07  covered 100%  worst at (0.49, 0.00) AU [ring 1 0.01]
+  split heavier          median 1.3e-08  90% 2.1e-08  max 2.3e-07  matching (< 0.001) 100%  rings max 2.3e-07  covered 100%  worst at (0.49, 0.00) AU [ring 1 0.01]
+  split heavier-only     median 1.6e-09  90% 4.6e-09  max 2.3e-07  matching (< 0.001) 100%  rings max 2.3e-07  covered 100%  worst at (0.49, 0.00) AU [ring 1 0.01]
+  split heavier-centre   median 2.7e-09  90% 8.3e-09  max 2.3e-07  matching (< 0.001) 100%  rings max 2.3e-07  covered 100%  worst at (0.49, -0.00) AU [ring 1 0.01]
+
+== sunEarth
+  vectors                median 2.2e-03  90% 9.1e-03  max 3.3e+00  matching (< 0.001)  11%  rings max 3.3e+00  covered 100%  worst at (-0.00, 0.01) AU [ring 1 0.01]  Earth surface 7.40e+01 m/s^2
+  along g                median 2.7e-06  90% 3.9e-05  max 8.3e+00  matching (< 0.001)  96%  rings max 8.3e+00  covered 100%  worst at (-0.01, 0.01) AU [ring 1 0.01]  Earth surface 5.40e-01 m/s^2
+  eikonal                median 8.6e-12  90% 4.2e-11  max 1.2e-07  matching (< 0.001) 100%  rings max 1.2e-07  covered 100%  worst at (0.01, -0.00) AU [ring 1 0.01]  Earth surface 9.92e-08 m/s^2
+  split galilean         median 2.9e-12  90% 7.2e-12  max 4.2e-10  matching (< 0.001) 100%  rings max 4.2e-10  covered 100%  worst at (-1.01, 0.01) AU [ring 0 0.01]  Earth surface 3.27e-11 m/s^2
+  split lorentz          median 6.1e-16  90% 1.5e-15  max 2.9e-15  matching (< 0.001) 100%  rings max 2.5e-15  covered 100%  worst at (-1.90, -1.00) AU [grid]  Earth surface 1.76e-14 m/s^2
+  split local            median 2.9e-11  90% 1.2e-10  max 1.0e-09  matching (< 0.001) 100%  rings max 1.0e-09  covered 100%  worst at (-0.99, -0.00) AU [ring 0 0.01]  Earth surface 1.54e-07 m/s^2
+  split freefall         median 6.6e-11  90% 1.2e-10  max 1.5e-09  matching (< 0.001) 100%  rings max 1.5e-09  covered 100%  worst at (0.01, 0.00) AU [ring 1 0.01]  Earth surface 6.39e-07 m/s^2
+  split carried          median 5.8e-11  90% 1.5e-10  max 1.0e-09  matching (< 0.001) 100%  rings max 1.0e-09  covered 100%  worst at (-0.99, -0.00) AU [ring 0 0.01]  Earth surface 6.39e-07 m/s^2
+  split heavier          median 6.6e-11  90% 1.2e-10  max 1.5e-09  matching (< 0.001) 100%  rings max 1.5e-09  covered 100%  worst at (0.01, 0.00) AU [ring 1 0.01]  Earth surface 6.39e-07 m/s^2
+  split heavier-only     median 8.3e-14  90% 5.0e-13  max 1.4e-09  matching (< 0.001) 100%  rings max 1.4e-09  covered 100%  worst at (-0.01, 0.00) AU [ring 1 0.01]  Earth surface 6.39e-07 m/s^2
+  split heavier-centre   median 7.5e-14  90% 6.7e-13  max 1.4e-09  matching (< 0.001) 100%  rings max 1.4e-09  covered 100%  worst at (-0.01, -0.00) AU [ring 1 0.01]  Earth surface 6.39e-07 m/s^2
+
+== three
+  vectors                median 1.2e+00  90% 1.6e+00  max 2.4e+00  matching (< 0.001)   0%  rings max 2.4e+00  covered 100%  worst at (0.30, 0.67) AU [grid]
+  along g                median 1.6e-01  90% 1.0e+00  max 5.2e+01  matching (< 0.001)   2%  rings max 1.8e+01  covered 100%  worst at (0.10, 0.07) AU [grid]
+  eikonal (tables)       median 8.2e-07  90% 1.6e-05  max 6.7e-05  matching (< 0.001) 100%  rings max 3.4e-06  covered 100%  worst at (0.20, -1.03) AU [grid]
+  split galilean         median 2.9e-12  90% 8.2e-12  max 8.0e-11  matching (< 0.001) 100%  rings max 8.0e-11  covered 100%  worst at (-0.02, 0.82) AU [ring 2 0.03]
+  split lorentz          median 4.8e-16  90% 1.1e-15  max 2.3e-15  matching (< 0.001) 100%  rings max 1.7e-15  covered 100%  worst at (-0.60, -1.03) AU [grid]
+  split local            median 2.2e-08  90% 9.6e-08  max 6.5e-07  matching (< 0.001) 100%  rings max 6.5e-07  covered 100%  worst at (-0.49, 0.01) AU [ring 0 0.01]
+  split freefall         median 4.7e-08  90% 9.2e-08  max 7.1e-07  matching (< 0.001) 100%  rings max 7.1e-07  covered 100%  worst at (-0.49, 0.01) AU [ring 0 0.01]
+  split carried          median 1.6e-08  90% 8.6e-08  max 7.1e-07  matching (< 0.001) 100%  rings max 7.1e-07  covered 100%  worst at (-0.49, 0.01) AU [ring 0 0.01]
+  split heavier          median 3.7e-08  90% 9.0e-08  max 7.1e-07  matching (< 0.001) 100%  rings max 7.1e-07  covered 100%  worst at (-0.49, 0.01) AU [ring 0 0.01]
+  split heavier-only     median 7.5e-09  90% 3.6e-08  max 6.0e-07  matching (< 0.001) 100%  rings max 6.0e-07  covered 100%  worst at (-0.00, 0.79) AU [ring 2 0.01]
+  split heavier-centre   median 1.7e-08  90% 3.9e-08  max 5.9e-07  matching (< 0.001) 100%  rings max 5.9e-07  covered 100%  worst at (-0.00, 0.79) AU [ring 2 0.01]
+
+== turning
+  turning                median 8.0e-02  90% 1.4e+00  max 4.3e+02  matching (< 0.001)  33%  rings max 8.0e-01  covered  47%  worst at (1.70, 0.09) AU [grid]  Earth surface 5.02e-06 m/s^2
+  split galilean         median 5.3e-12  90% 1.3e-11  max 3.4e-11  matching (< 0.001) 100%  rings max 1.6e-11  covered 100%  worst at (2.30, 1.49) AU [grid]  Earth surface 8.15e-07 m/s^2
+  split lorentz          median 1.2e-13  90% 3.9e-13  max 7.4e-10  matching (< 0.001) 100%  rings max 7.4e-10  covered 100%  worst at (0.81, 0.58) AU [ring 1 0.01]  Earth surface 3.47e-07 m/s^2
+  split local            median 2.7e-11  90% 1.2e-10  max 2.2e-09  matching (< 0.001) 100%  rings max 2.2e-09  covered 100%  worst at (-0.01, -0.00) AU [ring 0 0.01]  Earth surface 5.95e-07 m/s^2
+  split freefall         median 6.5e-11  90% 1.3e-10  max 2.2e-09  matching (< 0.001) 100%  rings max 2.2e-09  covered 100%  worst at (0.81, 0.60) AU [ring 1 0.01]  Earth surface 8.61e-07 m/s^2
+  split carried          median 8.0e-11  90% 1.7e-10  max 1.7e-09  matching (< 0.001) 100%  rings max 1.7e-09  covered 100%  worst at (0.81, 0.58) AU [ring 1 0.01]  Earth surface 8.61e-07 m/s^2
+  split heavier          median 6.5e-11  90% 1.3e-10  max 2.2e-09  matching (< 0.001) 100%  rings max 2.2e-09  covered 100%  worst at (0.81, 0.60) AU [ring 1 0.01]  Earth surface 8.61e-07 m/s^2
+  split heavier-only     median 1.9e-13  90% 9.5e-13  max 2.1e-09  matching (< 0.001) 100%  rings max 2.1e-09  covered 100%  worst at (0.81, 0.58) AU [ring 1 0.01]  Earth surface 8.61e-07 m/s^2
+  split heavier-centre   median 1.7e-13  90% 9.8e-13  max 2.1e-09  matching (< 0.001) 100%  rings max 2.1e-09  covered 100%  worst at (0.81, 0.58) AU [ring 1 0.01]  Earth surface 8.61e-07 m/s^2
+written to /Users/tom/code/logs/modelChecks/flowGravity_2026-11-28_18-58-00

@@ -20,6 +20,8 @@ ends moving; bending changes the time only to second order)
 run: python3 studies/lunar_orbit.py [case ...] [--target residual.csv] [--steps 10,20]   (cases: CASES; default alone and sun. prints, and
      writes logs/multiBody/lunarOrbit_<cases>_<datetime>/: summary.log and a
      csv of each residual)
+     python3 studies/lunar_orbit.py quick     (about half a minute: the control alone, the Earth moving in a straight
+     line, for 10 days at 40 and 80 s steps. it should leave rms 0.0092 m, largest 0.0237 m)
 """
 import csv
 import math
@@ -406,6 +408,11 @@ def main():
       target = np.array([float(r['range_m']) for r in csv.DictReader(f)])
     del args[i:i + 2]
   steps = (10.0, 20.0)
+  global SPAN
+  if 'quick' in args:   #a short case with a known answer (see the notes above): the control, 10 days, 40 and 80 s steps
+    args = ['alone']
+    steps = (40.0, 80.0)
+    SPAN = 10*DAY
   if '--steps' in args:
     i = args.index('--steps')
     steps = tuple(float(x) for x in args[i + 1].split(','))

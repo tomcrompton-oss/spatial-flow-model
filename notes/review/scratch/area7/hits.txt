@@ -1,0 +1,296 @@
+docs/appendix-a/index.md:4:flowing space, and compared with general relativity or with a measurement. This appendix describes how the
+docs/appendix-a/models.md:8:from engine.kerr import KerrFlowCalculator
+docs/appendix-a/models.md:22:| A rotating black hole: the river model | `KerrFlowCalculator([Body(M, spin=a)])` | `spin`, $a/M$ from −1 to 1 (positive anticlockwise); `twist=1.0` (0 leaves the twist out) | [Rotating Black Holes](../part1/rotating-black-holes.md) |
+docs/appendix-a/models.md:23:| General relativity, exact | `engine/exact.py`: `grDeflectionExact`, `grPrecessionExact`, `grRayExact`, `shapiroDelay` | the body and the path | the four tests |
+docs/appendix-a/models.md:27:hole = KerrFlowCalculator([Body(10*MS, spin=0.9)])          #a hole spinning at a = 0.9 M
+docs/appendix-a/models.md:125:| Rotating black holes | `kerr_paths.py`, `kerr_comparison.py` |
+docs/appendix-a/models.md:134:| Each Body in the Others' Flow | `carried_bodies.py` (its tests on the command line: `binary`, `nordtvedt`, `plots`) |
+docs/appendix-a/results.md:24:| Light passing a spinning black hole | [Rotating Black Holes](../part1/rotating-black-holes.md) | `kerr_paths.py` | [viewer](../../viewer/index.html?run=../runs/kerrPaths/kerrPaths_light.full.json){ target=_blank } |
+docs/appendix-a/results.md:25:| Orbits round a spinning black hole | [Rotating Black Holes](../part1/rotating-black-holes.md) | `kerr_paths.py` | [viewer](../../viewer/index.html?run=../runs/kerrPaths/kerrPaths_orbits.full.json){ target=_blank } |
+docs/appendix-a/results.md:34:| Clocks on the Earth and in GPS orbit | [Potential Flow](../part2/potential-flow.md) | `multi_body_clocks.py` | [viewer](../../viewer/index.html?run=../runs/multiBodyClocks/multiBody_clocks.full.json){ target=_blank } |
+docs/appendix-a/results.md:75:| Lunar laser ranging with the Moon's own orbit, in an earlier model | `lunar_orbit.py` | [viewer](../../viewer/index.html?run=../runs/lunarOrbit/lunarOrbit.full.json){ target=_blank } |
+docs/appendix-a/simulator.md:9:![Two families of classes. Left, the flow model in engine/flow.py: Body and Particle; Calculator, which gives the flow u; NewtonianCalculator, SpecialFlowCalculator (the flow model, dx/dt = u + w, the momentum step) and GeodesicCalculator are kinds of Calculator, and KerrFlowCalculator, for a rotating hole, is a kind of SpecialFlowCalculator. Right, spacetimes in engine/metric.py and ca
+docs/appendix-a/simulator.md:72:`SpecialFlowCalculator` moves a particle through the flow. In flat space with $N = 1$, the paths are Hamilton's
+docs/appendix-a/simulator.md:116:`KerrFlowCalculator` (`engine/kerr.py`) is the flow model for a rotating hole: the river model, flowing straight in,
+docs/appendix-a/simulator.md:117:plus the twist that turns things with the hole. `GeodesicCalculator` (`engine/geodesic.py`) takes the same Hamilton's
+docs/appendix-a/simulator.md:156:| `PostNewtonian(bodies)` | General relativity's metric to the first order beyond Newton, for bodies on given paths: the reference the multi-body models are measured against. |
+docs/appendix-a/simulator.md:164:`MetricCalculator(spacetime)` moves particles through any `Spacetime`, by Hamilton's equations with the energy
+docs/appendix-a/simulator.md:246:  orbit's ends agree to 2 parts in 10¹⁰ of the distance, its precession is within 1.7 × 10⁻⁶ of exact general
+docs/appendix-b/each-body-separately.md:14:It passes most tests: Newton's $g$, clocks on the Earth and in GPS orbit, light past Jupiter, radar to a mirror at the
+docs/appendix-b/each-body-separately.md:17:The Moon's own orbit is harder. With free-fall frames, its de Sitter precession comes out about half of GR's. Carrying
+docs/appendix-b/each-body-separately.md:19:ranging within the test's floor. But then a bound pair falling towards the Sun falls too slowly, the Nordtvedt effect,
+docs/appendix-b/each-body-separately.md:33:The pair's centre accelerating by itself is the clearest sign: momentum isn't kept, and binary pulsars rule that out.
+docs/appendix-b/each-body-separately.md:39:rule built from the bodies' potentials alone gets the Nordtvedt effect right either; even with every cross term put in
+docs/appendix-b/each-body-separately.md:47:*The code: engine/split.py; studies/split_bodies.py, split_checks.py, split_more.py, binary_pulsar.py,
+docs/appendix-b/two-checks.md:3:Two quick checks tell a lot about a candidate model before any measurement is simulated.
+docs/appendix-c/index.md:6:- **[References](references.md)**: the papers, books and measurements the site rests on, grouped by topic, each with
+docs/appendix-c/prior-work.md:12:| One body: space flows in at the escape speed through flat space, and motion through it is special relativity (steps 1.1–1.2) | Painlevé (1921) and Gullstrand (1922); Hamilton and Lisle's [river model of black holes](https://arxiv.org/abs/gr-qc/0411060); Braeck and Grøn, [A river model of space](https://arxiv.org/abs/1204.0419) | Known. Part 1's step-by-step simulation is a way t
+docs/appendix-c/prior-work.md:13:| A spinning body's twist (step 1.3) | Hamilton and Lisle; Doran (2000); Natário, [Painlevé–Gullstrand coordinates for the Kerr solution](https://arxiv.org/abs/0805.0206). Kerr has no flat slicing at all, not even a conformally flat one ([review](https://arxiv.org/abs/2210.11057)). | Known. The no-flat-slicing result is the literature's form of what step 2.2 found: with more than 
+docs/appendix-c/prior-work.md:14:| Clocks keep free-fall time, the flow has no curl, and time is the action of free fall from rest (steps 1.2, 2.1, 3.2) | Bini, Geralico and Jantzen, [Separable geodesic action slicing in stationary spacetimes](https://arxiv.org/abs/1408.5259): unit lapse, observers falling freely from rest at infinity, Painlevé–Gullstrand and Doran as cases. Only for stationary spacetimes whose ge
+docs/appendix-c/prior-work.md:15:| The same slicing at the first order beyond Newton (step 3.3) | Matarrese and Terranova, [Post-Newtonian cosmological dynamics in Lagrangian coordinates](https://arxiv.org/abs/astro-ph/9511093): dust with no vorticity, coordinates moving with the matter, Raychaudhuri's equation central | The closest match to step 3.3's corrections: the same slicing, but in coordinates moving with the
+docs/appendix-c/prior-work.md:16:| Gullstrand–Painlevé coordinates for the Solar System at the first order beyond Newton | Xie and Kopeikin, [Reference frames, gauge transformations and gravitomagnetism in the post-Newtonian theory of the lunar motion](https://arxiv.org/abs/0905.2424), and Kopeikin and Xie, [Post-Newtonian reference frames for advanced theory of the lunar motion](https://arxiv.org/abs/0902.2416): 
+docs/appendix-c/prior-work.md:17:| Space from Einstein's Hamiltonian constraint (step 2.2); the flow's corrections from the momentum constraint and Raychaudhuri's equation (step 3.3) | The 3+1 (ADM) formalism; general relativity's first post-Newtonian metric (Einstein, Infeld and Hoffmann; Blanchet and Damour; Will's framework), whose vector potential is step 3.3's moving potentials | The equations are standard. The 
+docs/appendix-c/prior-work.md:18:| Bodies moved with their own singular terms averaged away (step 4.1) | Hadamard's finite part; Blanchet and Faye's post-Newtonian point masses | Known. |
+docs/appendix-c/prior-work.md:19:| The radiation reaction, entering through the flow (step 5.1) | The Burke–Thorne potential (Burke, 1971) | The potential is known. Putting it into the flow through Bernoulli's equation, so that the bodies feel it by moving with their space, wasn't searched for separately. |
+docs/appendix-c/prior-work.md:21:| Flowing space as a fluid, and Hawking's temperature from the flow (Part 6) | Unruh (1981) and Visser, [Acoustic black holes](https://arxiv.org/abs/gr-qc/9712010): the acoustic metric has the Painlevé–Gullstrand form, needs a flow with no curl, and its horizon's temperature is set by the flow's gradient | Known. Part 6 restates it for this model's flow. |
+docs/appendix-c/prior-work.md:31:  Raychaudhuri's equation in this slicing. New in presentation, if at all. Kopeikin and Xie's gauge family, the
+docs/appendix-c/prior-work.md:35:  run against lunar ranging, Cassini, radio telescopes past Jupiter, binary pulsars and the Nordtvedt test, with what
+docs/appendix-c/prior-work.md:40:  relativity, its post-Newtonian equations and measurement. Useful as a test bed; code, not a claim.
+docs/appendix-c/prior-work.md:47:- Hawking and Unruh radiation from a flow, and the analogy with sound in a moving fluid.
+docs/conclusion/from-outside.md:4:special relativity, Einstein's equations, the post-Newtonian metric, Hadamard's averaging. This page asks which of them
+docs/conclusion/from-outside.md:22:(Raychaudhuri's). Holding it for every observer, moving at every speed, is all of Einstein's equation.
+docs/conclusion/from-outside.md:45:| $G_{nn}$, the Hamiltonian constraint | exactly $\tfrac12(K^2 - K_{ij}K_{ij})$, $K_{ij} = \partial_i\partial_j\phi$ |
+docs/conclusion/from-outside.md:55:Gullstrand–Painlevé is exact Schwarzschild. For two bodies it is: the Hamiltonian constraint fails for the potential
+docs/conclusion/from-outside.md:75:| 2.2: curved space | Einstein's Hamiltonian constraint | **Yes.** It is the ball law for balls moving through the flow: the $w^iw^jR_{ij}$ that flat space gets wrong. |
+docs/conclusion/from-outside.md:77:| 3.2: Bernoulli's equation with no constant | Hamilton–Jacobi | **Yes.** It is the first integral of free fall for a flow with no swirl, and no constant is space at rest far away. $U$ isn't an input: it is the flow's head, and its Poisson equation is the ball law. |
+docs/conclusion/from-outside.md:78:| 3.3: the corrections that keep clocks slowed only by their speed | general relativity's first post-Newtonian metric | **Yes.** They are the ball law for balls falling with the flow, at the first order beyond Newton (Raychaudhuri's equation). |
+docs/conclusion/from-outside.md:81:| 4.1: Hadamard's averaging | post-Newtonian theory | **Yes.** The finite part is the field averaged over a small sphere round the body, so the rule is step 1.1's for a body with size: it moves with the space it is in, averaged over the space round it. For a spherical body its structure drops out at this order. |
+docs/conclusion/from-outside.md:82:| 1.3 and 4.2: spin | the river model (Kerr) | **Yes.** At the first order beyond Newton it is the momentum constraint with the bodies' spin as the source: the same part of the ball law as the moving potentials. Run: the swirl alone, with no twist, gives exact Kerr's frame dragging in the equatorial plane (step 4.2). |
+docs/conclusion/from-outside.md:83:| 5.1: the radiation reaction | the Burke–Thorne potential | **Partly.** The waves themselves come from Einstein's evolution equation for space, the part of the ball law the earlier steps didn't need. The reaction's potential is taken from general relativity here, not derived from the flow. |
+docs/conclusion/from-outside.md:94:  about what moves it has to come from somewhere. Jacobson ("Thermodynamics of spacetime: the Einstein equation of
+docs/conclusion/from-outside.md:95:  state", *Physical Review Letters* 75, 1260, 1995) derived the law from Raychaudhuri's equation for light rays and
+docs/conclusion/from-outside.md:115:  into $g_{0i}$: $2U$ from its clocks and $2U$ from its curved space. Boosted with flat space, as Gullstrand–Painlevé's,
+docs/conclusion/step-by-step.md:11:| 1.2 | Relativistic flow | motion through the flow is special relativity; clocks are slowed only by their speed through space | special relativity, and the identity that general relativity's clock rate is special relativity's at the escape speed | the four classical tests, exactly: it is Schwarzschild in Gullstrand–Painlevé coordinates |
+docs/conclusion/step-by-step.md:12:| 1.3 | Spinning body | a spinning body's space twists as it flows | Hamilton and Lisle's river model of a rotating hole | light and orbits as exact Kerr, in the equatorial plane |
+docs/conclusion/step-by-step.md:15:| 2.2 | Curved space | space stretched across the flow by $u^2/c^2$ | Einstein's Hamiltonian constraint, with clocks slowed only by their speed | lunar ranging's Sun term, light past Jupiter, with the bodies at rest |
+docs/conclusion/step-by-step.md:19:| 3.3 | Corrections | the flow's first post-Newtonian corrections, including each body's potential carried at its velocity | general relativity's first post-Newtonian metric in this time; Einstein's momentum constraint and Raychaudhuri's equation | the Moon's orbit, de Sitter's turn included |
+docs/conclusion/step-by-step.md:21:| 4.1 | Moving with its own space | each body moves with the space round it, averaged over a small sphere | Hadamard's finite part, as in post-Newtonian theory | a circular binary of any masses, exactly general relativity's |
+docs/conclusion/step-by-step.md:22:| 4.2 | Spinning bodies | spin for several bodies, through 3.3's moving potentials of each body's own rotating matter | general relativity's first post-Newtonian frame dragging | orbits with and against the spin, as exact Kerr's (equatorial) |
+docs/conclusion/step-by-step.md:24:| 5.1 | Radiation reaction | the waves' reaction put into the flow, through Bernoulli's equation | the Burke–Thorne potential; space's own evolution equation | the Hulse–Taylor pulsar's orbital decay |
+docs/conclusion/step-by-step.md:33:For one body the flow is exact general relativity: Schwarzschild in 1.2, Kerr in 1.3.
+docs/conclusion/step-by-step.md:46:redshift, light's bending to 1.5 parts in 10⁸, Mercury's 43.01″ a century, and the Shapiro delay.
+docs/conclusion/step-by-step.md:49:twists as it falls. Light and orbits match exact Kerr in the equatorial plane, to 2 parts in 10⁵ for light and 2 in
+docs/conclusion/step-by-step.md:64:with time kept by clocks falling with space, and it is what Einstein's Hamiltonian constraint asks of a flow with no
+docs/conclusion/step-by-step.md:81:and each body's potential carried at its velocity. Einstein's momentum constraint and Raychaudhuri's equation are
+docs/conclusion/step-by-step.md:88:moves with the space round it, averaged over a small sphere: Hadamard's finite part. Moving each body in the others'
+docs/conclusion/step-by-step.md:96:(`studies/frame_dragging.py`), orbits going with the spin and against it differ by exact Kerr's amount:
+docs/conclusion/step-by-step.md:98:| Orbit | Spin | Part odd in the spin, per orbit (rad) | / exact Kerr's |
+docs/conclusion/step-by-step.md:112:moving with their space, feel it. The Hulse–Taylor pulsar's orbital period then shrinks at 0.999991 of general
+docs/conclusion/step-by-step.md:117:Hawking and Unruh radiation add nothing to the model. A hole's temperature is set by how steeply the flow speeds up
+docs/conclusion/step-by-step.md:124:  turning, a centre that stays put and no Nordtvedt effect: argued, not run as orbits.
+docs/conclusion/step-by-step.md:125:- **Spin off the plane.** The engine is planar, so frame dragging's tilt of an orbit (LAGEOS, Gravity Probe B) isn't
+docs/conclusion/step-by-step.md:126:  run; step 4.2's equatorial orbits are exact Kerr's.
+docs/part1/black-holes.md:17:systems: Schwarzschild's, Eddington–Finkelstein's, Kruskal–Szekeres's and others, each suited to some questions and
+docs/part1/black-holes.md:32:measured outward, than their circumferences suggest, and the funnel's slope shows by how much. But the picture
+docs/part1/black-holes.md:35:- **The depth isn't real.** The funnel dips into a direction that isn't there. Only distances measured along the sheet
+docs/part1/black-holes.md:69:Gullstrand–Painlevé time). The picture is simpler. Everything is carried inward
+docs/part1/black-holes.md:231:relativity's Schwarzschild geometry, written in Gullstrand–Painlevé coordinates. What the flow adds is a picture
+docs/part1/black-holes.md:240:Gullstrand–Painlevé time; the diagrams: scripts/draw_diagrams.py.*
+docs/part1/conclusion.md:20:- [the Shapiro time delay](tests/shapiro.md).
+docs/part1/conclusion.md:33:The reason is that we have rediscovered Gullstrand–Painlevé coordinates. In the early 1920s Allvar Gullstrand and Paul
+docs/part1/conclusion.md:34:Painlevé each noticed that Schwarzschild's solution of Einstein's equations can be written as flat space with space flowing
+docs/part1/conclusion.md:35:inward at the escape speed. Hamilton and Lisle's river model, on the [rotating black holes](rotating-black-holes.md)
+docs/part1/conclusion.md:38:But we have come at it from the other side. Gullstrand–Painlevé coordinates start from general relativity, with its
+docs/part1/hypothesis.md:45:This is a way of describing general relativity, not a replacement for it. In fact, we will be using general
+docs/part1/hypothesis.md:50:    through it, is the Schwarzschild solution in Gullstrand–Painlevé coordinates (1921–22), and Hamilton and Lisle's
+docs/part1/mechanics/special-relativistic.md:12:region of space relative to another far away, not something measured locally. And the velocity a distant observer
+docs/part1/mechanics/special-relativistic.md:13:sees, $v = u + w$, adds a velocity through space to the velocity of that space – two velocities that are not measured
+docs/part1/rotating-black-holes.md:4:    This page is taken from Andrew Hamilton and Jason Lisle's paper
+docs/part1/rotating-black-holes.md:10:Hamilton and Lisle describe a black hole as space flowing, like a river, through a flat
+docs/part1/rotating-black-holes.md:17:Gullstrand–Painlevé coordinates.
+docs/part1/rotating-black-holes.md:27:The surprising part is a spinning hole, described by general relativity's Kerr geometry. It had been thought that a
+docs/part1/rotating-black-holes.md:30:swirl, spiralling in like water down a plughole. It doesn't. Written in coordinates found by Chris Doran in 2000, the
+docs/part1/rotating-black-holes.md:31:Kerr river still flows straight in, with no swirl at all. What it has instead is a **twist**.
+docs/part1/rotating-black-holes.md:41:comes from the plain differences in its velocity and twist from place to place, as if measured with an ordinary ruler.
+docs/part1/rotating-black-holes.md:53:The simulations here use Hamilton and Lisle's river in the hole's equatorial plane (the code is `engine/kerr.py`).
+docs/part1/rotating-black-holes.md:56:exact Kerr (distances in $r_s = 2GM/c^2$, the Schwarzschild radius of a hole of the same mass):
+docs/part1/rotating-black-holes.md:62:| The model against exact Kerr | 2 parts in 10⁵ (light), 2 in 10⁴ (orbits) | the same | |
+docs/part1/rotating-black-holes.md:64:Leave the twist out and the results are wrong: light bends a few per cent too much or too little, and the orbit
+docs/part1/rotating-black-holes.md:72:<iframe src="../../viewer/index.html?player&run=../runs/kerrPaths/kerrPaths_orbits.full.json" width="100%" height="520" loading="lazy" title="Orbits round a spinning black hole"></iframe>
+docs/part1/rotating-black-holes.md:78:[Open full screen](../../viewer/index.html?run=../runs/kerrPaths/kerrPaths_orbits.full.json){ target=_blank }
+docs/part1/rotating-black-holes.md:88:<iframe src="../../viewer/index.html?player&run=../runs/kerrPaths/kerrPaths_light.full.json" width="100%" height="520" loading="lazy" title="Light passing a spinning black hole"></iframe>
+docs/part1/rotating-black-holes.md:91:[Open full screen](../../viewer/index.html?run=../runs/kerrPaths/kerrPaths_light.full.json){ target=_blank }
+docs/part1/rotating-black-holes.md:97:*The code: studies/kerr_paths.py (the players) and studies/kerr_comparison.py (the comparison with exact Kerr).*
+docs/part1/tests/bending.md:4:Newtonian gravity also predicts that starlight bends round a massive body — Cavendish and Soldner both pointed this
+docs/part1/tests/bending.md:32:The first three give half the observed deflection, as anything short of general relativity does: Newtonian gravity
+docs/part1/tests/bending.md:33:gives 0.49997 of general relativity's, Newtonian flow 0.49995 and special relativity 0.49998. Special flow gives the full deflection, 99% of the observed 1.75″, and agrees
+docs/part1/tests/bending.md:34:with exact general relativity to **1.5 parts in 10⁸**. One subtlety: light started off the axis where space is flowing
+docs/part1/tests/bending.md:36:4.4 parts in 10⁵, starting at 10 AU) and bends that much more than $4GM/c^2b$. The comparison is with exact general
+docs/part1/tests/bending.md:51:The simulation agrees with **exact** general relativity to a few parts in 10⁸ all the way in, and ten times better
+docs/part1/tests/index.md:4:gravitational field, and the "anomalous" precession of Mercury's perihelion. A fourth, the Shapiro time delay, was
+docs/part1/tests/index.md:10:measurements (such as light passing through the Sun) and ignore experimental factors. The tests rely on the
+docs/part1/tests/index.md:18:- [The Shapiro Time Delay](shapiro.md)
+docs/part1/tests/precession.md:6:slowly round the Sun. Mercury's precesses faster than these effects explain: Le Verrier found the discrepancy in
+docs/part1/tests/precession.md:7:1859, about 38″ per century, later revised by Newcomb to 43″.
+docs/part1/tests/precession.md:11:From here, "the precession of Mercury" means only the part Newtonian mechanics can't explain. 43″ per century is:
+docs/part1/tests/precession.md:13:- 0.000208 radians per century
+docs/part1/tests/precession.md:63:the simulation matches exact general relativity to 3 parts in 10⁸.
+docs/part1/tests/redshift.md:58:82% of the frequency it left with; for the Sun, the shift is two parts in a million.
+docs/part1/tests/shapiro.md:1:# The Shapiro Time Delay
+docs/part1/tests/shapiro.md:4:Irwin Shapiro proposed a further test that could be done within the solar system, sometimes called the fourth
+docs/part1/tests/shapiro.md:9:![A radar pulse from the Earth to Venus, on the far side of the Sun, and its echo back, both passing close to the Sun through space flowing in towards it: the round trip takes about 200 µs longer than at c in flat space](images/shapiro.svg)
+docs/part1/tests/shapiro.md:21:observer on Venus: the signal was echoed back to Earth, and it measured the round trip, where the clocks' difference
+docs/part1/tests/shapiro.md:24:| Closest approach (solar radii) | Delay, simulated (µs) | Delay, exact GR (µs) | Simulated ÷ exact − 1 | At a third of the step | Shapiro's formula (µs) |
+docs/part1/tests/shapiro.md:35:[References](../../appendix-c/references.md)) to 5 parts in 10⁸ for light grazing the Sun at the finer step. Further out the light
+docs/part1/tests/shapiro.md:45:exact general relativity here. That is not an error in either, but where distances are measured from: the formula's
+docs/part1/tests/shapiro.md:49:pattern – how the delay changes – where any constant cancels. Measured from the delay at 30 solar radii:
+docs/part1/tests/shapiro.md:51:| Closest approach (solar radii) | Simulated (µs) | Exact GR (µs) | Shapiro's formula (µs) |
+docs/part1/tests/shapiro.md:63:distant observer, and of anything falling with the space – is general relativity's Gullstrand–Painlevé time. The
+docs/part1/tests/shapiro.md:73:measured.
+docs/part1/tests/shapiro.md:83:than in flat space: the Shapiro delay, close to the weak-field estimate of about 100 µs even this near the hole.*
+docs/part1/tests/shapiro.md:86:*The code: studies/four_tests.py (shapiro), against exact general relativity in engine/exact.py.*
+docs/part2/conclusion.md:18:exactly. It failed the first test beyond them, lunar laser ranging.
+docs/part2/conclusion.md:34:| Clocks on the Earth and in GPS orbit | ❌ out by 69 µs a day | | ✅ | ✅ |
+docs/part2/conclusion.md:36:| Lunar laser ranging (measured: 2.8 ± 4.1 mm) | ❌ 1.07 m | ❌ 0.60 m | ❌ 0.12 m | ✅ 0.0 mm |
+docs/part2/conclusion.md:37:| Light past Jupiter (measured: under 10 µas) | ❌ 6,400 µas | ❌ 760 µas | ❌ 410 µas | ✅ 0.35 µas |
+docs/part2/curved-space.md:6:## The test: lunar laser ranging
+docs/part2/curved-space.md:8:Lunar laser ranging measures the distance to the Moon to millimetres, by timing laser pulses to reflectors left on its
+docs/part2/curved-space.md:10:micrometre. Any effect that follows the Moon's angle from the Sun as it goes round each month is tightly measured: it
+docs/part2/curved-space.md:11:is (2.8 ± 4.1) mm (Williams, Turyshev and Boggs, 2004).
+docs/part2/curved-space.md:13:![Lunar laser ranging: laser pulses from the Earth to the Moon and back, the Moon at angle D from the direction of the Sun, 1 AU away. A dashed seam between the Earth's region of the flow and the Sun's crosses the Moon's orbit about 60 degrees either side of the Sun's direction; on the Sun's side of it, in flat flowing space, the range comes out shorter](images/lunarranging.svg)
+docs/part2/curved-space.md:15:The simulation runs the same measurement in the potential flow: radar from the Earth's surface to a mirror at the
+docs/part2/curved-space.md:24:Most of the extra 3.6 m is constant, and would disappear into the Earth's measured mass. But part of it follows the
+docs/part2/curved-space.md:25:Moon's angle from the Sun: an 11 cm term, shorter when the Moon is on the Sun's side. That is 27 times lunar laser
+docs/part2/curved-space.md:30:nothing that can be measured nearby. In flat flowing space it stretches distances round the Earth by about 1 part in
+docs/part2/curved-space.md:64:speed of light round the Earth evenly, in every direction, which changes no distance that can be measured nearby.
+docs/part2/curved-space.md:66:## Lunar laser ranging again
+docs/part2/curved-space.md:82:| Measured | | (2.8 ± 4.1) mm |
+docs/part2/curved-space.md:85:measurement tests is each model's difference from it.)* With space stretched across the flow, the range is general
+docs/part2/curved-space.md:104:| Measured | | positions to under 10 µas | |
+docs/part2/curved-space.md:117:circumference, $2\pi R$, measured across the flow; in the flow's own coordinates its radius is then a little less than
+docs/part2/curved-space.md:130:simulation's faller then crosses in 0.000591234 s, general relativity's figure to 7 parts in 10⁸.
+docs/part2/curved-space.md:135:gravity, the clocks, lunar laser ranging and light past Jupiter, all as general relativity has them at first
+docs/part2/deriving-curved-space.md:3:[Curved Space](curved-space.md) said that its curved space isn't a guess: that general relativity, with time measured
+docs/part2/deriving-curved-space.md:90:*The first post-Newtonian metric of bodies at rest is the standard one: see, for example, C. M. Will, Theory and
+docs/part2/hollow-sphere.md:5:the point midway between two bodies, and it is simple enough to work through. So we will use it as a way into the two
+docs/part2/hollow-sphere.md:102:the shell changes with time, so the faller's energy, as measured far away, should be the same on both sides; and
+docs/part2/hollow-sphere.md:109:Its reference clock changes too. Falling in from far away on the left, its time was measured against a clock far away
+docs/part2/hollow-sphere.md:110:on the left. Heading out to the right, it is measured against a clock far away on the right. Both are at rest in still
+docs/part2/hollow-sphere.md:132:parts in 10⁹.)*
+docs/part2/hollow-sphere.md:163:    is a small additional complication, the same in all four options, and we will return to it in
+docs/part2/multiple-bodies.md:23:    - [The Hamilton–Jacobi equation](https://en.wikipedia.org/wiki/Hamilton%E2%80%93Jacobi_equation): with zero
+docs/part2/multiple-bodies.md:67:round three bodies as round two. The tests that needed it, lunar laser ranging and light past Jupiter, were run with
+docs/part2/potential-flow.md:31:one body. (This is the eikonal, or zero-energy Hamilton–Jacobi, equation; for two bodies it can be solved exactly.)
+docs/part2/potential-flow.md:94:Sun is held 1 AU from the Earth, and a clock on the Earth's equator and one in GPS orbit are compared with general
+docs/part2/potential-flow.md:97:<iframe src="../../viewer/index.html?player&run=../runs/multiBodyClocks/multiBody_clocks.full.json" width="100%" height="440" loading="lazy" title="Clocks on the Earth and in GPS orbit"></iframe>
+docs/part2/potential-flow.md:99:*Each clock's rate less general relativity's, over a day, in parts in 10⁹: the flows added as vectors, on the equator
+docs/part2/potential-flow.md:100:(blue) and in GPS orbit (green); the potential flow, on the equator (orange) and in GPS orbit (yellow), both flat at
+docs/part2/potential-flow.md:106:| On the equator | rate out by 5.2 parts in 10⁹: 69 µs a day | agrees, to the rounding of the arithmetic |
+docs/part2/potential-flow.md:107:| In GPS orbit | rate out by 2.6 parts in 10⁹: 20 µs a day | agrees, to the rounding of the arithmetic |
+docs/part2/potential-flow.md:109:Added as vectors, the two flows' cross term puts the clocks out by microseconds a day; GPS would notice within
+docs/part2/potential-flow.md:115:laser ranging, the distance to the Moon measured to millimetres. That is where [Curved Space](curved-space.md) begins.
+docs/part2/seams.md:14:    page finds instead that a seam is a feature of how the clocks are set, with no effect that any measurement could
+docs/part2/seams.md:84:*(Each over a path of about a million kilometres: a few parts in 10⁸, the model's own error at this order.)* Where the
+docs/part2/seams.md:130:For light, a path that crosses the seam follows general relativity as closely as one that never does, to a few parts in
+docs/part2/seams.md:148:*The orbit's energy, its change from the start in parts in a million, over the run. It wanders by a few parts in 10⁷
+docs/part2/seams.md:149:as the orbit goes round, and drifts by 16 parts in a million over the run, from the arithmetic's steps.*
+docs/part2/seams.md:152:Some of its wiggles fall at crossings, so the steps were measured one by one:
+docs/part2/seams.md:156:| across the seam (the crossing step itself) | 27 | at most 3.5 parts in 10¹⁰ |
+docs/part2/seams.md:157:| within 1,000 km of the seam | 204 | 3.5 parts in 10¹⁰ |
+docs/part2/seams.md:158:| 1,000–5,000 km from it | 791 | 4.2 parts in 10¹⁰ |
+docs/part2/seams.md:159:| 5,000–20,000 km | 3,048 | 4.4 parts in 10¹⁰ |
+docs/part2/seams.md:160:| 20,000–50,000 km | 6,432 | 4.9 parts in 10¹⁰ |
+docs/part2/seams.md:161:| further away, nearer the bodies | 53,997 | 6.6 parts in 10¹⁰ |
+docs/part2/seams.md:300:is created or lost that a measurement could find. The space made at the seam is in the flow's bookkeeping, not in
+docs/part2/seams.md:318:from or goes: it is the flow's account of a change of observers, and it has no effect that could be measured.
+docs/part2/seams.md:327:| What happens crossing it? | The crosser keeps its energy and its momentum along the seam, which to first order keeps its velocity; paths match general relativity's to a few parts in 10⁸ |
+docs/part3/carrying-the-flow.md:13:motion at a steady speed changes nothing that can be measured nearby. Instead the balls drift sideways, by up to 575 km
+docs/part3/carrying-the-flow.md:42:| Clocks at rest on the Earth, one pulsing to another | out by 3.7 parts in 10⁹ | to 2 parts in 10¹⁵ |
+docs/part3/carrying-the-flow.md:58:| Lunar laser ranging: the term following the Moon's angle from the Sun | (2.8 ± 4.1) mm | 1.8 × 10⁻⁸ m |
+docs/part3/carrying-the-flow.md:60:The second line is worth noticing. Part 2's potential flow, with the bodies held still, failed lunar laser ranging by
+docs/part3/conclusion.md:15:own, and it passes Newton's gravity round the moving Earth and lunar laser ranging's Sun term.
+docs/part3/conclusion.md:21:[One Potential](one-potential.md) found where the constant can't be hidden: the Moon's de Sitter turn, and light
+docs/part3/conclusion.md:33:| Clocks on the moving Earth | ❌ 3.7 parts in 10⁹ | ✅ | | | |
+docs/part3/conclusion.md:34:| Lunar laser ranging's Sun term (measured: 2.8 ± 4.1 mm) | | | ✅ | | |
+docs/part3/conclusion.md:35:| Light grazing the Sun (Cassini: 0.01 mas) | | | ❌ 9.60 mas short | ✅ 0.0012 mas | ✅ 0.0000 mas |
+docs/part3/conclusion.md:37:| The Moon's de Sitter turn, $k$ (measured: under 0.01) | | | ❌ 0.49 | ❌ 0.49 | ✅ 0.01 |
+docs/part3/conclusion.md:40:radii and one at 100, less general relativity's. The Moon: $k = 0$ is general relativity's de Sitter turn, $k = 1$ none.
+docs/part3/curving-the-turning-flow.md:4:Earth and lunar laser ranging. This page starts with the test it fails.
+docs/part3/curving-the-turning-flow.md:8:The Cassini spacecraft, on its way to Saturn, measured how much radio signals passing close to the Sun were delayed
+docs/part3/curving-the-turning-flow.md:9:and bent. It confirmed general relativity's bending to 2 parts in 10⁵: for light grazing the Sun at 2 solar radii, to
+docs/part3/curving-the-turning-flow.md:23:At 2 solar radii it is 1% short: a thousand times what Cassini allows.
+docs/part3/curving-the-turning-flow.md:49:measured from the flow relative to the body it belongs to, so that it is the same in every frame.
+docs/part3/curving-the-turning-flow.md:51:| Light passing the Sun at | The turning flow, flat | The turning flow, space curved | Cassini allows |
+docs/part3/curving-the-turning-flow.md:58:the speed of light round the Sun evenly, which bends nothing. What is left at 2 solar radii is a tenth of Cassini's
+docs/part3/dynamic-models.md:23:- **There is no frame where everything is still.** Part 1 measured everything in the body's own frame, and there was
+docs/part3/dynamic-models.md:28:General relativity has effects that come only from motion, and the model will have to find them. A gyroscope carried
+docs/part3/dynamic-models.md:29:round the Sun turns slowly, by an amount that depends on its motion through the Sun's field: de Sitter's precession,
+docs/part3/dynamic-models.md:30:19.2 milliarcseconds a year for the Earth and Moon, which lunar laser ranging measures to better than 1%. Light passing
+docs/part3/dynamic-models.md:31:a moving body is bent by an amount that depends on the body's velocity, which radio telescopes measured as Jupiter
+docs/part3/dynamic-models.md:48:passes. The tests, roughly in the order they will come:
+docs/part3/dynamic-models.md:50:| Test | What is measured | How well |
+docs/part3/dynamic-models.md:53:| Lunar laser ranging, with the Moon's own orbit | the Earth–Moon distance as the Moon goes round | to millimetres |
+docs/part3/dynamic-models.md:54:| Light past the Sun, with the Earth moving | the bending of radio signals grazing the Sun | Cassini, to 0.01 milliarcseconds |
+docs/part3/dynamic-models.md:56:| De Sitter precession | the turning of the Moon's orbit as the pair goes round the Sun | 19.2 mas a year, to under 1% |
+docs/part3/dynamic-models.md:57:| A binary's orbit, its bodies moving by the flow (Part 4) | how fast the orbit turns, for comparable masses | binary pulsars |
+docs/part3/dynamic-models.md:59:| The Nordtvedt effect (Part 4) | a bound pair falls like a single body | lunar laser ranging |
+docs/part3/one-potential.md:3:The [turning flow](carrying-the-flow.md) passes Newton's gravity round the moving Earth and lunar laser ranging's Sun
+docs/part3/one-potential.md:10:slowly, by an amount that depends on its speed through the Sun's field: de Sitter's precession. The Earth and Moon
+docs/part3/one-potential.md:12:turns by 19.2 milliarcseconds a year more than Newton says. Lunar laser ranging, timing laser pulses to the Moon
+docs/part3/one-potential.md:15:![The Sun with the Earth's orbit round it, and the Earth at four places a quarter of a year apart. At each, the Moon's orbit is drawn as an ellipse with its long axis marked, against a fixed direction; the axis has turned a little further at each place: de Sitter's precession, hugely exaggerated](images/desitter.svg)
+docs/part3/one-potential.md:19:fraction $k$ of de Sitter's rate, also free.
+docs/part3/one-potential.md:35:The turning flow's Moon turns about half as much as it should, and curving space doesn't change that. Lunar laser
+docs/part3/one-potential.md:41:Earth timed the quasar's signal and measured how far Jupiter bent it, including the small part that comes from
+docs/part3/one-potential.md:82:bodies at rest and measured its time by clocks falling with space, and found the flow model: clocks slowed only by
+docs/part3/one-potential.md:90:| Test | Measured to | The turning flow, space curved | One potential |
+docs/part3/one-potential.md:95:| The Moon's de Sitter turn, $k$ | under 0.01 (the method resolves about 0.02) | ❌ +0.49 | ✅ +0.01 |
+docs/part3/one-potential.md:101:laser ranging's 1% over fifty years: the simulation shows the turn is general relativity's to a couple of per cent,
+docs/part3/one-potential.md:102:not to the measurement's full precision. And what the fit leaves over, 3.6 cm over 90 days, is at the method's floor: general relativity,
+docs/part3/one-potential.md:105:The difference shows plainly if general relativity's Moon, with its full de Sitter turn, is fitted to each model's
+docs/part3/one-potential.md:110:*How far each model's Moon is from general relativity's, with its de Sitter turn, over 90 days. The turning flow, flat
+docs/part4/bodies-moved-by-the-flow.md:33:| Test | What is measured | How well |
+docs/part4/bodies-moved-by-the-flow.md:35:| A binary's orbit turning | how fast the closest point of the orbit moves round, for comparable masses | binary pulsars, among them the double pulsar, whose masses are nearly equal |
+docs/part4/bodies-moved-by-the-flow.md:36:| The binary's centre | stays put: a pair doesn't push itself along | binary pulsars' periods; momentum conservation |
+docs/part4/bodies-moved-by-the-flow.md:37:| The Nordtvedt effect | a bound pair falls towards a third body as a single body of its mass does | lunar laser ranging: the Earth and Moon falling towards the Sun, to 1 part in 10⁴ |
+docs/part4/bodies-moved-by-the-flow.md:41:point turns by about two minutes of arc each orbit. That is far faster than any real binary, but the effects measured
+docs/part4/conclusion.md:13:the Moon's de Sitter turn. With comparable masses it fails three more ways: the binary's orbit
+docs/part4/conclusion.md:14:turns 17% too fast at equal masses, the pair's centre accelerates by itself, and a falling pair has Nordtvedt's $\eta$
+docs/part4/conclusion.md:25:rotating matter: a swirl in the flow round it. Orbits with and against the spin turn by exact Kerr's amount, the same
+docs/part4/conclusion.md:32:| A binary's orbit turning, equal masses (general relativity: 1; binary pulsars) | ❌ 1.166 | ❌ 1.333 | ❌ 0.33 | ✅ 1 |
+docs/part4/conclusion.md:34:| Nordtvedt's $\eta$ (lunar laser ranging: under 10⁻⁴) | ❌ −0.76 | ❌ −1.56 | | ✅ argued |
+docs/part4/conclusion.md:36:| A light body: the Moon's de Sitter turn, $k$ (measured: under 0.01) | ❌ +0.47 | | | ✅ +0.01 (Part 3) |
+docs/part4/conclusion.md:37:| Orbits with and against a spinning body's spin, in its equator (exact Kerr: 1) | | | | ✅ 1.0000, one body at rest |
+docs/part4/conclusion.md:52:orbit, and neither has a falling pair. Those would turn the two "argued" rows into measurements.
+docs/part4/conclusion.md:54:The second is energy. A real binary loses energy to gravitational waves, and its orbit shrinks: the Hulse–Taylor
+docs/part4/conclusion.md:55:pulsar's by 3.5 metres a year. That is the order beyond what Parts 1 to 4 were built to, and it is where
+docs/part4/each-body-in-the-others-flow.md:29:$e$ its eccentricity. Binary pulsars measure it precisely. In the double pulsar, whose two masses are nearly equal,
+docs/part4/each-body-in-the-others-flow.md:30:it agrees with general relativity together with the pulsar's other timing effects.
+docs/part4/each-body-in-the-others-flow.md:62:At mass ratio 0.1 the pair's centre moves 2,000 km in 13 orbits, about 80 minutes. A binary pulsar whose centre
+docs/part4/each-body-in-the-others-flow.md:63:accelerated like that would change its observed period, which the pulsars rule out.
+docs/part4/each-body-in-the-others-flow.md:74:measured by Nordtvedt's $\eta$: 0 in general relativity, and under about 10⁻⁴ from lunar laser ranging, which watches
+docs/part4/each-body-in-the-others-flow.md:82:| Nordtvedt's $\eta$ | −0.76 | −1.56 |
+docs/part4/each-body-in-the-others-flow.md:84:Thousands of times what lunar laser ranging allows.
+docs/part4/moving-with-its-own-space.md:19:    away over a small sphere round it. The averaging is called Hadamard's *partie finie* (finite part). For a body
+docs/part4/moving-with-its-own-space.md:21:    good as a star. See, for example, L. Blanchet, *Gravitational radiation from post-Newtonian sources and inspiralling
+docs/part4/moving-with-its-own-space.md:85:frame, so the flow is built step by step in time, keeping Bernoulli's equation. On it, each body's space was measured
+docs/part4/moving-with-its-own-space.md:102:orbit's turning for every eccentricity, keep the pair's centre still, and have no Nordtvedt effect. Those three are
+docs/part4/moving-with-its-own-space.md:111:| Nordtvedt's $\eta$ (lunar laser ranging: under 10⁻⁴) | ❌ −0.76 | ✅ 0: general relativity's equations, argued |
+docs/part4/moving-with-its-own-space.md:112:| A light body: the Moon's de Sitter turn, $k$ (Part 3) | ❌ +0.47 | ✅ +0.01 |
+docs/part4/moving-with-its-own-space.md:117:Real bodies also spin, which [Spinning Bodies](spinning-bodies.md) takes up. And a real binary also loses energy, slowly, to gravitational waves: the Hulse–Taylor pulsar's orbit shrinks by 3.5
+docs/part4/spinning-bodies.md:4:Hamilton and Lisle's river model, in which a spinning hole's space twists as it flows. That was built for a single hole
+docs/part4/spinning-bodies.md:34:from the spin, and exact Kerr, general relativity's spinning hole, gives it exactly.
+docs/part4/spinning-bodies.md:40:| Orbit | Spin | The spin's part of the turning, each orbit (rad) | Exact Kerr's | Model / exact Kerr |
+docs/part4/spinning-bodies.md:49:*(The textbook formula, Lense and Thirring's, is only the first term: it gives 4% less at 233–400 M and 19% less at
+docs/part4/spinning-bodies.md:50:55–100 M. Exact Kerr, for each orbit's own closest and furthest points, is the right comparison.)*
+docs/part4/spinning-bodies.md:61:Part 1's river model and this one reach exact Kerr's frame dragging by different routes. Hamilton and Lisle's twist
+docs/part4/spinning-bodies.md:74:  orbit out of its plane, which the LAGEOS satellites measure round the Earth, and turns a gyroscope, which Gravity
+docs/part4/spinning-bodies.md:75:  Probe B measured. Neither is run.
+docs/part4/spinning-bodies.md:79:*The code: studies/frame_dragging.py (the orbits, the comparison with exact Kerr in engine/exact.py, and the player).*
+docs/part5.md:10:4. Does a binary moving by the model's own rules lose energy at GR's rate – the rate the Hulse–Taylor pulsar
+docs/part5.md:111:Burke–Thorne potential, $\Phi_{RR} = \frac{G}{5c^5}\,x_i x_j\,Q^{(5)}_{ij}$: a tiny extra potential, changing with the
+docs/part5.md:129:| $GM/c^2r$ | Energy lost, against the quadrupole formula's power | Radius shrinking, against Peters' rate |
+docs/part5.md:137:## A binary: the Hulse–Taylor pulsar
+docs/part5.md:140:GR's first post-Newtonian motion (Einstein–Infeld–Hoffmann; see [Moving With Its Own Space](part4/moving-with-its-own-space.md)). Bernoulli's equation holds
+docs/part5.md:142:then moves by EIH plus the reaction:
+docs/part5.md:146:| PSR B1913+16, Hulse and Taylor's: the orbital period's rate | $-2.40343 \times 10^{-12}$, **0.999991 of GR's** (observed: 0.9983 ± 0.0016 of GR) |
+docs/part5.md:147:| An eccentric orbit, $e = 0.6$: energy and angular momentum lost | within 1.5% and 2.9% of Peters and Mathews at $GM/c^2a$ = 0.001 and 0.002, the first post-Newtonian size |
+docs/part5.md:148:| Circular orbits, $x$ = 0.001–0.01: how fast they shrink | Peters' rate × $(1 + kx)$, $k$ = 1.37–1.48, as this motion and reaction predict (1.5) |
+docs/part5.md:179:- **The waves' next order.** For circular orbits GR's own rate is Peters' × $(1 - 2.9x)$, not $(1 + 1.5x)$. The
+docs/part6/index.md:1:# Hawking and Unruh Radiation
+docs/part6/index.md:3:In 1974 Stephen Hawking showed that black holes are not quite black. Once quantum fields are taken into account, a
+docs/part6/index.md:5:Unruh showed that a fluid flowing faster than sound should glow in the same way, with sound in place of light.
+docs/part6/index.md:13:    near it. The step from there to the radiation is Hawking's and Unruh's.
+docs/part6/index.md:17:Unruh's idea, published in 1981, was a *dumb hole*. Let a fluid flow through a channel that narrows, so that it
+docs/part6/index.md:24:Unruh showed that such a fluid should give off sound with a thermal spectrum, at a temperature set by how fast the
+docs/part6/index.md:32:In 2019 Jeff Steinhauer's group reported thermal sound from one, at the temperature this predicts.
+docs/part6/index.md:43:exactly. Put it into Unruh's formula and out comes
+docs/part6/index.md:49:which is Hawking's temperature for a black hole, exactly.
+docs/part6/index.md:77:that started closest, against the predicted 0.5. The rate the light peels away gives a temperature through Unruh's
+docs/part6/index.md:80:| Black hole | Peeling rate | Temperature from it | Hawking's temperature |
+docs/part6/index.md:87:heart of Hawking's calculation: the quantum fluctuations of empty space, seen after being stretched like this, look
+docs/part6/index.md:92:There is a second way to the same temperature. In 1976 Unruh also showed that an observer accelerating through empty
+docs/part6/index.md:111:Hawking's temperature again. The acceleration of space at the horizon and how fast it speeds up there are the same
+docs/part6/index.md:120:![A pair from the vacuum's fluctuations just outside a black hole's horizon: one member escapes outward, with positive energy; its partner is carried in, with negative energy as measured far away, so the hole's mass falls by what escapes](images/pairs.svg)
+docs/part6/index.md:122:Measured by an observer far away, the escaping member has positive energy and its partner negative energy, which is
+docs/part6/index.md:124:conserved. What escapes is the radiation, and what falls in lowers the hole's mass by the same amount. In Unruh's
+docs/part6/index.md:143:None of the radiation is new: it is Hawking's and Unruh's. What flowing space adds is a picture in which it is clear

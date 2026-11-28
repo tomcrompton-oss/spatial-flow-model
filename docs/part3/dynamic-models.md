@@ -13,6 +13,8 @@ other. Parts 3 and 4 let the bodies move.
 
 ![Two panels. Left, the Sun and the Earth held still: space flows in towards each, a dashed seam surrounds the Earth's region of the flow, and nothing changes with time. Right, the Earth moving round the Sun: an arrow, v, runs along its orbit from a faint copy showing where the Earth and its region were a little earlier to where they are now; the Earth carries its region of flow and its seam with it](images/movingbodies.svg)
 
+*Left, the Sun and the Earth held still. Right, the Earth moving round the Sun, carrying its region of flow and its seam with it.*
+
 With the bodies held still, the flow never changes: at each place, space always flows the same way at the same speed.
 Once they move, three things change.
 
@@ -27,9 +29,9 @@ Once they move, three things change.
 
 General relativity has effects that come only from motion, and the model will have to find them. A gyroscope carried
 round the Sun turns slowly, by an amount that depends on its motion through the Sun's field: de Sitter's precession,
-19.2 milliarcseconds a year for the Earth and Moon, which lunar laser ranging measures to better than 1%. Light passing
+19.2 milliarcseconds a year for the Earth and Moon, which lunar laser ranging measures to better than 1% ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)). Light passing
 a moving body is bent by an amount that depends on the body's velocity, which radio telescopes measured as Jupiter
-passed close to a distant quasar in 2002.
+passed close to a distant quasar in 2002 ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)).
 
 ## Two steps
 

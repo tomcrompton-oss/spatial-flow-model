@@ -1,0 +1,599 @@
+=== part4/moving-with-its-own-space.md
+     1	# Moving With Its Own Space
+     2	
+     3	[Each body in the others' flow](each-body-in-the-others-flow.md) left each body's own flow out, and failed three tests
+     4	for comparable masses: the binary's orbit turned 17% too fast, its centre accelerated by itself, and a falling pair
+     5	fell differently from a single body. This page keeps each body's own flow.
+     6	
+     7	## The model: a body moves with the space round it
+     8	
+     9	![Left, a body moving at v, and its own inflow round it, the same from every side: the flow round the body is the two together. Right, the same averaged over a small circle round the body: the inflow, the same from every side, cancels, and what is left is the body's own velocity](images/ownspace.svg)
+    10	
+    11	The flow is [one potential](../part3/one-potential.md) for the whole plane, as in Part 3, with each body's own flow in
+    12	it. Close to a body, the flow is the body's velocity plus its own inflow, the same from every side. Averaged over a
+    13	small sphere round the body, the inflow cancels, and what is left is the body's velocity and the other bodies'
+    14	pull. So the rule is: **a body moves with the space round it, averaged over a small sphere.**
+    15	
+    16	!!! note "Reader's note"
+    17	    This isn't a new rule. It is how general relativity's own equations for two bodies are worked out: each body
+    18	    moves along the paths of the whole spacetime, with the parts of the field that blow up at the body itself averaged
+    19	    away over a small sphere round it. The averaging is called Hadamard's *partie finie* (finite part). For a body
+    20	    that is a sphere, its size and structure then drop out, at the first order beyond Newton, so a point mass is as
+    21	    good as a star. See, for example, L. Blanchet, *Gravitational radiation from post-Newtonian sources and inspiralling
+    22	    compact binaries*, Living Reviews in Relativity. Nothing later depends on the details.
+    23	
+    24	A first check, with the Earth going round the Sun in Part 3's one potential: in the frame turning with them, where the
+    25	Earth is at rest, the flow round the Earth streams at about 52 km/s. Averaged round a circle about the Earth:
+    26	
+    27	| Circle's radius | The flow's average round it |
+    28	| --- | --- |
+    29	| 1,000 km | 2 × 10⁻¹⁰ m/s |
+    30	| 10,000 km | 1 × 10⁻⁹ m/s |
+    31	| 100,000 km | 1 × 10⁻⁶ m/s |
+    32	| 300,000 km | 3 × 10⁻⁵ m/s, the Sun's tide |
+    33	
+    34	So the Earth, at rest in that frame, moves with its own space.
+    35	
+    36	## The test: a binary's orbit turning
+    37	
+    38	For two bodies on circles the rule can be worked out exactly, by computer algebra rather than by running the orbit:
+    39	each body's acceleration in the model's spacetime, its own field averaged away. The simplest number to compare is
+    40	how fast the pair goes round, for a given separation $a$. Newton gives $\omega^2 = GM/a^3$, with $M$ the total mass.
+    41	The first order beyond Newton adds a small correction, set by one number, $A$:
+    42	
+    43	$$
+    44	\omega^2 = \frac{GM}{a^3}\left(1 + A\,\frac{GM}{ac^2}\right)
+    45	$$
+    46	
+    47	$A$ depends on how alike the masses are, through $\eta = m_1m_2/M^2$: 0 for a light body, ¼ for equal masses.
+    48	General relativity's own two-body equations (Einstein, Infeld and Hoffmann's) give $A = -3 + \eta$.
+    49	
+    50	| Each body moving with its averaged space in | $A$ | Equal masses |
+    51	| --- | --- | --- |
+    52	| **One potential, with all its corrections** | $\mathbf{-3 + \eta}$ | **−2.75** |
+    53	| One potential, without each body's potential carried at its velocity | $-3 + 5\eta$ | −1.75 |
+    54	| The other body's field alone | $-3 + 3\eta$ | −2.25 |
+    55	| *General relativity's two-body equations* | $-3 + \eta$ | −2.75 |
+    56	
+    57	What the first row computes is general relativity's first post-Newtonian spacetime, rearranged. With time kept by
+    58	clocks falling with space, one potential with all its corrections is that spacetime written another way: [Deriving
+    59	Curved Space](../part2/deriving-curved-space.md) showed it for bodies at rest, and the same steps give the
+    60	corrections of [One Potential](../part3/one-potential.md) with the bodies moving. The change of time doesn't change
+    61	the averaged motion, because the model's time runs at the same rate as general relativity's at each body, so averaging
+    62	in either gives the same pair. That step is argued, not computed. The rows below it are computed in the model's own
+    63	form.
+    64	
+    65	Two rows show which parts matter:
+    66	
+    67	- **The other body's field alone** is what [the last page](each-body-in-the-others-flow.md) did, and it misses: the
+    68	  term where a body's own field changes how the other's acts on it is exactly what averaging keeps.
+    69	- **Each body's potential carried at its velocity** is one of the small corrections to the flow that Part 3 brought
+    70	  in from general relativity. The Moon hardly needed it. The binary does: without it, the orbit's closest point turns
+    71	  by $2\pi(3 - 8\eta)\,GM/(c^2p)$ each orbit, with $p$ the orbit's size (its semi-latus rectum), where general
+    72	  relativity has $2\pi \cdot 3\,GM/(c^2p)$: a third as fast at equal masses. (This comes from the pair's equations of
+    73	  motion, worked out the same way, not from a run.)
+    74	
+    75	| $\eta$ | The orbit's turning / general relativity's: one potential | Without the moving potentials |
+    76	| --- | --- | --- |
+    77	| 0 (a light body) | 1 | 1.00 |
+    78	| 0.1 | 1 | 0.73 |
+    79	| 0.2 | 1 | 0.47 |
+    80	| 0.25 (equal masses) | 1 | 0.33 |
+    81	
+    82	## Off circles
+    83	
+    84	With the bodies on circles the flow is steady in the frame turning with them. On an eccentric orbit there is no such
+    85	frame, so the flow is built step by step in time, keeping Bernoulli's equation. On it, each body's space was measured
+    86	the same way: averaged over rings round the body, at its closest and farthest points, for mass ratios 0.1 and 1 and
+    87	eccentricities 0 and 0.6.
+    88	
+    89	| Ring nearest the body | The averaged flow, less the body's velocity / the body's speed |
+    90	| --- | --- |
+    91	| at every orbit, mass ratio and point tried | 1 to 3 × 10⁻⁸ |
+    92	
+    93	<iframe src="../../viewer/index.html?player&run=../runs/eccentricBodies/ownSpace.full.json" width="100%" height="460" loading="lazy" title="How nearly each body's averaged space moves with it, against the ring's size"></iframe>
+    94	
+    95	*How far each body's averaged space is from moving with the body, as a share of its speed (on a log scale, so −8 is
+    96	one part in 10⁸), against the size of the ring it is averaged over, in units of the separation (also log). Four of
+    97	the cases tried.*
+    98	[Open full screen](../../viewer/index.html?run=../runs/eccentricBodies/ownSpace.full.json){ target=_blank }
+    99	
+   100	Further out it grows, as the other body's tide does, and close in it goes to zero: each body moves with its own space
+   101	on any orbit. A body moving that way is a body moving by general relativity's two-body equations, which give the
+   102	orbit's turning for every eccentricity, keep the pair's centre still, and have no Nordtvedt effect. Those three are
+   103	argued from the equations here, not run as orbits.
+   104	
+   105	## The tests it passes
+   106	
+   107	| Test | Each body in the others' flow | Moving with its own space |
+   108	| --- | --- | --- |
+   109	| A binary's orbit turning, equal masses (general relativity: 1) | ❌ 1.166 | ✅ 1, worked out exactly for circles |
+   110	| The pair's centre (general relativity: stays put) | ❌ 0.17 m/s² at mass ratio 0.1 | ✅ stays put: general relativity's equations, argued |
+   111	| Nordtvedt's $\eta$ (lunar laser ranging: under 10⁻⁴) | ❌ −0.76 | ✅ 0: general relativity's equations, argued |
+   112	| A light body: the Moon's de Sitter turn, $k$ (Part 3) | ❌ +0.47 | ✅ +0.01 |
+   113	
+   114	## Where it stops
+   115	
+   116	A pair of bodies moving round each other this way is general relativity's binary to the first order beyond Newton.
+   117	Real bodies also spin, which [Spinning Bodies](spinning-bodies.md) takes up. And a real binary also loses energy, slowly, to gravitational waves: the Hulse–Taylor pulsar's orbit shrinks by 3.5
+   118	metres a year. [Part 5](../part5.md) asks whether flowing space can carry those waves.
+   119	
+   120	*The code: studies/binary_regularized.py (the flow round the Earth, the circular binary worked out exactly, and the
+   121	orbit's turning); studies/eccentric_bodies.py (each body's space off circles, on the flow of
+   122	studies/eccentric_flow.py).*
+=== part4/spinning-bodies.md
+     1	# Spinning Bodies
+     2	
+     3	Real bodies spin. [Rotating Black Holes](../part1/rotating-black-holes.md) in Part 1 handled one spinning hole with
+     4	Hamilton and Lisle's river model, in which a spinning hole's space twists as it flows. That was built for a single hole
+     5	at rest. The model of Parts 2 to 4 has no twist: it has one potential for every body, space curved across the flow,
+     6	and the flow's small corrections. Does it give a spinning body's effects too, and do they agree with Part 1's?
+     7	
+     8	## The model: spin is moving matter
+     9	
+    10	A spinning body is matter going round. [Part 3](../part3/one-potential.md) found that the flow needs each body's
+    11	potential carried at its velocity: moving matter drags the flow a little along with it. Apply that to the body's own
+    12	rotating matter, piece by piece, and far from the body the pieces add up to a swirl round it,
+    13	
+    14	$$
+    15	\mathbf u = -\sqrt{\frac{2GM}{r}}\,\hat{\mathbf r} \;+\; \frac{2G\,\mathbf J\times\mathbf r}{c^2r^3}
+    16	$$
+    17	
+    18	where $\mathbf J$ is the body's angular momentum. Space still falls in as in Part 1, and also goes round, the way the
+    19	body spins.
+    20	
+    21	![Three panels. Left, the inflow round a body as in Part 1: arrows straight in, longer close in. Middle, the swirl from the body's spin: arrows going round it anticlockwise, the way a red arrow shows it spinning, long close in and dwindling quickly further out. Right, the two together: space spiralling in, the spiral tighter close to the body](images/spinswirl.svg)
+    22	
+    23	The swirl falls off as $1/r^2$, much faster than the inflow, so it matters only close in. Clocks are slowed only by
+    24	their speed through space, and space is flat, as in Part 1: for one body at rest, the model's curved space and
+    25	corrections reduce to Part 1's flat river in other coordinates. Nothing else is added: no twist.
+    26	
+    27	This is general relativity's frame dragging, sometimes called gravitomagnetism. It is the same term in Einstein's
+    28	equations as the moving potentials: the momentum constraint, with the body's angular momentum as its source.
+    29	
+    30	## The test: orbits with and against the spin
+    31	
+    32	Frame dragging shows in orbits. Going round the same way as the body spins, an orbit's closest point moves on by less
+    33	than round a body with no spin; going round against the spin, by more. Half the difference is the part that comes
+    34	from the spin, and exact Kerr, general relativity's spinning hole, gives it exactly.
+    35	
+    36	The simulation runs orbits round a body of 4 million solar masses, like the hole at the centre of the Galaxy,
+    37	spinning at 0.1 and 0.5 of the most a black hole can, close enough in for the spin to show. Distances are in
+    38	$M = GM/c^2$, half the Schwarzschild radius:
+    39	
+    40	| Orbit | Spin | The spin's part of the turning, each orbit (rad) | Exact Kerr's | Model / exact Kerr |
+    41	| --- | --- | --- | --- | --- |
+    42	| 55–100 M | 0.1 | −4.974 × 10⁻³ | −4.974 × 10⁻³ | 1.0000 |
+    43	| 55–100 M | 0.5 | −2.488 × 10⁻² | −2.488 × 10⁻² | 0.9997 |
+    44	| 233–400 M | 0.1 | −5.164 × 10⁻⁴ | −5.164 × 10⁻⁴ | 1.0000 |
+    45	| 233–400 M | 0.5 | −2.582 × 10⁻³ | −2.582 × 10⁻³ | 1.0000 |
+    46	
+    47	With no spin, the same orbits turn as exact Schwarzschild's, to a part in a million.
+    48	
+    49	*(The textbook formula, Lense and Thirring's, is only the first term: it gives 4% less at 233–400 M and 19% less at
+    50	55–100 M. Exact Kerr, for each orbit's own closest and furthest points, is the right comparison.)*
+    51	
+    52	<iframe src="../../viewer/index.html?player&run=../runs/frameDragging/frameDragging.full.json" width="100%" height="560" loading="lazy" title="Orbits with and against a body's spin"></iframe>
+    53	
+    54	*Orbits from 100 M round a body spinning at half the most it can, anticlockwise: going round with the spin (blue),
+    55	against it (pink), and round the same body with no spin (grey, dashed), over the flow. Against the spin the orbit's
+    56	closest point moves on further each time round; with it, less.*
+    57	[Open full screen](../../viewer/index.html?run=../runs/frameDragging/frameDragging.full.json){ target=_blank }
+    58	
+    59	## Two ways to the same spin
+    60	
+    61	Part 1's river model and this one reach exact Kerr's frame dragging by different routes. Hamilton and Lisle's twist
+    62	keeps space flat for a spinning hole, all the way in to its horizon; here the swirl is the moving potential the
+    63	many-body model already has, and once space may be curved the twist isn't needed as a separate rule. In the plane,
+    64	for the orbits run, the two agree.
+    65	
+    66	The swirl is the one place the model's flow has curl. That is allowed: outside matter Einstein's equations require
+    67	the curl to have no curl of its own, which this swirl's hasn't, and it is far too small to matter anywhere but close
+    68	to a spinning body ([Flows With Curl](../appendix-b/flows-with-curl.md)). With curl, the simulator steps on the particle's
+    69	momentum, which is the true path through the flow ([The Step and the Geodesic](../appendix-b/step-and-geodesic.md)).
+    70	
+    71	## Where it stops
+    72	
+    73	- **Off the plane.** The engine is planar, so only orbits in the body's equator are run. Frame dragging also tilts an
+    74	  orbit out of its plane, which the LAGEOS satellites measure round the Earth, and turns a gyroscope, which Gravity
+    75	  Probe B measured. Neither is run.
+    76	- **Spinning bodies moving each other.** The run is one spinning body at rest. In a binary, each body's spin also
+    77	  couples to the orbit; by the same moving potentials it should be general relativity's, but that isn't run.
+    78	
+    79	*The code: studies/frame_dragging.py (the orbits, the comparison with exact Kerr in engine/exact.py, and the player).*
+=== part4/conclusion.md
+     1	# Conclusion
+     2	
+     3	## Where we started
+     4	
+     5	Part 3 ended with one potential for the whole plane, space curved across it and the small corrections general
+     6	relativity gives: general relativity for bodies on given paths. Part 4 let the bodies move by the flow themselves,
+     7	which raised a question a light body never did: how does a body move in a flow that holds its own?
+     8	
+     9	## What we built
+    10	
+    11	[Each Body in the Others' Flow](each-body-in-the-others-flow.md) left each body's own flow out, and moved it in the
+    12	others' alone. To leave a body's own flow out it went back to a flow built from each body's own, which already fails
+    13	the Moon's de Sitter turn. With comparable masses it fails three more ways: the binary's orbit
+    14	turns 17% too fast at equal masses, the pair's centre accelerates by itself, and a falling pair has Nordtvedt's $\eta$
+    15	near 1. Curving space doubles every error. What it leaves out is a body's own field changing how the other's acts on
+    16	it.
+    17	
+    18	[Moving With Its Own Space](moving-with-its-own-space.md) kept each body's flow, and moved each body with the space
+    19	round it, averaged over a small sphere: the rule general relativity's own two-body equations are worked out with. Round
+    20	the Earth, and round either body of a binary on any orbit tried, the averaged space moves with the body. For a
+    21	circular binary the rule gives general relativity's orbit exactly, as long as the flow keeps one correction the Moon
+    22	hardly needed: each body's potential carried at its velocity.
+    23	
+    24	[Spinning Bodies](spinning-bodies.md) added spin, through the same moving potentials applied to a body's own
+    25	rotating matter: a swirl in the flow round it. Orbits with and against the spin turn by exact Kerr's amount, the same
+    26	frame dragging Part 1's river model gave with its twist.
+    27	
+    28	## The scorecard
+    29	
+    30	| Test | Each body in the others' flow | … space curved | Moving with its own space, without the moving potentials | Moving with its own space |
+    31	| --- | --- | --- | --- | --- |
+    32	| A binary's orbit turning, equal masses (general relativity: 1; binary pulsars) | ❌ 1.166 | ❌ 1.333 | ❌ 0.33 | ✅ 1 |
+    33	| The pair's centre, mass ratio 0.1 (general relativity: stays put) | ❌ 0.17 m/s² | ❌ 0.18 m/s² | | ✅ argued |
+    34	| Nordtvedt's $\eta$ (lunar laser ranging: under 10⁻⁴) | ❌ −0.76 | ❌ −1.56 | | ✅ argued |
+    35	| Each body moving with its own space, any orbit (the rule's own check) | | | | ✅ to 3 × 10⁻⁸ of its speed |
+    36	| A light body: the Moon's de Sitter turn, $k$ (measured: under 0.01) | ❌ +0.47 | | | ✅ +0.01 (Part 3) |
+    37	| Orbits with and against a spinning body's spin, in its equator (exact Kerr: 1) | | | | ✅ 1.0000, one body at rest |
+    38	
+    39	*(The orbit's turning for the last two columns is worked out exactly for circular orbits, not run; for the last, its
+    40	equality with general relativity's spacetime is argued. "Argued": it follows from general relativity's two-body
+    41	equations, which the model's bodies follow, but wasn't run. Blank: not run.)*
+    42	
+    43	So the model that passed Part 3, with the bodies moving by it, is general relativity's two-body motion to the first
+    44	order beyond Newton: worked out exactly for a circular binary, and argued for the rest.
+    45	
+    46	## What is left
+    47	
+    48	Two things.
+    49	
+    50	The first is to run it. The binary's turning is worked out exactly for circles, and on eccentric orbits the bodies
+    51	are shown to move with their own space; but no eccentric binary has been run through the whole model, orbit after
+    52	orbit, and neither has a falling pair. Those would turn the two "argued" rows into measurements.
+    53	
+    54	The second is energy. A real binary loses energy to gravitational waves, and its orbit shrinks: the Hulse–Taylor
+    55	pulsar's by 3.5 metres a year. That is the order beyond what Parts 1 to 4 were built to, and it is where
+    56	[Part 5](../part5.md) begins.
+=== part5.md
+     1	# Part 5 – Gravitational Waves
+     2	
+     3	A gravitational wave is a ripple in spacetime, travelling at the speed of light. In flowing space it is space itself
+     4	that ripples: a wave is a flow of space that changes with time, and where it travels along the plane it also curves
+     5	space. This part asks four questions of the model:
+     6	
+     7	1. Can it hold a gravitational wave at all, travelling in any direction?
+     8	2. Where do waves come from: what equation makes them, and what is their source?
+     9	3. How does a body lose the energy its waves carry away, if gravity is only space moving?
+    10	4. Does a binary moving by the model's own rules lose energy at GR's rate – the rate the Hulse–Taylor pulsar
+    11	   measures?
+    12	
+    13	The answer to each is yes, to the order the model is built to: GR's leading-order (quadrupole) radiation, on top of
+    14	its first post-Newtonian motion. What lies beyond that is set out at the end.
+    15	
+    16	## A wave is a flow of space
+    17	
+    18	In GR a plane wave travelling along $z$, straight through the $(x, y)$ plane, stretches space along one direction while
+    19	squeezing it along the other, with a strain $h$. Measuring distances properly rather than in GR's usual (TT)
+    20	coordinates, it becomes, to first order in $h$,
+    21	
+    22	$$
+    23	ds^2 = -c^2 dt^2 + |d\mathbf X - \mathbf u\,dt|^2, \qquad
+    24	\mathbf u = \tfrac12\left(\dot h_+ X + \dot h_\times Y,\; \dot h_\times X - \dot h_+ Y\right)
+    25	$$
+    26	
+    27	which is the flow model's form exactly: flat space, flowing. The wave is a shear of space, with no curl and no
+    28	divergence. Free particles stay with the space, and a ring of them stretches and squeezes as the space does. Against
+    29	GR at $h = 10^{-6}$, free particles, particles started at rest, and light sent to a mirror and back all agree to about
+    30	$10^{-5}$ of the wave's own effect.
+    31	
+    32	<iframe src="../viewer/index.html?player&run=../runs/gravWave/gravWave.full.json" width="100%" height="560" loading="lazy" title="Rings of free particles in a wave through the plane"></iframe>
+    33	
+    34	*Three rings of free particles in a 100 Hz wave passing through the plane, exaggerated to $h = 0.2$: plus polarization
+    35	(left), cross (middle) and circular (right). Each moves with its space.*
+    36	[Open full screen](../viewer/index.html?run=../runs/gravWave/gravWave.full.json){ target=_blank }
+    37	
+    38	## A wave travelling across the plane
+    39	
+    40	A wave travelling *within* the plane, left to right, is harder. Written the same way, it is
+    41	
+    42	$$
+    43	ds^2 = -c^2 dt^2 + dN^2 + \left(dM - \tfrac12 \dot h M\,dt + \tfrac{1}{2c} \dot h M\,dN\right)^2
+    44	$$
+    45	
+    46	with $N$ along the wave and $M$ across it. The first two terms in the bracket are a flow,
+    47	$\mathbf u = \tfrac12 \dot h\,(\mathbf m\cdot\mathbf X)\,\mathbf m$. The last is not: it curves space, by how fast the
+    48	flow changes along the wave, and flat space cannot hold it. Flat space alone gets slow things right, but light at an
+    49	angle to the wave comes out wrong by up to half of the effect.
+    50	
+    51	But in the model as it now stands space *is* curved (Einstein's constraint sets its shape round the bodies; [to be
+    52	written up](part2/curved-space.md)). With the clocks as before and the same flow, that last term is simply space's
+    53	metric:
+    54	
+    55	$$
+    56	\gamma = \delta + a\,(\mathbf n\mathbf m + \mathbf m\mathbf n) + a^2\,\mathbf n\mathbf n, \qquad a = \frac{\dot h\,(\mathbf m\cdot\mathbf X)}{2c}
+    57	$$
+    58	
+    59	and the wave is held exactly, as the one through the plane is:
+    60	
+    61	| At $h = 10^{-6}$, against GR | Flat flow | Flow and curved space | GR's TT form (a check) |
+    62	| --- | --- | --- | --- |
+    63	| Light to a mirror and back, any angle, 0.01–1 wavelength (error / $hL/c$) | 0.46 | $9 \times 10^{-6}$ | $5 \times 10^{-6}$ |
+    64	| Particles moving along the wave at 0–0.99c (error / $h y_0$) | 2.9 | $1.2 \times 10^{-6}$ | 0 |
+    65	
+    66	The wave is still a flow of space; space is curved by how that flow varies along the wave.
+    67	
+    68	## Where waves come from
+    69	
+    70	The model is GR in the time of observers falling freely with the flow: their clocks tick at the same rate
+    71	everywhere, and everything else is in the flow $\mathbf u$ and in space's metric $\gamma$. Einstein's equations then
+    72	say how space evolves:
+    73	
+    74	$$
+    75	\frac{\partial\gamma_{ij}}{\partial t} = -2K_{ij} - (D_i u_j + D_j u_i)
+    76	$$
+    77	
+    78	with $K_{ij}$ the rate space is being stretched, and a second equation for how $K$ changes. The model already uses
+    79	Einstein's constraints and part of the second equation. What is left – the trace-free part – is where waves live.
+    80	
+    81	Far from the bodies, write $\gamma = \delta + h$ and keep what is first order in the wave; then take the part of $h$
+    82	that is transverse and trace-free (TT), the part a wave carries. Two things drop out:
+    83	
+    84	- **The flow.** It enters only as $D_i u_j + D_j u_i$, a gradient, which has no TT part. However the flow moves near
+    85	  the bodies, the waves see only space.
+    86	- Anything proportional to $\delta_{ij}$.
+    87	
+    88	What is left is a wave equation for space,
+    89	
+    90	$$
+    91	\frac{1}{c^2}\frac{\partial^2 h^{TT}}{\partial t^2} - \nabla^2 h^{TT} = \frac{16\pi G}{c^4}\,\tau^{TT}
+    92	$$
+    93	
+    94	travelling at $c$, its source $\tau$ the bodies' momentum flux and the gravitational field's own stress. Solved with
+    95	the delay light takes to arrive, $h_{ij} = (4G/c^4)\int \tau_{ij}(t - |\mathbf x - \mathbf x'|/c)/|\mathbf x - \mathbf
+    96	x'|\,d^3x'$, and far away this is the quadrupole formula,
+    97	
+    98	$$
+    99	h^{TT} = \frac{2G}{c^4 D}\,\ddot Q^{TT}(t - D/c)
+   100	$$
+   101	
+   102	with $Q$ the binary's quadrupole moment. Solving it numerically for a circular binary, the source integrated over all
+   103	space gives $\tfrac12\ddot Q$ (as conservation requires) to $10^{-6}$, and the solution far away gives the quadrupole
+   104	formula to its next order: $(v/c)^2$ seen along the binary's axis, and the octupole, at $v/c$, seen edge on for
+   105	unequal masses. Half the wave of a circular binary comes from the bodies' motion; **the other half from the stress in
+   106	the field between them.**
+   107	
+   108	## Losing energy through the flow
+   109	
+   110	Waves carry energy away, so the orbit must lose it. In GR this is the radiation reaction, at leading order the
+   111	Burke–Thorne potential, $\Phi_{RR} = \frac{G}{5c^5}\,x_i x_j\,Q^{(5)}_{ij}$: a tiny extra potential, changing with the
+   112	fifth time derivative of the quadrupole.
+   113	
+   114	In flowing space nothing pushes on the bodies; they move with their space. But space itself accelerates by
+   115	Bernoulli's equation, $\partial\phi/\partial t + \tfrac12|\mathbf u|^2 = -\Phi$, with $\mathbf u = \nabla\phi$.
+   116	Anything moving through a flow without curl then accelerates at $-\nabla\Phi$, whatever its speed through the space.
+   117	So put the reaction's potential into $\Phi$ and the flow changes by a little,
+   118	
+   119	$$
+   120	\delta\mathbf u = \nabla\delta\phi, \qquad \frac{\partial\,\delta\phi}{\partial t} + \mathbf u\cdot\nabla\delta\phi = -\Phi_{RR}
+   121	$$
+   122	
+   123	and everything in the flow feels $-\nabla\Phi_{RR}$: **the energy the waves carry off leaves through space's own
+   124	motion**, with no force on the bodies. Round a heavy body, for a light one on a nearly circular orbit, the change is
+   125	one radial profile for every orbit, and at most about $6 \times 10^{-7}$ of the flow.
+   126	
+   127	A 1 solar-mass body round a 10 solar-mass one, moving in the corrected flow by the model's own step and nothing else:
+   128	
+   129	| $GM/c^2r$ | Energy lost, against the quadrupole formula's power | Radius shrinking, against Peters' rate |
+   130	| --- | --- | --- |
+   131	| 0.004 | +0.60% | +1.31% |
+   132	| 0.002 | +0.30% | +0.62% |
+   133	
+   134	Both differences halve with $GM/c^2r$: they are the first post-Newtonian size, the orbit being GR's while the formulas
+   135	are Newton's.
+   136	
+   137	## A binary: the Hulse–Taylor pulsar
+   138	
+   139	With two bodies of similar mass, each moves with the regular part of its own space, and the model's two-body motion is
+   140	GR's first post-Newtonian motion (Einstein–Infeld–Hoffmann; see [Moving With Its Own Space](part4/moving-with-its-own-space.md)). Bernoulli's equation holds
+   141	for that flow too, so a body moving with its space feels $-\nabla\Phi_{RR}$ at itself, whatever the masses. The binary
+   142	then moves by EIH plus the reaction:
+   143	
+   144	| Check | Result |
+   145	| --- | --- |
+   146	| PSR B1913+16, Hulse and Taylor's: the orbital period's rate | $-2.40343 \times 10^{-12}$, **0.999991 of GR's** (observed: 0.9983 ± 0.0016 of GR) |
+   147	| An eccentric orbit, $e = 0.6$: energy and angular momentum lost | within 1.5% and 2.9% of Peters and Mathews at $GM/c^2a$ = 0.001 and 0.002, the first post-Newtonian size |
+   148	| Circular orbits, $x$ = 0.001–0.01: how fast they shrink | Peters' rate × $(1 + kx)$, $k$ = 1.37–1.48, as this motion and reaction predict (1.5) |
+   149	
+   150	The binary below spirals in from 150 km apart, two neutron stars in their last 0.4 seconds. Beside it, though really
+   151	far away along its axis, a ring of free particles in its waves, exaggerated so the strain reaches 0.3: the ring's
+   152	stretching grows and quickens – the chirp a detector hears.
+   153	
+   154	<iframe src="../viewer/index.html?player&run=../runs/binaryWaves/binaryWaves.full.json" width="100%" height="560" loading="lazy" title="A binary's inspiral and a ring in its waves"></iframe>
+   155	
+   156	*Press Play: two 1.4 solar-mass bodies spiralling in (blue and orange – the same spiral, so until it plays one hides
+   157	the other), and a ring of free particles in their waves (green, the strain scaled up). The binary here moves by
+   158	Newton plus the reaction; the model's own motion adds GR's first post-Newtonian corrections.*
+   159	[Open full screen](../viewer/index.html?run=../runs/binaryWaves/binaryWaves.full.json){ target=_blank }
+   160	
+   161	## The waves travelling outward
+   162	
+   163	Seen across the binary's own plane, its waves wind outward as two spiral arms: space stretched across the way the
+   164	wave travels (red) and squeezed (blue), each arm leaving the binary twice an orbit, moving out at $c$ and fading as
+   165	$1/r$. Rings of free particles sit at one and two wavelengths out, in two directions, each moved by the model in its
+   166	own patch of the outgoing wave (a plane wave there, held exactly with curved space, as above). The further rings
+   167	stretch half as much, and later; the rings at 135° stretch when the arms reach them.
+   168	
+   169	<iframe src="../viewer/index.html?player&run=../runs/binaryOutgoing/binaryOutgoing.full.json" width="100%" height="600" loading="lazy" title="A binary's waves travelling outward across its plane"></iframe>
+   170	
+   171	*Press Play: two 1.4 solar-mass bodies 100 km apart (the dot at the centre), their waves at 194 Hz (wavelength 1,545
+   172	km) over eight wave periods, with the strain scaled up so the nearer rings stretch by about a quarter. Within half
+   173	a wavelength of the binary the waves haven't fully formed (the near zone), so there the arms fade out towards the
+   174	centre.*
+   175	[Open full screen](../viewer/index.html?run=../runs/binaryOutgoing/binaryOutgoing.full.json){ target=_blank }
+   176	
+   177	## What is left
+   178	
+   179	- **The waves' next order.** For circular orbits GR's own rate is Peters' × $(1 - 2.9x)$, not $(1 + 1.5x)$. The
+   180	  difference is the waves' own first post-Newtonian corrections – from the source beyond its quadrupole (the
+   181	  octupole, the current quadrupole, the quadrupole's own corrections) and the reaction's next terms – which neither
+   182	  the model nor GR's leading-order reaction includes.
+   183	- **Space near the bodies.** The model's own second-order terms (from the flow) differ from Newton's field stress
+   184	  point by point. They cannot change the far wave, whose source integral conservation fixes, but they set space's TT
+   185	  part near the bodies, at second post-Newtonian order – beyond the model's space, built so far to first order.
+   186	- **Three dimensions.** The simulation works in a plane, so waves are followed only along the binary's axis and in
+   187	  its plane.
+   188	
+   189	*The code: engine/radiation.py, engine/wave_source.py and engine/metric.py (WaveSpacetime); the studies
+   190	binary_waves.py, grav_wave_curved.py, wave_source.py, flow_reaction.py and binary_inspiral.py.*
+=== part6/index.md
+     1	# Hawking and Unruh Radiation
+     2	
+     3	In 1974 Stephen Hawking showed that black holes are not quite black. Once quantum fields are taken into account, a
+     4	black hole glows like a warm body, at a temperature that is higher the smaller the hole is. Seven years later, William
+     5	Unruh showed that a fluid flowing faster than sound should glow in the same way, with sound in place of light.
+     6	
+     7	Flowing space puts the two side by side. The temperature of the glow is set by one feature of the flow at the horizon:
+     8	how fast it speeds up there. This part shows that feature in the flow model, and what it does to light.
+     9	
+    10	!!! note "Reader's note"
+    11	    The radiation itself is quantum mechanics, which the flow model doesn't include. What the model shows is the
+    12	    classical setting the radiation comes from: flowing space, its horizon, and what it does to light sent out from
+    13	    near it. The step from there to the radiation is Hawking's and Unruh's.
+    14	
+    15	## A fluid that traps sound
+    16	
+    17	Unruh's idea, published in 1981, was a *dumb hole*. Let a fluid flow through a channel that narrows, so that it
+    18	speeds up as it goes. Where it starts to flow faster than sound travels through it, there is a *sonic horizon*: sound
+    19	sent upstream from beyond it is swept downstream, however it is sent, just as light sent outward from inside a black
+    20	hole's horizon is carried in.
+    21	
+    22	![A fluid flowing through a channel that narrows, speeding up as it goes. A dashed line marks the sonic horizon, where the flow reaches the speed of sound. Upstream of it, sound sent upstream gets away; downstream of it, sound sent upstream is swept down](images/dumbhole.svg)
+    23	
+    24	Unruh showed that such a fluid should give off sound with a thermal spectrum, at a temperature set by how fast the
+    25	flow speeds up as it crosses the sonic horizon:
+    26	
+    27	$$
+    28	k_B T = \frac{\hbar}{2\pi}\left|\frac{dv}{dx}\right|_\text{horizon}
+    29	$$
+    30	
+    31	Experiments with ultracold gases, Bose–Einstein condensates, have since made sonic horizons in the laboratory.
+    32	In 2019 Jeff Steinhauer's group reported thermal sound from one, at the temperature this predicts.
+    33	
+    34	## The same in flowing space
+    35	
+    36	Round a black hole, space flows in at $u = c\sqrt{r_s/r}$, reaching the speed of light at the horizon,
+    37	$r_s = 2GM/c^2$. That is a sonic horizon, with light in place of sound. How fast the inflow speeds up across it is
+    38	
+    39	$$
+    40	\left|\frac{du}{dr}\right|_{r_s} = \frac{c}{2r_s}
+    41	$$
+    42	
+    43	exactly. Put it into Unruh's formula and out comes
+    44	
+    45	$$
+    46	k_B T = \frac{\hbar c}{4\pi r_s} = \frac{\hbar c^3}{8\pi G M}
+    47	$$
+    48	
+    49	which is Hawking's temperature for a black hole, exactly.
+    50	
+    51	## Light peeling off the horizon
+    52	
+    53	Why should how fast the flow speeds up set a temperature? Because of what it does to light sent out from near the
+    54	horizon. Light moves out through space at $c$, while space falls in at $u$, so the light gains on the hole at $c - u$.
+    55	At the horizon that is zero. Just outside, it is in proportion to the light's distance from the horizon:
+    56	
+    57	$$
+    58	\frac{d}{dt}(r - r_s) = c - u \approx \left|\frac{du}{dr}\right|_{r_s}(r - r_s)
+    59	$$
+    60	
+    61	So the light's distance from the horizon grows exponentially, by a factor of $e$ every $2r_s/c$. Light sent out from
+    62	very close to the horizon lingers there for a long time, then peels away:
+    63	
+    64	![Outgoing light near a black hole's horizon, against the flow's time: space falling in (faint lines); light sent out from just outside the horizon rising almost vertically beside it at first, then curving away, the closer it starts the longer it lingers; light sent out from just inside is carried in](images/peeling.svg)
+    65	
+    66	The simulation sends light straight out from just outside the horizon of a solar-mass hole, starting from a tenth of
+    67	a Schwarzschild radius out down to a millionth, and follows it to three Schwarzschild radii:
+    68	
+    69	<iframe src="../viewer/index.html?player&run=../runs/horizonPeeling/horizonPeeling.full.json" width="100%" height="440" loading="lazy" title="Light peeling off a black hole's horizon"></iframe>
+    70	
+    71	*Each ray's distance from the horizon (on a log scale, in Schwarzschild radii) against time (in $r_s/c$). Near the
+    72	horizon they are straight, parallel lines: the distance grows tenfold every 4.6 $r_s/c$. The darkest started closest.*
+    73	[Open full screen](../viewer/index.html?run=../runs/horizonPeeling/horizonPeeling.full.json){ target=_blank }
+    74	
+    75	Every ray reaches three Schwarzschild radii when exact general relativity says it should, to 1 part in 10⁸. While it
+    76	is within a thousandth of a Schwarzschild radius of the horizon, its distance grows at 0.49997 $c/r_s$ for the ray
+    77	that started closest, against the predicted 0.5. The rate the light peels away gives a temperature through Unruh's
+    78	formula:
+    79	
+    80	| Black hole | Peeling rate | Temperature from it | Hawking's temperature |
+    81	| --- | --- | --- | --- |
+    82	| 4 million solar masses (Sagittarius A\*) | 0.0127 per second | 1.542 × 10⁻¹⁴ K | 1.542 × 10⁻¹⁴ K |
+    83	| One solar mass | 50,700 per second | 6.167 × 10⁻⁸ K | 6.168 × 10⁻⁸ K |
+    84	| 5 × 10¹¹ kg (microscopic) | 2.02 × 10²³ per second | 2.453 × 10¹¹ K | 2.454 × 10¹¹ K |
+    85	
+    86	Any wave sent out from near the horizon is stretched the same way, its wavelength growing exponentially. That is the
+    87	heart of Hawking's calculation: the quantum fluctuations of empty space, seen after being stretched like this, look
+    88	exactly like the glow of a warm body. The stretching is what the flow model shows; the glow is the quantum step.
+    89	
+    90	## The view from a clock held still
+    91	
+    92	There is a second way to the same temperature. In 1976 Unruh also showed that an observer accelerating through empty
+    93	space sees it glowing, at
+    94	
+    95	$$
+    96	k_B T = \frac{\hbar a}{2\pi c}
+    97	$$
+    98	
+    99	for an acceleration $a$. Empty space, to an observer who isn't in free fall, is warm.
+   100	
+   101	A clock held still just outside the horizon, like [clock 3](../part1/mechanics/four-clocks.md#clock-3-held-still-on-the-surface)
+   102	of The Four Clocks, is far from free fall: space rushes past it at nearly the speed of light, and it has to push
+   103	enormously hard to stay put. It sees a strong glow. But it is also deep in the hole's potential, where clocks run slow,
+   104	so seen from far away its glow is cooled, by the clock's rate $\sqrt{1 - r_s/r}$. The two together leave
+   105	$GM/r^2$: in the flow model, the acceleration of space itself, $g$. At the horizon,
+   106	
+   107	$$
+   108	k_B T = \frac{\hbar}{2\pi c}\,\frac{GM}{r_s^2} = \frac{\hbar c^3}{8\pi G M}
+   109	$$
+   110	
+   111	Hawking's temperature again. The acceleration of space at the horizon and how fast it speeds up there are the same
+   112	thing: $g = u\,du/dr$, and at the horizon $u = c$.
+   113	
+   114	## Where the energy comes from
+   115	
+   116	Empty space is never quite still: quantum fields fluctuate, and their fluctuations come in pairs. At a horizon, the
+   117	flow separates a pair. One member, just outside, slowly peels away and escapes. Its partner, just inside, is carried
+   118	in.
+   119	
+   120	![A pair from the vacuum's fluctuations just outside a black hole's horizon: one member escapes outward, with positive energy; its partner is carried in, with negative energy as measured far away, so the hole's mass falls by what escapes](images/pairs.svg)
+   121	
+   122	Measured by an observer far away, the escaping member has positive energy and its partner negative energy, which is
+   123	possible only where space flows faster than light can travel through it. Each pair adds up to nothing: energy is
+   124	conserved. What escapes is the radiation, and what falls in lowers the hole's mass by the same amount. In Unruh's
+   125	fluid, the partners slow the flow, and whatever drives the fluid makes it up. A black hole has nothing driving it, so
+   126	it loses mass.
+   127	
+   128	As it does, its horizon shrinks, the inflow has to reach the speed of light over a shorter distance, so it speeds up
+   129	more steeply there, and the hole gets hotter. A black hole that loses energy heats up, and radiates faster. The
+   130	radiation from large holes is far too faint ever to be seen. A small one would end in a final burst:
+   131	
+   132	| Black hole | Schwarzschild radius | Temperature | Power (light only, approximate) |
+   133	| --- | --- | --- | --- |
+   134	| 4 million solar masses | 1.2 × 10¹⁰ m | 1.5 × 10⁻¹⁴ K | 5.6 × 10⁻⁴² W |
+   135	| One solar mass | 2.95 km | 6.2 × 10⁻⁸ K | 9.0 × 10⁻²⁹ W |
+   136	| 5 × 10¹¹ kg | 7.4 × 10⁻¹⁶ m | 2.5 × 10¹¹ K | 1.4 × 10⁹ W |
+   137	
+   138	Holes of stellar mass and above are far colder than the 2.7 K of the cosmic microwave background, so for now they
+   139	absorb more than they emit.
+   140	
+   141	## What flowing space adds
+   142	
+   143	None of the radiation is new: it is Hawking's and Unruh's. What flowing space adds is a picture in which it is clear
+   144	why a black hole and a fluid should behave alike, and where the temperature comes from. A horizon is where the flow
+   145	reaches the speed of the waves in it, and the temperature is set by how fast the flow speeds up as it crosses.
+   146	
+   147	*The code: studies/horizon_peeling.py (light peeling off the horizon, against exact general relativity).*

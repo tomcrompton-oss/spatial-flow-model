@@ -1,0 +1,12 @@
+shell at 10 rs; inside crossing: GR 0.000591234 s, the flat flow model 0.000623216 s
+fall to -R exact 0.073239 s
+curved space inside
+  A: stalled at x = -1.04591 R (v 3.1e-01 c)
+  B: stalled at x = -1.04899 R (v 3.0e-01 c)
+  C: stalled at x = -1.04643 R (v 3.1e-01 c)
+  D: stalled at x = -1.02596 R (v 7.6e-07 c)
+flat (the flow model as it is)
+  A: stalled at x = 1.02530 R (v 4.3e-07 c); -R at proper time 0.073239; inside 0.000623216 s (GR - 1: 5.41e-02)
+  B: stalled at x = -1.02530 R (v 7.4e-07 c)
+  C: stalled at x = -0.00034 R (v 2.2e-03 c); -R at proper time 0.073239
+  D: stalled at x = -1.02530 R (v 7.4e-07 c)

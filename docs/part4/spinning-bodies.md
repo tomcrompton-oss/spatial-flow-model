@@ -20,6 +20,8 @@ body spins.
 
 ![Three panels. Left, the inflow round a body as in Part 1: arrows straight in, longer close in. Middle, the swirl from the body's spin: arrows going round it anticlockwise, the way a red arrow shows it spinning, long close in and dwindling quickly further out. Right, the two together: space spiralling in, the spiral tighter close to the body](images/spinswirl.svg)
 
+*Left, the inflow round a body. Middle, the swirl from its spin. Right, the two together: space spiralling in. The swirl is drawn much larger than it is.*
+
 The swirl falls off as $1/r^2$, much faster than the inflow, so it matters only close in. Clocks are slowed only by
 their speed through space, and space is flat, as in Part 1: for one body at rest, the model's curved space and
 corrections reduce to Part 1's flat river in other coordinates. Nothing else is added: no twist.
@@ -46,7 +48,10 @@ $M = GM/c^2$, half the Schwarzschild radius:
 
 With no spin, the same orbits turn as exact Schwarzschild's, to a part in a million.
 
-*(The textbook formula, Lense and Thirring's, is only the first term: it gives 4% less at 233–400 M and 19% less at
+The model's swirl is exact Kerr only to the first order in the spin. That is why the close orbit at spin 0.5 comes
+out at 0.9997 and not 1. The test also compares only the part of the turning that changes sign with the spin.
+
+*(The textbook formula, Lense and Thirring's ([1918](../appendix-c/references.md#rotating-holes)), is only the first term: it gives 4% less at 233–400 M and 19% less at
 55–100 M. Exact Kerr, for each orbit's own closest and furthest points, is the right comparison.)*
 
 <iframe src="../../viewer/index.html?player&run=../runs/frameDragging/frameDragging.full.json" width="100%" height="560" loading="lazy" title="Orbits with and against a body's spin"></iframe>
@@ -58,10 +63,14 @@ closest point moves on further each time round; with it, less.*
 
 ## Two ways to the same spin
 
-Part 1's river model and this one reach exact Kerr's frame dragging by different routes. Hamilton and Lisle's twist
+Part 1's river model and this one reach the same frame dragging by different routes. Hamilton and Lisle's twist
 keeps space flat for a spinning hole, all the way in to its horizon; here the swirl is the moving potential the
 many-body model already has, and once space may be curved the twist isn't needed as a separate rule. In the plane,
 for the orbits run, the two agree.
+
+For one spinning body, this flow is already published. A swirl in the flow, with flat space and clocks slowed only by
+their speed, is the Lense–Thirring spacetime in Painlevé–Gullstrand form, given by Baines, Berry, Simpson and Visser
+([2021](https://arxiv.org/abs/2006.14258)).
 
 The swirl is the one place the model's flow has curl. That is allowed: outside matter Einstein's equations require
 the curl to have no curl of its own, which this swirl's hasn't, and it is far too small to matter anywhere but close
@@ -71,8 +80,8 @@ momentum, which is the true path through the flow ([The Step and the Geodesic](.
 ## Where it stops
 
 - **Off the plane.** The engine is planar, so only orbits in the body's equator are run. Frame dragging also tilts an
-  orbit out of its plane, which the LAGEOS satellites measure round the Earth, and turns a gyroscope, which Gravity
-  Probe B measured. Neither is run.
+  orbit out of its plane, which the LAGEOS satellites measure round the Earth ([Ciufolini and Pavlis, 2004](../appendix-c/references.md#measurements)), and turns a gyroscope, which Gravity
+  Probe B measured ([Everitt and others, 2011](../appendix-c/references.md#measurements)). Neither is run.
 - **Spinning bodies moving each other.** The run is one spinning body at rest. In a binary, each body's spin also
   couples to the orbit; by the same moving potentials it should be general relativity's, but that isn't run.
 

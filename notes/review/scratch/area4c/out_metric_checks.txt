@@ -1,0 +1,6 @@
+pn: GR's first post-Newtonian metric, the Sun and the Earth going round each other; a test particle near the Earth, its acceleration against EIH's with its mass 0 (as a fraction of EIH less Newton)
+  3.84e+08 m from the Earth: |a - EIH| 1.19e-11 m/s^2, of EIH less Newton 3.28e-10 m/s^2: 3.6e-02
+  4e+07 m from the Earth: |a - EIH| 2.63e-11 m/s^2, of EIH less Newton 1.73e-08 m/s^2: 1.5e-03
+  1.12e+09 m from the Earth: |a - EIH| 1.36e-11 m/s^2, of EIH less Newton 1.27e-10 m/s^2: 1.1e-01
+  along a path: a Moon-like orbit round the Earth for 5 days: the metric (30 and 15 s steps, to zero step)'s end 0.00176 m from EIH's, whose end is 35.1 m from Newton's: 5.0e-05
+written to /Users/tom/code/logs/modelChecks/metricChecks_2026-11-27_11-33-03

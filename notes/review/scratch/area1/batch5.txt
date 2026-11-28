@@ -1,0 +1,423 @@
+=== conclusion/from-outside.md
+     1	# What Comes From Outside
+     2	
+     3	Each step of [the model, step by step](step-by-step.md) brings something in from outside the flow: Newton's law,
+     4	special relativity, Einstein's equations, the post-Newtonian metric, Hadamard's averaging. This page asks which of them
+     5	can be derived from the flow of space instead.
+     6	
+     7	The answer: all of them but three. One is special relativity, locally: the model's premise. One is the bodies'
+     8	masses, and with them $G$. The third is a single law about the flow: Einstein's equation, in a form that is a
+     9	statement about falling space. Everything else follows from the flow and those three.
+    10	
+    11	## The ball law
+    12	
+    13	Baez and Bunn ("The meaning of Einstein's equation", *American Journal of Physics* 73, 644, 2005) put Einstein's
+    14	equation as a statement about small balls of freely falling particles. A ball of test particles, at rest relative to
+    15	some observer, starts to shrink at a rate set by the energy and pressure inside it:
+    16	
+    17	$$
+    18	\frac{\ddot V}{V}\Big|_{t=0} = -4\pi G\,(\rho + p_x + p_y + p_z)
+    19	$$
+    20	
+    21	in that observer's frame, for a small ball and at the instant it starts. For one observer this is one equation
+    22	(Raychaudhuri's). Holding it for every observer, moving at every speed, is all of Einstein's equation.
+    23	
+    24	"The ball law" is this site's short name for Baez and Bunn's form, not a term in general use: it isn't a law beside
+    25	Einstein's but his equation, stated another way.
+    26	
+    27	In the flow picture the law is natural, because free fall is moving with space. A ball carried along with the flow is
+    28	a small piece of the flowing space itself, so the law says how falling space converges. A ball moving through the flow
+    29	is a cloud of particles crossing it, as light does.
+    30	
+    31	The law isn't "space is conserved". Round one body the flow converges even where there is no mass, since
+    32	$\nabla\cdot\mathbf u \propto -r^{-3/2}$. Conserved space would need a flow falling off as $1/r^2$, and that is a
+    33	different gravity. The law sets how fast the convergence itself changes, which is the tide.
+    34	
+    35	## What flat space gets right
+    36	
+    37	`studies/ball_law.py` checks exactly, with computer algebra, the flow model with flat space: clocks keeping the flow's
+    38	time, and $\mathbf u = \nabla\phi$ for any $\phi(t, \mathbf x)$. The observers falling with the flow move along
+    39	$n = \partial_t + \mathbf u\cdot\nabla$.
+    40	
+    41	| Check | Result |
+    42	| --- | --- |
+    43	| $R_{nn}$, the ball law for balls falling with the flow | exactly $-\nabla\cdot(D\mathbf u/Dt)$: minus the divergence of the flow's acceleration |
+    44	| $R_{ni}$, its mixed part (the momentum constraint) | exactly 0 |
+    45	| $G_{nn}$, the Hamiltonian constraint | exactly $\tfrac12(K^2 - K_{ij}K_{ij})$, $K_{ij} = \partial_i\partial_j\phi$ |
+    46	| one body, $\phi = -2\sqrt{2GMr}$ | every component of $R_{\mu\nu}$ is 0 (to 3 × 10⁻¹⁷³ of $GM/r^3$ at three points) |
+    47	
+    48	With Bernoulli's equation, $\partial_t\phi + |\mathbf u|^2/2 = U$, the flow's acceleration is $\nabla U$, so
+    49	$R_{nn} = -\nabla^2 U = 4\pi G\rho$. That is the ball law for balls falling with the flow, to every order, not only
+    50	Newton's. So the flat flow of steps 1.1, 2.1 and 3.2 has no Newton in it: it is the ball law, exactly, for the
+    51	observers who move with space.
+    52	
+    53	A ball moving through the flow at velocity $\mathbf w$ sees $R_{nn} + 2w^iR_{ni} + w^iw^jR_{ij}$. With flat space the
+    54	first two terms are already right, so only $w^iw^jR_{ij}$ can be wrong. For one body it isn't:
+    55	Gullstrand–Painlevé is exact Schwarzschild. For two bodies it is: the Hamiltonian constraint fails for the potential
+    56	flow with flat space by 13% typically and up to 82% (`studies/constraints.py`).
+    57	
+    58	This explains the pattern of Part 2's scorecard. Every flat flow passes Newton and fails at the next order:
+    59	
+    60	- the error a moving ball sees is of order $w^2/c^2$, which is the first order beyond Newton for bodies;
+    61	- light is the fastest ball, $w = c$, so it sees the error at full strength. That is why light past Jupiter failed by
+    62	  410 µas while every Newtonian test passed.
+    63	
+    64	Curving space (step 2.2) is what the ball law needs for balls moving through the flow. With it the constraint holds
+    65	to 10⁻¹⁰. It isn't a fix brought in from elsewhere.
+    66	
+    67	## Step by step
+    68	
+    69	| Step | Brought in as | Can it come from the flow? |
+    70	| --- | --- | --- |
+    71	| 1.1: the flow's speed is the escape speed | Newton | **Yes.** It is the ball law for balls falling with the flow, with space at rest far away. Exact (above). |
+    72	| 1.2: motion through the flow is special relativity | special relativity | **No.** This is the premise: the equivalence principle, the local physics the flow picture assumes. |
+    73	| 1.2: clocks slowed only by their speed through space | the picture | **Yes.** If space's own observers fall freely, their acceleration, the slope of the clocks' rate, is zero, so the rate is the same everywhere and can be set to 1. It is the premise "moving with the flow is free fall". |
+    74	| 2.1: no swirl | Newton's $g$ | **Yes, two ways.** A flow defines one time only if its observers don't swirl (Frobenius's theorem). And free fall keeps swirl at zero if it starts at zero (Kelvin's theorem), so space at rest far away stays free of it. |
+    75	| 2.2: curved space | Einstein's Hamiltonian constraint | **Yes.** It is the ball law for balls moving through the flow: the $w^iw^jR_{ij}$ that flat space gets wrong. |
+    76	| 3.1: a moving body carries its space | a change of frame | **Yes.** A body moving steadily is a body at rest seen from a moving frame. |
+    77	| 3.2: Bernoulli's equation with no constant | Hamilton–Jacobi | **Yes.** It is the first integral of free fall for a flow with no swirl, and no constant is space at rest far away. $U$ isn't an input: it is the flow's head, and its Poisson equation is the ball law. |
+    78	| 3.3: the corrections that keep clocks slowed only by their speed | general relativity's first post-Newtonian metric | **Yes.** They are the ball law for balls falling with the flow, at the first order beyond Newton (Raychaudhuri's equation). |
+    79	| 3.3: the corrections' source, the bodies' kinetic and binding energy | general relativity's potentials | **Yes, from one body's field (checked, below).** The kinetic part is the body's static field boosted to its velocity; the binding part is its static field set in the others' clocks and rulers. |
+    80	| 3.3: each body's potential carried at its velocity | the first post-Newtonian vector potential | **Yes, by special relativity (checked, below).** It is a body's static field boosted to its velocity: half from its clocks and half from its curved space. It is also the momentum constraint, the ball law's mixed part. |
+    81	| 4.1: Hadamard's averaging | post-Newtonian theory | **Yes.** The finite part is the field averaged over a small sphere round the body, so the rule is step 1.1's for a body with size: it moves with the space it is in, averaged over the space round it. For a spherical body its structure drops out at this order. |
+    82	| 1.3 and 4.2: spin | the river model (Kerr) | **Yes.** At the first order beyond Newton it is the momentum constraint with the bodies' spin as the source: the same part of the ball law as the moving potentials. Run: the swirl alone, with no twist, gives exact Kerr's frame dragging in the equatorial plane (step 4.2). |
+    83	| 5.1: the radiation reaction | the Burke–Thorne potential | **Partly.** The waves themselves come from Einstein's evolution equation for space, the part of the ball law the earlier steps didn't need. The reaction's potential is taken from general relativity here, not derived from the flow. |
+    84	| the seam rule | a choice | **Nothing to derive.** It chooses how time is sliced where regions meet, and leaves the spacetime as it is. |
+    85	
+    86	## What is left
+    87	
+    88	- **Special relativity, locally.** The flow picture assumes it; nothing in the flow gives it.
+    89	- **The bodies' masses**, and $G$.
+    90	- **The ball law itself**, for what the bodies' own fields don't give: the nonlinearity between them (checked below
+    91	  for bodies at rest). It is Einstein's equation, so none of this derives general relativity from the flow without
+    92	  general relativity's content. What it shows is that the content fits in one sentence about the flow, and that
+    93	  Newton, the post-Newtonian rules and curved space all follow from it. The flow describes how space moves; a law
+    94	  about what moves it has to come from somewhere. Jacobson ("Thermodynamics of spacetime: the Einstein equation of
+    95	  state", *Physical Review Letters* 75, 1260, 1995) derived the law from Raychaudhuri's equation for light rays and
+    96	  the thermodynamics of horizons. That brings thermodynamics in from outside instead.
+    97	
+    98	## A body's own field, moving and among others
+    99	
+   100	`studies/field_from_bodies.py` checks, exactly, where the moving-body terms come from. They are three things in
+   101	general relativity's first post-Newtonian metric in its usual (harmonic) coordinates: the curved space
+   102	$(1 + 2U)\,\delta$, the vector potential $g_{0i} = -4U_i$, and the potential $\psi$ in the clocks' rate, with the
+   103	bodies' kinetic and binding energy. Each is rebuilt from one body's static field, which is Part 1's one-body flow in
+   104	these coordinates.
+   105	
+   106	| Built from one body's static field | Against general relativity's first post-Newtonian metric | Result |
+   107	| --- | --- | --- |
+   108	| **Boosted** to a velocity $v$ (special relativity) | one body moving at $v$ | exactly equal, every component |
+   109	| **Set in another body's clocks and rulers** | two bodies at rest, near body 2 | exactly equal. The term in both bodies' masses is −6: −4 from $-2U^2$, −2 from the binding energy |
+   110	| **Between the bodies:** the vacuum ball law for observers at rest, with step 2.2's space | two bodies at rest, away from them: $g_{00} = -(1 - 2U + 2U^2 - 2\psi)$ | met exactly. With $-U^2$ or $-3U^2$ in place of $-2U^2$ it isn't (0.28 off) |
+   111	
+   112	So:
+   113	
+   114	- **The moving potentials are a moving body's field.** $4\mathbf U_j$ is what boosting a body's static field puts
+   115	  into $g_{0i}$: $2U$ from its clocks and $2U$ from its curved space. Boosted with flat space, as Gullstrand–Painlevé's,
+   116	  it gets only the clocks' half.
+   117	- **The corrections' source comes from the bodies' own fields.** Its kinetic part is the same boost. Its binding part
+   118	  is a body's field set in the clocks and rulers of the others' field where the body is: its clocks slowed by its
+   119	  speed through the others' flowing space, Part 1's clock rule, and its rulers stretched by step 2.2's space.
+   120	- **The ball law supplies the rest:** what makes the fields more than their sum, the $-2U^2$ in $g_{00}$. For bodies
+   121	  at rest, their clock rates multiply.
+   122	
+   123	## Run it
+   124	
+   125	```bash
+   126	python3 studies/ball_law.py
+   127	```
+   128	
+   129	```bash
+   130	python3 studies/field_from_bodies.py
+   131	```
+   132	
+   133	```bash
+   134	python3 studies/constraints.py
+   135	```
+=== appendix-b/clocks.md
+     1	# How Much Gravity Can Go in the Clocks?
+     2	
+     3	The flow model puts all of gravity into the motion of space: clocks are slowed only by their speed through it, and
+     4	space is flat. Conventional post-Newtonian general relativity does the opposite: nothing flows, clocks held still run
+     5	slow by the potential, and space is curved. Are there models in between?
+     6	
+     7	Take the one-body flow and move a fraction $\lambda$ of gravity into the clocks, the lapse, and curve space by a
+     8	fraction $\kappa$. Run an orbit 200–600 Schwarzschild radii out, and light passing at 300:
+     9	
+    10	| $\lambda$ | $\kappa$ | Precession / GR's | Bending / GR's |
+    11	| --- | --- | --- | --- |
+    12	| 0 | 0 | 1.0000 | 1.0000 |
+    13	| 1 | 0 | 0.667 | 0.500 |
+    14	| 0.5 | 0 | 0.834 | 0.750 |
+    15	| 0 | 1 | 2.35 | 1.51 |
+    16	| 0.25 | 0.25 | 0.9996 | 1.0003 |
+    17	| 0.5 | 0.5 | 0.9986 | 1.0002 |
+    18	| 0.75 | 0.75 | 0.9968 | 0.9998 |
+    19	| 1 | 1 | 0.9945 | 0.9990 |
+    20	
+    21	*(The rows with $\kappa = \lambda$ also have the lapse's $\Phi^2$ term below. The 0.1–0.5% left grows with $\lambda$,
+    22	as the next order at 200 Schwarzschild radii should.)*
+    23	
+    24	These are the parametrized post-Newtonian parameters at work. A potential in the clocks alone ($\lambda = 1$,
+    25	$\kappa = 0$) has PPN $\gamma = 0$, and light then bends half as much and orbits precess two thirds as much: so they do.
+    26	Curving space to match ($\kappa = \lambda$) gives the light back, and the orbits need the lapse's $\Phi^2$ term too.
+    27	With it,
+    28	
+    29	$$
+    30	N^2 = 1 - \frac{2\lambda\Phi}{c^2} + \frac{2\big(\lambda + 2\kappa(1 - \lambda)\big)\Phi^2}{c^4}
+    31	$$
+    32	
+    33	and **$\kappa = \lambda$ is general relativity at first order for any $\lambda$**: a one-parameter family, from the
+    34	flow model ($\lambda = 0$, all of gravity in the flow) to conventional post-Newtonian GR ($\lambda = 1$, none). Curved
+    35	space alone ($\lambda = 0$, $\kappa = 1$) bends light half as much again as it should.
+    36	
+    37	**Why it is a rabbit hole.** Every member of the family is the same spacetime with its clocks set differently, which is
+    38	what [Deriving Curved Space](../part2/deriving-curved-space.md) shows for bodies at rest. The flow model is the end of
+    39	the family where clocks falling with space keep the time, and that is the picture the main text follows.
+    40	
+    41	*The code: engine/metric.py (the lapse and curved-space engine), studies/metric_checks.py (shares).*
+=== appendix-b/each-body-separately.md
+     1	# Each Body Separately
+     2	
+     3	**The idea.** One body's flow is general relativity exactly, and to first order in $G$, general relativity's effects of
+     4	several bodies simply add. So instead of looking for one flow that serves every body, give each body its own exact
+     5	one-body flow, work out what each alone would do to a particle in a step, and apply the changes one after the other.
+     6	Numerically it is operator splitting: the step for one body, then the step for the next.
+     7	
+     8	With no single flow, clocks and light need rules of their own (each body changes a clock's rate, and light's
+     9	slowness, by what it would alone), and a moving body needs a frame: the particle is Lorentz-boosted into the body's
+    10	free-fall frame in the space the other bodies' flows carry past it.
+    11	
+    12	## With one body much heavier
+    13	
+    14	It passes most tests: Newton's $g$, clocks on the Earth and in GPS orbit, light past Jupiter, radar to a mirror at the
+    15	Moon's distance, the whole system moving together, and particles near light's speed never outrunning light.
+    16	
+    17	The Moon's own orbit is harder. With free-fall frames, its de Sitter precession comes out about half of GR's. Carrying
+    18	the Earth's flow in the Sun's space where the Moon is ("heavier-only" frames) fixes that: GR's precession, and lunar
+    19	ranging within the test's floor. But then a bound pair falling towards the Sun falls too slowly, the Nordtvedt effect,
+    20	a million times what lunar ranging allows.
+    21	
+    22	## With comparable masses
+    23	
+    24	In a binary each body moves in the other's flow. General relativity's orbit turning is exact for any mass ratio, and
+    25	the model drifts from it as the masses become comparable:
+    26	
+    27	| Mass ratio | Free-fall frames: model / GR | Lorentz frames: model / GR | The pair's centre |
+    28	| --- | --- | --- | --- |
+    29	| 1 | 0.834 | 1.250 | still (by symmetry) |
+    30	| 0.1 | 0.946 | 1.083 | accelerates at 0.17 m/s² |
+    31	| 0.01 | 0.994 | 1.011 | accelerates at 0.07 m/s² |
+    32	
+    33	The pair's centre accelerating by itself is the clearest sign: momentum isn't kept, and binary pulsars rule that out.
+    34	
+    35	## Is there a better frame rule?
+    36	
+    37	Running general relativity with each of its cross terms (one body's pull depending on a third, or on the body pulled)
+    38	switched off shows that the model's errors match no combination of missing terms: they come with its coordinates. No
+    39	rule built from the bodies' potentials alone gets the Nordtvedt effect right either; even with every cross term put in
+    40	by hand, it sits at $\eta = -1$ instead of 0.
+    41	
+    42	**What it taught.** Cross terms between bodies only make sense once the bodies share one spacetime, solved together.
+    43	Separate one-body flows can't give that, however they are combined. That is the lesson Part 4's
+    44	[Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md) arrives at too, and the one potential of
+    45	[Part 3](../part3/one-potential.md) is what supplies the shared spacetime.
+    46	
+    47	*The code: engine/split.py; studies/split_bodies.py, split_checks.py, split_more.py, binary_pulsar.py,
+    48	cross_terms.py, flow_sign.py, frame_checks.py.*
+=== appendix-b/two-checks.md
+     1	# Two Checks on Every Model
+     2	
+     3	Two quick checks tell a lot about a candidate model before any measurement is simulated.
+     4	
+     5	1. **Conserved quantities.** A particle in a field that doesn't change with time keeps its energy; in a field the same
+     6	   all round a point, its angular momentum; in a field steady in a turning frame, the Jacobi constant. Does the model
+     7	   keep them?
+     8	2. **The flow against $g$.** Space moving with the flow should speed up at Newton's $g$, so the flow's change along
+     9	   itself should be $g$. Is it?
+    10	
+    11	Scored out of 10 for the models of Part 2 and the [split model](each-body-separately.md):
+    12	
+    13	| Model | Conserved quantities | The flow against $g$ |
+    14	| --- | --- | --- |
+    15	| One body | 10 | 10 |
+    16	| Flows added as vectors | 10 | 1 |
+    17	| Speed from the potential, along $g$ | 10 | 2 |
+    18	| The potential flow | 10 | 9 |
+    19	| Each body carrying its flow (turning) | 10 | 4 |
+    20	| Each body separately, any frame rule | 2–3 | 10 |
+    21	
+    22	The two checks pull opposite ways. A model with one flow is one spacetime, $ds^2 = -c^2dt^2 + |d\mathbf x - \mathbf u\,dt|^2$,
+    23	and anything following its paths keeps whatever its symmetries say, whatever the flow. So every single-flow model
+    24	passes the first check, and the second is what tells them apart: only a flow with no swirl and the escape speed falls
+    25	at $g$, which is how [Potential Flow](../part2/potential-flow.md) chooses its flow. The split model has no one flow, so
+    26	each body's flow gives that body's $g$ exactly, but there is no spacetime whose energy it keeps.
+    27	
+    28	*The code: studies/conserved_quantities.py, studies/flow_gravity.py; every run logs E, L, J and b as it goes (see
+    29	[File Formats](../appendix-a/formats.md)).*
+=== appendix-b/flows-with-curl.md
+     1	# Flows With Curl
+     2	
+     3	[Part 3](../part3/one-potential.md) found that a moving flow with no swirl has one constant for the whole plane,
+     4	Bernoulli's: $\partial\phi/\partial t + u^2/2 = \Phi + J$. No value of $J$ suits both the Sun, whose space falls from
+     5	rest far away ($J = 0$), and the Earth, whose space it carries. Part 3 chose $J = 0$ and curved space.
+     6	
+     7	The other way out is to let the flow swirl. With curl, Bernoulli's constant can differ from one streamline to the next
+     8	(Crocco's theorem, $\nabla B = \mathbf w\times\boldsymbol\omega$), so the Sun's space could have $B = 0$ and the
+     9	Earth's $B = J$. The cost is set by Einstein's momentum constraint, which for such a flow is
+    10	$\nabla\times\boldsymbol\omega = -16\pi G\rho\,\mathbf w_m/c^2$: outside matter, the vorticity can have no curl of
+    11	its own, so it can't be gathered into a layer where $B$ changes unless matter streams through that layer. And anything moving through space also feels $-\mathbf w\times\boldsymbol\omega$:
+    12	
+    13	| Layer where $B$ changes | Vorticity needed | Matter that would have to stream through it | Push on something at 1 km/s |
+    14	| --- | --- | --- | --- |
+    15	| round the Earth (its Hill sphere) | 2.4 × 10⁻⁵ /s | 10²⁶ × the solar wind | 0.024 m/s², 9 × the Earth's pull on the Moon |
+    16	| the gap, 0.63–1 AU from the Sun | 6.3 × 10⁻⁷ /s | 10²³ × the solar wind | 6 × 10⁻⁴ m/s² |
+    17	
+    18	General relativity's own curl, frame dragging, is of order $GMw_m/c^2r^2$: 3 × 10⁻¹² /s round the Earth, ten million
+    19	times too small to help.
+    20	
+    21	**Why it is a rabbit hole.** The swirl needed is forbidden by Einstein's equations and would push the Moon off its
+    22	orbit. The model keeps its flow free of swirl, which it needs anyway for a single time: a flow defines one time only if
+    23	its observers don't swirl (Frobenius's theorem), and free fall keeps a flow that starts with no swirl free of it
+    24	(Kelvin's). The one swirl it does have is a spinning body's, small and allowed,
+    25	in [Spinning Bodies](../part4/spinning-bodies.md).
+    26	
+    27	*The code: studies/curl_flows.py.*
+=== appendix-b/one-time-or-many.md
+     1	# One Time or Many
+     2	
+     3	[Seams](../part2/seams.md) found that a boundary between two ways of setting clocks works only where the two times
+     4	agree, once bodies move. An earlier model, the *carried flow*, ran into exactly this before that was understood.
+     5	
+     6	In the carried flow each body's region has its own flow, the slope of its own potential, $\mathbf u = \nabla\phi_k$,
+     7	and that potential sets the region's time, $T + \phi_k/c^2$. Nothing made the potentials agree where two regions
+     8	meet, so the time jumped at the seam by $\Delta\phi/c^2$. Light going into a region and out again picks up a delay
+     9	that varies across the beam, and is turned by it, to first order in $u/c$:
+    10	
+    11	$$
+    12	\delta\theta \approx \frac{1}{c}\,\frac{\partial}{\partial b}\Big[\Delta\phi(\text{in}) - \Delta\phi(\text{out})\Big]
+    13	$$
+    14	
+    15	For a jump that is the same all over the seam, a jump across the ray cancels going in and coming out, and one along it
+    16	doesn't. A toy model of a circular seam gives 17″ for a 13 km/s jump along the ray. Light past a moving Jupiter showed
+    17	it on a huge scale:
+    18	
+    19	| Light past Jupiter, the Sun 5.2 AU away: the cross term between the two bodies (µas) | 1 Jupiter radius | 10 | 100 |
+    20	| --- | --- | --- | --- |
+    21	| General relativity, Jupiter on its orbit | +0.34 | −0.05 | −0.11 |
+    22	| The carried flow, flat space, Jupiter on its orbit | +1,757,180 | +1,606,733 | +106,274 |
+    23	
+    24	Seconds of arc where general relativity has fractions of a millionth.
+    25	
+    26	**What it taught.** A model's regions have to share one time, or meet only where their times agree. Part 3's one
+    27	potential does the first: one $\phi$ for the whole plane, so the time can't jump. Seams does the second: a seam is
+    28	where two bodies' $S$ are equal up to a constant, so the times agree all along it.
+    29	
+    30	*The code: engine/carried.py; studies/light_two_rays.py.*
+=== appendix-b/step-and-geodesic.md
+     1	# The Step and the Geodesic
+     2	
+     3	Part 1's [procedure](../part1/mechanics/newtonian.md#the-procedure) moves a particle with its space, then through it,
+     4	then changes its velocity through space by the difference in the flow between the two places. For every flow in the
+     5	main text that is exactly the path a particle takes through flowing space, the geodesic of
+     6	$ds^2 = -c^2dt^2 + |d\mathbf x - \mathbf u\,dt|^2$. But only because those flows have no swirl.
+     7	
+     8	Light crossing [regions of space flowing ever faster](../part1/mechanics/special-relativistic.md#movement-through-regions-of-space)
+     9	is a flow with swirl: space flows downwards, faster to the right. Three ways of moving light through it:
+    10	
+    11	<iframe src="../../viewer/index.html?player&run=../runs/curlRegions/part1_regions.full.json" width="100%" height="480" loading="lazy" title="Light crossing a flow with curl: the step and the geodesic"></iframe>
+    12	
+    13	*Light crossing space that flows downwards ever faster to the right, up to 0.8 c. Dashed: the procedure with the change
+    14	in the flow added as plain vectors. Solid: added relativistically. Dotted: the true geodesic of the flow's metric.*
+    15	[Open full screen](../../viewer/index.html?run=../runs/curlRegions/part1_regions.full.json){ target=_blank }
+    16	
+    17	| Method | Its velocity through space turns by | Its velocity at the end | Its speed through space |
+    18	| --- | --- | --- | --- |
+    19	| the procedure, plain vectors | 38.7° | (1.00 c, 0) | 1.28 c |
+    20	| the procedure, relativistic | 41.6° | (0.75 c, −0.14 c) | c |
+    21	| the geodesic | 0° | (1.00 c, −0.80 c) | c |
+    22	
+    23	The geodesic keeps its velocity through space and is simply carried down with the space; the procedure turns it. The
+    24	difference is the swirl: the procedure's rule, $d\mathbf w/dt = -(\mathbf w\cdot\nabla)\mathbf u$, is the geodesic's
+    25	only when $\nabla\mathbf u$ is symmetric, which is what having no swirl means. The geodesic's own rule acts on the
+    26	momentum, $d\mathbf p/dt = -(\nabla\mathbf u)\cdot\mathbf p$, and that is why the simulator steps on the momentum
+    27	$\mathbf p = \gamma\mathbf w$ rather than on $\mathbf w$ ([The Simulator](../appendix-a/simulator.md)).
+    28	
+    29	**Why it is a rabbit hole.** Gravity's flows in the main text have no swirl, apart from a spinning body's, so Part 1's
+    30	procedure is exact for them, and is the easier picture. Flows with swirl turn up in a spinning body's space and a
+    31	gravitational wave crossing the plane, and there the simulator's momentum step is what is used.
+    32	
+    33	*The code: studies/part1_examples.py (regions); engine/flow.py (the momentum step).*
+=== appendix-c/index.md
+     1	# Appendix C – References
+     2	
+     3	The model is general relativity, described as flowing space, and nearly every piece of it is already in the
+     4	literature. Two pages set out where it comes from.
+     5	
+     6	- **[References](references.md)**: the papers, books and measurements the site rests on, grouped by topic, each with
+     7	  where on the site it is used.
+     8	- **[Prior Work](prior-work.md)**: each piece of the model against the published work found, and what, if anything,
+     9	  looks new.
+=== appendix-c/prior-work.md
+     1	# Prior Work
+     2	
+     3	How much of the model has been done before? Its physics is general relativity, by construction, so the question is
+     4	which descriptions and constructions are already in the literature. This page compares each piece, numbered as in
+     5	[The Model, Step by Step](../conclusion/step-by-step.md), with the published work found. It comes from a targeted
+     6	search, not a full review: where nothing turned up, that only means nothing was found.
+     7	
+     8	## Piece by piece
+     9	
+    10	| Piece of the model | Already published | How new here |
+    11	| --- | --- | --- |
+    12	| One body: space flows in at the escape speed through flat space, and motion through it is special relativity (steps 1.1–1.2) | Painlevé (1921) and Gullstrand (1922); Hamilton and Lisle's [river model of black holes](https://arxiv.org/abs/gr-qc/0411060); Braeck and Grøn, [A river model of space](https://arxiv.org/abs/1204.0419) | Known. Part 1's step-by-step simulation is a way to show it, not new physics. |
+    13	| A spinning body's twist (step 1.3) | Hamilton and Lisle; Doran (2000); Natário, [Painlevé–Gullstrand coordinates for the Kerr solution](https://arxiv.org/abs/0805.0206). Kerr has no flat slicing at all, not even a conformally flat one ([review](https://arxiv.org/abs/2210.11057)). | Known. The no-flat-slicing result is the literature's form of what step 2.2 found: with more than one body, space can't stay flat. |
+    14	| Clocks keep free-fall time, the flow has no curl, and time is the action of free fall from rest (steps 1.2, 2.1, 3.2) | Bini, Geralico and Jantzen, [Separable geodesic action slicing in stationary spacetimes](https://arxiv.org/abs/1408.5259): unit lapse, observers falling freely from rest at infinity, Painlevé–Gullstrand and Doran as cases. Only for stationary spacetimes whose geodesics separate. | The idea is known. Using it for several moving bodies, one potential for the whole plane (step 3.2), wasn't found. |
+    15	| The same slicing at the first order beyond Newton (step 3.3) | Matarrese and Terranova, [Post-Newtonian cosmological dynamics in Lagrangian coordinates](https://arxiv.org/abs/astro-ph/9511093): dust with no vorticity, coordinates moving with the matter, Raychaudhuri's equation central | The closest match to step 3.3's corrections: the same slicing, but in coordinates moving with the matter, and for cosmology, not point masses. |
+    16	| Gullstrand–Painlevé coordinates for the Solar System at the first order beyond Newton | Xie and Kopeikin, [Reference frames, gauge transformations and gravitomagnetism in the post-Newtonian theory of the lunar motion](https://arxiv.org/abs/0905.2424), and Kopeikin and Xie, [Post-Newtonian reference frames for advanced theory of the lunar motion](https://arxiv.org/abs/0902.2416): a family of gauges for the Sun, Earth and Moon, one case of which they call Gullstrand–Painlevé | Not the same thing. Their Gullstrand–Painlevé case is a choice of spatial coordinates within the usual slicing: their clocks are slowed by the potential, as in general relativity's usual form, and there is no flow of the size $\sqrt{2GM/r}$. Nothing in it is built from observers falling freely. They show that the gravitomagnetic force depends on the gauge, for lunar ranging. |
+    17	| Space from Einstein's Hamiltonian constraint (step 2.2); the flow's corrections from the momentum constraint and Raychaudhuri's equation (step 3.3) | The 3+1 (ADM) formalism; general relativity's first post-Newtonian metric (Einstein, Infeld and Hoffmann; Blanchet and Damour; Will's framework), whose vector potential is step 3.3's moving potentials | The equations are standard. The many-body metric written out in this slicing may be new, as presentation. |
+    18	| Bodies moved with their own singular terms averaged away (step 4.1) | Hadamard's finite part; Blanchet and Faye's post-Newtonian point masses | Known. |
+    19	| The radiation reaction, entering through the flow (step 5.1) | The Burke–Thorne potential (Burke, 1971) | The potential is known. Putting it into the flow through Bernoulli's equation, so that the bodies feel it by moving with their space, wasn't searched for separately. |
+    20	| Seams and folds | Unit-lapse (geodesic) slicing is known in numerical relativity to fail as free-fall paths focus into caustics ([e.g.](https://arxiv.org/abs/gr-qc/0211028)) | Known. The folds an eccentric binary's flow has are a property of the slicing, not of the flow picture. |
+    21	| Flowing space as a fluid, and Hawking's temperature from the flow (Part 6) | Unruh (1981) and Visser, [Acoustic black holes](https://arxiv.org/abs/gr-qc/9712010): the acoustic metric has the Painlevé–Gullstrand form, needs a flow with no curl, and its horizon's temperature is set by the flow's gradient | Known. Part 6 restates it for this model's flow. |
+    22	
+    23	## What looks new
+    24	
+    25	- **One free-falling flow for several moving bodies.** The free-fall slicing is published for one body, for
+    26	  stationary spacetimes that separate, and for cosmological dust. A zero-energy flow for moving point masses, solved
+    27	  as one potential with seams between the bodies' regions, wasn't found. The mathematics is standard; this use of it
+    28	  seems not to be.
+    29	- **General relativity's many-body first post-Newtonian metric with clocks slowed only by their speed through space
+    30	  and Einstein's curved space, written out**, with the flow's corrections shown to be the momentum constraint and
+    31	  Raychaudhuri's equation in this slicing. New in presentation, if at all. Kopeikin and Xie's gauge family, the
+    32	  likeliest place for an equivalent, turns out not to be one.
+    33	- **The catalogue of rules that fail.** Flows added as vectors, the flow along $g$, the potential flow with flat
+    34	  space, the flow's pattern taken along, the turning flow, flat and curved, and each body in the others' flow: each
+    35	  run against lunar ranging, Cassini, radio telescopes past Jupiter, binary pulsars and the Nordtvedt test, with what
+    36	  each failure says the flow needs. Each Part's conclusion has its scorecard
+    37	  ([Part 2](../part2/conclusion.md), [Part 3](../part3/conclusion.md), [Part 4](../part4/conclusion.md)). Nothing like
+    38	  it was found. It is the most distinctive part of this work.
+    39	- **The simulation.** Particles and light stepped through each version of the flow, and compared with exact general
+    40	  relativity, its post-Newtonian equations and measurement. Useful as a test bed; code, not a claim.
+    41	
+    42	## What isn't new
+    43	
+    44	- The physics: the model is general relativity.
+    45	- Each equation taken alone.
+    46	- The river picture of one body, spinning or not.
+    47	- Hawking and Unruh radiation from a flow, and the analogy with sound in a moving fluid.
+    48	
+    49	## A different flowing-space theory
+    50	
+    51	Cahill's "dynamical 3-space" ([review](https://arxiv.org/abs/0705.4146)) also describes gravity as flowing space, but
+    52	as an alternative to general relativity that predicts differences from it, and it is not accepted in mainstream
+    53	physics. The model here is not that theory: every version that survives the tests is general relativity, described in
+    54	the time of its free-falling observers.
+    55	
+    56	## In short
+    57	
+    58	| | How new |
+    59	| --- | --- |
+    60	| Physics | Nothing: it is general relativity |
+    61	| Formalism | A little: the many-body, free-fall, first post-Newtonian flow, not found in the literature searched |
+    62	| Presentation and computation | Moderately: the step-by-step construction, the catalogue of failing rules, and the tests run in the flow picture |

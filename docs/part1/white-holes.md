@@ -9,10 +9,12 @@
 The laws of physics, as far as we know them, don't care which way time runs. Film almost any motion and run the film
 backwards, and what you see is also a motion the laws allow. A ball bouncing under gravity is the simplest example:
 
-![A ball bouncing to the right, its bounces getting lower, and the same film run backwards: the ball bouncing to the left with its bounces getting higher. The arcs are the same shapes, and gravity pulls down in both](images/bounce.svg)
+![A ball bouncing to the right in three equal bounces, and the same film run backwards: the ball bouncing to the left along the same arcs. One arrowhead on each path shows which way the ball is going, and gravity pulls down in both](images/bounce.svg)
 
-Run backwards, the bounces get higher instead of lower, which only looks odd because we have left out friction and the
-energy lost at each bounce. Leave those aside and the reversed film is a perfectly good motion. In particular, gravity
+*The same bounces, filmed and then run backwards. Gravity pulls down in both.*
+
+The picture ignores friction and the energy lost at each bounce, so every bounce is as high as the last. Run
+backwards, the ball follows the same arcs the other way, and that is a perfectly good motion. In particular, gravity
 still pulls *down*: the ball still slows as it rises and speeds up as it falls. Gravity is attractive whichever way the
 film runs.
 
@@ -20,6 +22,8 @@ General relativity is the same: run any of its solutions backwards and you get a
 hole, run backwards?
 
 ![A black hole, with space flowing in and a traveller crossing the horizon inwards; and the same film run backwards, with space flowing out and the traveller crossing the horizon outwards](images/reverse.svg)
+
+*A black hole, and the same film run backwards: space flows out, and the traveller comes out through the horizon.*
 
 The film shows things coming *out* of the horizon, and a black hole can't do that: nothing that crosses its horizon
 ever comes back. So the reversed film isn't a black hole at all. It is a different object, which the theory has to
@@ -46,6 +50,8 @@ In flowing space, a white hole is a black hole with the flow reversed. Space flo
 $u = \sqrt{2GM/r}$: at the speed of light at the horizon, faster inside, and slower further out.
 
 ![Space flowing out of a white hole in all directions, faster closer in, with green arrows of g pointing back in. On the right, something falling in from far away: at 4 Schwarzschild radii space flows out at 0.5c and the faller moves in through it at 0.8c, its clock at 0.6; at 2, 0.71c and 0.943c, clock 0.33; at 1.1, 0.953c and 0.999c, clock 0.05; at the horizon space flows out at c, and the faller can't make headway: its clock has stopped](images/outflow.svg)
+
+*Space flows out of a white hole, but its pull, g, still points in. A faller moves in through the outflowing space faster and faster, and its clock slows towards a stop at the horizon.*
 
 This picture is much easier to understand:
 
@@ -79,6 +85,8 @@ the space and crosses the horizon; into the white hole it moves against it, and 
 towards the horizon for ever:
 
 ![The same fall drawn against each hole's own time. Left, a black hole: lines of space fall in, the light cones tip inward, and the faller crosses the horizon and reaches the centre. Right, a white hole: lines of space flow out, the light cones tip outward, the inward edge is vertical at the horizon, and the faller bends up towards the horizon without reaching it](images/whitetime.svg)
+
+*The same fall against each hole's own time. Into the black hole, the faller crosses the horizon. Towards the white hole, its path bends up beside the horizon and never reaches it.*
 
 ### Light near a white hole
 
@@ -120,18 +128,18 @@ play on one clock, so pressing Play shows the signals reaching the observer toge
 | Signal sent (traveller's clock, s) | From ($r_s$) | Sent, black hole's time (s) | Sent, white hole's time (s) | Arrives at $20\,r_s$, black hole (s) | Arrives, white hole (s) |
 | --- | --- | --- | --- | --- | --- |
 | 240 | 18.61 | 240 | 266.2 | 310.72 | 310.72 |
-| 960 | 14.09 | 960 | 1080.4 | 1267.67 | 1267.67 |
-| 1680 | 8.67 | 1680 | 1940.9 | 2292.98 | 2292.98 |
-| 2160 | 3.74 | 2160 | 2614.4 | 3104.25 | 3104.25 |
-| 2276.0 | 2 | 2276.0 | 2861.2 | 3394.12 | 3394.12 |
-| 2315.8 | 1.2 | 2315.8 | 3055.8 | 3606.27 | 3606.27 |
-| 2323.6 | 1.01 | 2323.6 | 3307.1 | 3861.44 | 3861.43 |
+| 960 | 14.09 | 960 | 1080.4 | 1267.68 | 1267.68 |
+| 1680 | 8.66 | 1680 | 1940.9 | 2293.06 | 2293.06 |
+| 2160 | 3.73 | 2160 | 2614.7 | 3104.66 | 3104.66 |
+| 2275.3 | 2 | 2275.3 | 2860.3 | 3393.11 | 3393.11 |
+| 2315.1 | 1.2 | 2315.1 | 3054.9 | 3605.20 | 3605.20 |
+| 2322.9 | 1.01 | 2322.9 | 3306.1 | 3860.29 | 3860.28 |
 
 *(Both simulations agree with exact general relativity to within 0.02 s.)*
 
 - **For the traveller**, nothing is different. Its clock reads the same at each distance in both. Into the black hole
-  it crosses the horizon at **2324.0 s**; into the white hole, by $t = 4000$ s of the white hole's time it is
-  $2\times10^{-6}\,r_s$ from the horizon, its clock reads **2324.0 s**, and it is running at less than a millionth of
+  it crosses the horizon at **2323.3 s**; into the white hole, by $t = 4000$ s of the white hole's time it is
+  $2\times10^{-6}\,r_s$ from the horizon, its clock reads **2323.3 s**, and it is running at less than a millionth of
   the white hole's time.
 - **For the observer**, nothing is different either. Each signal arrives at the same time, to a hundredth of a
   second: further and further apart, until they fade away.

@@ -1,0 +1,72 @@
+testAdaptiveLightPastTheSun (tests.test_regression.Engine.testAdaptiveLightPastTheSun)
+light from 10 AU to 10 AU past the Sun at 0.2 RSUN bends as GR does exactly, at its impact parameter cL/E ... ok
+testBackgroundFrames (tests.test_regression.Engine.testBackgroundFrames)
+a flow that changes with time is written as frames (engine/background_frames.py): read back they give u and ... ok
+testBlackHoleFallTime (tests.test_regression.Engine.testBlackHoleFallTime)
+a fall from rest at infinity takes (2/3)(a^1.5 - d^1.5)/sqrt(2GM), at either order ... ok
+testCalculatorNames (tests.test_regression.Engine.testCalculatorNames)
+names old and new, as in logs and sim configs, make the right calculator ... ok
+testCarriedFlow (tests.test_regression.Engine.testCarriedFlow)
+the carried flow (engine/carried.py: each body's river carried at its velocity, with the others' tides), the Sun ... ok
+testCloseOrbitPrecessesAsGR (tests.test_regression.Engine.testCloseOrbitPrecessesAsGR)
+Mercury at 1/100,000 scale (196 Schwarzschild radii): precession as GR's exact value for its own apsides ... ok
+testConstraintSpace (tests.test_regression.Engine.testConstraintSpace)
+Einstein's Hamiltonian constraint (studies/constraints.py): space 2 Phi delta - u u meets it for a flow with no ... ok
+testCsvRowsWithAdaptiveSteps (tests.test_regression.Engine.testCsvRowsWithAdaptiveSteps)
+with uneven steps the csv rows come at the steps nearest each interval ... ok
+testEikonalExact (tests.test_regression.Engine.testEikonalExact)
+the 'eikonal-exact' flow (engine/two_centre.py) is the 'eikonal' flow without tables: its acceleration is g to ... ok
+testEikonalFlow (tests.test_regression.Engine.testEikonalFlow)
+the 'eikonal' flow has the usual magnitude and no curl, so its acceleration (u . grad) u is g even where g's ... ok
+testEikonalSeam (tests.test_regression.Engine.testEikonalSeam)
+for unequal masses the eikonal flow's seam goes through the potential's saddle, S is the same either side of ... ok
+testExactGR (tests.test_regression.Engine.testExactGR)
+the exact GR integrals agree with their series where the series are good ... ok
+testFlowDirection (tests.test_regression.Engine.testFlowDirection)
+setting the flow's direction changes only its direction: the default is the eikonal flow ('eikonal-exact' for ... ok
+testGravitationalWave (tests.test_regression.Engine.testGravitationalWave)
+a plane wave through the plane is a flow of space (engine/waves.py): particles moving with it keep their TT ... ok
+testGravitationalWaveAcross (tests.test_regression.Engine.testGravitationalWaveAcross)
+a wave travelling within the plane (studies/grav_wave_across.py): its flow is along y only, nothing ahead of ... ok
+testKerrBackgrounds (tests.test_regression.Engine.testKerrBackgrounds)
+the rotating river's acceleration is u du/dR (GM/R^2 at spin 0), its twist gradient matches the twist's ... ok
+testKerrExact (tests.test_regression.Engine.testKerrExact)
+exact Kerr: the photon orbits and ISCOs at spin 0 and 1, and spin 0 is Schwarzschild ... ok
+testKerrRiver (tests.test_regression.Engine.testKerrRiver)
+the rotating-hole river: at spin 0 it is SpecialFlowCalculator (its velocity step); at spin 0.9 light passing with and against the ... ok
+testLightLeavingABlackHole (tests.test_regression.Engine.testLightLeavingABlackHole)
+light climbs at c - u: the flight time matches the exact integral, much more closely at second order ... ok
+testMetricEngine (tests.test_regression.Engine.testMetricEngine)
+engine/metric.py: the one-body flow through it is the flow model's momentum step; the same spacetime in isotropic ... ok
+testMomentumStep (tests.test_regression.Engine.testMomentumStep)
+the momentum step is second order where the velocity step is first (an orbit from 200 to 600 Schwarzschild ... ok
+testNewtonianOrbitAndLog (tests.test_regression.Engine.testNewtonianOrbitAndLog)
+a newtonian orbit through Calculator.orbitalSim: the period, the log's statistics and its files ... ok
+testSecondOrderOrbit (tests.test_regression.Engine.testSecondOrderOrbit)
+Mercury at 1/10 scale, dt = 10 s: the second-order orbit holds steady and precesses about as GR says ... ok
+testSpaceFromTheFlow (tests.test_regression.Engine.testSpaceFromTheFlow)
+space curved across the flow by its own |u|^2/c^2, u relative to its body (FlowSpacetime transverse 'source'), on ... ok
+testSplitBodies (tests.test_regression.Engine.testSplitBodies) ... ok
+testSplitLorentz (tests.test_regression.Engine.testSplitLorentz) ... ok
+testTransportedTide (tests.test_regression.Engine.testTransportedTide)
+the carried flow with its tide transported (engine/carried.py tides='transported'): space at the Moon's distance ... ok
+testTransverseSpace (tests.test_regression.Engine.testTransverseSpace)
+the eikonal flow with the clocks left alone (N = 1) and space curved across it (FlowSpacetime transverse): light ... ok
+testWhiteHoleFall (tests.test_regression.Engine.testWhiteHoleFall)
+a fall from rest far away into a white hole (astroDescend) is the black-hole fall's path through spacetime: the ... ok
+testBallLawFlatFlow (tests.test_regression.FieldEquations.testBallLawFlatFlow)
+flat space, N = 1, u = grad phi: R_nn = -div(Du/Dt), R_ni = 0, G_nn = (K^2 - K:K)/2, for any phi ... ok
+testBoostedBodyAndBinding (tests.test_regression.FieldEquations.testBoostedBodyAndBinding)
+one body's static field: boosted, GR's metric for a moving body (4 U_j, psi's 3/2 v^2); in another's clocks ... ok
+testOneKindOfRun (tests.test_regression.Studies.testOneKindOfRun)
+every run counts orbits as they happen and stops at the first of its ends: an orbit given a distance end ... ok
+testRunStudyFromConfig (tests.test_regression.Studies.testRunStudyFromConfig)
+a study from a config (as the viewer's Sim tab runs them): estimate, run, files, and the end condition ... ok
+testViewerReadsAStudy (tests.test_regression.Viewer.testViewerReadsAStudy)
+the viewer imports, and reads a study's csv ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 90.891s
+
+OK
+EXIT 0

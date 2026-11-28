@@ -1,0 +1,8 @@
+G*MS used: 1.3275182700e+20 (IAU nominal 1.3271244e20); G 6.674300e-11 MS 1.989000e+30 C 299792458.0
+Peters-Mathews with the catalogue P, e: -2.403290e-12 (Weisberg-Huang 2016 quote -2.40263e-12)
+GM/c^2 a = 2.143e-06
+EIH + Burke-Thorne steps 25000: P 27911.1926 e 0.61717038 a/a0-1 9.502e-05  Pdot -2.403361e-12  ratio to PM(own P,e) 0.9999597  ratio to PM(catalogue) 1.0000296  drain-based ratio 0.9999814
+EIH + Burke-Thorne steps 50000: P 27911.1926 e 0.61717038 a/a0-1 9.502e-05  Pdot -2.403364e-12  ratio to PM(own P,e) 0.9999607  ratio to PM(catalogue) 1.0000306  drain-based ratio 0.9999824
+EIH + Burke-Thorne steps 100000: P 27911.2446 e 0.61717038 a/a0-1 9.502e-05  Pdot -2.403506e-12  ratio to PM(own P,e) 1.0000229  ratio to PM(catalogue) 1.0000896  drain-based ratio 1.0000446
+Newton + Burke-Thorne steps 25000: P 27906.8933 e 0.61713400 a/a0-1 -5.069e-09  Pdot -2.403056e-12  ratio to PM(own P,e) 0.9998973  ratio to PM(catalogue) 0.9999024  drain-based ratio 0.9998973
+Newton + Burke-Thorne steps 50000: P 27906.9973 e 0.61713400 a/a0-1 -2.094e-10  Pdot -2.403339e-12  ratio to PM(own P,e) 1.0000216  ratio to PM(catalogue) 1.0000205  drain-based ratio 1.0000216

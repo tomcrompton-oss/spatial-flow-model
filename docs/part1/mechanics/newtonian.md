@@ -24,6 +24,8 @@ $\mathbf u\,dt$ and then $\mathbf w\,dt$:
 
 ![Left: the decomposition of a particle's velocity v into the velocity of its space u and its velocity through that space w. Right: one step, from location 1 to 2 with the space (u dt), then 2 to 3 through it (w dt), the same as v dt](images/steps.svg)
 
+*A particle's velocity v is the velocity of its space, u, plus its velocity through that space, w. One step is a move with the space, then a move through it.*
+
 That gives three locations: 1, the start; 2, after the space has fallen $\mathbf u\,dt$; and 3, after the particle
 has moved through the space by $\mathbf w\,dt$. With only gravity acting, the procedure for each step $dt$ is:
 
@@ -102,6 +104,8 @@ ground at about 11 km/s, so for the apple to look stationary it must be moving *
 speed — the branch is pushing it against the flow.
 
 ![Newton's apple, to scale. Left, Newtonian gravity: at rest 11 m up the tree, it falls 10 m in 1.427 s onto the head of Newton, sitting with his back to the trunk; faint apples mark where it is every 0.25 s. Right, flowing space: space falls at u, 11.19 km/s, and the apple, held still, moves up through it at w = −u, so v = 0](images/apple.svg)
+
+*Left, Newton's apple falls 10 m in 1.427 s. Right, in flowing space: the apple held on the tree is moving up through the falling space, as fast as the space falls.*
 
 Once it lets go, the apple falls:
 

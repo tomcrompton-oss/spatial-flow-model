@@ -1,0 +1,92 @@
+done GR rule (-500000000.0, 100000000.0) 
+done GR rule (-500000000.0, 30000000.0) 
+done flat rule (-500000000.0, 30000000.0) 
+done curved keep p (-500000000.0, 30000000.0) 
+done curved keep v (-500000000.0, 30000000.0) 
+done curved rule (-500000000.0, 30000000.0) 
+done curved rule (-500000000.0, 100000000.0) 
+done curved keep p (-500000000.0, 100000000.0) 
+done GR rule (-500000000.0, 300000000.0) 
+done flat rule (-500000000.0, 100000000.0) 
+done curved keep v (-500000000.0, 100000000.0) 
+done GR rule (-353553390.59327376, -303553390.59327376) 
+done flat rule (-500000000.0, 300000000.0) 
+done curved rule (-500000000.0, 300000000.0) 
+done curved keep p (-500000000.0, 300000000.0) 
+done curved keep v (-500000000.0, 300000000.0) 
+done curved rule (-353553390.59327376, -303553390.59327376) 
+done GR rule (-1000000.0, -500000000.0) 
+done curved keep p (-353553390.59327376, -303553390.59327376) 
+done flat rule (-353553390.59327376, -303553390.59327376) 
+done curved keep v (-353553390.59327376, -303553390.59327376) 
+done GR rule (-500000000.0, 20000000.0) 
+done flat rule (-1000000.0, -500000000.0) 
+done curved keep p (-1000000.0, -500000000.0) 
+done curved rule (-1000000.0, -500000000.0) 
+done curved keep v (-1000000.0, -500000000.0) 
+done curved rule (-500000000.0, 20000000.0) 
+done curved keep p (-500000000.0, 20000000.0) 
+done GR rule (-200000000.0, 50000000.0) 
+done flat rule (-500000000.0, 20000000.0) 
+done curved keep p (-200000000.0, 50000000.0) 
+done curved keep v (-500000000.0, 20000000.0) 
+done GR rule (-50000000.0, -300000000.0) 
+done curved rule (-200000000.0, 50000000.0) 
+done curved keep v (-200000000.0, 50000000.0) 
+done flat rule (-200000000.0, 50000000.0) 
+done GR rule (-300000000.0, 20000000.0) 
+done flat rule (-50000000.0, -300000000.0) 
+done curved rule (-50000000.0, -300000000.0) 
+done curved keep p (-50000000.0, -300000000.0) 
+done curved keep v (-50000000.0, -300000000.0) 
+done curved keep p (-300000000.0, 20000000.0) 
+done flat rule (-300000000.0, 20000000.0) 
+done curved rule (-300000000.0, 20000000.0) 
+done curved keep v (-300000000.0, 20000000.0) 
+paths crossing the seam between two solar masses 2e+08 m apart, at rest: the model with space curved (GR re-sliced) and flat, each crossing rule, against GR (PostNewtonian). distance: the largest from the model's path to GR's; angle: the largest between their directions; turn: the model's change of direction across each crossing step
+light across the middle, 30,000 km off the line (GR: 0 crossings)
+  curved  rule    distance 3.217e+01 m   angle 1.788e-07 rad   crossings 1, turn there 9.19e-08
+  curved  keep p  distance 1.478e+04 m   angle 2.488e-05 rad   crossings 1, turn there 2.48e-05
+  curved  keep v  distance 3.264e+01 m   angle 1.801e-07 rad   crossings 1, turn there 9.31e-08
+  flat    rule    distance 1.534e+04 m   angle 4.315e-05 rad   crossings 1, turn there 2.77e-05
+light across, 100,000 km off the line (GR: 0 crossings)
+  curved  rule    distance 8.798e+00 m   angle 6.829e-08 rad   crossings 1, turn there 1.24e-07
+  curved  keep p  distance 2.382e+04 m   angle 4.035e-05 rad   crossings 1, turn there 4.04e-05
+  curved  keep v  distance 9.305e+00 m   angle 6.989e-08 rad   crossings 1, turn there 1.26e-07
+  flat    rule    distance 1.753e+03 m   angle 2.209e-05 rad   crossings 1, turn there 4.09e-05
+light across, 300,000 km off the line (GR: 0 crossings)
+  curved  rule    distance 2.867e+00 m   angle 2.107e-08 rad   crossings 1, turn there 3.33e-08
+  curved  keep p  distance 7.581e+03 m   angle 1.461e-05 rad   crossings 1, turn there 1.46e-05
+  curved  keep v  distance 2.939e+00 m   angle 2.581e-08 rad   crossings 1, turn there 3.65e-08
+  flat    rule    distance 1.232e+03 m   angle 8.496e-06 rad   crossings 1, turn there 1.46e-05
+light at 45 degrees to the seam (GR: 0 crossings)
+  curved  rule    distance 8.112e+01 m   angle 1.398e-07 rad   crossings 1, turn there 8.82e-08
+  curved  keep p  distance 5.278e+06 m   angle 9.412e-03 rad   crossings 1, turn there 9.41e-03
+  curved  keep v  distance 8.083e+01 m   angle 1.398e-07 rad   crossings 1, turn there 8.94e-08
+  flat    rule    distance 2.189e+04 m   angle 5.753e-05 rad   crossings 1, turn there 1.92e-05
+light along the seam, 1,000 km beside it (GR: 0 crossings)
+  curved  rule    distance 3.445e+01 m   angle 1.333e-07 rad   crossings 0, turn there -
+  curved  keep p  distance 3.445e+01 m   angle 1.333e-07 rad   crossings 0, turn there -
+  curved  keep v  distance 3.445e+01 m   angle 1.333e-07 rad   crossings 0, turn there -
+  flat    rule    distance 3.299e+04 m   angle 5.716e-05 rad   crossings 0, turn there -
+light crossing near a body, 20,000 km out (GR: 0 crossings)
+  curved  rule    distance 1.502e+01 m   angle 1.931e-07 rad   crossings 1, turn there 1.31e-07
+  curved  keep p  distance 6.174e+05 m   angle 1.042e-03 rad   crossings 1, turn there 1.04e-03
+  curved  keep v  distance 1.564e+01 m   angle 1.931e-07 rad   crossings 1, turn there 1.32e-07
+  flat    rule    distance 6.844e+03 m   angle 2.847e-05 rad   crossings 1, turn there 4.09e-05
+a particle at 3,000 km/s, across the middle (GR: 0 crossings)
+  curved  rule    distance 1.900e+04 m   angle 3.573e-05 rad   crossings 1, turn there 5.54e-05
+  curved  keep p  distance 3.552e+07 m   angle 3.083e-01 rad   crossings 1, turn there 3.09e-01
+  curved  keep v  distance 6.875e+04 m   angle 1.512e-04 rad   crossings 1, turn there 5.54e-05
+  flat    rule    distance 9.621e+04 m   angle 1.685e-04 rad   crossings 1, turn there 5.25e-05
+a particle at 3,000 km/s that stays on one side (the comparison's own noise) (GR: 0 crossings)
+  curved  rule    distance 8.749e+03 m   angle 7.418e-05 rad   crossings 0, turn there -
+  curved  keep p  distance 8.749e+03 m   angle 7.418e-05 rad   crossings 0, turn there -
+  curved  keep v  distance 8.749e+03 m   angle 7.418e-05 rad   crossings 0, turn there -
+  flat    rule    distance 4.245e+04 m   angle 1.274e-04 rad   crossings 0, turn there -
+a particle at 10,000 km/s, across, 20,000 km off the line (GR: 0 crossings)
+  curved  rule    distance 2.371e+04 m   angle 1.360e-03 rad   crossings 1, turn there 1.07e-05
+  curved  keep p  distance 8.792e+07 m   angle 2.020e-01 rad   crossings 1, turn there 4.08e-02
+  curved  keep v  distance 1.836e+05 m   angle 4.356e-04 rad   crossings 1, turn there 1.07e-05
+  flat    rule    distance 1.855e+05 m   angle 1.334e-03 rad   crossings 1, turn there 3.73e-06
+written to /Users/tom/code/logs/modelChecks/seamCrossing_2026-11-27_11-30-07

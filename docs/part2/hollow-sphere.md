@@ -7,6 +7,8 @@ body problem.
 
 ![A hollow shell of mass M and radius R. Outside, space falls in towards it, as round a single body. Inside, there is no pull (g = 0), and the escape speed is the surface's, but which way space should flow is a question mark. On the right, the potential along a line through the centre: −GM/r outside, and flat at −GM/R everywhere inside](images/hollowsphere.svg)
 
+*A hollow shell. Outside, space falls in as round a single body. Inside there is no pull, but the potential is as deep as at the surface, so space must still move, and nothing says which way.*
+
 ## No pull inside
 
 Outside the shell, gravity is exactly as if all its mass were at the centre. Inside, there is no gravitational pull at
@@ -59,6 +61,8 @@ moving steadily has no acceleration, and there is no pull inside.
 That leaves four possibilities:
 
 ![Five rows along the line through the sphere. The faller moves left to right: speeding up towards the sphere, crossing it at a constant speed, slowing beyond it. In each of the four options space outside flows in towards the sphere from both sides. A: inside, space flows the way it came in, left to right, and meets the space coming in from the far side head on at the far surface. B: inside, it flows right to left, as on the far side, and meets the incoming space head on at the near surface. C: inside, it flows towards the centre from both sides, and the two halves meet head on at the centre. D: inside, it flows out from the centre in both directions, splitting apart at the centre and meeting the incoming space head on at both surfaces](images/shelloptions.svg)
+
+*The faller's speed along the line through the sphere, and four options for which way space flows inside it.*
 
 - **A: inside, space carries on as it came in.** The faller moves with its space all the way across. But at the far
   surface, the space crossing the sphere meets the space flowing in from that side head on.
@@ -123,11 +127,11 @@ meets itself, and all four now pass straight through and climb away on the far s
 
 | Option | In to the shell (s) | Across the inside: its clock (s) | Across the inside: the flow's time (s) | Out to the same distance (s) | The whole trip: its clock (s) |
 | --- | --- | --- | --- | --- | --- |
-| A | 0.002845382 | 0.000623216 | 0.000623216 | 0.002845382 | 0.006313980 |
-| B | 0.002845382 | 0.000623216 | 0.000761708 | 0.002845382 | 0.006313980 |
-| C | 0.002845382 | 0.000623216 | 0.000692462 | 0.002845382 | 0.006313980 |
-| D | 0.002845382 | 0.000623216 | 0.000692462 | 0.002845382 | 0.006313980 |
-| General relativity | 0.002845382 | 0.000591234 | | 0.002845382 | 0.006281999 |
+| A | 0.002844538 | 0.000623031 | 0.000623031 | 0.002844538 | 0.006312108 |
+| B | 0.002844538 | 0.000623031 | 0.000761482 | 0.002844538 | 0.006312108 |
+| C | 0.002844538 | 0.000623031 | 0.000692256 | 0.002844538 | 0.006312107 |
+| D | 0.002844538 | 0.000623031 | 0.000692256 | 0.002844538 | 0.006312107 |
+| General relativity | 0.002844538 | 0.000591059 | | 0.002844538 | 0.006280136 |
 
 *(From 6 shell radii out on one side to 6 on the other. The legs in and out agree with general relativity to a few
 parts in 10⁹.)*
@@ -160,7 +164,7 @@ place, but the space itself would have to disappear into it, or appear out of it
 open, and one that comes up again at the seams of [Potential Flow](potential-flow.md).
 
 !!! note "Reader's note"
-    The faller's clock across the inside, 0.000623216 s, is 5.4% more than general relativity's 0.000591234 s. That
+    The faller's clock across the inside, 0.000623031 s, is 5.4% more than general relativity's 0.000591059 s. That
     is a small additional complication, the same in all four options, and we will return to it in
     [Curved Space](curved-space.md).
 

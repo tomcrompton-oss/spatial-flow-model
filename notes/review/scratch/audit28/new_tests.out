@@ -1,0 +1,111 @@
+testMoonQuick (tests.test_published.Part3.testMoonQuick)
+One Potential, by lapse_moon.py's quick case (10 days, about 4 minutes on 8 workers): fitted to general ... 23:31:19  8 runs of 10 days on 8 workers (GR, GR in the turning time, chi, no lapse); progress in /Users/tom/code/tests/logs/moon_l3qkeur6/modelChecks/lapseMoon_10d_differenced_2026-11-28_23-31-19/progress.log
+23:31:22  GR                                           step 240 s, c x 1:  10% (day 2 of 10), 0 min so far, about 0 min left
+23:31:22  GR                                           step 240 s, c x 1000:  10% (day 2 of 10), 0 min so far, about 0 min left
+23:31:23  GR                                           step 240 s, c x 1000:  20% (day 2 of 10), 0 min so far, about 0 min left
+23:31:23  GR                                           step 240 s, c x 1:  20% (day 2 of 10), 0 min so far, about 0 min left
+23:31:25  GR                                           step 240 s, c x 1000:  30% (day 3 of 10), 0 min so far, about 0 min left
+23:31:25  GR                                           step 240 s, c x 1:  30% (day 3 of 10), 0 min so far, about 0 min left
+23:31:25  GR                                           step 120 s, c x 1:  10% (day 2 of 10), 0 min so far, about 1 min left
+23:31:25  GR                                           step 120 s, c x 1000:  10% (day 2 of 10), 0 min so far, about 1 min left
+23:31:27  GR                                           step 240 s, c x 1000:  40% (day 4 of 10), 0 min so far, about 0 min left
+23:31:27  GR                                           step 240 s, c x 1:  40% (day 4 of 10), 0 min so far, about 0 min left
+23:31:28  GR                                           step 120 s, c x 1000:  20% (day 2 of 10), 0 min so far, about 1 min left
+23:31:28  GR                                           step 120 s, c x 1:  20% (day 2 of 10), 0 min so far, about 1 min left
+23:31:28  GR                                           step 240 s, c x 1000:  50% (day 5 of 10), 0 min so far, about 0 min left
+23:31:28  GR                                           step 240 s, c x 1:  50% (day 5 of 10), 0 min so far, about 0 min left
+23:31:29  GR                                           step 240 s, c x 1000:  60% (day 6 of 10), 0 min so far, about 0 min left
+23:31:29  GR                                           step 240 s, c x 1:  60% (day 6 of 10), 0 min so far, about 0 min left
+23:31:31  GR                                           step 120 s, c x 1:  30% (day 3 of 10), 0 min so far, about 0 min left
+23:31:31  GR                                           step 120 s, c x 1000:  30% (day 3 of 10), 0 min so far, about 0 min left
+23:31:31  GR                                           step 240 s, c x 1:  70% (day 7 of 10), 0 min so far, about 0 min left
+23:31:31  GR                                           step 240 s, c x 1000:  70% (day 7 of 10), 0 min so far, about 0 min left
+23:31:33  GR                                           step 240 s, c x 1:  80% (day 8 of 10), 0 min so far, about 0 min left
+23:31:33  GR                                           step 240 s, c x 1000:  80% (day 8 of 10), 0 min so far, about 0 min left
+23:31:34  GR                                           step 240 s, c x 1:  90% (day 8 of 10), 0 min so far, about 0 min left
+23:31:34  GR                                           step 240 s, c x 1000:  90% (day 8 of 10), 0 min so far, about 0 min left
+23:31:35  GR                                           step 120 s, c x 1:  40% (day 4 of 10), 0 min so far, about 0 min left
+23:31:35  GR                                           step 120 s, c x 1000:  40% (day 4 of 10), 0 min so far, about 0 min left
+23:31:36  GR                                           step 240 s, c x 1: 100% (day 9 of 10), 0 min so far, about 0 min left
+23:31:36  done 1 of 8: GR, step 240 s, c x 1 (0 min in all)
+23:31:36  GR                                           step 240 s, c x 1000: 100% (day 9 of 10), 0 min so far, about 0 min left
+23:31:36  done 2 of 8: GR, step 240 s, c x 1000 (0 min in all)
+23:31:38  GR                                           step 120 s, c x 1:  50% (day 5 of 10), 0 min so far, about 0 min left
+23:31:38  GR                                           step 120 s, c x 1000:  50% (day 5 of 10), 0 min so far, about 0 min left
+23:31:40  GR                                           step 120 s, c x 1:  60% (day 6 of 10), 0 min so far, about 0 min left
+23:31:40  GR                                           step 120 s, c x 1000:  60% (day 6 of 10), 0 min so far, about 0 min left
+23:31:44  GR                                           step 120 s, c x 1:  70% (day 7 of 10), 0 min so far, about 0 min left
+23:31:44  GR                                           step 120 s, c x 1000:  70% (day 7 of 10), 0 min so far, about 0 min left
+23:31:47  GR                                           step 120 s, c x 1:  80% (day 8 of 10), 0 min so far, about 0 min left
+23:31:47  GR                                           step 120 s, c x 1000:  80% (day 8 of 10), 0 min so far, about 0 min left
+23:31:49  GR                                           step 120 s, c x 1:  90% (day 8 of 10), 1 min so far, about 0 min left
+23:31:49  GR                                           step 120 s, c x 1000:  90% (day 8 of 10), 1 min so far, about 0 min left
+23:31:52  GR                                           step 120 s, c x 1: 100% (day 9 of 10), 1 min so far, about 0 min left
+23:31:52  done 3 of 8: GR, step 120 s, c x 1 (1 min in all)
+23:31:52  GR                                           step 120 s, c x 1000: 100% (day 9 of 10), 1 min so far, about 0 min left
+23:31:52  done 4 of 8: GR, step 120 s, c x 1000 (1 min in all)
+23:32:28  GR in the turning time, chi, no lapse        step 240 s, c x 1:  10% (day 2 of 10), 0 min so far, about 2 min left
+23:32:28  GR in the turning time, chi, no lapse        step 240 s, c x 1000:  10% (day 2 of 10), 0 min so far, about 2 min left
+23:32:34  GR in the turning time, chi, no lapse        step 240 s, c x 1:  20% (day 2 of 10), 0 min so far, about 1 min left
+23:32:34  GR in the turning time, chi, no lapse        step 240 s, c x 1000:  20% (day 2 of 10), 0 min so far, about 1 min left
+23:32:40  GR in the turning time, chi, no lapse        step 240 s, c x 1:  30% (day 3 of 10), 0 min so far, about 1 min left
+23:32:40  GR in the turning time, chi, no lapse        step 240 s, c x 1000:  30% (day 3 of 10), 0 min so far, about 1 min left
+23:32:42  GR in the turning time, chi, no lapse        step 120 s, c x 1:  10% (day 2 of 10), 0 min so far, about 4 min left
+23:32:43  GR in the turning time, chi, no lapse        step 120 s, c x 1000:  10% (day 2 of 10), 0 min so far, about 3 min left
+23:32:48  GR in the turning time, chi, no lapse        step 240 s, c x 1:  40% (day 4 of 10), 1 min so far, about 1 min left
+23:32:48  GR in the turning time, chi, no lapse        step 240 s, c x 1000:  40% (day 4 of 10), 1 min so far, about 1 min left
+23:32:54  GR in the turning time, chi, no lapse        step 240 s, c x 1:  50% (day 5 of 10), 1 min so far, about 1 min left
+23:32:55  GR in the turning time, chi, no lapse        step 120 s, c x 1:  20% (day 2 of 10), 1 min so far, about 3 min left
+23:32:55  GR in the turning time, chi, no lapse        step 240 s, c x 1000:  50% (day 5 of 10), 1 min so far, about 1 min left
+23:32:55  GR in the turning time, chi, no lapse        step 120 s, c x 1000:  20% (day 2 of 10), 1 min so far, about 3 min left
+23:33:01  GR in the turning time, chi, no lapse        step 240 s, c x 1:  60% (day 6 of 10), 1 min so far, about 1 min left
+23:33:01  GR in the turning time, chi, no lapse        step 240 s, c x 1000:  60% (day 6 of 10), 1 min so far, about 1 min left
+23:33:07  GR in the turning time, chi, no lapse        step 120 s, c x 1:  30% (day 3 of 10), 1 min so far, about 2 min left
+23:33:08  GR in the turning time, chi, no lapse        step 120 s, c x 1000:  30% (day 3 of 10), 1 min so far, about 2 min left
+23:33:09  GR in the turning time, chi, no lapse        step 240 s, c x 1:  70% (day 7 of 10), 1 min so far, about 0 min left
+23:33:09  GR in the turning time, chi, no lapse        step 240 s, c x 1000:  70% (day 7 of 10), 1 min so far, about 0 min left
+23:33:15  GR in the turning time, chi, no lapse        step 240 s, c x 1:  80% (day 8 of 10), 1 min so far, about 0 min left
+23:33:15  GR in the turning time, chi, no lapse        step 240 s, c x 1000:  80% (day 8 of 10), 1 min so far, about 0 min left
+23:33:22  GR in the turning time, chi, no lapse        step 240 s, c x 1:  90% (day 8 of 10), 1 min so far, about 0 min left
+23:33:22  GR in the turning time, chi, no lapse        step 240 s, c x 1000:  90% (day 8 of 10), 1 min so far, about 0 min left
+23:33:24  GR in the turning time, chi, no lapse        step 120 s, c x 1:  40% (day 4 of 10), 1 min so far, about 2 min left
+23:33:25  GR in the turning time, chi, no lapse        step 120 s, c x 1000:  40% (day 4 of 10), 1 min so far, about 2 min left
+23:33:28  GR in the turning time, chi, no lapse        step 240 s, c x 1: 100% (day 9 of 10), 1 min so far, about 0 min left
+23:33:28  done 5 of 8: GR in the turning time, chi, no lapse, step 240 s, c x 1 (2 min in all)
+23:33:28  GR in the turning time, chi, no lapse        step 240 s, c x 1000: 100% (day 9 of 10), 1 min so far, about 0 min left
+23:33:28  done 6 of 8: GR in the turning time, chi, no lapse, step 240 s, c x 1000 (2 min in all)
+23:33:35  GR in the turning time, chi, no lapse        step 120 s, c x 1:  50% (day 5 of 10), 1 min so far, about 1 min left
+23:33:35  GR in the turning time, chi, no lapse        step 120 s, c x 1000:  50% (day 5 of 10), 1 min so far, about 1 min left
+23:33:45  GR in the turning time, chi, no lapse        step 120 s, c x 1:  60% (day 6 of 10), 2 min so far, about 1 min left
+23:33:46  GR in the turning time, chi, no lapse        step 120 s, c x 1000:  60% (day 6 of 10), 2 min so far, about 1 min left
+23:33:59  GR in the turning time, chi, no lapse        step 120 s, c x 1:  70% (day 7 of 10), 2 min so far, about 1 min left
+23:33:59  GR in the turning time, chi, no lapse        step 120 s, c x 1000:  70% (day 7 of 10), 2 min so far, about 1 min left
+23:34:09  GR in the turning time, chi, no lapse        step 120 s, c x 1:  80% (day 8 of 10), 2 min so far, about 0 min left
+23:34:09  GR in the turning time, chi, no lapse        step 120 s, c x 1000:  80% (day 8 of 10), 2 min so far, about 0 min left
+23:34:19  GR in the turning time, chi, no lapse        step 120 s, c x 1:  90% (day 8 of 10), 2 min so far, about 0 min left
+23:34:19  GR in the turning time, chi, no lapse        step 120 s, c x 1000:  90% (day 8 of 10), 2 min so far, about 0 min left
+23:34:29  GR in the turning time, chi, no lapse        step 120 s, c x 1: 100% (day 9 of 10), 2 min so far, about 0 min left
+23:34:29  done 7 of 8: GR in the turning time, chi, no lapse, step 120 s, c x 1 (3 min in all)
+23:34:30  GR in the turning time, chi, no lapse        step 120 s, c x 1000: 100% (day 9 of 10), 2 min so far, about 0 min left
+23:34:30  done 8 of 8: GR in the turning time, chi, no lapse, step 120 s, c x 1000 (3 min in all)
+23:34:30  all runs done; fitting GR to each model
+  GR                                           step 240 s     k +0.0004   stretch along +0.00, across +0.00 V^2/2c^2   rms 0.0000 m
+  GR                                           to zero step   k +0.0001   stretch along +0.00, across -0.00 V^2/2c^2   rms 0.0000 m
+  GR in the turning time, chi, no lapse        step 240 s     k -0.0478   stretch along +0.00, across -0.01 V^2/2c^2   rms 0.0011 m
+  GR in the turning time, chi, no lapse        to zero step   k -0.0426   stretch along +0.00, across -0.01 V^2/2c^2   rms 0.0011 m
+ok
+testBinaryInTheOthersFlow (tests.test_published.Part4.testBinaryInTheOthersFlow)
+Each Body in the Others' Flow: an equal-mass binary's orbit turns 1.166 times as fast as general relativity's ... ok
+testFastParticlesInAWave (tests.test_published.Part5.testFastParticlesInAWave)
+Part 5: particles moving along a gravitational wave at half the speed of light keep general relativity's ... ok
+testHulseTaylorRate (tests.test_published.Part5.testHulseTaylorRate)
+Part 5: the Hulse-Taylor pulsar's period shortens at general relativity's rate (Peters and Mathews). the study ... ok
+testWaveFromItsEquation (tests.test_published.Part5.testWaveFromItsEquation)
+Part 5: the wave equation's retarded solution for a circular binary gives the quadrupole formula's wave on the ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 351.900s
+
+OK
+written to /Users/tom/code/tests/logs/moon_l3qkeur6/modelChecks/lapseMoon_10d_differenced_2026-11-28_23-31-19
+perl -e 'alarm 1500; exec @ARGV' python3 -m unittest    -v  1023.16s user 1.88s system 291% cpu 5:52.19 total

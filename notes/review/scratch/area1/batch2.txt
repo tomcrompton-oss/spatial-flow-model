@@ -1,0 +1,892 @@
+=== part1/black-holes.md
+     1	# Black Holes
+     2	
+     3	So far we have looked at bodies in the solar system: the Sun, the Earth, Mercury and Venus. But in the model every
+     4	one of them is a black hole. A body is a point that space flows into at the escape speed,
+     5	
+     6	$$
+     7	u = \sqrt{\frac{2GM}{r}}
+     8	$$
+     9	
+    10	and nothing in the model says what is inside the Sun. That makes no difference outside it. The flow reaches the speed
+    11	of light only at the Schwarzschild radius, $r_s = 2GM/c^2$, which for the Sun is 2.95 km, deep inside it. The solar
+    12	system tests all happened far outside that radius, where the flow around a black hole and the flow around a star are
+    13	the same. Where [the four tests](tests/index.md) went closer, down to 7 Schwarzschild radii, they swapped the Sun
+    14	for a black hole of the same mass, and the flow agreed with general relativity there too.
+    15	
+    16	Close in, black holes are where general relativity is hardest to picture. The usual approach uses coordinate
+    17	systems: Schwarzschild's, Eddington–Finkelstein's, Kruskal–Szekeres's and others, each suited to some questions and
+    18	misleading for others. Spatial flow gives one picture instead. Space falls inward everywhere, faster closer in. At
+    19	the Schwarzschild radius it falls at the speed of light, and inside that radius it falls faster still. Anything moving
+    20	through space is limited to $c$ *relative to the space it is in*, and that rule alone describes the black hole: what
+    21	the horizon is, why nothing comes back out, and how the same fall looks so different to different observers.
+    22	
+    23	## Two pictures of a black hole
+    24	
+    25	General relativity's usual picture draws the space around a black hole as a curved sheet, a funnel narrowing down to
+    26	the horizon:
+    27	
+    28	![General relativity's usual picture of a black hole: the space around it drawn as a funnel-shaped sheet, narrowing to a ring at the horizon, with a marble rolling down the slope](images/funnel.svg)
+    29	
+    30	The drawing is accurate about one thing: the distances in space around the hole, at one moment of Schwarzschild's
+    31	time (the time of an observer holding still far away). Near the horizon, two circles around the hole are further apart,
+    32	measured outward, than their circumferences suggest, and the funnel's slope shows by how much. But the picture
+    33	misleads in several ways:
+    34	
+    35	- **The depth isn't real.** The funnel dips into a direction that isn't there. Only distances measured along the sheet
+    36	  mean anything.
+    37	- **It explains gravity with gravity.** The picture is usually read as a marble rolling into a dip in a rubber sheet,
+    38	  but the marble rolls only because the Earth's gravity is already pulling it down. And the sheet shows only space,
+    39	  while most of what makes things fall, away from a black hole, comes from time.
+    40	- **It depends on what "one moment" means.** The sheet stops at the horizon, as if there were nothing inside. Slice the
+    41	  same spacetime at one moment of a different time, the flow's, and space comes out completely flat: there is no
+    42	  funnel at all.
+    43	
+    44	That last point gives the flow model its picture. Space is flat, but it is moving, falling into the hole everywhere,
+    45	faster closer in:
+    46	
+    47	![Space falling into a black hole from all directions, the arrows longer closer in, with the horizon as a dashed circle where space falls at c. On the right, light sent outward at 4, 2, 1 and 0.6 Schwarzschild radii: space falls in at 0.5c, 0.71c, c and 1.29c, so the light gains ground at 0.5c, gains slowly at 0.29c, holds still, and is carried in at 0.29c](images/falling.svg)
+    48	
+    49	Space falls in at $u = c\sqrt{r_s/r}$: half the speed of light at $4\,r_s$, $c$ at the horizon, and faster than $c$
+    50	inside it. Light moves at $c$ through the space it is in, so light sent outward, seen from outside, moves out at
+    51	$c - u$. Far out it escapes easily. Closer in it gains ground more and more slowly. At the horizon it holds still, and
+    52	inside it is carried in. That is the whole of the black hole.
+    53	
+    54	## A map of falling space
+    55	
+    56	To see what happens near a black hole, draw a spacetime diagram: distance from the hole across, time up. Mark the
+    57	paths of bits of space falling in from far away. A clock placed on one of these lines, at rest in its space, simply
+    58	follows it. Then add light cones: the two directions light can go from each point, outward and inward, at $c$ through
+    59	the space there.
+    60	
+    61	![Lines of falling space and light cones near a black hole, drawn against Schwarzschild's time on the left and the flow's time on the right. On the left the cones close up at the horizon and the falling observer never reaches it. On the right the cones are tipped inward by the flow, the outward edge is vertical at the horizon and points inward inside it, and the falling observer crosses the horizon and reaches the centre](images/spacetime.svg)
+    62	
+    63	The left panel uses Schwarzschild's time, the time of an observer holding still far away and the usual way of drawing
+    64	a black hole. The light cones narrow as they approach the horizon and close up at it, and the falling observer (blue)
+    65	takes forever to get there. It looks as if the horizon is a place where time stops.
+    66	
+    67	The right panel shows the same lines in the flow's time: the time kept by a clock at rest far away, and by any
+    68	clock falling in with the space from far away (clocks 1 and 2 of [The Four Clocks](mechanics/four-clocks.md); general relativity's
+    69	Gullstrand–Painlevé time). The picture is simpler. Everything is carried inward
+    70	with the space. Each light cone is the same cone, tipped inward by the flow, the way a boat's possible paths are
+    71	tipped downstream:
+    72	
+    73	- Far out, space falls slowly, and light goes out and in at nearly $c$.
+    74	- At $r = 1.7\,r_s$ space falls at $0.77c$. Light sent outward still gains on the hole, but slowly: it moves at only
+    75	  $0.23c$ relative to someone holding still.
+    76	- At the horizon space falls at exactly $c$, and light sent outward holds still. The outward edge of the cone is
+    77	  vertical.
+    78	- Inside, space falls faster than $c$, and even light sent outward is carried inward. Every direction leads to the
+    79	  centre.
+    80	
+    81	The falling observer crosses the horizon without noticing anything there and reaches the centre a short time later.
+    82	Nothing special happens at the horizon. It is simply where the flow reaches the speed at which light can no longer
+    83	make headway against it. None of this breaks special relativity: the speed limit is local, light always passes the
+    84	observer at $c$, and distant regions can move at more than $c$ relative to each other, just as distant galaxies
+    85	recede faster than light.
+    86	
+    87	## Falling in
+    88	
+    89	The simulations use a hole of 4 million solar masses, about the size of Sagittarius A\* at the centre of our galaxy.
+    90	Its Schwarzschild radius is $1.18\times10^{10}$ m, about 17 times the Sun's radius, and light takes $r_s/c = 39.4$ s
+    91	to cross it.
+    92	
+    93	An observer at $20\,r_s$ holds still against the flow and stays there. A traveller falls in from rest far away,
+    94	moving with the space, so its speed relative to space is zero all the way down. The traveller passes the observer at
+    95	$t = 0$, and they set their clocks together. On the way in, the traveller sends a light signal straight back out
+    96	every 4 minutes by its own clock, and a few more in its last moments.
+    97	
+    98	<iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_fall.full.json" width="100%" height="480" loading="lazy" title="Falling into a black hole"></iframe>
+    99	
+   100	*Distance from the hole across, time up, as in the diagram above. Blue: the traveller. Orange: its signals, climbing
+   101	back out to the observer at $20\,r_s$. Purple: signals sent from inside the horizon. The solid line at $x = 0$ is the
+   102	hole, and the dotted lines either side are its horizon.*
+   103	[Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_fall.full.json){ target=_blank }
+   104	
+   105	For the traveller, the trip is uneventful. It reaches the horizon after **2324.0 s** (38.7 minutes) on its own clock,
+   106	and the centre **26.3 s** later. With w = 0 throughout, its clock keeps the flow's time exactly. The observer sees
+   107	something quite different:
+   108	
+   109	| Signal sent (traveller's clock, s) | Sent from ($r_s$) | Arrives at $20\,r_s$ (s) | Exact GR (s) | Gap since the last (s) |
+   110	| --- | --- | --- | --- | --- |
+   111	| 240 | 18.61 | 310.72 | 310.72 | |
+   112	| 480 | 17.17 | 625.03 | 625.03 | 314.3 |
+   113	| 720 | 15.67 | 943.67 | 943.67 | 318.6 |
+   114	| 960 | 14.09 | 1267.67 | 1267.67 | 324.0 |
+   115	| 1200 | 12.42 | 1598.58 | 1598.58 | 330.9 |
+   116	| 1440 | 10.63 | 1938.87 | 1938.87 | 340.3 |
+   117	| 1680 | 8.67 | 2292.98 | 2292.98 | 354.1 |
+   118	| 1920 | 6.45 | 2670.62 | 2670.62 | 377.6 |
+   119	| 2160 | 3.74 | 3104.25 | 3104.25 | 433.6 |
+   120	| 2276.0 | 2 | 3394.12 | 3394.12 | |
+   121	| 2302.0 | 1.5 | 3503.01 | 3503.01 | |
+   122	| 2315.8 | 1.2 | 3606.27 | 3606.27 | |
+   123	| 2322.0 | 1.05 | 3730.61 | 3730.61 | |
+   124	| 2323.6 | 1.01 | 3861.44 | 3861.44 | |
+   125	| 2327.9 | 0.9 | never: reaches the centre at 2451.35 | 2451.35 | |
+   126	| 2341.0 | 0.5 | never: reaches the centre at 2362.00 | 2362.00 | |
+   127	
+   128	*(Times are the flow's time. The observer's own clock, holding still at $20\,r_s$, runs at 0.975 of it. An observer
+   129	further out sees the same gaps, a constant time later. The simulation agrees with exact general relativity to better
+   130	than 1 part in 10⁷ of each signal's flight time, a ten-thousandth of a second.)*
+   131	
+   132	The signals sent every 4 minutes arrive further and further apart, from 5.2 minutes to 7.2. Each one starts deeper in
+   133	the well, where the flow is faster, so it climbs out more slowly. The traveller takes its last 48 seconds outside
+   134	the horizon to fall from $2\,r_s$, but the signals from $2$ to $1.01\,r_s$ alone arrive over nearly 8 minutes, and
+   135	the signal sent 0.4 s before the crossing arrives 25 minutes after it was sent. A signal sent exactly at the horizon would hold still there for ever. So the
+   136	observer never sees the traveller cross. The signals arrive later and later, more and more redshifted, and slowly
+   137	fade out. Signals sent from inside the horizon go inward, carried by space falling faster than they can climb. They
+   138	reach the centre and never arrive at all.
+   139	
+   140	None of this needs a special theory of the horizon. It is light at $c$ through space that is falling at nearly $c$.
+   141	
+   142	### Light cones in space
+   143	
+   144	The same fall in space, rather than in spacetime. At $3$, $1.5$, $1$ and $0.6\,r_s$ the traveller sends a flash of
+   145	light in twelve directions, each followed for $0.4\,r_s/c$ (15.8 s):
+   146	
+   147	<iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_flashes.full.json" width="100%" height="480" loading="lazy" title="Flashes of light falling into a black hole"></iframe>
+   148	
+   149	*The traveller (blue) falls along the axis. Each flash would spread in a circle in still space. Here the whole circle
+   150	is carried inward by the flow (arrows) and stretched by it. At the horizon (circle) no ray gains any ground: the one
+   151	sent straight out holds still. Inside it (purple), every ray ends closer to the centre than it began.*
+   152	[Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_flashes.full.json){ target=_blank }
+   153	
+   154	| Flash from ($r_s$) | Space flowing in at | Rays ending further out than they started |
+   155	| --- | --- | --- |
+   156	| 3 | $0.577c$ | 3 of 12 |
+   157	| 1.5 | $0.816c$ | 3 of 12 |
+   158	| 1 | $c$ | 1 of 12: the one sent straight out holds still |
+   159	| 0.6 | $1.291c$ | 0 of 12 |
+   160	
+   161	## There and back again
+   162	
+   163	Before, we looked at something falling into a black hole. Now let's imagine a probe that somehow manages to go close
+   164	to a black hole and subsequently escapes. The simulation takes it through three stages:
+   165	
+   166	1. **Down.** It falls from $20\,r_s$, moving with the space as before, to $1.5625\,r_s$, where space falls in at $0.8c$.
+   167	2. **Held.** It holds itself still there, against the flow. It is now moving outward through its space at $0.8c$,
+   168	   so its clock runs at $\sqrt{1 - 0.8^2} = 0.6$. It stays for as long by its own clock as the fall took.
+   169	3. **Up.** It climbs back out ballistically, launched at the escape speed relative to where it was held: $0.8c$
+   170	   outward. Relative to space, which is falling in at $0.8c$, that is not $1.6c$. Velocities add relativistically:
+   171	
+   172	    $$
+   173	    w = \frac{0.8c + 0.8c}{1 + 0.8^2} = 0.976c
+   174	    $$
+   175	
+   176	    which leaves it moving out at only $0.176c$ as seen by the observer who stays put. At $0.976c$ through space its
+   177	    clock starts out running at $1/4.56$ of the flow's time, and the rate climbs back towards 1 as the probe slows
+   178	    and the flow weakens.
+   179	
+   180	On the way, it sends a light signal straight back out every 5 minutes by its own clock.
+   181	
+   182	<iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_probe.full.json" width="100%" height="480" loading="lazy" title="A probe close to a black hole and back"></iframe>
+   183	
+   184	*The probe (blue): down, held at $1.5625\,r_s$ (where space falls in at $0.8c$), and back out. Orange: its signals
+   185	to the observer at $20\,r_s$. Solid line: the hole. Dotted: its horizon.*
+   186	[Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_probe.full.json){ target=_blank }
+   187	
+   188	| Stage | Probe's clock (s) | Flow's time (s) | Exact GR (s) |
+   189	| --- | --- | --- | --- |
+   190	| Down, $20 \to 1.5625\,r_s$ | 2299.0 | 2299.0 | 2299.0 |
+   191	| Held at $1.5625\,r_s$ | 2299.0 | 3831.6 | 2299.0 by its clock, 3831.6 of the flow's |
+   192	| Up, back to $20\,r_s$ | 2299.5 | 2944.9 | 2299.5 and 2944.9 |
+   193	| The whole trip | 6897.5 (1 h 55 min) | 9075.5 (2 h 31 min) | |
+   194	
+   195	*(The climb ends a step past $20\,r_s$, at $20.003\,r_s$, which is why it takes 0.5 s more than the fall. Exact GR is
+   196	taken to the same point.)*
+   197	
+   198	**For the probe, the trip is symmetrical.** The climb takes as long by its clock as the fall, even though it falls
+   199	with no time dilation and climbs with a lot. On the way up it moves through space at nearly $c$, so its clock runs
+   200	slow, but by the same factor the distance it covers is contracted, and the two cancel. The climb is the fall run
+   201	backwards.
+   202	
+   203	**For the flow's time, it is not.** The fall takes 2299 s and the climb 2945 s. The flow's time treats in and out
+   204	differently: it is the time of clocks falling *in* with the space.
+   205	
+   206	**For the observer at $20\,r_s$, it is not symmetrical either**, and this is what the signals show:
+   207	
+   208	| Leg | Signals sent every (probe's clock) | Arrive every (s) |
+   209	| --- | --- | --- |
+   210	| Down | 300 s | 395 → 508, spreading out |
+   211	| Held | 300 s | 500.0 |
+   212	| Up | 300 s | 213 → 242 |
+   213	
+   214	The light from the landing arrives at 3487 s, the light from the launch at 7319 s, and the probe itself is back at
+   215	9075 s. So the observer *sees* the descent take 3487 s, the stay 3832 s, and the climb only 1756 s. The descent is
+   216	stretched out and the climb compressed, by the same Doppler shift as anything moving away and then coming back,
+   217	added to the gravitational redshift. The held stage is the simplest: signals sent every 300 s arrive every 500 s, the
+   218	probe's clock rate of 0.6 exactly. That is the [gravitational redshift](tests/redshift.md) as a stream of pulses.
+   219	
+   220	You might expect the distant observer to see the two legs as mirror images. There is a sense in which
+   221	they are. Schwarzschild's time, the time an observer far away would assign to each event after allowing for the light
+   222	travel time, differs from the flow's time by an amount that depends only on distance. In Schwarzschild's time the
+   223	fall and the climb take **2621.7 s each**, exactly. Which way of setting distant clocks shows the symmetry is a choice.
+   224	What arrives when is not, and the simulation agrees with exact general relativity on every arrival to a
+   225	ten-thousandth of a second.
+   226	
+   227	## The same results, a different picture
+   228	
+   229	General relativity and the flow model agree on every result on this page: the traveller's clock at the horizon, the
+   230	probe's clock on each leg, the time every signal arrives. They should, because the single body's flow *is* general
+   231	relativity's Schwarzschild geometry, written in Gullstrand–Painlevé coordinates. What the flow adds is a picture
+   232	where the coordinates came from:
+   233	
+   234	- a horizon that is simply where space falls at $c$;
+   235	- light that can't escape because it can't make headway, not because time stops;
+   236	- an observer who falls through without noticing, because they are at rest in their space;
+   237	- and the distant observer's slowed and frozen view, which is just the light's long climb out.
+   238	
+   239	*The code: studies/black_holes.py (fall, flashes and probe), checked against exact general relativity in
+   240	Gullstrand–Painlevé time; the diagrams: scripts/draw_diagrams.py.*
+=== part1/rotating-black-holes.md
+     1	# Rotating Black Holes
+     2	
+     3	!!! note "Reader's note"
+     4	    This page is taken from Andrew Hamilton and Jason Lisle's paper
+     5	    [*The river model of black holes*](https://arxiv.org/abs/gr-qc/0411060), American Journal of Physics 76, 519
+     6	    (2008). The summary below keeps to its main ideas; the paper has the mathematics.
+     7	
+     8	## The river model
+     9	
+    10	Hamilton and Lisle describe a black hole as space flowing, like a river, through a flat
+    11	background. For a hole that doesn't spin, the river flows straight in at the Newtonian escape speed,
+    12	$\sqrt{2GM/r}$. It reaches the speed of light at the horizon and goes faster inside it. Anything in the river moves
+    13	through it by the rules of special relativity, never faster than light relative to the space it is in. They picture
+    14	light as fish swimming hard against the current: outside the horizon they can make headway, but inside it the river
+    15	beats every fish and carries it in. This is the picture of
+    16	[Black Holes](black-holes.md), and it is general relativity's Schwarzschild geometry, written in
+    17	Gullstrand–Painlevé coordinates.
+    18	
+    19	A fish doesn't feel the river's speed, only how it changes from place to place: one carried along with the river sees
+    20	no change at all. As a fish swims, the differences in the river's velocity between where it is and where it goes give it
+    21	a series of small relativistic boosts, and those boosts are its motion under gravity.
+    22	
+    23	This is the same description of flowing space that we have produced.
+    24	
+    25	## A spinning hole
+    26	
+    27	The surprising part is a spinning hole, described by general relativity's Kerr geometry. It had been thought that a
+    28	spinning hole could have no river picture at all, because its space can't be sliced flat the way a non-spinning hole's
+    29	can. You might expect its river to
+    30	swirl, spiralling in like water down a plughole. It doesn't. Written in coordinates found by Chris Doran in 2000, the
+    31	Kerr river still flows straight in, with no swirl at all. What it has instead is a **twist**.
+    32	
+    33	![A spinning hole seen from above its equator: the river's arrows point straight in, with no swirl; small green arcs show its twist, turning whatever it carries round with the spin, more strongly close in; a dashed circle marks the horizon, and a fainter dashed circle outside it the ergosphere](images/twister.svg)
+    34	
+    35	At each point the river has not only a velocity but a rotation. A fish carried in it is boosted by changes in the
+    36	river's velocity, as before, and also turned by changes in its twist. Velocity and twist together make six numbers
+    37	at each point, three for the boost and three for the rotation, and that one field describes everything about the
+    38	spinning hole. Unlike the non-spinning case, space at one moment is no longer flat: it is sheared. The twist and the shear go
+    39	together, each needing the other, and between them they keep a small falling frame moving with the things around it.
+    40	The background the river flows through is still flat, but in a subtler sense: the river's whole effect on a fish
+    41	comes from the plain differences in its velocity and twist from place to place, as if measured with an ordinary ruler.
+    42	The authors suggest this is a special property of black holes that don't change with time.
+    43	
+    44	Two surfaces mark a spinning hole:
+    45	
+    46	- **The horizon**, where the river falls in at the speed of light, as before. It is smaller than a non-spinning
+    47	  hole's of the same mass.
+    48	- **The ergosphere**, outside the horizon. Inside it nothing can hold still as seen from far away: everything is
+    49	  dragged round with the spin, though it can still escape.
+    50	
+    51	## The flow model's version
+    52	
+    53	The simulations here use Hamilton and Lisle's river in the hole's equatorial plane (the code is `engine/kerr.py`).
+    54	Something moving through the river is boosted by the change in its velocity and turned by the change in its twist,
+    55	exactly as the paper describes. For a hole of 4 million solar masses spinning at 0.9 of the most it can, it matches
+    56	exact Kerr (distances in $r_s = 2GM/c^2$, the Schwarzschild radius of a hole of the same mass):
+    57	
+    58	| Test | Going round with the spin | Against the spin | No spin |
+    59	| --- | --- | --- | --- |
+    60	| Light passing at 6 $r_s$: bend | 23.4° | 30.5° | 26.4° |
+    61	| An orbit from 20 $r_s$: its closest point moves on, each orbit | 37° | 74° | about 50° |
+    62	| The model against exact Kerr | 2 parts in 10⁵ (light), 2 in 10⁴ (orbits) | the same | |
+    63	
+    64	Leave the twist out and the results are wrong: light bends a few per cent too much or too little, and the orbit
+    65	against the spin falls into the hole.
+    66	
+    67	### Orbits
+    68	
+    69	Three orbits, starting at the same place and speed: going round with the spin (blue), against it (red), and round a
+    70	hole with no spin (grey). The markers are each orbit's closest and furthest points.
+    71	
+    72	<iframe src="../../viewer/index.html?player&run=../runs/kerrPaths/kerrPaths_orbits.full.json" width="100%" height="520" loading="lazy" title="Orbits round a spinning black hole"></iframe>
+    73	
+    74	*The hole turns the way it spins (not at its real speed). Grey arrows: the river, flowing straight in. Green arcs: the
+    75	twist, how fast the river's twist turns something falling straight in through it, the way it is turned. Zoom in on the
+    76	hole to see its horizon (dotted circle) and ergosphere (dashed). In full screen, tick "colour map" to see the twist
+    77	itself.*
+    78	[Open full screen](../../viewer/index.html?run=../runs/kerrPaths/kerrPaths_orbits.full.json){ target=_blank }
+    79	
+    80	Going round with the spin, the orbit's closest point moves on by less than round a hole with no spin; against it, by
+    81	more. The spinning hole drags the orbit round with it.
+    82	
+    83	### Light
+    84	
+    85	Light passing the hole at 6 and 15 $r_s$, on the side going round with the spin (blue) and against it (red), with
+    86	the same rays past a hole with no spin (grey, dashed).
+    87	
+    88	<iframe src="../../viewer/index.html?player&run=../runs/kerrPaths/kerrPaths_light.full.json" width="100%" height="520" loading="lazy" title="Light passing a spinning black hole"></iframe>
+    89	
+    90	*Light going round with the spin bends less than past a non-spinning hole; light going against it bends more.*
+    91	[Open full screen](../../viewer/index.html?run=../runs/kerrPaths/kerrPaths_light.full.json){ target=_blank }
+    92	
+    93	The twist is built for one hole at rest. When several bodies move each other, spin comes in another way, as a swirl in
+    94	the flow from the body's own rotating matter, and gives the same frame dragging: see
+    95	[Spinning Bodies](../part4/spinning-bodies.md) in Part 4.
+    96	
+    97	*The code: studies/kerr_paths.py (the players) and studies/kerr_comparison.py (the comparison with exact Kerr).*
+=== part1/white-holes.md
+     1	# White Holes
+     2	
+     3	!!! note "Reader's note"
+     4	    This page is an aside. White holes are a curiosity of the theory, and nothing later depends on them, so it can be
+     5	    skipped without missing anything in the main discussion.
+     6	
+     7	## Why white holes have to exist, in theory
+     8	
+     9	The laws of physics, as far as we know them, don't care which way time runs. Film almost any motion and run the film
+    10	backwards, and what you see is also a motion the laws allow. A ball bouncing under gravity is the simplest example:
+    11	
+    12	![A ball bouncing to the right, its bounces getting lower, and the same film run backwards: the ball bouncing to the left with its bounces getting higher. The arcs are the same shapes, and gravity pulls down in both](images/bounce.svg)
+    13	
+    14	Run backwards, the bounces get higher instead of lower, which only looks odd because we have left out friction and the
+    15	energy lost at each bounce. Leave those aside and the reversed film is a perfectly good motion. In particular, gravity
+    16	still pulls *down*: the ball still slows as it rises and speeds up as it falls. Gravity is attractive whichever way the
+    17	film runs.
+    18	
+    19	General relativity is the same: run any of its solutions backwards and you get another solution. So what is a black
+    20	hole, run backwards?
+    21	
+    22	![A black hole, with space flowing in and a traveller crossing the horizon inwards; and the same film run backwards, with space flowing out and the traveller crossing the horizon outwards](images/reverse.svg)
+    23	
+    24	The film shows things coming *out* of the horizon, and a black hole can't do that: nothing that crosses its horizon
+    25	ever comes back. So the reversed film isn't a black hole at all. It is a different object, which the theory has to
+    26	allow, because its laws run both ways: a **white hole**.
+    27	
+    28	## The general relativistic view
+    29	
+    30	In general relativity, a white hole is the time reverse of a black hole. Nothing can enter it: its horizon can only be
+    31	crossed outward. Everything inside it must leave.
+    32	
+    33	Outside the horizon, a white hole is indistinguishable from a black hole of the same mass. Schwarzschild's solution
+    34	outside the horizon is the same whichever way time runs, so a white hole attracts. A planet would orbit it exactly
+    35	as it would orbit a black hole, light passing it bends the same way, and anything let go near it falls towards it.
+    36	
+    37	This is where it becomes hard to picture. Something falling towards a white hole is pulled towards it, harder and harder
+    38	the closer it gets: the force needed to hold still against the pull grows without limit near the horizon, just as for a
+    39	black hole. Yet nothing from outside can ever cross the horizon. In the white hole's own time, the falling object gets
+    40	closer and closer, pulled ever harder, and never arrives. Something is pulling it in, and something is stopping it, and
+    41	the usual picture of gravity as a force says nothing about what.
+    42	
+    43	## The spatial flow view
+    44	
+    45	In flowing space, a white hole is a black hole with the flow reversed. Space flows *out* of it at the escape speed,
+    46	$u = \sqrt{2GM/r}$: at the speed of light at the horizon, faster inside, and slower further out.
+    47	
+    48	![Space flowing out of a white hole in all directions, faster closer in, with green arrows of g pointing back in. On the right, something falling in from far away: at 4 Schwarzschild radii space flows out at 0.5c and the faller moves in through it at 0.8c, its clock at 0.6; at 2, 0.71c and 0.943c, clock 0.33; at 1.1, 0.953c and 0.999c, clock 0.05; at the horizon space flows out at c, and the faller can't make headway: its clock has stopped](images/outflow.svg)
+    49	
+    50	This picture is much easier to understand:
+    51	
+    52	- **The white hole still attracts.** Space leaves the hole at the speed of light, and slows as it climbs, like a ball
+    53	  thrown upwards at exactly the escape speed. Its slowing down is an acceleration pointing back towards the hole: $g$,
+    54	  at $GM/r^2$, the same as a black hole's. Anything that isn't being pushed falls back towards the hole.
+    55	- **A falling body moves into faster and faster space.** Something falling in from far away is moving against the
+    56	  flow. To make any headway, it has to move inwards *through* space faster than the space carries it out. The closer it
+    57	  gets, the faster the space coming out to meet it, so the faster it has to move through it. As seen from far away,
+    58	  its progress slows to a crawl.
+    59	- **Its clock runs slower and slower.** This is where the [mechanics of the model](mechanics/four-clocks.md)
+    60	  come in: a clock moving through its space at $w$ runs at $\sqrt{1 - w^2/c^2}$. The faller's speed through space is
+    61	  the escape speed added to the flow's, relativistically, $w = 2u/(1 + u^2/c^2)$. Near the horizon $u$ approaches
+    62	  $c$, so $w$ approaches $c$ too, and the faller's clock runs slower and slower.
+    63	
+    64	| Distance ($r_s$) | Space flows out at | The faller moves in through it at | Its clock runs at |
+    65	| --- | --- | --- | --- |
+    66	| 20 | $0.224c$ | $0.426c$ | 0.905 |
+    67	| 4 | $0.5c$ | $0.8c$ | 0.6 |
+    68	| 2 | $0.707c$ | $0.943c$ | 0.333 |
+    69	| 1.1 | $0.953c$ | $0.9989c$ | 0.048 |
+    70	| 1.01 | $0.995c$ | $0.99999c$ | 0.005 |
+    71	
+    72	At the horizon itself space flows out at $c$, and nothing can move through space faster than that. The faller is in
+    73	the position of light trying to leave a black hole: it holds still, however hard it tries. It is pulled in, because
+    74	the space around it is falling back, and it is stopped, because it can't overtake the space coming out. There's no
+    75	contradiction, and no force doing two things at once.
+    76	
+    77	A spacetime diagram of the same fall, drawn in each hole's own time, shows it. Into the black hole the faller moves with
+    78	the space and crosses the horizon; into the white hole it moves against it, and in the white hole's time it creeps
+    79	towards the horizon for ever:
+    80	
+    81	![The same fall drawn against each hole's own time. Left, a black hole: lines of space fall in, the light cones tip inward, and the faller crosses the horizon and reaches the centre. Right, a white hole: lines of space flow out, the light cones tip outward, the inward edge is vertical at the horizon, and the faller bends up towards the horizon without reaching it](images/whitetime.svg)
+    82	
+    83	### Light near a white hole
+    84	
+    85	The same flashes as on the [Black Holes](black-holes.md) page, sent by the faller at $3$, $1.5$ and $1.1\,r_s$, each
+    86	followed for $0.4\,r_s/c$ (15.8 s):
+    87	
+    88	<iframe src="../../viewer/index.html?player&run=../runs/whiteHoles/whiteHoles_flashes.full.json" width="100%" height="480" loading="lazy" title="Flashes of light near a white hole"></iframe>
+    89	
+    90	*The faller (blue) creeps in along the axis. Each flash is carried outward by the flow (grey arrows), while $g$ (dark
+    91	arrows) points back in. Close to the horizon, even the ray sent straight in barely moves.*
+    92	[Open full screen](../../viewer/index.html?run=../runs/whiteHoles/whiteHoles_flashes.full.json){ target=_blank }
+    93	
+    94	| Flash from ($r_s$) | Space flowing out at | Rays ending further out than they started |
+    95	| --- | --- | --- |
+    96	| 3 | $0.577c$ | 9 of 12 |
+    97	| 1.5 | $0.816c$ | 9 of 12 |
+    98	| 1.1 | $0.953c$ | 11 of 12 |
+    99	
+   100	## Just like a black hole
+   101	
+   102	Here is the surprising part. To the faller, and to an observer far away, a fall into a white hole looks *exactly* the
+   103	same as a fall into a black hole.
+   104	
+   105	The simulation repeats the [Black Holes](black-holes.md) fall with the flow reversed. The traveller passes the observer
+   106	at $20\,r_s$ at $t = 0$, falling in from rest far away, and sends a light signal straight back out every 4 minutes of
+   107	its own time, and a few more near the horizon. Black hole on the left, white hole on the right:
+   108	
+   109	<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+   110	<iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_fall.full.json" style="flex: 1 1 320px;" height="480" loading="lazy" title="Falling into a black hole"></iframe>
+   111	<iframe src="../../viewer/index.html?player&run=../runs/whiteHoles/whiteHoles_fall.full.json" style="flex: 1 1 320px;" height="480" loading="lazy" title="Falling into a white hole"></iframe>
+   112	</div>
+   113	
+   114	*Distance from the hole across, time up, each in its own hole's time. Blue: the traveller. Orange: its signals, back
+   115	out to the observer at $20\,r_s$. Purple (black hole only): signals from inside the horizon. Into the black hole the
+   116	traveller crosses the horizon; into the white hole it never does, but its signals arrive at the same times.*
+   117	
+   118	| Signal sent (traveller's clock, s) | From ($r_s$) | Sent, black hole's time (s) | Sent, white hole's time (s) | Arrives at $20\,r_s$, black hole (s) | Arrives, white hole (s) |
+   119	| --- | --- | --- | --- | --- | --- |
+   120	| 240 | 18.61 | 240 | 266.2 | 310.72 | 310.72 |
+   121	| 960 | 14.09 | 960 | 1080.4 | 1267.67 | 1267.67 |
+   122	| 1680 | 8.67 | 1680 | 1940.9 | 2292.98 | 2292.98 |
+   123	| 2160 | 3.74 | 2160 | 2614.4 | 3104.25 | 3104.25 |
+   124	| 2276.0 | 2 | 2276.0 | 2861.2 | 3394.12 | 3394.12 |
+   125	| 2315.8 | 1.2 | 2315.8 | 3055.8 | 3606.27 | 3606.27 |
+   126	| 2323.6 | 1.01 | 2323.6 | 3307.1 | 3861.44 | 3861.43 |
+   127	
+   128	*(Both simulations agree with exact general relativity to within 0.02 s.)*
+   129	
+   130	- **For the traveller**, nothing is different. Its clock reads the same at each distance in both. Into the black hole
+   131	  it crosses the horizon at **2324.0 s**; into the white hole, by $t = 4000$ s of the white hole's time it is
+   132	  $2\times10^{-6}\,r_s$ from the horizon, its clock reads **2324.0 s**, and it is running at less than a millionth of
+   133	  the white hole's time.
+   134	- **For the observer**, nothing is different either. Each signal arrives at the same time, to a hundredth of a
+   135	  second: further and further apart, until they fade away.
+   136	
+   137	The two holes differ only in their own time, which is a choice of how to set clocks that are far apart. The black
+   138	hole's is the time kept by clocks falling in with its space; the white hole's, by clocks carried out with its space.
+   139	What the traveller's clock reads, and when each signal arrives, doesn't depend on that choice, and is the same.
+   140	
+   141	*The code: studies/white_holes.py (the fall and the flashes, checked against exact general relativity in the white
+   142	hole's time) and studies/black_holes.py; the diagrams: scripts/draw_diagrams.py.*
+=== part1/conclusion.md
+     1	# Conclusion
+     2	
+     3	## Where we started
+     4	
+     5	Part 1 began with a simple observation. A clock held still at some point in a gravitational field runs slow, by
+     6	general relativity's time dilation. A clock moving at the escape speed for that point runs slow by special relativity's
+     7	time dilation, and by exactly the same amount. That could be a coincidence. The [Hypothesis](hypothesis.md) took it
+     8	literally: space itself flows inward at the escape speed, so a clock holding still is really moving through its space
+     9	at that speed, and its clock runs slow for the ordinary special relativistic reason.
+    10	
+    11	## What we built
+    12	
+    13	From that one idea, and the rules of [Newton and special relativity](mechanics/index.md) applied to things moving
+    14	through flowing space, we built a model, and a simulation of particles and light moving step by step through it. We
+    15	then put it through [the four classic tests](tests/index.md) of general relativity:
+    16	
+    17	- [the gravitational redshift](tests/redshift.md), which it gives exactly;
+    18	- [the bending of light](tests/bending.md), the full deflection, not the half that Newton's gravity gives;
+    19	- [the precession of Mercury](tests/precession.md), its 43″ a century;
+    20	- [the Shapiro time delay](tests/shapiro.md).
+    21	
+    22	The model would have explained every one of them, and in each case it agrees with exact general relativity, not
+    23	just with the approximations used at the time, to the accuracy of the simulation.
+    24	
+    25	It goes further. Close to a [black hole](black-holes.md), where general relativity is hardest to picture, the model
+    26	gives the same answers: the falling observer's clock, the distant observer's view of the fall, the probe's clock on
+    27	each leg. With a twist added to the flow, it matches a [rotating black hole](rotating-black-holes.md) too, in the tests we ran, and run
+    28	backwards it gives [white holes](white-holes.md). For a single, non-rotating body, the model doesn't approximate general relativity.
+    29	It *is* general relativity.
+    30	
+    31	## What we found
+    32	
+    33	The reason is that we have rediscovered Gullstrand–Painlevé coordinates. In the early 1920s Allvar Gullstrand and Paul
+    34	Painlevé each noticed that Schwarzschild's solution of Einstein's equations can be written as flat space with space flowing
+    35	inward at the escape speed. Hamilton and Lisle's river model, on the [rotating black holes](rotating-black-holes.md)
+    36	page, is the same picture.
+    37	
+    38	But we have come at it from the other side. Gullstrand–Painlevé coordinates start from general relativity, with its
+    39	curved spacetime and field equations, and pick out one special way of writing its solution for a single body. We
+    40	started from Newton and special relativity, with one physical idea added, and arrived at the same place. The flowing
+    41	space that general relativity allows as a choice of coordinates is, here, the starting point.
+    42	
+    43	## The elephant in the room
+    44	
+    45	So do we have a complete alternative view of general relativity, one that needs nothing more than Newton, special
+    46	relativity and flowing space?
+    47	
+    48	Not yet. There is an elephant in the room that we have ignored so far. Everything in Part 1 has been about a single
+    49	body: one sun, one black hole, with space flowing straight into it. What happens when we introduce a second massive
+    50	body? Each body's flow on its own is simple. How the two combine is not, and that is where
+    51	[Part 2](../part2/two-body-problem.md) begins.
+=== part2/two-body-problem.md
+     1	# The Two Body Problem
+     2	
+     3	## Where we are
+     4	
+     5	Part 1 took one idea: that space flows into a body at the escape speed, $u = \sqrt{2GM/r}$, and that clocks run slow
+     6	by their speed through that space. Adding only Newton's mechanics and special relativity, it gave Newton's gravity,
+     7	all four classic tests of general relativity, and black holes, all in agreement with exact general relativity. For a
+     8	single, non-rotating body, the flowing space *is* general relativity.
+     9	
+    10	But a single body is the easy case. Space flows straight towards it, at a speed that depends only on the distance, and
+    11	symmetry settles everything else. The universe has more than one body in it.
+    12	
+    13	## A second body
+    14	
+    15	Add a second body, the same size as the first, and hold both still for now. (What keeps them apart doesn't matter
+    16	yet: this part of the story is about bodies at rest.) Each has its own gravitational potential, and near both, the
+    17	potentials add:
+    18	
+    19	$$
+    20	\Phi = -\frac{GM}{r_1} - \frac{GM}{r_2}
+    21	$$
+    22	
+    23	where $r_1$ and $r_2$ are the distances to the two bodies. The hypothesis ties the speed of space to the potential:
+    24	$\tfrac12 u^2 = -\Phi$, so that clocks held still are slowed as general relativity says. Space should flow at
+    25	
+    26	$$
+    27	u = \sqrt{\frac{2GM}{r_1} + \frac{2GM}{r_2}}
+    28	$$
+    29	
+    30	and fall towards where the pull is, along Newton's $g$:
+    31	
+    32	![Two equal bodies at rest. Grey lines join points of equal potential: rings round each body close in, a figure eight through the point midway between them, and rings round both further out. Blue arrows show space falling at the speed the potential sets, along g: straight in towards the pair far away, straight in towards each body close to it, and near the centre coming in from above and below and leaving towards each body along the line between them. At the centre itself there is a question mark](images/twobodies.svg)
+    33	
+    34	## Far away, or close to either body
+    35	
+    36	From far away the pair looks like a single body of twice the mass. The potential is close to $-2GM/r$, and space
+    37	flows straight in towards the pair at close to $\sqrt{4GM/r}$, just as it would round one body. Everything in Part 1
+    38	carries over.
+    39	
+    40	Close to either body, its own potential dominates. The other body adds a little to the speed of space and tips its
+    41	direction slightly, but the flow is nearly that body's own, straight in at nearly $\sqrt{2GM/r}$. Again, Part 1
+    42	carries over, with a small correction.
+    43	
+    44	## The centre
+    45	
+    46	The trouble is in between, and it is clearest at the centre, midway between the two bodies.
+    47	
+    48	There, the two bodies pull equally in opposite directions, so $g$ is zero. Something let go at rest at the centre
+    49	stays where it is. But the potential there isn't zero: it is the two bodies' potentials added, deeper than anywhere
+    50	else at that distance from either body. General relativity says a clock held still at the centre runs slow by both
+    51	bodies' time dilation together. So, by the hypothesis, space at the centre must be moving past that clock, fast: at
+    52	$\sqrt{8GM/d}$, where $d$ is the distance between the bodies.
+    53	
+    54	Moving in which direction? Nothing picks one. The two bodies are the same, so space has no reason to flow towards one
+    55	rather than the other, and no reason to flow up rather than down. The diagram shows the difficulty: just above and
+    56	below the centre, space comes in towards it; just to either side, it leaves towards the bodies. At the centre itself
+    57	it would have to be moving at full speed in all of those directions at once.
+    58	
+    59	The obvious ways out both fail:
+    60	
+    61	- **Add the two flows as vectors.** Each body's own flow, straight in towards it, is added to the other's. At the
+    62	  centre the two are equal and opposite, so they cancel, and space doesn't move. A clock held still there would then
+    63	  run at the rate of a clock far away, with no time dilation at all, which isn't what general relativity says. And
+    64	  away from the centre, the speed of the added flows no longer matches the potential, so space no longer falls at
+    65	  Newton's $g$.
+    66	- **Keep the speed and point it along $g$.** That is the diagram. It gives the right speed everywhere, and the right
+    67	  direction near either body, but at the centre $g$ is zero and has no direction to give.
+    68	
+    69	With one body, the speed of space and its direction came from the same place: the body. With two, they come apart.
+    70	The potential says how fast space must move, but nothing says which way. That is the two body problem, and the rest
+    71	of Part 2 is about how to resolve it.
+=== part2/hollow-sphere.md
+     1	# Hollow Sphere
+     2	
+     3	Two bodies are hard to think about all at once. A simpler case has the same problem at its heart: a hollow sphere, a
+     4	thin shell of matter with nothing inside it. It has a place where nothing pulls but the potential is deep, just like
+     5	the point midway between two bodies, and it is simple enough to work through. So we will use it as a way into the two
+     6	body problem.
+     7	
+     8	![A hollow shell of mass M and radius R. Outside, space falls in towards it, as round a single body. Inside, there is no pull (g = 0), and the escape speed is the surface's, but which way space should flow is a question mark. On the right, the potential along a line through the centre: −GM/r outside, and flat at −GM/R everywhere inside](images/hollowsphere.svg)
+     9	
+    10	## No pull inside
+    11	
+    12	Outside the shell, gravity is exactly as if all its mass were at the centre. Inside, there is no gravitational pull at
+    13	all, anywhere: the pulls of the near side and the far side of the shell cancel exactly, wherever you are. Newton proved
+    14	both in the *Principia* (1687, Book I, Propositions 70 and 71).
+    15	
+    16	So the potential inside is the same everywhere, $-GM/R$, the value at the surface. Something let go at rest anywhere
+    17	inside stays where it is.
+    18	
+    19	## So, no flow?
+    20	
+    21	With no pull inside, one might expect no gravitational effects there at all. No pull would mean no time dilation, and
+    22	in flowing space, clocks are slowed only by their speed through space, so no time dilation would mean no flow: space
+    23	inside the sphere simply at rest.
+    24	
+    25	## But there is an escape speed
+    26	
+    27	Yet something inside the sphere still has to work to get away. Reaching the surface costs nothing, because nothing
+    28	pulls inside. But from the surface it still needs the surface's escape speed, $\sqrt{2GM/R}$. So the escape speed is
+    29	the same everywhere inside the sphere as at its surface.
+    30	
+    31	In flowing space, the escape speed *is* the speed of space. So space inside the sphere should be moving, at
+    32	$\sqrt{2GM/R}$, everywhere. That gives a speed, but not a direction. Nothing inside the sphere pulls any way, and
+    33	every direction is the same as every other.
+    34	
+    35	## What general relativity says
+    36	
+    37	General relativity agrees with Newton that nothing pulls inside the shell; space inside is not curved. But clocks
+    38	inside run slow, all at the same rate as a clock held still on the surface,
+    39	
+    40	$$
+    41	\frac{d\tau}{dt} = \sqrt{1 - \frac{r_s}{R}}, \qquad r_s = \frac{2GM}{c^2}
+    42	$$
+    43	
+    44	So in flowing space, space inside the sphere can't be at rest. It must be moving at the surface's escape speed, even
+    45	though nothing pulls.
+    46	
+    47	## Falling through
+    48	
+    49	Take something let go from rest far away, falling straight towards the sphere and through a small hole in its shell.
+    50	Outside, it falls with the space, speeding up as it goes, just like [clock 2](../part1/mechanics/four-clocks.md#clock-2-falling-in-from-far-away)
+    51	of Part 1. It reaches the shell at the surface's escape speed. Inside, nothing pulls, so it crosses at that same speed.
+    52	It leaves through a hole on the far side, slows as it climbs away, and comes to rest far away on the other side.
+    53	
+    54	The question is what the space inside the sphere is doing as it crosses. To keep it simple, look only along the
+    55	faller's line, so that space can only flow one way or the other along it. Inside, it must move at the surface's
+    56	escape speed, for the clocks. It must also move at the *same* speed throughout each part of its path, because space
+    57	moving steadily has no acceleration, and there is no pull inside.
+    58	
+    59	That leaves four possibilities:
+    60	
+    61	![Five rows along the line through the sphere. The faller moves left to right: speeding up towards the sphere, crossing it at a constant speed, slowing beyond it. In each of the four options space outside flows in towards the sphere from both sides. A: inside, space flows the way it came in, left to right, and meets the space coming in from the far side head on at the far surface. B: inside, it flows right to left, as on the far side, and meets the incoming space head on at the near surface. C: inside, it flows towards the centre from both sides, and the two halves meet head on at the centre. D: inside, it flows out from the centre in both directions, splitting apart at the centre and meeting the incoming space head on at both surfaces](images/shelloptions.svg)
+    62	
+    63	- **A: inside, space carries on as it came in.** The faller moves with its space all the way across. But at the far
+    64	  surface, the space crossing the sphere meets the space flowing in from that side head on.
+    65	- **B: inside, space flows as it does on the far side**, against the faller. It matches the far side, but meets the
+    66	  incoming space head on at the near surface.
+    67	- **C: space flows towards the centre**, from both sides. Each half matches the space outside it, but the two halves
+    68	  meet head on at the centre.
+    69	- **D: space flows out from the centre**, both ways. The two halves split apart at the centre, and meet the incoming
+    70	  space head on at both surfaces.
+    71	
+    72	Each one has space moving at the right speed everywhere inside, so the clocks run as general relativity says, and each
+    73	has no acceleration inside, so nothing pulls. None of them is picked out by the symmetry of the sphere. And the sphere
+    74	has no special line at all: the same choice faces every line through it.
+    75	
+    76	## Following the faller through
+    77	
+    78	The simulation follows the faller through a shell of one solar mass with a radius of 10 Schwarzschild radii, about
+    79	30 km, where space inside flows at $0.316c$. The faller arrives moving with its space, as something that has fallen
+    80	from rest far away does, and each of the four options is tried in turn.
+    81	
+    82	### Carried with the space
+    83	
+    84	At first, none of them gets the faller through.
+    85	
+    86	<iframe src="../../viewer/index.html?player&run=../runs/hollowSphere/hollowSphere_smooth.full.json" width="100%" height="480" loading="lazy" title="Falling into a hollow sphere: carried with the space"></iframe>
+    87	
+    88	*Distance across, the flow's time up; the grey lines are the shell's walls. A (blue) crosses the inside and stops at
+    89	the far wall; B (red) and D (amber) stop at the near wall; C (green) stops at the centre.*
+    90	[Open full screen](../../viewer/index.html?run=../runs/hollowSphere/hollowSphere_smooth.full.json){ target=_blank }
+    91	
+    92	The faller arrives at rest in its space, so it simply goes wherever its space goes. Wherever space meets itself head
+    93	on, the flow has to slow to a stop and turn round, and the faller is carried into that point and stays there. It
+    94	doesn't help to make the shell sharp, or to take larger steps: the faller is never moving *through* the boundary, only
+    95	being carried up to it, and once past it, the space on the other side carries it back.
+    96	
+    97	### Changing reference frame
+    98	
+    99	The boundaries where space meets itself are a special case. Crossing one isn't the ordinary step of moving between
+   100	regions of space: the faller changes reference frame. It passes through the boundary keeping its velocity relative to
+   101	the boundary, which is at rest, and carries on in the space on the other side. This isn't arbitrary. Nothing about
+   102	the shell changes with time, so the faller's energy, as measured far away, should be the same on both sides; and
+   103	nothing along the boundary changes either, so its momentum along the boundary should be too. Keeping both is what its
+   104	velocity relative to a boundary at rest comes to. At the far wall in option A, it has been
+   105	moving with the space inside; beyond it, the space flows back in towards the sphere, so the faller is now moving
+   106	outward *against* the flow, just like [clock 4](../part1/mechanics/four-clocks.md#clock-4-escaping), and it climbs away
+   107	and slows.
+   108	
+   109	Its reference clock changes too. Falling in from far away on the left, its time was measured against a clock far away
+   110	on the left. Heading out to the right, it is measured against a clock far away on the right. Both are at rest in still
+   111	space, and nothing about the shell changes with time, so both keep the same time: the flow's time.
+   112	
+   113	(Strictly, it keeps its velocity relative to the boundary, added relativistically to the space on each side. At the
+   114	far wall in A that makes its speed through the space outside $2u_R/(1 + u_R^2/c^2)$, the same as an escaping clock
+   115	thrown up from the surface.)
+   116	
+   117	<iframe src="../../viewer/index.html?player&run=../runs/hollowSphere/hollowSphere_boundary.full.json" width="100%" height="480" loading="lazy" title="Falling through a hollow sphere: changing reference frame"></iframe>
+   118	
+   119	*The same four options, the faller changing reference frame wherever space meets itself. All four now pass straight
+   120	through and climb away on the far side.*
+   121	[Open full screen](../../viewer/index.html?run=../runs/hollowSphere/hollowSphere_boundary.full.json){ target=_blank }
+   122	
+   123	| Option | In to the shell (s) | Across the inside: its clock (s) | Across the inside: the flow's time (s) | Out to the same distance (s) | The whole trip: its clock (s) |
+   124	| --- | --- | --- | --- | --- | --- |
+   125	| A | 0.002845382 | 0.000623216 | 0.000623216 | 0.002845382 | 0.006313980 |
+   126	| B | 0.002845382 | 0.000623216 | 0.000761708 | 0.002845382 | 0.006313980 |
+   127	| C | 0.002845382 | 0.000623216 | 0.000692462 | 0.002845382 | 0.006313980 |
+   128	| D | 0.002845382 | 0.000623216 | 0.000692462 | 0.002845382 | 0.006313980 |
+   129	| General relativity | 0.002845382 | 0.000591234 | | 0.002845382 | 0.006281999 |
+   130	
+   131	*(From 6 shell radii out on one side to 6 on the other. The legs in and out agree with general relativity to a few
+   132	parts in 10⁹.)*
+   133	
+   134	As seen from outside, the faller takes longer to cross the inside where space flows against it: it moves more slowly
+   135	through the coordinates. But there it is moving faster through its space, so its clock runs slower, by exactly the same
+   136	factor. Its own clock reads the same in all four, and the whole trip is the same in all four. The faller can't tell
+   137	them apart.
+   138	
+   139	### A clock held still inside
+   140	
+   141	What about a clock held still inside the sphere? All we know directly is about the faller. In option A it moves with
+   142	its space all the way in, so, like [clock 2](../part1/mechanics/four-clocks.md#clock-2-falling-in-from-far-away), it
+   143	keeps the same time as the clock far away it fell from. Inside, it passes the stationary clock at the escape speed,
+   144	$u_R$. By special relativity, the faller sees the stationary clock running slow, at $\sqrt{1 - u_R^2/c^2} =
+   145	\sqrt{1 - r_s/R}$ of its own rate, and so of the remote clock's. So the stationary clock is time dilated just as
+   146	special relativity predicts for that speed, which is general relativity's time dilation inside the shell.
+   147	
+   148	Inside the sphere space is flat, so there is no preferred frame of reference there: nothing inside says which clock is
+   149	"really" at rest. But frames inside can be connected to frames outside. The faller's frame is the one it carried in
+   150	from far away, and the stationary clock's is the shell's, at rest relative to clocks far away. Through those
+   151	connections, a clock inside is compared with a clock outside.
+   152	
+   153	### What the space does
+   154	
+   155	The rule says how something *crosses* a place where space meets itself head on. It doesn't say what happens to the
+   156	space there. At the far wall in option A, space flows into the wall from both sides, and has nowhere to go; in option
+   157	D, space flows out of the centre both ways, from nowhere. Something carried with the space never gets past such a
+   158	place, but the space itself would have to disappear into it, or appear out of it. That is a question this page leaves
+   159	open, and one that comes up again at the seams of [Potential Flow](potential-flow.md).
+   160	
+   161	!!! note "Reader's note"
+   162	    The faller's clock across the inside, 0.000623216 s, is 5.4% more than general relativity's 0.000591234 s. That
+   163	    is a small additional complication, the same in all four options, and we will return to it in
+   164	    [Curved Space](curved-space.md).
+   165	
+   166	*The code: studies/hollow_sphere.py.*
+=== part2/potential-flow.md
+     1	# Potential Flow
+     2	
+     3	[The Two Body Problem](two-body-problem.md) left us with a speed for space but no direction: the two bodies'
+     4	potentials added say how fast space must flow, but nothing says which way. The [Hollow Sphere](hollow-sphere.md)
+     5	showed two things. A flow can change direction abruptly at a boundary, and something crossing it changes reference
+     6	frame, keeping its velocity relative to the boundary. And whatever the direction, it has to be chosen, because
+     7	the speed alone doesn't give one.
+     8	
+     9	This page chooses it the way the single body already does.
+    10	
+    11	## A flow with no swirl
+    12	
+    13	Round a single body, space flows straight in at $\sqrt{2GM/r}$. Two things make that flow work:
+    14	
+    15	- **Its speed** is the escape speed, so clocks held still are slowed as general relativity says.
+    16	- **It has no swirl.** Space doesn't spiral in, so space moving with the flow speeds up at exactly Newton's $g$.
+    17	  This is why the [Newtonian](../part1/mechanics/newtonian.md#why-this-is-newtons-gravity) mechanics give Newton's
+    18	  law.
+    19	
+    20	A flow with no swirl is what fluid dynamics calls a *potential flow*: its velocity is the slope of a single function,
+    21	$S$, the way a ball rolls down the slope of a hill. For two bodies, keep both properties: the speed from the two
+    22	potentials added, and no swirl,
+    23	
+    24	$$
+    25	\mathbf u = -\nabla S, \qquad |\nabla S|^2 = \frac{2GM_1}{r_1} + \frac{2GM_2}{r_2}
+    26	$$
+    27	
+    28	Then space moving with the flow falls at exactly Newton's $g$ for both bodies together, and clocks held still keep
+    29	general relativity's rates. Nothing here depends on there being two bodies: the same rule works for any number, which
+    30	[Multiple Bodies](multiple-bodies.md) shows. The flow's lines are the paths of things falling from rest far away, as they are round
+    31	one body. (This is the eikonal, or zero-energy Hamilton–Jacobi, equation; for two bodies it can be solved exactly.)
+    32	
+    33	## The flow round two bodies
+    34	
+    35	![The potential flow round two bodies. Left, two equal bodies: the flow comes in from far away and falls straight into each body; a dashed seam runs up the line half way between them; between the bodies, the flow leaves the seam on both sides and runs to each body. Right, one body four times the other: the seam curves round the lighter body](images/potentialflow.svg)
+    36	
+    37	No flow like this can be smooth everywhere round two bodies. Each body has a region of its own, filled by the flow
+    38	that runs into it, and the two regions meet at a **seam**. The seam passes through the point between the bodies
+    39	where their pulls cancel and $g$ is zero. For equal bodies it is the line half way between them; for unequal ones it
+    40	curves round the lighter body.
+    41	
+    42	Far from the pair, space falls straight in towards it, as round one body of the combined mass. Close to either body,
+    43	the flow is nearly that body's own. Between them, space flows *out* of the seam on both sides, towards each body.
+    44	Across the seam, the flow's direction jumps; along it, the flow is the same on both sides, and its speed is the same.
+    45	
+    46	## The seam and the hollow sphere
+    47	
+    48	The seam is the hollow sphere's boundary again: a place where space flows two ways at once, one on each side.
+    49	
+    50	![Two rows along a line. Top, the hollow sphere in option D: space flows in towards the shell from outside, and inside it flows out from the centre both ways, so space splits at the centre. Bottom, two bodies in the potential flow: space flows in towards each body from outside, and between them it flows away from the seam towards each body, so space splits at the seam, where g is zero](images/watershed.svg)
+    51	
+    52	Along the line between two bodies, the potential flow looks just like the hollow sphere's option D at its centre:
+    53	space splits, flowing away on both sides. And the seam is crossed the same way. Something reaching the seam changes
+    54	reference frame, keeping its velocity relative to the seam, and carries on in the space on the other side. (The
+    55	simulation keeps its energy and its momentum along the seam, which for a seam at rest comes to the same thing.)
+    56	
+    57	Unlike the hollow sphere's head-on meetings, the seam never traps anything. Space flows *away* from it on both sides,
+    58	so nothing carried with the space is carried into it. Only something moving through space crosses it, and then it
+    59	passes straight through.
+    60	
+    61	What the seam doesn't say is where the space flowing away from it comes from. That is the same open question as
+    62	the hollow sphere's meeting points. [Seams](seams.md) takes both up, along with where a seam can be and what crossing it does.
+    63	
+    64	## Does it work?
+    65	
+    66	### Orbits round both bodies
+    67	
+    68	Each orbit round the pair crosses the seam twice. The simulation runs orbits round two black holes of one solar mass
+    69	each, 1 AU apart, in the potential flow and under Newton's gravity from the same starts:
+    70	
+    71	<iframe src="../../viewer/index.html?player&run=../runs/twoBodyTests/twoBodyTests_bothHoles.full.json" width="100%" height="520" loading="lazy" title="Orbits round two holes in the potential flow"></iframe>
+    72	
+    73	*Orbits round both holes: the potential flow (solid) and Newton's gravity (dashed), over the flow and its seam. Each
+    74	crosses the seam twice an orbit.*
+    75	[Open full screen](../../viewer/index.html?run=../runs/twoBodyTests/twoBodyTests_bothHoles.full.json){ target=_blank }
+    76	
+    77	| Orbit (round the centre of the pair) | Times round | Precession, potential flow | Precession, Newton |
+    78	| --- | --- | --- | --- |
+    79	| circular, 1.2 AU | 9 | 34.6594° an orbit | 34.6595° |
+    80	| circular, 2 AU | 15 | −0.18505° | −0.18500° |
+    81	| circular, 2 AU, the other way round | 15 | −0.18505° | −0.18500° |
+    82	| circular, 3 AU | 14 | −2.5338° | −2.5334° |
+    83	| circular, 5 AU | 18 | −1.4016° | −1.4012° |
+    84	| elliptical, 1.5 to 2.5 AU | 17 | 19.5511° | 19.5507° |
+    85	
+    86	*(The pair's pull isn't quite that of one body at the centre, so even Newton's orbits precess.)* Crossing the seam
+    87	twice an orbit, every one of them matches Newton's orbit, its precession to within 0.0005° an orbit. Close to
+    88	the bodies, general relativity's own corrections would add to these; here, far from both, Newton's gravity is the
+    89	test.
+    90	
+    91	### Clocks
+    92	
+    93	The flow's speed comes from both potentials, so clocks held still should keep general relativity's rates. Here the
+    94	Sun is held 1 AU from the Earth, and a clock on the Earth's equator and one in GPS orbit are compared with general
+    95	relativity over a day, in the potential flow and with the two bodies' flows simply added as vectors:
+    96	
+    97	<iframe src="../../viewer/index.html?player&run=../runs/multiBodyClocks/multiBody_clocks.full.json" width="100%" height="440" loading="lazy" title="Clocks on the Earth and in GPS orbit"></iframe>
+    98	
+    99	*Each clock's rate less general relativity's, over a day, in parts in 10⁹: the flows added as vectors, on the equator
+   100	(blue) and in GPS orbit (green); the potential flow, on the equator (orange) and in GPS orbit (yellow), both flat at
+   101	zero.*
+   102	[Open full screen](../../viewer/index.html?run=../runs/multiBodyClocks/multiBody_clocks.full.json){ target=_blank }
+   103	
+   104	| Clock | Flows added as vectors | Potential flow |
+   105	| --- | --- | --- |
+   106	| On the equator | rate out by 5.2 parts in 10⁹: 69 µs a day | agrees, to the rounding of the arithmetic |
+   107	| In GPS orbit | rate out by 2.6 parts in 10⁹: 20 µs a day | agrees, to the rounding of the arithmetic |
+   108	
+   109	Added as vectors, the two flows' cross term puts the clocks out by microseconds a day; GPS would notice within
+   110	seconds. The potential flow keeps them exactly.
+   111	
+   112	## Where it stops
+   113	
+   114	The potential flow passes every test at Newton's level, and the clocks. It fails the first test beyond them: lunar
+   115	laser ranging, the distance to the Moon measured to millimetres. That is where [Curved Space](curved-space.md) begins.
+   116	
+   117	*The code: studies/two_body_tests.py (orbits round both holes), studies/multi_body_clocks.py (clocks); the flow
+   118	itself: engine/two_centre.py.*

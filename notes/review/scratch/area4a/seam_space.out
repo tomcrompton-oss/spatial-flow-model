@@ -1,0 +1,26 @@
+the seam as a source of space, the flow flat and the bodies at rest, in 3D (the flow turned about the line through the bodies); volumes per second within a sphere of radius R about the middle
+two equal bodies of a solar mass, 200,000 km apart: the seam found at 198 of 400 angles round the lighter body
+  the largest jump in the flow across it: 4.609e+06 m/s at (1.490e-08, 1.000e+04) m; the flow there 2.304e+06 m/s; across the seam the flows point away from it
+  R =  0.6 D: made at the seam 1.521e+23 m^3/s, in through the sphere 2.305e+23, lost in the volume 3.826e+23; the seam's share 0.398
+  R =  1.0 D: made at the seam 3.238e+23 m^3/s, in through the sphere 7.026e+23, lost in the volume 1.026e+24; the seam's share 0.315
+  R =  3.0 D: made at the seam 1.186e+24 m^3/s, in through the sphere 4.153e+24, lost in the volume 5.339e+24; the seam's share 0.222
+  R = 10.0 D: made at the seam 3.725e+24 m^3/s, in through the sphere 2.577e+25, lost in the volume 2.949e+25; the seam's share 0.126
+the seam as a source of space, the flow flat and the bodies at rest, in 3D (the flow turned about the line through the bodies); volumes per second within a sphere of radius R about the middle
+two equal bodies of a solar mass, 200,000 km apart: the seam found at 198 of 400 angles round the lighter body
+  the largest jump in the flow across it: 4.609e+06 m/s at (1.490e-08, 1.000e+04) m; the flow there 2.304e+06 m/s; across the seam the flows point away from it
+  R =  0.6 D: made at the seam 1.521e+23 m^3/s, in through the sphere 2.305e+23, lost in the volume 3.826e+23; the seam's share 0.398
+  R =  1.0 D: made at the seam 3.238e+23 m^3/s, in through the sphere 7.026e+23, lost in the volume 1.026e+24; the seam's share 0.315
+  R =  3.0 D: made at the seam 1.186e+24 m^3/s, in through the sphere 4.153e+24, lost in the volume 5.339e+24; the seam's share 0.222
+  R = 10.0 D: made at the seam 3.725e+24 m^3/s, in through the sphere 2.577e+25, lost in the volume 2.949e+25; the seam's share 0.126
+the Sun and the Earth, 1 AU apart: the seam found at 386 of 400 angles round the lighter body
+  the largest jump in the flow across it: 8.440e+04 m/s at (1.493e+11, 2.588e+04) m; the flow there 4.220e+04 m/s; across the seam the flows point away from it
+  R =  0.6 D: made at the seam 4.149e+24 m^3/s, in through the sphere 3.954e+27, lost in the volume 3.958e+27; the seam's share 0.001
+  R =  1.0 D: made at the seam 2.099e+25 m^3/s, in through the sphere 1.071e+28, lost in the volume 1.073e+28; the seam's share 0.002
+  R =  3.0 D: made at the seam 1.314e+26 m^3/s, in through the sphere 6.092e+28, lost in the volume 6.105e+28; the seam's share 0.002
+  R = 10.0 D: made at the seam 1.314e+26 m^3/s, in through the sphere 3.743e+29, lost in the volume 3.744e+29; the seam's share 0.000
+  shift -0.3: within R = 1 D, made at the seam 3.051e+23 m^3/s, lost in the volume 1.008e+24, the seam's share 0.303
+  shift -0.1: within R = 1 D, made at the seam 3.220e+23 m^3/s, lost in the volume 1.025e+24, the seam's share 0.314
+  shift +0.0: within R = 1 D, made at the seam 3.238e+23 m^3/s, lost in the volume 1.026e+24, the seam's share 0.315
+  shift +0.1: within R = 1 D, made at the seam 3.186e+23 m^3/s, lost in the volume 1.021e+24, the seam's share 0.312
+  shift +0.3: within R = 1 D, made at the seam 3.069e+23 m^3/s, lost in the volume 1.010e+24, the seam's share 0.304
+written to /Users/tom/code/logs/modelChecks/seamSpace_2026-11-27_11-29-24

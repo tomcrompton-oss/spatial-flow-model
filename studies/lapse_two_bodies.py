@@ -110,13 +110,16 @@ def lunar(model):
   return model, {'cosD': 2*np.mean(ms*np.cos(Ds)), 'mean': ms.mean(), 'swing': (ms.max() - ms.min())/2, 'rows': rows}
 
 
-def bend(S, b, half=10*AU, fraction=0.002):
+def bend(S, b, half=10*AU, fraction=0.0005):
+  """light's bending past the bodies. each step is a fraction of the distance to the nearest body, and at most that
+  fraction of 5 AU/c: at four times this step the cross terms under 1 uas were not converged (general relativity's at 1
+  R_J read +0.25 uas, and is +0.33); halving this one moves them by 0.04 uas at most"""
   calc = MetricCalculator(S)
   p = Particle()
   p.pos = np.array([DJ + b, -half])
   calc.initLight(p, np.array([0.0, 1.0]))
   while p.pos[1] < half:
-    calc.move(p, calc.stepSize(p, fraction, 0.01*AU/C))
+    calc.move(p, calc.stepSize(p, fraction, 5*fraction*AU/C))
   return math.atan2(-p.v[0], p.v[1])
 
 
@@ -140,7 +143,7 @@ def lunarCsv(folder, model, r):
   """the extra range by the Moon's angle from the Sun (degrees, m) as a csv, with a log naming the bodies and model"""
   path = os.path.join(folder, NAMES[model] + '.csv')
   with open(path, 'w') as f:
-    f.write('D,range_m\n' + ''.join('%g,%.12g\n' % (math.degrees(D), m) for D, m in r['rows']))
+    f.write('angle from the Sun (degrees),extra range (m)\n' + ''.join('%g,%.12g\n' % (math.degrees(D), m) for D, m in r['rows']))
     f.write('%g,%.12g\n' % (360.0, r['rows'][0][1]))
   with open(path[:-4] + '.log', 'w') as f:
     f.write('bodies: 2\nbody 1: mass %.6e kg (1 MS)  x %.6e m  y 0.000000e+00 m  black\n'
@@ -165,8 +168,8 @@ def main():
         lines.append('  %-34s cos D %+.4f m   mean %+.4f m   swing %.4f m' % (model, r['cosD'], r['mean'], r['swing']))
         if model in VIEWED:
           made.append((lunarCsv(folder, model, r), *VIEWED[model]))
-      writeViewerFiles(folder, 'lapseTwoBodies_lunar', made, selection=(('D', 'range_m'),),
-                       styles=lambda colour, style='solid': {'D / range_m': [colour, style, colour]},
+      writeViewerFiles(folder, 'lapseTwoBodies_lunar', made, selection=(('angle from the Sun (degrees)', 'extra range (m)'),),
+                       styles=lambda colour, style='solid': {'angle from the Sun (degrees) / extra range (m)': [colour, style, colour]},
                        preferences={'equalAspect': False, 'showBodies': False, 'showSchwarzschild': False, 'showFlow': False})
       print('\n'.join(lines), flush=True)
     if 'jupiter' in chosen:

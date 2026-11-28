@@ -1,0 +1,24 @@
+=== part1_examples start
+exit 0
+out 0.002032 s, back 0.002220 s (flat space: 0.002069 s each way); out - back -0.000189 s; the clock offset between the ends, 2 x 0.000088 s = 0.000176 s; round trip 0.004252 s, 0.000113 s more than flat space
+real 43.18
+user 21.16
+sys 0.15
+=== multi_body_pn start
+exit 0
+  VLBI (Fomalont and Kopeikin 2003): Jupiter's bending 1190 uas at 3.7 arcmin (so b = 13.7 R_J), positions to under 10 uas
+real 820.90
+user 344.65
+sys 1.17
+=== multi_body_clocks start
+exit 0
+  GR                   4.2055e-13   (the clocks' potentials, sum GM/d c^2)
+real 278.81
+user 207.72
+sys 0.71
+=== grav_wave start
+exit 0
+worst: free 2.8e-06, at rest 1.1e-05 of h X0; light 5.5e-06 of h L/c
+real 45.58
+user 27.46
+sys 0.12

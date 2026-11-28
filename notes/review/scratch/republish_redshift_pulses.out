@@ -1,0 +1,44 @@
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 0, sent at 0 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 1, sent at 0.0001 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 2, sent at 0.0002 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 3, sent at 0.0003 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 4, sent at 0.0004 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 5, sent at 0.0005 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 6, sent at 0.0006 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+pulse 7, sent at 0.0007 s of the emitter's clock from 12000 m, received at 240000 m
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the emitter, held still at 12000 m: its clock at 0.809601 of the flow's time
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the receiver, held still at 240000 m: its clock at 0.991349 of the flow's time
+open with: python3 viewer/csv_viewer.py logs/redshift/redshift_2026-11-27_22-25-56/redshift_star.full.json
+neutron star: 2.784e+30 kg, rs 4134.55 m; emitter at 12000 m (2.902 rs), clock 0.809601220; receiver at 240000 m, clock 0.991348933
+  pulses every 0.0001 s of the emitter's clock = 0.0001235176 s of the flow's time; they arrive every 0.0001235176 s of the flow's time (spread 3.9e-18 s), = 0.000122449041 s of the receiver's clock
+  each takes 0.000985509656 s to climb (exact 0.000985509655 s); received / emitted frequency 0.816666254537, exact 0.816666254537, ratio - 1 -1.4e-15; redshift z = 2.244904e-01
+
+white dwarf: 1.988e+30 kg, rs 2953.25 m; emitter at 6e+06 m (2032 rs), clock 0.999753866; receiver at 1.49598e+11 m, clock 0.999999990
+  pulses every 1 s of the emitter's clock = 1.0002462 s of the flow's time; they arrive every 1.0002462 s of the flow's time (spread 2.3e-13 s), = 1.00024619 s of the receiver's clock
+  each takes 499.124304 s to climb (exact 499.124304 s); received / emitted frequency 0.999753875388, exact 0.999753875388, ratio - 1 1.0e-14; redshift z = 2.461852e-04
+
+the Sun: 1.988e+30 kg, rs 2953.25 m; emitter at 7e+08 m (2.37e+05 rs), clock 0.999997891; receiver at 1.49598e+11 m, clock 0.999999990
+  pulses every 1 s of the emitter's clock = 1.00000211 s of the flow's time; they arrive every 1.00000211 s of the flow's time (spread 1.1e-13 s), = 1.0000021 s of the receiver's clock
+  each takes 496.800618 s to climb (exact 496.800618 s); received / emitted frequency 0.999997900404, exact 0.999997900404, ratio - 1 -2.7e-14; redshift z = 2.099601e-06
+
+written to /Users/tom/code/logs/redshift/redshift_2026-11-27_22-25-56

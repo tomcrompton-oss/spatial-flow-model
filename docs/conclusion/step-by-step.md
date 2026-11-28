@@ -18,8 +18,8 @@ stay are listed: each adds one thing and keeps everything before it.
 | 3.2 | One potential | the bodies' flows solved together, keeping Bernoulli's equation with no constant | free fall in a field that changes with time; space at rest far away | light past the Sun and past a moving Jupiter |
 | 3.3 | Corrections | the flow's first post-Newtonian corrections, including each body's potential carried at its velocity | general relativity's first post-Newtonian metric in this time; Einstein's momentum constraint and Raychaudhuri's equation | the Moon's orbit, de Sitter's turn included |
 | **4. Bodies moving each other** | | | | |
-| 4.1 | Moving with its own space | each body moves with the space round it, averaged over a small sphere | Hadamard's finite part, as in post-Newtonian theory | a circular binary of any masses, exactly general relativity's |
-| 4.2 | Spinning bodies | spin for several bodies, through 3.3's moving potentials of each body's own rotating matter | general relativity's first post-Newtonian frame dragging | orbits with and against the spin, as exact Kerr's (equatorial) |
+| 4.1 | Moving with its own space | each body moves with the space round it, averaged over a small sphere | Hadamard's finite part, as in post-Newtonian theory | two bodies of any masses on any orbit, exactly general relativity's accelerations (worked out in the model's own time and in general relativity's) |
+| 4.2 | Spinning bodies | spin for several bodies, through 3.3's moving potentials of each body's own rotating matter | general relativity's first post-Newtonian frame dragging | orbits with and against the spin, as exact Kerr's to the first order in the spin (equatorial) |
 | **5. Waves** | | | | |
 | 5.1 | Radiation reaction | the waves' reaction put into the flow, through Bernoulli's equation | the Burke–Thorne potential; space's own evolution equation | the Hulse–Taylor pulsar's orbital decay |
 
@@ -47,7 +47,7 @@ redshift, light's bending to 1.5 parts in 10⁸, Mercury's 43.01″ a century, a
 
 **1.3 Spinning body** ([Rotating Black Holes](../part1/rotating-black-holes.md)). Round a spinning body, space also
 twists as it falls. Light and orbits match exact Kerr in the equatorial plane, to 2 parts in 10⁵ for light and 2 in
-10⁴ for orbits.
+10⁴ for orbits. Those two figures are the simulation's step error, which shrinks as the step does.
 
 ## 2. Bodies at rest
 
@@ -63,7 +63,8 @@ Space](../part2/deriving-curved-space.md)). Space is stretched across the flow b
 $\gamma = \delta + (u^2\delta - \mathbf u\mathbf u)/c^2$. It is what general relativity gives for bodies at rest,
 with time kept by clocks falling with space, and it is what Einstein's Hamiltonian constraint asks of a flow with no
 swirl: with flat space that constraint fails by 13% typically and up to 82% between two bodies; with this space it
-holds to 10⁻¹⁰. Lunar ranging and light past Jupiter, with the bodies at rest, then pass.
+holds to 10⁻¹⁰. Lunar ranging and light past Jupiter, with the bodies at rest, then pass. (A mass moving among several
+bodies needs one further small correction to the flow.)
 
 ## 3. Bodies on given paths
 
@@ -72,28 +73,28 @@ $\mathbf u = \mathbf V + \mathbf u_\text{body}$. Taking only the flow's pattern 
 26–52 m/s².
 
 **3.2 One potential** ([One Potential](../part3/one-potential.md)). With the bodies moving, the flow keeps
-Bernoulli's equation, $\partial\phi/\partial t + u^2/2 = \Phi$, with no constant added: one potential over the
+Bernoulli's equation, $u^2/2 - \partial S/\partial t = \Phi$, with no constant added: one potential over the
 whole plane. The turning flow, which chose a constant so that the Earth's flow was its own, failed light past the Sun
 by 9.6 mas, and with space curved still failed the Moon and light past a moving Jupiter.
 
 **3.3 Corrections** ([One Potential](../part3/one-potential.md)). The flow's first post-Newtonian corrections, from
 general relativity in this time: the flow slowed slightly, a correction that keeps clocks slowed only by their speed,
 and each body's potential carried at its velocity. Einstein's momentum constraint and Raychaudhuri's equation are
-what fix them. The Moon then turns as general relativity's does, $k = +0.01$, with 3.6 cm left over 90 days, at
-the method's floor.
+what fix them. The Moon then turns as general relativity's does to within 1%, $k = -0.009$, with 2.7 cm left over 90 days;
+general relativity run the same way leaves 0.5 mm, and the difference shrinks as the simulation's table is refined.
 
 ## 4. Bodies moving each other
 
 **4.1 Moving with its own space** ([Moving With Its Own Space](../part4/moving-with-its-own-space.md)). Each body
 moves with the space round it, averaged over a small sphere: Hadamard's finite part. Moving each body in the others'
 flow alone instead fails a binary of comparable masses three ways. With this rule a circular binary's orbit is
-general relativity's exactly; without step 3.3's moving potentials it turns a third as fast at equal masses.
+general relativity's exactly; without step 3.3's moving potentials it turns a third as fast at equal masses. On any orbit each body's acceleration is exactly that of general relativity's two-body equations, and it is the same whether it is worked out in the model's own time or in general relativity's.
 
 **4.2 Spinning bodies** ([Spinning Bodies](../part4/spinning-bodies.md)). Spin for bodies that move each other
 enters through step 3.3's moving potentials: each body's
 own rotating matter, which far from it is a swirl in the flow, $2G\,\mathbf J\times\mathbf x/c^2r^3$. Run round one
 spinning body with this swirl alone, no twist, clocks slowed only by their speed and flat space
-(`studies/frame_dragging.py`), orbits going with the spin and against it differ by exact Kerr's amount:
+(`studies/frame_dragging.py`), orbits going with the spin and against it differ by exact Kerr's amount, to the first order in the spin:
 
 | Orbit | Spin | Part odd in the spin, per orbit (rad) | / exact Kerr's |
 | --- | --- | --- | --- |
@@ -109,7 +110,7 @@ one body.
 **5.1 Radiation reaction** ([Part 5](../part5.md)). Far from the bodies, Einstein's evolution equation for space is a
 wave equation, and the flow drops out of it: waves are space alone. The energy they carry off leaves through the
 flow: the radiation-reaction potential, put into Bernoulli's equation, changes the flow slightly, and the bodies,
-moving with their space, feel it. The Hulse–Taylor pulsar's orbital period then shrinks at 0.999991 of general
+moving with their space, feel it. The Hulse–Taylor pulsar's orbital period then shrinks at 1.0000 ± 0.0001 of general
 relativity's rate.
 
 ## And Part 6
@@ -120,7 +121,6 @@ at its horizon, and [Part 6](../part6/index.md) follows that from the flow as it
 ## Not yet run
 
 - **Bodies off circles.** For an eccentric binary the flow is built in time, and each body moves with its own space to
-  about 10⁻⁸ of its speed. So by step 4.1 the bodies move by general relativity's two-body equations, with its orbit's
-  turning, a centre that stays put and no Nordtvedt effect: argued, not run as orbits.
+  about 10⁻⁸ of its speed. By step 4.1 the bodies move by general relativity's two-body equations. An eccentric binary followed with those equations turns by general relativity's amount, and the pair's centre stays put. No binary has been stepped through the flow itself, orbit after orbit. The Nordtvedt effect needs a pair falling in a third body's field, which has not been run, so its absence is argued.
 - **Spin off the plane.** The engine is planar, so frame dragging's tilt of an orbit (LAGEOS, Gravity Probe B) isn't
-  run; step 4.2's equatorial orbits are exact Kerr's.
+  run; step 4.2's equatorial orbits match exact Kerr's to the first order in the spin.

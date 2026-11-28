@@ -6,7 +6,9 @@ observers held still inside see flat space (diameter 2R) and clocks at sqrt(1 - 
 outside, the one-body flow, flat. the shell (SHELL thick) and, for C and D, the centre, change smoothly.
 the faller: from rest far away (moving with the space), along x. measured: where it stalls, and the proper time
 across the inside, against general relativity's 2R sqrt(1 - rs/R)/u_R; and the same with space flat (studies/hollow_sphere.py's flat flow,
-in this engine). the faller isn't taken across the boundaries here (it stalls where the flow meets itself, as in
+in this engine). a third case is the model's own curved space, stretched across the flow by u^2/c^2 and flat along it: on the line
+that only moves the shell to RHO, where the flow is sqrt(2GM/RHO).
+the faller isn't taken across the boundaries here (it stalls where the flow meets itself, as in
 hollow_sphere.py's smooth runs): option A, which crosses the inside first, gives the crossing time
 
 run: python3 studies/hollow_sphere_curved.py      (prints; a few minutes)
@@ -29,25 +31,28 @@ START = 50*R
 A2 = 1 - RS/R
 UIN = math.sqrt(RS/R)*C/math.sqrt(A2)       #the flow inside, in coordinates
 UR = math.sqrt(2*GM/R)
+RHO = (math.sqrt(RS**2 + 4*R**2) - RS)/2       #the shell's radius in the flow's coordinates, with space stretched across
+                                            #the flow by u^2/c^2: its circumference 2 pi RHO sqrt(1 + rs/RHO) is 2 pi R
 OPT = {'A': lambda x: 1.0, 'B': lambda x: -1.0, 'C': lambda x: -math.copysign(1, x), 'D': lambda x: math.copysign(1, x)}
 
 
 class Shell(Spacetime):
-  def __init__(self, option, curved=True):
+  def __init__(self, option, curved=True, radius=R):
     self.bodies = [Body(M)]
     self.dirn = OPT[option]
     self.curved = curved
+    self.R = radius                                   #the shell's radius in the coordinates used
 
   def mix(self, x):
     """0 inside, 1 outside, linear across the shell"""
-    return min(max((abs(x) - R)/SHELL, 0.0), 1.0)
+    return min(max((abs(x) - self.R)/SHELL, 0.0), 1.0)
 
   def along(self, x):
-    out = -math.copysign(1, x)*math.sqrt(2*GM/max(abs(x), R + SHELL))
+    out = -math.copysign(1, x)*math.sqrt(2*GM/max(abs(x), self.R + SHELL))
     d = self.dirn(x)
     if self.dirn(-1) != self.dirn(1) and abs(x) < CENTRE:
       d = self.dirn(CENTRE)*x/CENTRE
-    inner = d*(UIN if self.curved else UR)
+    inner = d*(UIN if self.curved else math.sqrt(2*GM/self.R))
     f = self.mix(x)
     return (1 - f)*inner + f*out
 
@@ -61,8 +66,8 @@ class Shell(Spacetime):
     return np.array([[(1 - f)*(A2 - 1), 0.0], [0.0, 0.0]])
 
 
-def run(option, curved=True, limit=120):
-  st = Shell(option, curved)
+def run(option, curved=True, limit=600, R=R):
+  st = Shell(option, curved, R)
   calc = MetricCalculator(st)
   p = Particle()
   p.pos = np.array([-START, 0.0])
@@ -101,3 +106,7 @@ for curved in (True, False):
     extra = '' if inside is None else '; inside %.9f s (GR - 1: %.2e)' % (inside, inside/gr - 1)
     reach = '' if -R not in marks else '; -R at proper time %.6f' % marks[-R][0]
     print('  %s: %s%s%s' % (option, where, reach, extra), flush=True)
+print('the model\'s curved space (stretched across the flow by u^2/c^2; along the line it is flat, so only the shell\'s'
+      ' radius in the flow\'s coordinates changes: %.4f rs, where space flows at %.4f c)' % (RHO/RS, math.sqrt(RS/RHO)))
+where, marks, inside = run('A', False, R=RHO)
+print('  A: %s; inside %.9f s (GR - 1: %+.2e); by hand 2 rho/u(rho) = %.9f s' % (where, inside, inside/gr - 1, 2*RHO/math.sqrt(2*GM/RHO)))

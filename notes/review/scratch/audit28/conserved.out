@@ -1,0 +1,128 @@
+1/87 pair split galilean 0.0001: 648672 steps, 174 s
+2/87 pair split lorentz 0.0001: 648672 steps, 367 s
+3/87 around split galilean 0.0001: 724658 steps, 263 s
+4/87 pair split heavier-only 0.0001: 648035 steps, 665 s
+5/87 pair split heavier-centre 0.0001: 648099 steps, 665 s
+6/87 pair split local 0.0001: 648738 steps, 686 s
+7/87 around split lorentz 0.0001: 724658 steps, 529 s
+8/87 pair split carried 0.0001: 648062 steps, 947 s
+9/87 pair split freefall 0.0001: 648115 steps, 957 s
+10/87 pair split heavier 0.0001: 648051 steps, 967 s
+11/87 pair split galilean 0.0002: 324338 steps, 136 s
+12/87 pair split lorentz 0.0002: 324338 steps, 247 s
+13/87 around split local 0.0001: 723941 steps, 885 s
+14/87 pair split local 0.0002: 324371 steps, 347 s
+15/87 pair split freefall 0.0002: 324059 steps, 387 s
+16/87 around split heavier-only 0.0001: 721474 steps, 718 s
+17/87 around split heavier-centre 0.0001: 720162 steps, 688 s
+18/87 around split freefall 0.0001: 715145 steps, 993 s
+19/87 around split carried 0.0001: 716918 steps, 998 s
+20/87 pair split carried 0.0002: 324033 steps, 343 s
+21/87 around split heavier 0.0001: 716495 steps, 986 s
+22/87 around split galilean 0.0002: 362330 steps, 82 s
+23/87 pair split heavier 0.0002: 324028 steps, 316 s
+24/87 around split lorentz 0.0002: 362330 steps, 151 s
+25/87 pair split heavier-only 0.0002: 324020 steps, 222 s
+26/87 pair split heavier-centre 0.0002: 324051 steps, 221 s
+27/87 pair split galilean 0.0004: 162171 steps, 37 s
+28/87 pair split lorentz 0.0004: 162171 steps, 67 s
+29/87 around split local 0.0002: 361971 steps, 256 s
+30/87 pair split local 0.0004: 162187 steps, 114 s
+31/87 around split freefall 0.0002: 357573 steps, 332 s
+32/87 around split heavier-only 0.0002: 360737 steps, 244 s
+33/87 around split carried 0.0002: 358460 steps, 335 s
+34/87 around split galilean 0.0004: 181165 steps, 41 s
+35/87 around split heavier 0.0002: 358248 steps, 333 s
+36/87 pair split freefall 0.0004: 162031 steps, 151 s
+37/87 around split heavier-centre 0.0002: 360082 steps, 246 s
+38/87 pair split carried 0.0004: 162018 steps, 153 s
+39/87 pair split heavier-only 0.0004: 162011 steps, 110 s
+40/87 pair split heavier-centre 0.0004: 162027 steps, 110 s
+41/87 around split lorentz 0.0004: 181165 steps, 76 s
+42/87 pair split heavier 0.0004: 162015 steps, 152 s
+43/87 one Newton 0.0001: 405668 steps, 8 s
+44/87 pair Newton 0.0001: 375692 steps, 9 s
+45/87 pair vectors 0.0001: 57242 steps, 10 s, STOPPED after 57242 steps, 0.0362 of the way, at 0.1 of the starting distance
+46/87 around split local 0.0004: 180986 steps, 126 s
+47/87 one one body 0.0001: 675495 steps, 91 s
+48/87 around split freefall 0.0004: 178787 steps, 167 s
+49/87 around split carried 0.0004: 179230 steps, 168 s
+50/87 around Newton 0.0001: 326618 steps, 8 s
+51/87 around split heavier-only 0.0004: 180369 steps, 122 s
+52/87 around split heavier-centre 0.0004: 180041 steps, 122 s
+53/87 around split heavier 0.0004: 179125 steps, 169 s
+54/87 pair along g (velocity step) 0.0001: 730572 steps, 123 s
+55/87 one Newton 0.0002: 203370 steps, 4 s
+56/87 around along g (velocity step) 0.0001: 568196 steps, 96 s
+57/87 pair Newton 0.0002: 187877 steps, 5 s
+58/87 pair vectors 0.0002: 28620 steps, 5 s, STOPPED after 28620 steps, 0.0362 of the way, at 0.1 of the starting distance
+59/87 pair along g 0.0001: 675833 steps, 189 s
+60/87 one one body 0.0002: 337748 steps, 46 s
+61/87 around along g 0.0001: 562127 steps, 160 s
+62/87 around Newton 0.0002: 163346 steps, 4 s
+63/87 pair along g (velocity step) 0.0002: 365287 steps, 62 s
+64/87 pair along g 0.0002: 337917 steps, 95 s
+65/87 around along g (velocity step) 0.0002: 284099 steps, 48 s
+66/87 around along g 0.0002: 281064 steps, 79 s
+67/87 around vectors 0.0001: 1935926 steps, 331 s
+68/87 one Newton 0.0004: 102203 steps, 2 s
+69/87 around vectors 0.0002: 967963 steps, 166 s
+70/87 pair Newton 0.0004: 93969 steps, 2 s
+71/87 pair vectors 0.0004: 14310 steps, 2 s, STOPPED after 14310 steps, 0.0362 of the way, at 0.1 of the starting distance
+72/87 one one body 0.0004: 168875 steps, 23 s
+73/87 pair along g (velocity step) 0.0004: 182645 steps, 31 s
+74/87 pair along g 0.0004: 168959 steps, 48 s
+75/87 around Newton 0.0004: 81709 steps, 2 s
+76/87 turning turning 0.0001: 669585 steps, 396 s
+77/87 turning turning 0.0002: 334793 steps, 194 s
+78/87 around along g 0.0004: 140532 steps, 40 s
+79/87 around vectors 0.0004: 483982 steps, 83 s
+80/87 around along g (velocity step) 0.0004: 142050 steps, 24 s
+81/87 turning turning 0.0004: 167397 steps, 93 s
+82/87 around eikonal 0.0004: 140557 steps, 277 s
+83/87 pair eikonal 0.0004: 168814 steps, 393 s
+84/87 around eikonal 0.0002: 281112 steps, 551 s
+85/87 pair eikonal 0.0002: 337628 steps, 751 s
+86/87 around eikonal 0.0001: 562225 steps, 976 s
+87/87 pair eikonal 0.0001: 675255 steps, 1169 s
+conserved quantities: each model's own forms (per unit mass, E and J less the rest energy). drift: the change per orbit (from the periapsides); swing: largest less smallest over the run; both as fractions of the start, at step fractions 0.0004, 0.0002, 0.0001 and taken to zero step (0:), and in 1PN units (/eps)
+
+== one
+  Newton                 E  drift/orbit -7.77e-04 -3.90e-04 -1.95e-04  0: -4.07e-09 (-1.08e-06 eps)   swing 5.00e-03 2.51e-03 1.26e-03  0: 1.40e-08 (3.74e-06 eps)   [eps 3.8e-03, 6 periapsides, 14 s]
+  Newton                 L  drift/orbit +1.21e-16 +1.51e-15 +6.56e-15  0: +1.45e-14 (+3.87e-12 eps)   swing 2.43e-14 4.39e-14 6.93e-14  0: 1.05e-13 (2.80e-11 eps)   [eps 3.8e-03, 6 periapsides, 14 s]
+  one body               E  drift/orbit -7.05e-08 -1.78e-08 -4.57e-09  0: -1.59e-10 (-4.23e-08 eps)   swing 4.49e-07 1.13e-07 2.89e-08  0: 8.33e-10 (2.22e-07 eps)   [eps 3.8e-03, 5 periapsides, 159 s]
+  one body               L  drift/orbit -5.90e-08 -1.48e-08 -3.77e-09  0: -9.09e-11 (-2.42e-08 eps)   swing 3.77e-07 9.46e-08 2.41e-08  0: 5.41e-10 (1.44e-07 eps)   [eps 3.8e-03, 5 periapsides, 159 s]
+
+== pair
+  Newton                 E  drift/orbit -8.68e-05 -4.35e-05 -2.18e-05  0: -6.12e-10 (-6.91e-07 eps)   swing 6.38e-04 3.20e-04 1.60e-04  0: 2.30e-09 (2.60e-06 eps)   [eps 8.9e-04, 6 periapsides, 16 s]
+  vectors                stopped early: after 14310 steps, 0.0362 of the way, at 0.1 of the starting distance; after 28620 steps, 0.0362 of the way, at 0.1 of the starting distance; after 57242 steps, 0.0362 of the way, at 0.1 of the starting distance
+  along g                E  drift/orbit -3.62e-09 -1.01e-09 -3.28e-10  0: -6.05e-11 (-6.82e-08 eps)   swing 3.16e-08 8.68e-09 2.75e-09  0: 5.19e-10 (5.86e-07 eps)   [eps 8.9e-04, 5 periapsides, 333 s]
+  along g (velocity step) E  drift/orbit -9.80e-03 -9.80e-03 -9.80e-03  0: -9.80e-03 (-1.11e+01 eps)   swing 7.51e-02 7.51e-02 7.51e-02  0: 7.51e-02 (8.47e+01 eps)   [eps 8.9e-04, 6 periapsides, 216 s]
+  eikonal                E  drift/orbit -6.12e-09 -1.64e-09 -5.26e-10  0: -1.57e-10 (-1.77e-07 eps)   swing 4.97e-08 1.31e-08 3.98e-09  0: 9.64e-10 (1.09e-06 eps)   [eps 8.9e-04, 5 periapsides, 2313 s]
+  split galilean         E  drift/orbit -6.58e-05 -6.48e-05 -6.43e-05  0: -6.36e-05 (-7.18e-02 eps)   swing 1.21e-03 1.21e-03 1.21e-03  0: 1.20e-03 (1.36e+00 eps)   [eps 8.9e-04, 5 periapsides, 347 s]
+  split lorentz          E  drift/orbit -6.58e-05 -6.48e-05 -6.43e-05  0: -6.36e-05 (-7.18e-02 eps)   swing 1.21e-03 1.21e-03 1.21e-03  0: 1.20e-03 (1.36e+00 eps)   [eps 8.9e-04, 5 periapsides, 681 s]
+  split local            E  drift/orbit -6.04e-06 -5.03e-06 -4.47e-06  0: -3.86e-06 (-4.36e-03 eps)   swing 2.19e-04 2.13e-04 2.11e-04  0: 2.07e-04 (2.34e-01 eps)   [eps 8.9e-04, 5 periapsides, 1146 s]
+  split freefall         E  drift/orbit -9.25e-06 -8.24e-06 -7.68e-06  0: -7.08e-06 (-7.99e-03 eps)   swing 2.42e-04 2.37e-04 2.35e-04  0: 2.32e-04 (2.62e-01 eps)   [eps 8.9e-04, 5 periapsides, 1495 s]
+  split carried          E  drift/orbit +2.03e-06 +3.03e-06 +3.60e-06  0: +4.20e-06 (+4.74e-03 eps)   swing 1.85e-04 1.84e-04 1.84e-04  0: 1.85e-04 (2.09e-01 eps)   [eps 8.9e-04, 5 periapsides, 1443 s]
+  split heavier          E  drift/orbit +2.21e-06 +3.21e-06 +3.78e-06  0: +4.38e-06 (+4.95e-03 eps)   swing 1.90e-04 1.91e-04 1.91e-04  0: 1.92e-04 (2.17e-01 eps)   [eps 8.9e-04, 5 periapsides, 1435 s]
+  split heavier-only     E  drift/orbit +5.20e-06 +6.21e-06 +6.77e-06  0: +7.38e-06 (+8.33e-03 eps)   swing 1.95e-04 2.01e-04 2.04e-04  0: 2.07e-04 (2.34e-01 eps)   [eps 8.9e-04, 5 periapsides, 996 s]
+  split heavier-centre   E  drift/orbit -6.25e-06 -5.25e-06 -4.68e-06  0: -4.08e-06 (-4.60e-03 eps)   swing 2.29e-04 2.25e-04 2.22e-04  0: 2.20e-04 (2.48e-01 eps)   [eps 8.9e-04, 5 periapsides, 996 s]
+
+== around
+  Newton                 E  drift/orbit -1.59e-04 -7.95e-05 -3.98e-05  0: -4.97e-10 (-2.69e-06 eps)   swing 9.47e-04 4.75e-04 2.38e-04  0: 2.54e-09 (1.37e-05 eps)   [eps 1.8e-04, 6 periapsides, 14 s]
+  vectors                E  drift/orbit -2.94e-08 -7.47e-09 -1.98e-09  0: -1.43e-10 (-7.73e-07 eps)   swing 5.02e-07 1.27e-07 3.37e-08  0: 2.39e-09 (1.30e-05 eps)   [eps 1.8e-04, 17 periapsides, 581 s]
+  along g                E  drift/orbit -1.22e-08 -3.18e-09 -9.20e-10  0: -1.58e-10 (-8.56e-07 eps)   swing 7.86e-08 2.02e-08 5.68e-09  0: 8.60e-10 (4.66e-06 eps)   [eps 1.8e-04, 5 periapsides, 279 s]
+  along g (velocity step) E  drift/orbit +2.13e-05 +2.14e-05 +2.15e-05  0: +2.17e-05 (+1.17e-01 eps)   swing 6.33e-03 6.33e-03 6.33e-03  0: 6.33e-03 (3.43e+01 eps)   [eps 1.8e-04, 5 periapsides, 168 s]
+  eikonal                E  drift/orbit -9.19e-09 -2.47e-09 -7.89e-10  0: -2.19e-10 (-1.19e-06 eps)   swing 6.54e-08 1.71e-08 5.12e-09  0: 1.28e-09 (6.95e-06 eps)   [eps 1.8e-04, 5 periapsides, 1803 s]
+  split galilean         E  drift/orbit -1.69e-03 -1.69e-03 -1.69e-03  0: -1.69e-03 (-9.15e+00 eps)   swing 8.66e-03 8.66e-03 8.66e-03  0: 8.66e-03 (4.69e+01 eps)   [eps 1.8e-04, 5 periapsides, 386 s]
+  split lorentz          E  drift/orbit -1.69e-03 -1.69e-03 -1.69e-03  0: -1.69e-03 (-9.15e+00 eps)   swing 8.66e-03 8.66e-03 8.66e-03  0: 8.66e-03 (4.69e+01 eps)   [eps 1.8e-04, 5 periapsides, 755 s]
+  split local            E  drift/orbit -1.50e-03 -1.50e-03 -1.50e-03  0: -1.50e-03 (-8.11e+00 eps)   swing 7.52e-03 7.52e-03 7.52e-03  0: 7.52e-03 (4.07e+01 eps)   [eps 1.8e-04, 5 periapsides, 1267 s]
+  split freefall         E  drift/orbit -1.75e-03 -1.75e-03 -1.75e-03  0: -1.75e-03 (-9.50e+00 eps)   swing 1.08e-02 1.08e-02 1.08e-02  0: 1.08e-02 (5.84e+01 eps)   [eps 1.8e-04, 5 periapsides, 1492 s]
+  split carried          E  drift/orbit -3.14e-07 -2.48e-08 +1.19e-07  0: +2.62e-07 (+1.42e-03 eps)   swing 1.08e-04 1.07e-04 1.07e-04  0: 1.09e-04 (5.88e-01 eps)   [eps 1.8e-04, 5 periapsides, 1500 s]
+  split heavier          E  drift/orbit -1.02e-03 -1.02e-03 -1.02e-03  0: -1.02e-03 (-5.54e+00 eps)   swing 6.47e-03 6.47e-03 6.47e-03  0: 6.47e-03 (3.51e+01 eps)   [eps 1.8e-04, 5 periapsides, 1488 s]
+  split heavier-only     E  drift/orbit -1.00e-03 -1.00e-03 -9.99e-04  0: -9.99e-04 (-5.41e+00 eps)   swing 5.09e-03 5.09e-03 5.09e-03  0: 5.09e-03 (2.76e+01 eps)   [eps 1.8e-04, 5 periapsides, 1084 s]
+  split heavier-centre   E  drift/orbit -1.73e-03 -1.73e-03 -1.73e-03  0: -1.73e-03 (-9.39e+00 eps)   swing 9.23e-03 9.23e-03 9.23e-03  0: 9.23e-03 (5.00e+01 eps)   [eps 1.8e-04, 5 periapsides, 1056 s]
+
+== turning
+  turning                J  drift/orbit -8.62e-09 -2.14e-09 -6.79e-10  0: -4.04e-10 (-2.81e-07 eps)   swing 6.59e-08 1.64e-08 4.88e-09  0: 2.11e-09 (1.47e-06 eps)   [eps 1.4e-03, 5 periapsides, 683 s]
+written to /Users/tom/code/logs/modelChecks/conserved_2026-11-28_19-02-10

@@ -10,58 +10,61 @@ A spinning gyroscope carried round the Sun doesn't keep pointing the same way. G
 slowly, by an amount that depends on its speed through the Sun's field: de Sitter's precession. The Earth and Moon
 together are such a gyroscope, and the Moon's orbit is its spin. Going round the Sun once a year, the Moon's orbit
 turns by 19.2 milliarcseconds a year more than Newton says. Lunar laser ranging, timing laser pulses to the Moon
-and back for fifty years, measures that to better than 1%.
+and back for fifty years, measures that to better than 1% ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)).
 
 ![The Sun with the Earth's orbit round it, and the Earth at four places a quarter of a year apart. At each, the Moon's orbit is drawn as an ellipse with its long axis marked, against a fixed direction; the axis has turned a little further at each place: de Sitter's precession, hugely exaggerated](images/desitter.svg)
 
+*The Moon's orbit at four places a quarter of a year apart. Its long axis has turned a little further at each: de Sitter's precession, hugely exaggerated.*
+
 The simulation runs the Moon round the Earth for 90 days, with the Earth going round the Sun, through each model's
-flow. General relativity's Moon is then fitted to the model's: its start is free, and its orbit is turned by a
-fraction $k$ of de Sitter's rate, also free.
+flow. The comparison then takes three steps.
 
-- $k = 0$: the model's Moon turns as general relativity's does.
-- $k = 1$: it doesn't turn at all.
+1. The simulation finds the general-relativity Moon that lies closest to the model's. That Moon may start anywhere, and its orbit's turn may be any share of de Sitter's.
+2. $k$ is the share of de Sitter's turn that the model's Moon is missing. $k = 0$ means the model's Moon turns as general relativity's does. $k = 1$ means it has none of de Sitter's turn.
+3. Whatever still doesn't match is what is "left after the fit", in metres.
 
-What the fit can't take up is left over, in metres. To see the relativistic part alone, each model is run twice, with
-the speed of light as it is and a thousand times larger, and the difference is added to Newton's Moon: any error in
-the model's Newtonian part cancels. General relativity run through the same pipeline gives $k = 0.02$ and 2.9 cm left:
-that is the floor of the method.
+One more step picks out relativity's part. Each model is run twice, with the speed of light as it is and with it a thousand times larger. With light that fast, relativity all but vanishes. So the difference between the two runs is relativity's part alone, and any error in the model's Newtonian part cancels. That difference is added to Newton's Moon before the fit. General relativity run the same way gives $k = -0.001$ and 0.5 mm left: that is the floor of the method.
 
 | The Moon over 90 days | $k$ (0 = general relativity) | Left after the fit |
 | --- | --- | --- |
-| General relativity (the check) | +0.02 | 0.029 m |
-| The turning flow, flat | +0.49 | 0.26 m |
-| The turning flow, space curved | +0.49 | 0.26 m |
+| General relativity (the check) | −0.001 | 0.0005 m |
+| The turning flow, flat | +0.47 | 0.28 m |
+| The turning flow, space curved | +0.48 | 0.28 m |
 
 The turning flow's Moon turns about half as much as it should, and curving space doesn't change that. Lunar laser
 ranging would see it at once.
 
 ## A second test: light past a moving Jupiter
 
-On 8 September 2002, Jupiter passed within a few of its own radii of a distant quasar. Radio telescopes across the
+On 8 September 2002, Jupiter passed 3.7 arcminutes from a distant quasar, about 14 of its own radii. Radio telescopes across the
 Earth timed the quasar's signal and measured how far Jupiter bent it, including the small part that comes from
-Jupiter's motion, about 50 microarcseconds, with positions good to about 10.
+Jupiter's motion, about 50 microarcseconds, with positions good to about 10 ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)).
 
 ![A quasar far away on the left and radio telescopes on the right. Two rays travel between them: one passing close to Jupiter, which moves across at 13 km/s, bent towards it; and a reference ray passing 100 Jupiter radii out. The telescopes measure the angle between the two rays where they arrive](images/jupiterrays.svg)
 
+*Two rays from a quasar reach the same telescopes, one passing close to the moving Jupiter and one passing 100 Jupiter radii out. The telescopes measure the angle between them.*
+
 The simulation sends two rays from far away past Jupiter, on its orbit round the Sun, to one observer: one close to
-Jupiter and one 100 Jupiter radii out. It compares the angle between them with general relativity's.
+Jupiter and one 100 Jupiter radii out. Each ray starts 0.6 AU before Jupiter and ends 0.6 AU beyond it. It compares the angle between them with general relativity's.
 
 | Light passing Jupiter at | Jupiter held still, space curved | Jupiter moving, the turning flow, space curved |
 | --- | --- | --- |
-| 1 Jupiter radius | 2.1 µas off | 2.7 µas off |
-| 10 Jupiter radii | 1.6 µas off | 22.0 µas off |
+| 1 Jupiter radius | 0.1 µas off | 9.1 µas off |
+| 10 Jupiter radii | 0.1 µas off | 23.4 µas off |
 
 With Jupiter held still, Part 2's flow passes. With Jupiter moving, the turning flow is off by twice the radio
-telescopes' precision at 10 Jupiter radii.
+telescopes' precision at 10 Jupiter radii, and is only just inside it at 1 Jupiter radius.
+
+Rays of 0.6 AU are as long as the simulation can take. With rays of 2 AU, general relativity itself, written in the
+model's time and run through the same simulation, comes out 13 µas from general relativity at 1 Jupiter radius. So
+longer rays would test the simulation, not the model.
 
 ## Why: the constant
 
-Both tests point back to the constant the turning flow chose. In Parts 1 and 2 the flow's speed was set by one rule:
-$u^2/2 = \Phi$, the potential from all the bodies. With the bodies moving, the flow at each place changes with time,
-and the rule takes that in. With $\phi$ the flow's potential ($\mathbf u$ is its slope),
+Both tests point back to the constant the turning flow chose. [Carrying the Flow](carrying-the-flow.md#two-bodies-going-round-each-other) gave the rule for the flow's speed,
 
 $$
-\frac{\partial\phi}{\partial t} + \frac{u^2}{2} = \Phi + J
+\frac{u^2}{2} - \frac{\partial S}{\partial t} = \Phi + J
 $$
 
 which is Bernoulli's equation for a flow with no swirl. With the bodies still, the first term is zero and this is Part
@@ -74,6 +77,8 @@ moving Jupiter, still see it.
 
 ![Two panels, the Sun and the Earth. Left, the turning flow with its constant: space flows in towards the Sun only out to a dashed circle two thirds of the way to the Earth, where the Sun's flow stops, and the Earth's region of flow reaches out to meet it. Right, one potential with no constant: space flows in towards the Sun from everywhere, and the Earth's region is only its own small neighbourhood](images/onepotential.svg)
 
+*Left, the turning flow with its constant: the Sun's flow stops two thirds of the way to the Earth. Right, one potential with no constant: space flows in towards the Sun from everywhere.*
+
 The fix is to go back to Parts 1 and 2: $J = 0$. The flow, steady in the frame turning with the bodies, is then one
 potential over the whole plane. No flow stops, and the Sun's paths reach everywhere. Space is curved across the flow,
 as in Part 2.
@@ -83,24 +88,50 @@ bodies at rest and measured its time by clocks falling with space, and found the
 their speed through space, a potential flow keeping $u^2/2 = \Phi$, and space stretched across it. The same steps
 work with the bodies going round each other. They give Bernoulli's equation above with $J = 0$, the same clocks and
 the same curved space, plus small corrections to the flow, of the first order beyond Newton, from the bodies' motion.
-For light those corrections are too small to matter; for the Moon's orbit over months, they are kept.
+A run of light past Jupiter with those corrections in changes the result by 0.8 µas at 1 Jupiter radius and by 0.02 µas at 10 Jupiter radii, and those two figures are the same at half the step. That is far inside the 10 µas the test needs, so the light tests on this page are run without the corrections. For the Moon's orbit over months, they are kept.
+
+So the tests below use two versions of the model. The light tests use the flow without the small corrections. The
+Moon test uses the flow with them. With them, the model is general relativity's own description of the same bodies,
+to the first order beyond Newton, with its time changed to the time kept by clocks falling with space. The Moon test
+therefore checks that this change of time was made correctly, and that the simulation runs it correctly. It could not
+have shown the model to differ from general relativity.
+
+The corrections are small, but the Moon needs them. Without them, the same Moon test leaves the model's Moon 98 km
+from general relativity's after the fit. With them it leaves 2.7 cm.
+
+## The flow's corrections
+
+There are three corrections. Each comes from general relativity's description of moving bodies, to the first order
+beyond Newton, written in the time kept by clocks falling with space. None is fitted to a test.
+
+| Correction | What it is | What fixes it |
+| --- | --- | --- |
+| The flow slowed slightly | Close to the bodies, the flow is a little slower than the escape speed: $u^2 = 2\Phi(1 - \Phi/c^2)$. Part 2 already had this for bodies at rest. | Clocks falling with space must keep the time. |
+| A correction that keeps clocks slowed only by their speed | With the bodies moving, the flow needs one more small change, so that a clock is still slowed only by its speed through space. | The same rule about clocks, now with the bodies moving. In Einstein's equations it is Raychaudhuri's equation. |
+| Each body's potential carried at its velocity | A moving body's potential moves with it. That adds a small flow along the body's velocity $\mathbf V$, of size $4GMV/rc^2$ at a distance $r$ from it. | Einstein's momentum constraint. |
+
+Together they take the Moon test from 98 km to 2.7 cm. The third matters to the Moon on its own: with the first two kept and the third left out, the Moon keeps only a fifth of its de Sitter turn ($k = +0.81$), and 0.62 m is left after the fit. Later pages call the third one "the moving potentials".
+Part 4 depends on it: without it, a binary of two equal masses turns a third as fast as it should.
 
 ## The tests it passes
 
 | Test | Measured to | The turning flow, space curved | One potential |
 | --- | --- | --- | --- |
 | Light grazing the Sun, at 2 solar radii | 0.01 mas | ✅ 0.0012 mas over | ✅ 0.0000 mas |
-| Light past moving Jupiter, at 1 Jupiter radius | about 10 µas | ✅ 2.7 µas off | ✅ 4.1 µas off |
-| Light past moving Jupiter, at 10 Jupiter radii | about 10 µas | ❌ 22.0 µas off | ✅ 2.5 µas off |
-| The Moon's de Sitter turn, $k$ | under 0.01 (the method resolves about 0.02) | ❌ +0.49 | ✅ +0.01 |
-| The Moon over 90 days, left after the fit | the method's floor, 0.029 m | ❌ 0.26 m | ✅ 0.036 m |
+| Light past moving Jupiter, at 1 Jupiter radius | about 10 µas | ✅ 9.1 µas off | ✅ 0.4 µas off |
+| Light past moving Jupiter, at 10 Jupiter radii | about 10 µas | ❌ 23.4 µas off | ✅ 0.1 µas off |
+| The Moon's de Sitter turn, $k$ | under 0.01 (the method resolves about 0.001) | ❌ +0.48 | ✅ −0.009 |
+| The Moon over 90 days, left after the fit | the method's floor, 0.0005 m | 0.28 m | 0.027 m |
 
 One potential passes everything the turning flow passed, and the two tests it failed. The Moon turns as general
-relativity's does: $k = +0.01$, within the method's own check ($+0.02$ for general relativity itself), against the
-turning flow's half. That is a pass to the method's resolution, about ±0.02 over 90 days, which is coarser than lunar
-laser ranging's 1% over fifty years: the simulation shows the turn is general relativity's to a couple of per cent,
-not to the measurement's full precision. And what the fit leaves over, 3.6 cm over 90 days, is at the method's floor: general relativity,
-run the same way, leaves 2.9 cm. Over the months the simulation covers, the model's Moon is general relativity's.
+relativity's does to within lunar laser ranging's 1%: $k = -0.009$, against the turning flow's half. That is a pass,
+though only just. General relativity itself, run the same way, gives $k = -0.001$, and leaves 0.5 mm after the fit
+where one potential leaves 2.7 cm.
+
+That difference comes from the simulation, not from the model. One of the flow's small corrections is read from a
+table worked out beforehand, and the table's coarseness leaves a little of the correction out. With a table twice as
+fine, run at the 120 second step alone, one potential gives $k = -0.0005$ and leaves 0.8 cm. So over the months the
+simulation covers, the model's Moon is general relativity's as closely as the table allows.
 
 The difference shows plainly if general relativity's Moon, with its full de Sitter turn, is fitted to each model's
 Moon, its start free, and the distance between them is followed day by day:
@@ -108,8 +139,8 @@ Moon, its start free, and the distance between them is followed day by day:
 <iframe src="../../viewer/index.html?player&run=../runs/lapseMoonResiduals/lapseMoon_residuals.full.json" width="100%" height="480" loading="lazy" title="The Moon in each model against general relativity's"></iframe>
 
 *How far each model's Moon is from general relativity's, with its de Sitter turn, over 90 days. The turning flow, flat
-or with space curved (orange), is up to 1.9 m off: no start can make up for the turn it lacks. One potential (blue)
-stays within 10 cm, as close as general relativity itself run the same way (grey, dotted).*
+or with space curved (orange), is up to 1.8 m off: no start can make up for the turn it lacks. One potential (blue)
+stays within 9 cm. General relativity itself, run the same way (grey, dotted), stays within 3 mm.*
 [Open full screen](../../viewer/index.html?run=../runs/lapseMoonResiduals/lapseMoon_residuals.full.json){ target=_blank }
 
 ## Where it stops
@@ -119,5 +150,7 @@ Moon, a test body, moved by the flow. [Part 4](../part4/bodies-moved-by-the-flow
 
 *The code: studies/lapse_moon.py (the Moon's orbit, fitted as studies/de_sitter.py does; run with order=4, the
 Runge–Kutta rule, at 120 and 60 second steps; the plot from its residuals command), studies/light_two_rays.py
-(light past Jupiter), studies/lapse_moving.py (light past the Sun); the flows: engine/turning.py, and
-engine/carried.py's FreeFallTurning (general relativity in the one potential's time).*
+(light past Jupiter; run as light_two_rays.py 0.6 0.0005, the ray length in AU and the step), studies/lapse_moving.py (light past the Sun); the flows: engine/turning.py, and
+engine/carried.py's FreeFallTurning (general relativity in the one potential's time; the Moon without the
+corrections is the study's model "turning J = 0, Einstein's space") and ChiTable (the table; the
+finer one was run from notes/review/scratch/moon27/lapse_kept.py).*

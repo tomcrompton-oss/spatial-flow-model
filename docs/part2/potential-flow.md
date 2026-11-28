@@ -34,6 +34,8 @@ one body. (This is the eikonal, or zero-energy Hamilton–Jacobi, equation; for 
 
 ![The potential flow round two bodies. Left, two equal bodies: the flow comes in from far away and falls straight into each body; a dashed seam runs up the line half way between them; between the bodies, the flow leaves the seam on both sides and runs to each body. Right, one body four times the other: the seam curves round the lighter body](images/potentialflow.svg)
 
+*The potential flow round two bodies. Space falls into each body, and a dashed seam runs between their regions, with the flow leaving it on both sides.*
+
 No flow like this can be smooth everywhere round two bodies. Each body has a region of its own, filled by the flow
 that runs into it, and the two regions meet at a **seam**. The seam passes through the point between the bodies
 where their pulls cancel and $g$ is zero. For equal bodies it is the line half way between them; for unequal ones it
@@ -49,6 +51,8 @@ The seam is the hollow sphere's boundary again: a place where space flows two wa
 
 ![Two rows along a line. Top, the hollow sphere in option D: space flows in towards the shell from outside, and inside it flows out from the centre both ways, so space splits at the centre. Bottom, two bodies in the potential flow: space flows in towards each body from outside, and between them it flows away from the seam towards each body, so space splits at the seam, where g is zero](images/watershed.svg)
 
+*Space splits in both cases: at the centre of the hollow sphere in option D, and at the seam between two bodies.*
+
 Along the line between two bodies, the potential flow looks just like the hollow sphere's option D at its centre:
 space splits, flowing away on both sides. And the seam is crossed the same way. Something reaching the seam changes
 reference frame, keeping its velocity relative to the seam, and carries on in the space on the other side. (The
@@ -59,7 +63,7 @@ so nothing carried with the space is carried into it. Only something moving thro
 passes straight through.
 
 What the seam doesn't say is where the space flowing away from it comes from. That is the same open question as
-the hollow sphere's meeting points. [Seams](seams.md) takes both up, along with where a seam can be and what crossing it does.
+the hollow sphere's meeting points. [Seams](seams.md), at the end of this Part, takes both up, along with where a seam is and what crossing it does.
 
 ## Does it work?
 
@@ -107,7 +111,7 @@ zero.*
 | In GPS orbit | rate out by 2.6 parts in 10⁹: 20 µs a day | agrees, to the rounding of the arithmetic |
 
 Added as vectors, the two flows' cross term puts the clocks out by microseconds a day; GPS would notice within
-seconds. The potential flow keeps them exactly.
+seconds, by this site's own estimate from the timing that GPS relies on ([Ashby, 2003](../appendix-c/references.md#measurements)). The potential flow keeps them exactly.
 
 ## Where it stops
 

@@ -17,8 +17,10 @@ cases (also the turning flow with Jacobi constant 0 - one potential over the who
 rest about their centre of mass; Jupiter on its orbit, the turning flow (the eikonal flow in the frame turning with
 them: one potential), and the carried flow (each region its own potential), against GR with the same bodies moving
 
-run: python3 studies/light_two_rays.py [H in AU]     (default 2; prints, and writes
-     logs/modelChecks/lightTwoRays_<datetime>/summary.log)
+run: python3 studies/light_two_rays.py [H in AU] [step]     (H: default 0.6, the pages' - at 2 AU GR itself in the
+     one potential's time (engine/carried.py FreeFallTurning) comes out 12.6 uas from GR at 1 R_J, so the flow tables
+     aren't good enough for rays that long. step: each step's fraction of the distance to the nearest body, default
+     0.002; the pages' numbers are at 0.0005. prints, and writes logs/modelChecks/lightTwoRays_<datetime>/summary.log)
 """
 import math
 import os
@@ -34,7 +36,8 @@ from engine.constants import *
 from multi_body_pn import MJ, RJ, DJ
 
 UAS = 180/math.pi*3600e6
-H = (float(sys.argv[1]) if len(sys.argv) > 1 else 2.0)*AU
+H = (float(sys.argv[1]) if len(sys.argv) > 1 else 0.6)*AU
+FRACTION = float(sys.argv[2]) if len(sys.argv) > 2 else 0.002
 NEAR = (1, 10)          #the near rays' distances from Jupiter (R_J)
 REFERENCE = 100         #the reference ray's
 MU = MJ/(MS + MJ)
@@ -94,7 +97,7 @@ def emitter(b):
   return np.array([2*(XJ + b) - observer()[0], -H])
 
 
-def trace(S, start, angle, fraction=0.002):
+def trace(S, start, angle, fraction=FRACTION):
   """light from start (at t = 0), its velocity through the coordinates at angle from +y: where it crosses y = H, and
   its velocity and the time there"""
   calc = MetricCalculator(S)

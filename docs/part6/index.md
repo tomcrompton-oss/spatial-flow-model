@@ -21,6 +21,8 @@ hole's horizon is carried in.
 
 ![A fluid flowing through a channel that narrows, speeding up as it goes. A dashed line marks the sonic horizon, where the flow reaches the speed of sound. Upstream of it, sound sent upstream gets away; downstream of it, sound sent upstream is swept down](images/dumbhole.svg)
 
+*A fluid speeding up through a narrowing channel. Upstream of the sonic horizon, sound sent upstream gets away. Downstream of it, the sound is swept down.*
+
 Unruh showed that such a fluid should give off sound with a thermal spectrum, at a temperature set by how fast the
 flow speeds up as it crosses the sonic horizon:
 
@@ -29,7 +31,7 @@ k_B T = \frac{\hbar}{2\pi}\left|\frac{dv}{dx}\right|_\text{horizon}
 $$
 
 Experiments with ultracold gases, Bose–Einstein condensates, have since made sonic horizons in the laboratory.
-In 2019 Jeff Steinhauer's group reported thermal sound from one, at the temperature this predicts.
+In 2019 Jeff Steinhauer's group reported thermal sound from one, at the temperature this predicts ([Muñoz de Nova and others, 2019](../appendix-c/references.md#hawking-and-unruh-radiation)).
 
 ## The same in flowing space
 
@@ -63,6 +65,8 @@ very close to the horizon lingers there for a long time, then peels away:
 
 ![Outgoing light near a black hole's horizon, against the flow's time: space falling in (faint lines); light sent out from just outside the horizon rising almost vertically beside it at first, then curving away, the closer it starts the longer it lingers; light sent out from just inside is carried in](images/peeling.svg)
 
+*Light sent out from just outside the horizon rises beside it for a while, then curves away. The closer it starts, the longer it lingers. Light sent out from just inside is carried in.*
+
 The simulation sends light straight out from just outside the horizon of a solar-mass hole, starting from a tenth of
 a Schwarzschild radius out down to a millionth, and follows it to three Schwarzschild radii:
 
@@ -79,8 +83,8 @@ formula:
 
 | Black hole | Peeling rate | Temperature from it | Hawking's temperature |
 | --- | --- | --- | --- |
-| 4 million solar masses (Sagittarius A\*) | 0.0127 per second | 1.542 × 10⁻¹⁴ K | 1.542 × 10⁻¹⁴ K |
-| One solar mass | 50,700 per second | 6.167 × 10⁻⁸ K | 6.168 × 10⁻⁸ K |
+| 4 million solar masses (Sagittarius A\*) | 0.0127 per second | 1.542 × 10⁻¹⁴ K | 1.543 × 10⁻¹⁴ K |
+| One solar mass | 50,750 per second | 6.169 × 10⁻⁸ K | 6.170 × 10⁻⁸ K |
 | 5 × 10¹¹ kg (microscopic) | 2.02 × 10²³ per second | 2.453 × 10¹¹ K | 2.454 × 10¹¹ K |
 
 Any wave sent out from near the horizon is stretched the same way, its wavelength growing exponentially. That is the
@@ -118,6 +122,8 @@ flow separates a pair. One member, just outside, slowly peels away and escapes. 
 in.
 
 ![A pair from the vacuum's fluctuations just outside a black hole's horizon: one member escapes outward, with positive energy; its partner is carried in, with negative energy as measured far away, so the hole's mass falls by what escapes](images/pairs.svg)
+
+*A pair just outside the horizon. One member escapes with positive energy. Its partner is carried in with negative energy, so the hole's mass falls by what escapes.*
 
 Measured by an observer far away, the escaping member has positive energy and its partner negative energy, which is
 possible only where space flows faster than light can travel through it. Each pair adds up to nothing: energy is

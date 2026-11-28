@@ -13,6 +13,7 @@ theme:
     - navigation.indexes
     - content.code.copy
     - search.highlight
+    - content.tooltips
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -45,10 +46,10 @@ nav:
       - The Two Body Problem: part2/two-body-problem.md
       - Hollow Sphere: part2/hollow-sphere.md
       - Potential Flow: part2/potential-flow.md
-      - Seams: part2/seams.md
       - Curved Space: part2/curved-space.md
       - Deriving Curved Space: part2/deriving-curved-space.md
       - Multiple Bodies: part2/multiple-bodies.md
+      - Seams: part2/seams.md
       - Conclusion: part2/conclusion.md
   - Part 3 – Dynamic Bodies (Fixed Paths):
       - Dynamic Models: part3/dynamic-models.md
@@ -75,12 +76,14 @@ nav:
       - Viewers: appendix-a/viewers.md
       - Results: appendix-a/results.md
       - File Formats: appendix-a/formats.md
+      - Symbols and Terms: appendix-a/symbols.md
   - Appendix B – Rabbit Holes:
       - appendix-b/index.md
       - How Much Gravity Can Go in the Clocks?: appendix-b/clocks.md
       - Each Body Separately: appendix-b/each-body-separately.md
       - Two Checks on Every Model: appendix-b/two-checks.md
       - Flows With Curl: appendix-b/flows-with-curl.md
+      - More on Seams: appendix-b/more-on-seams.md
       - One Time or Many: appendix-b/one-time-or-many.md
       - The Step and the Geodesic: appendix-b/step-and-geodesic.md
   - Appendix C – References:
@@ -89,6 +92,7 @@ nav:
       - Prior Work: appendix-c/prior-work.md
 
 markdown_extensions:
+  - abbr
   - admonition
   - attr_list
   - tables
@@ -96,6 +100,12 @@ markdown_extensions:
   - pymdownx.arithmatex: {generic: true}
   - pymdownx.highlight
   - pymdownx.superfences
+
+hooks:
+  - scripts/mkdocs_hooks.py
+
+extra_css:
+  - stylesheets/symbols.css
 
 extra_javascript:
   - javascripts/mathjax.js
