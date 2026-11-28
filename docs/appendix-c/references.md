@@ -300,6 +300,21 @@ Hawking's radiation derived in Painlevé's coordinates.
 **R. T. Cahill, "Dynamical 3-space: a review", in *Ether Space-time and Cosmology*, eds. M. C. Duffy and J. Levy (Apeiron, 2009), 135–200.** [arXiv:0705.4146](https://arxiv.org/abs/0705.4146)
 A different flowing-space theory, an alternative to general relativity.
 
+**T. Martin, "Testing the boundary conditions of general relativity near the Earth-Sun saddle point" (1998).** [arXiv:gr-qc/9806033](https://arxiv.org/abs/gr-qc/9806033)
+Space flowing at the speed of free fall, with a proposed clock test at the point between the Earth and the Sun where their pulls cancel.
+
+**J. Czerniawski, "What is wrong with Schwarzschild's coordinates?" (2002).** [arXiv:gr-qc/0201037](https://arxiv.org/abs/gr-qc/0201037)
+The one-body metric in Painlevé and Gullstrand's form, derived from Newton's law of free fall and the equivalence principle.
+
+**P. Nurowski, E. Schücking and A. Trautman, "Relativistic gravitational fields with close Newtonian analogs", in *On Einstein's Path*, ed. A. Harvey (Springer, 1999).**
+Metrics with flat space, as Visser describes the paper. It could not be opened for this page.
+
+**X. Jaén, "Rigid covariance, equivalence principle and Fermi rigid coordinates: gravitational waves" (2018).** [arXiv:1807.06344](https://arxiv.org/abs/1807.06344)
+A plane gravitational wave in coordinates with a velocity field.
+
+**K. Lin, S. Mukohyama, A. Wang and T. Zhu, "Post-Newtonian approximations in the Hořava-Lifshitz gravity with extra U(1) symmetry" (2014).** [arXiv:1310.6666](https://arxiv.org/abs/1310.6666)
+A post-Newtonian expansion in a theory whose clocks keep a single time.
+
 ## Numerical methods
 
 **B. C. Carlson, "Numerical computation of real or complex elliptic integrals", *Numerical Algorithms* 10, 13–26
