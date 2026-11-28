@@ -1,0 +1,27 @@
+GR (first post-Newtonian)        100 R_J  step x 1     -0.081 uas
+GR (first post-Newtonian)         10 R_J  step x 1     -0.017 uas
+eikonal, lambda 0                100 R_J  step x 1     +312.247 uas
+GR (first post-Newtonian)          1 R_J  step x 1     +0.252 uas
+eikonal, N = 1, space from u     100 R_J  step x 1     -0.093 uas
+eikonal, lambda 0                 10 R_J  step x 1     +396.825 uas
+eikonal, lambda 0                  1 R_J  step x 1     +407.682 uas
+eikonal, N = 1, space from u      10 R_J  step x 1     -0.036 uas
+eikonal, N = 1, space from u       1 R_J  step x 1     +0.352 uas
+eikonal, lambda 0                100 R_J  step x 0.5   +312.269 uas
+GR (first post-Newtonian)         10 R_J  step x 0.5   -0.014 uas
+eikonal, lambda 0                 10 R_J  step x 0.5   +396.822 uas
+GR (first post-Newtonian)        100 R_J  step x 0.5   -0.008 uas
+GR (first post-Newtonian)          1 R_J  step x 0.5   +0.327 uas
+eikonal, N = 1, space from u     100 R_J  step x 0.5   -0.018 uas
+eikonal, lambda 0                  1 R_J  step x 0.5   +407.682 uas
+eikonal, N = 1, space from u      10 R_J  step x 0.5   -0.041 uas
+eikonal, N = 1, space from u       1 R_J  step x 0.5   +0.351 uas
+eikonal, lambda 0                100 R_J  step x 0.25  +312.269 uas
+GR (first post-Newtonian)        100 R_J  step x 0.25  -0.008 uas
+GR (first post-Newtonian)          1 R_J  step x 0.25  +0.329 uas
+GR (first post-Newtonian)         10 R_J  step x 0.25  -0.015 uas
+eikonal, lambda 0                 10 R_J  step x 0.25  +396.834 uas
+eikonal, N = 1, space from u     100 R_J  step x 0.25  -0.019 uas
+eikonal, lambda 0                  1 R_J  step x 0.25  +407.674 uas
+eikonal, N = 1, space from u      10 R_J  step x 0.25  -0.005 uas
+eikonal, N = 1, space from u       1 R_J  step x 0.25  +0.349 uas

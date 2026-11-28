@@ -124,9 +124,11 @@ Each model's bending with both bodies, less its bending with each alone:
 | Model | Light passing 1 Jupiter radius out | 10 radii | 100 radii |
 | --- | --- | --- | --- |
 | Potential flow, flat space | +408 µas | +397 µas | +312 µas |
-| Potential flow, space stretched across it | +0.35 µas | −0.04 µas | −0.09 µas |
-| General relativity (first post-Newtonian) | +0.25 µas | −0.02 µas | −0.08 µas |
+| Potential flow, space stretched across it | +0.35 µas | −0.01 µas | −0.02 µas |
+| General relativity (first post-Newtonian) | +0.33 µas | −0.02 µas | −0.01 µas |
 | Measured | | positions to under 10 µas | |
+
+*(The figures under 1 µas are good to about 0.04 µas: that is the most any of them moves when the simulation's step is halved.)*
 
 In flat space the mismatch is 40 times what radio telescopes would see. With space stretched across the flow, it
 matches general relativity to a fraction of a microarcsecond.

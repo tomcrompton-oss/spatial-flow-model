@@ -3,6 +3,15 @@
 An audit of the review's area files against the pages and code as they stand on branch `review-fixes` at commit
 `d15933c`, on 28 November 2026, after the summary's fifteen fixes.
 
+## Since the audit
+
+Settled and committed on 28 November, after this list was written: findings 1, 2, 3, 4, 6, 8, 9, 10, 14, 15, 16, 17,
+19, 20, 22, 23 and 24 of the major list, with tests for lunar ranging's Sun term and the seam rule (11) and a quick
+argument for the five long studies (12). Findings 5, 7 and 18 were already fixed when the audit was made. Finding 21
+(phone layouts) is left as it is by choice. Still open from the major list: the rest of 11 (the slow results), and 13
+(an eccentric binary run as an orbit, and a binary worked out in the model's own time). The minor findings below are
+as the audit left them, except where one of the fixes above happened to settle them.
+
 ## How this was checked
 
 - Every finding in files `01` to `09` was read. Each was checked against the current page or code by reading the
@@ -87,8 +96,8 @@ The counts of small points are approximate, because several findings are lists.
     (2, T1)
 17. **The lunar-range player shows a 40 cm notch where the Moon crosses the seam; the text speaks only of 11 cm.**
     `docs/part2/curved-space.md:19-26`. (2, P2)
-18. **The turning-flow caption says the Sun's paths turn back two thirds of the way to the Earth; the published paths
-    stop at one third.** `docs/part3/curving-the-turning-flow.md:41`. (2, P3)
+18. *Withdrawn: already fixed.* The published paths were redrawn in `54be6c7`. Each of the Sun's paths now reaches
+    0.667 AU and turns back, as the caption says. The audit measured them wrongly. (2, P3)
 19. **Captions send the reader to controls the embedded player lacks** (zoom, a View menu, a Background menu).
     (2, P5)
 20. **No diagram has a visible caption.** All 52 have alt text only. (2, C1)

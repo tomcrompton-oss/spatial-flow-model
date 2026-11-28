@@ -13,15 +13,15 @@ $$
 $$
 
 For a jump that is the same all over the seam, a jump across the ray cancels going in and coming out, and one along it
-doesn't. A toy model of a circular seam gives 17″ for a 13 km/s jump along the ray. Light past a moving Jupiter showed
+doesn't. Light past a moving Jupiter showed
 it on a huge scale:
 
-| Light past Jupiter, the Sun 5.2 AU away: the cross term between the two bodies (µas) | 1 Jupiter radius | 10 | 100 |
-| --- | --- | --- | --- |
-| General relativity, Jupiter on its orbit | +0.34 | −0.05 | −0.11 |
-| The carried flow, flat space, Jupiter on its orbit | +1,757,180 | +1,606,733 | +106,274 |
+| Light past a moving Jupiter: how far each model is from general relativity (µas) | Passing at 1 Jupiter radius | At 10 Jupiter radii |
+| --- | --- | --- |
+| One potential, space curved | 0.4 | 0.1 |
+| The carried flow, flat space | 200,000 | 180,000 |
 
-Seconds of arc where general relativity has fractions of a millionth.
+That is a fifth of a second of arc, where one potential is within half a millionth of one. The test is the one on [One Potential](../part3/one-potential.md): the angle between a ray passing close to Jupiter and one passing 100 Jupiter radii out, with each ray 0.6 AU either side of Jupiter. The carried flow's figures are the same at three step sizes.
 
 **What it taught.** A model's regions have to share one time, or meet only where their times agree. Part 3's one
 potential does the first: one $S$ for the whole plane, so the time can't jump. Seams does the second: a seam is

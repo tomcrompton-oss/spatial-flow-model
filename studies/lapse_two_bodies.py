@@ -110,13 +110,16 @@ def lunar(model):
   return model, {'cosD': 2*np.mean(ms*np.cos(Ds)), 'mean': ms.mean(), 'swing': (ms.max() - ms.min())/2, 'rows': rows}
 
 
-def bend(S, b, half=10*AU, fraction=0.002):
+def bend(S, b, half=10*AU, fraction=0.0005):
+  """light's bending past the bodies. each step is a fraction of the distance to the nearest body, and at most that
+  fraction of 5 AU/c: at four times this step the cross terms under 1 uas were not converged (general relativity's at 1
+  R_J read +0.25 uas, and is +0.33); halving this one moves them by 0.04 uas at most"""
   calc = MetricCalculator(S)
   p = Particle()
   p.pos = np.array([DJ + b, -half])
   calc.initLight(p, np.array([0.0, 1.0]))
   while p.pos[1] < half:
-    calc.move(p, calc.stepSize(p, fraction, 0.01*AU/C))
+    calc.move(p, calc.stepSize(p, fraction, 5*fraction*AU/C))
   return math.atan2(-p.v[0], p.v[1])
 
 
