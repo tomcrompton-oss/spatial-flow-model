@@ -50,6 +50,11 @@ run: python3 studies/lapse_moon.py [days]     (default 90; prints, and writes
      python3 studies/lapse_moon.py 90 [differenced] 'steps=30|15'     (other steps than 60 and 30 s)
      python3 studies/lapse_moon.py 90 [differenced] order=4     (Runge-Kutta's rule, not the midpoint rule: needed
                                                                 for the J = 0 flows, whose step error is 100x GR's)
+     python3 studies/lapse_moon.py quick     (about 4 minutes: 10 days, differenced, order 4, steps 240 and 120 s, for
+                                             GR and for one potential with its corrections. to zero step it should
+                                             give GR k +0.0001, rms 0.0000 m, and one potential k -0.0426, rms
+                                             0.0011 m. ten days is too short to measure k as the pages do: this
+                                             checks that the study still runs and gives what it gave)
 """
 import math
 import os
@@ -69,6 +74,8 @@ from multi_body_pn import NODES, WEIGHTS
 MODELS = ['GR', 'turning, flat', 'turning, N = 1, space from u from its body', 'carried, flat',
           'carried, N = 1, space from u from its body']
 DTS = (60.0, 30.0)
+#the quick case (python3 studies/lapse_moon.py quick): GR, the method's check, and one potential with its corrections
+QUICK = ['10', 'differenced', 'order=4', 'steps=240|120', 'models=GR|GR in the turning time, chi, no lapse']
 #the integrator's order (engine/metric.py MetricCalculator): 2, the midpoint rule, or 4, Runge-Kutta's. from the
 #environment, so that the pool's workers (spawned, not forked: they don't see main's globals) have it too
 ORDER = int(os.environ.get('LAPSE_MOON_ORDER', '2'))
@@ -443,6 +450,8 @@ def main():
     return refit(sys.argv[2])
   if len(sys.argv) > 2 and sys.argv[1] == 'residuals':
     return residuals(sys.argv[2])
+  if 'quick' in sys.argv[1:]:   #a short case with a known answer (see the notes above)
+    sys.argv[1:] = QUICK
   days = float(sys.argv[1]) if len(sys.argv) > 1 else 90.0
   differenced = 'differenced' in sys.argv[2:]
   global MODELS

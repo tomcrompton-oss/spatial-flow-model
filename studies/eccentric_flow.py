@@ -27,6 +27,9 @@ G = 1, M = m1 + m2 = 1, a = 1 (period 2 pi). numpy only
 
 run: python3 studies/eccentric_flow.py     (about two hours; prints, and writes
      logs/modelChecks/eccentricFlow_<datetime>/summary.log)
+     python3 studies/eccentric_flow.py quick     (about 9 minutes: the check on circles, then equal masses with
+     e = 0.6 at periastron only. it should give the check 7.6e-04 and 1.3e-03, and at periastron one-valued 0.753,
+     won by folded paths 0.247, the seam on the line at 0.499 and 0.501)
 """
 import math
 import os
@@ -256,8 +259,9 @@ def main():
     diffs.append(np.nanmedian(np.abs(d))/scale)
   say('check, circles (q = 0.1): phi at t = 1 turned back, less phi at t = 0, median over the bins / max |phi|: '
       '%.1e, %.1e (the bins\' own scatter)' % tuple(diffs))
-  for q in (0.1, 1.0):
-    for e in (0.0, 0.3, 0.6):
+  quick = 'quick' in sys.argv[1:]   #a short case with a known answer (see the notes above): equal masses, e = 0.6
+  for q in ((1.0,) if quick else (0.1, 1.0)):
+    for e in ((0.6,) if quick else (0.0, 0.3, 0.6)):
       orbit = Orbit(q, e)
       fam0 = snapshot(orbit, 0.0)
       y, p = saddle(orbit, 0.0)
@@ -265,7 +269,7 @@ def main():
       if np.isnan(offset):
         say('q %.1f  e %.1f: a family does not reach the saddle at periastron' % (q, e))
         continue
-      for ts, label in ((0.0, 'periastron'), (math.pi/2, 'a quarter period on'), (math.pi, 'apastron')):
+      for ts, label in ((0.0, 'periastron'), (math.pi/2, 'a quarter period on'), (math.pi, 'apastron'))[:1 if quick else 3]:
         fam = fam0 if ts == 0.0 else snapshot(orbit, ts)
         cov = coverage(orbit, ts, fam, offset)
         seam = seamAlongLine(orbit, ts, fam, offset)
