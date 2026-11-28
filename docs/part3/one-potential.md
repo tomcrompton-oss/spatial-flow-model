@@ -14,17 +14,16 @@ and back for fifty years, measures that to better than 1% ([Williams, Turyshev a
 
 ![The Sun with the Earth's orbit round it, and the Earth at four places a quarter of a year apart. At each, the Moon's orbit is drawn as an ellipse with its long axis marked, against a fixed direction; the axis has turned a little further at each place: de Sitter's precession, hugely exaggerated](images/desitter.svg)
 
+*The Moon's orbit at four places a quarter of a year apart. Its long axis has turned a little further at each: de Sitter's precession, hugely exaggerated.*
+
 The simulation runs the Moon round the Earth for 90 days, with the Earth going round the Sun, through each model's
-flow. General relativity's Moon is then fitted to the model's: its start is free, and its orbit is turned by a
-fraction $k$ of de Sitter's rate, also free.
+flow. The comparison then takes three steps.
 
-- $k = 0$: the model's Moon turns as general relativity's does.
-- $k = 1$: it doesn't turn at all.
+1. The simulation finds the general-relativity Moon that lies closest to the model's. That Moon may start anywhere, and its orbit's turn may be any share of de Sitter's.
+2. $k$ is the share of de Sitter's turn that the model's Moon is missing. $k = 0$ means the model's Moon turns as general relativity's does. $k = 1$ means it has none of de Sitter's turn.
+3. Whatever still doesn't match is what is "left after the fit", in metres.
 
-What the fit can't take up is left over, in metres. To see the relativistic part alone, each model is run twice, with
-the speed of light as it is and a thousand times larger, and the difference is added to Newton's Moon: any error in
-the model's Newtonian part cancels. General relativity run through the same pipeline gives $k = -0.001$ and 0.5 mm left:
-that is the floor of the method.
+One more step picks out relativity's part. Each model is run twice, with the speed of light as it is and with it a thousand times larger. With light that fast, relativity all but vanishes. So the difference between the two runs is relativity's part alone, and any error in the model's Newtonian part cancels. That difference is added to Newton's Moon before the fit. General relativity run the same way gives $k = -0.001$ and 0.5 mm left: that is the floor of the method.
 
 | The Moon over 90 days | $k$ (0 = general relativity) | Left after the fit |
 | --- | --- | --- |
@@ -43,6 +42,8 @@ Jupiter's motion, about 50 microarcseconds, with positions good to about 10 ([Fo
 
 ![A quasar far away on the left and radio telescopes on the right. Two rays travel between them: one passing close to Jupiter, which moves across at 13 km/s, bent towards it; and a reference ray passing 100 Jupiter radii out. The telescopes measure the angle between the two rays where they arrive](images/jupiterrays.svg)
 
+*Two rays from a quasar reach the same telescopes, one passing close to the moving Jupiter and one passing 100 Jupiter radii out. The telescopes measure the angle between them.*
+
 The simulation sends two rays from far away past Jupiter, on its orbit round the Sun, to one observer: one close to
 Jupiter and one 100 Jupiter radii out. Each ray starts 0.6 AU before Jupiter and ends 0.6 AU beyond it. It compares the angle between them with general relativity's.
 
@@ -60,9 +61,7 @@ longer rays would test the simulation, not the model.
 
 ## Why: the constant
 
-Both tests point back to the constant the turning flow chose. In Parts 1 and 2 the flow's speed was set by one rule:
-$u^2/2 = \Phi$, the potential from all the bodies. With the bodies moving, the flow at each place changes with time,
-and the rule takes that in. With $S$ the flow's potential, as in Part 2 (the flow is minus its slope, $\mathbf u = -\nabla S$),
+Both tests point back to the constant the turning flow chose. [Carrying the Flow](carrying-the-flow.md#two-bodies-going-round-each-other) gave the rule for the flow's speed,
 
 $$
 \frac{u^2}{2} - \frac{\partial S}{\partial t} = \Phi + J
@@ -78,6 +77,8 @@ moving Jupiter, still see it.
 
 ![Two panels, the Sun and the Earth. Left, the turning flow with its constant: space flows in towards the Sun only out to a dashed circle two thirds of the way to the Earth, where the Sun's flow stops, and the Earth's region of flow reaches out to meet it. Right, one potential with no constant: space flows in towards the Sun from everywhere, and the Earth's region is only its own small neighbourhood](images/onepotential.svg)
 
+*Left, the turning flow with its constant: the Sun's flow stops two thirds of the way to the Earth. Right, one potential with no constant: space flows in towards the Sun from everywhere.*
+
 The fix is to go back to Parts 1 and 2: $J = 0$. The flow, steady in the frame turning with the bodies, is then one
 potential over the whole plane. No flow stops, and the Sun's paths reach everywhere. Space is curved across the flow,
 as in Part 2.
@@ -87,7 +88,7 @@ bodies at rest and measured its time by clocks falling with space, and found the
 their speed through space, a potential flow keeping $u^2/2 = \Phi$, and space stretched across it. The same steps
 work with the bodies going round each other. They give Bernoulli's equation above with $J = 0$, the same clocks and
 the same curved space, plus small corrections to the flow, of the first order beyond Newton, from the bodies' motion.
-For light those corrections are too small to matter; for the Moon's orbit over months, they are kept.
+A run of light past Jupiter with those corrections in changes the result by 0.8 µas at 1 Jupiter radius and by 0.02 µas at 10 Jupiter radii, and those two figures are the same at half the step. That is far inside the 10 µas the test needs, so the light tests on this page are run without the corrections. For the Moon's orbit over months, they are kept.
 
 So the tests below use two versions of the model. The light tests use the flow without the small corrections. The
 Moon test uses the flow with them. With them, the model is general relativity's own description of the same bodies,
@@ -109,7 +110,7 @@ beyond Newton, written in the time kept by clocks falling with space. None is fi
 | A correction that keeps clocks slowed only by their speed | With the bodies moving, the flow needs one more small change, so that a clock is still slowed only by its speed through space. | The same rule about clocks, now with the bodies moving. In Einstein's equations it is Raychaudhuri's equation. |
 | Each body's potential carried at its velocity | A moving body's potential moves with it. That adds a small flow along the body's velocity $\mathbf V$, of size $4GMV/rc^2$ at a distance $r$ from it. | Einstein's momentum constraint. |
 
-Together they take the Moon test from 98 km to 2.7 cm. Later pages call the third one "the moving potentials".
+Together they take the Moon test from 98 km to 2.7 cm. The third matters to the Moon on its own: with the first two kept and the third left out, the Moon keeps only a fifth of its de Sitter turn ($k = +0.81$), and 0.62 m is left after the fit. Later pages call the third one "the moving potentials".
 Part 4 depends on it: without it, a binary of two equal masses turns a third as fast as it should.
 
 ## The tests it passes

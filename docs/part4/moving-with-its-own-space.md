@@ -8,6 +8,8 @@ fell differently from a single body. This page keeps each body's own flow.
 
 ![Left, a body moving at v, and its own inflow round it, the same from every side: the flow round the body is the two together. Right, the same averaged over a small circle round the body: the inflow, the same from every side, cancels, and what is left is the body's own velocity](images/ownspace.svg)
 
+*Left, a moving body and its own inflow, the same from every side. Right, averaged over a small circle round the body, the inflow cancels and what is left is the body's own velocity.*
+
 The flow is [one potential](../part3/one-potential.md) for the whole plane, as in Part 3, with each body's own flow in
 it. Close to a body, the flow is the body's velocity plus its own inflow, the same from every side. Averaged over a
 small sphere round the body, the inflow cancels, and what is left is the body's velocity and the other bodies'
@@ -68,7 +70,7 @@ Two rows show which parts matter:
 - **The other body's field alone** is what [the last page](each-body-in-the-others-flow.md) did, and it misses: the
   term where a body's own field changes how the other's acts on it is exactly what averaging keeps.
 - **Each body's potential carried at its velocity** is one of the small corrections to the flow that Part 3 brought
-  in from general relativity. The Moon hardly needed it. The binary does: without it, the orbit's closest point turns
+  in from general relativity. The Moon needed it: without it, the Moon keeps only a fifth of its de Sitter turn ($k = +0.81$, with 0.62 m left after the fit). The binary needs it as much: without it, the orbit's closest point turns
   by $2\pi(3 - 8\nu)\,GM/(c^2p)$ each orbit, with $p$ the orbit's size (its semi-latus rectum), where general
   relativity has $2\pi \cdot 3\,GM/(c^2p)$: a third as fast at equal masses. (This comes from the pair's equations of
   motion, worked out the same way, not from a run.)
@@ -83,7 +85,7 @@ Two rows show which parts matter:
 ## Off circles
 
 With the bodies on circles the flow is steady in the frame turning with them. On an eccentric orbit there is no such
-frame, so the flow is built step by step in time, keeping Bernoulli's equation. On it, each body's space was measured
+frame, so the flow is built step by step in time, keeping Bernoulli's equation. This flow is built at Newton's order, without Part 3's corrections, and each body's flow is started evenly in every direction about the body's velocity. So the check below is a check of that construction: it shows that the other body's pull leaves the average unchanged as the ring shrinks. On it, each body's space was measured
 the same way: averaged over rings round the body, at its closest and farthest points, for mass ratios 0.1 and 1 and
 eccentricities 0 and 0.6.
 
@@ -99,7 +101,7 @@ the cases tried.*
 [Open full screen](../../viewer/index.html?run=../runs/eccentricBodies/ownSpace.full.json){ target=_blank }
 
 Further out it grows, as the other body's tide does, and close in it goes to zero: each body moves with its own space
-on any orbit. A body moving that way is a body moving by general relativity's two-body equations, which give the
+on the orbits tried. A body moving that way is a body moving by general relativity's two-body equations, which give the
 orbit's turning for every eccentricity, keep the pair's centre still, and have no Nordtvedt effect. Those three are
 argued from the equations here, not run as orbits.
 
@@ -108,8 +110,8 @@ argued from the equations here, not run as orbits.
 | Test | Each body in the others' flow | Moving with its own space |
 | --- | --- | --- |
 | A binary's orbit turning, equal masses (general relativity: 1) | ❌ 1.166 | ✅ 1, worked out exactly for circles |
-| The pair's centre (general relativity: stays put) | ❌ 0.17 m/s² at mass ratio 0.1 | ✅ stays put: general relativity's equations, argued |
-| Nordtvedt's $\eta$ (lunar laser ranging: (4.4 ± 4.5) × 10⁻⁴) | ❌ −0.76 | ✅ 0: general relativity's equations, argued |
+| The pair's centre (general relativity: stays put) | ❌ 0.17 m/s² at mass ratio 0.1 | stays put by general relativity's equations: argued, not run |
+| Nordtvedt's $\eta$ (lunar laser ranging: (4.4 ± 4.5) × 10⁻⁴) | ❌ −0.76 | 0 by general relativity's equations: argued, not run |
 | A light body: the Moon's de Sitter turn, $k$ (Part 3) | ❌ +0.45 | ✅ −0.009 |
 
 ## Where it stops
