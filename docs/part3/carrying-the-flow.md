@@ -1,5 +1,9 @@
 # Carrying the Flow
 
+!!! abstract "Key points"
+    - A moving body carries its space with it, not just the pattern of its flow (model 3.1).
+    - Building Part 2's flow in a frame that turns with two bodies (models 3.B and 3.C) fails, because one constant cannot suit both bodies.
+
 Part 2 built its flow for bodies held still. The first question with the bodies moving is the simplest: what happens
 to a body's flow when the body moves?
 
@@ -103,3 +107,8 @@ constant $J$, and [One Potential](one-potential.md) removes it.
 
 *The code: studies/moving_bodies.py (the ball and the clocks beside the moving Earth), studies/turning_eikonal.py (the
 turning flow); the flow: engine/turning.py.*
+
+!!! example "Going further"
+    - [3.A Carried Pattern](../appendix-b/carried-pattern.md): the first model, in full.
+    - [3.B Turning Flow](../appendix-b/turning-flow.md): the turning flow and light past the Sun.
+    - [3.C Turning Flow, Curved](../appendix-b/turning-flow-curved.md): the same with space curved.

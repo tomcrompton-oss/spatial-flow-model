@@ -5,6 +5,7 @@ flowing space, and compared with general relativity or with a measurement. This 
 simulations work, for anyone who wants to run them, check them, or add to them.
 
 - This page: how a simulation runs, what it writes, and how the results are viewed.
+- [Running Your Own Simulations](running-your-own.md): how to download the code, rerun a study and set up a simulation of your own.
 - [The Simulator](simulator.md): how the code is built, its core classes and the step that moves a particle.
 - [Models](models.md): each model in the documentation, and the Python that runs it.
 - [Viewers](viewers.md): the desktop and browser viewers, and the player embedded in the pages.

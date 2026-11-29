@@ -1,5 +1,9 @@
 # The Shapiro Time Delay
 
+!!! abstract "Key points"
+    - Radar passing the Sun is delayed as exact general relativity says, to 5 parts in 10⁷ at the Sun's edge.
+    - The outward and return legs take different times, by 0.042 s, because the light travels with the flow one way and against it the other.
+
 
 Irwin Shapiro proposed a further test that could be done within the solar system, sometimes called the fourth
 classical test: a delay in the round-trip time of radar signals bounced off other planets. The situation is like the
@@ -82,3 +86,7 @@ than in flat space: the Shapiro delay, close to the weak-field estimate of about
 [Open full screen](../../../viewer/index.html?run=../runs/part1/part1_radar.full.json){ target=_blank }
 
 *The code: studies/four_tests.py (shapiro), against exact general relativity in engine/exact.py.*
+
+!!! example "Going further"
+    - [Results](../../appendix-a/results.md): the runs behind this page.
+    - [References: one body](../../appendix-c/references.md#one-body-the-exact-results-it-is-checked-against): Shapiro's measurement and the exact delay.

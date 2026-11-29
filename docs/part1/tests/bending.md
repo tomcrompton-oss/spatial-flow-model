@@ -1,5 +1,9 @@
 # The Bending of Light
 
+!!! abstract "Key points"
+    - Flowing space with special relativity bends light grazing the Sun by the full 1.75 arcseconds, twice what Newton's gravity gives.
+    - The simulation agrees with exact general relativity to better than 1 part in 10⁷, from the Sun's edge down to 7 Schwarzschild radii from a black hole.
+
 
 Newtonian gravity also predicts that starlight bends round a massive body — Cavendish and Soldner both pointed this
 out around 1800 — and Einstein's first, 1911, calculation from the equivalence principle gave the same value. In
@@ -65,3 +69,7 @@ towards the factor of two in the table (2.8 at 30 Schwarzschild radii, from 150 
 
 *The code: studies/four_tests.py (bending: all four calculators for the Sun, the flow model for the hole), against
 exact general relativity in engine/exact.py.*
+
+!!! example "Going further"
+    - [Results](../../appendix-a/results.md): the runs behind this page.
+    - [References: one body](../../appendix-c/references.md#one-body-the-exact-results-it-is-checked-against): the exact results the simulation is checked against.

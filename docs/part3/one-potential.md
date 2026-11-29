@@ -1,5 +1,10 @@
 # One Potential
 
+!!! abstract "Key points"
+    - Model 3.2 keeps one potential for all the bodies, with no constant chosen for any one of them.
+    - With space curved and the flow's small corrections (model 3.3), the Moon's orbit turns as general relativity says, to within 1%.
+    - Light past the Sun and past a moving Jupiter also agree with general relativity.
+
 [Carrying the Flow](carrying-the-flow.md) ended with two models that were not kept. The turning flow, model 3.B,
 passes Newton's gravity round the moving Earth and lunar laser ranging's Sun term. With space curved, model 3.C, it
 also passes light grazing the Sun. Every one of those tests looked at light, or at something held still near the
@@ -156,3 +161,8 @@ Runge–Kutta rule, at 120 and 60 second steps; the plot from its residuals comm
 engine/carried.py's FreeFallTurning (general relativity in the one potential's time; the Moon without the
 corrections is the study's model "turning J = 0, Einstein's space") and ChiTable (the table; the
 finer one was run from notes/review/scratch/moon27/lapse_kept.py).*
+
+!!! example "Going further"
+    - [Flows With Curl](../appendix-b/flows-with-curl.md): the other way out of the problem of one constant.
+    - [One Time or Many](../appendix-b/one-time-or-many.md): light past Jupiter with the two sides' times kept apart.
+    - [References: measurements](../appendix-c/references.md#measurements): lunar laser ranging, Cassini and the Jupiter experiment.

@@ -1,5 +1,10 @@
 # Part 5 – Gravitational Waves
 
+!!! abstract "Key points"
+    - A gravitational wave is a flow of space, and for a wave crossing the plane, space curved by how that flow varies.
+    - Space's own wave equation gives the standard formula for the waves a binary sends out.
+    - With general relativity's radiation reaction put into the flow, the Hulse–Taylor pulsar's orbit shrinks at general relativity's rate.
+
 ## Where we are
 
 Part 4 ended with bodies that move each other as general relativity's do, to the first order beyond Newton. Nothing
@@ -211,3 +216,8 @@ centre.*
 
 *The code: engine/radiation.py, engine/wave_source.py and engine/metric.py (WaveSpacetime); the studies
 binary_waves.py, grav_wave_curved.py, wave_source.py, flow_reaction.py and binary_inspiral.py.*
+
+!!! example "Going further"
+    - [5.A Wave Flow in Flat Space](appendix-b/wave-flow.md): why a wave across the plane needs curved space.
+    - [References: gravitational waves](appendix-c/references.md#gravitational-waves): the quadrupole formula, Peters and Mathews, and the Hulse–Taylor pulsar.
+    - [What Is Still Open](conclusion/still-open.md): what is put in and not derived.

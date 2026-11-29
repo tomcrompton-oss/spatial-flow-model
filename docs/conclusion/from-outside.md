@@ -1,5 +1,10 @@
 # What Comes From Outside
 
+!!! abstract "Key points"
+    - Three things have to be put into the model from outside: special relativity, the bodies' masses, and Einstein's equation as one law about falling space.
+    - Two more are needed as the model stands: space at rest far from the bodies, and the radiation reaction.
+    - Everything else follows from the flow and those five.
+
 Each step of [the model, step by step](step-by-step.md) brings something in from outside the flow: Newton's law,
 special relativity, Einstein's equations, the post-Newtonian metric, Hadamard's averaging. This page asks which of them
 can be derived from the flow of space instead.
@@ -144,3 +149,7 @@ python3 studies/field_from_bodies.py
 ```bash
 python3 studies/constraints.py
 ```
+
+!!! example "Going further"
+    - [References: where the model's rules come from](../appendix-c/references.md#where-the-models-rules-come-from): the sources for each rule.
+    - [What Is Still Open](still-open.md): the rows here that are argued and not checked.

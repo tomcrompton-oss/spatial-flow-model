@@ -1,5 +1,10 @@
 # Spinning Bodies
 
+!!! abstract "Key points"
+    - A spinning body is matter going round, and the corrections Part 3 found already give its effect: a swirl in the flow round it.
+    - Orbits with and against the spin turn as exact general relativity (Kerr) says, to the first order in the spin.
+    - Only orbits in the body's equator were run.
+
 Real bodies spin. [Rotating Black Holes](../part1/rotating-black-holes.md) in Part 1 handled one spinning hole with
 Hamilton and Lisle's river model, in which a spinning hole's space twists as it flows. That was built for a single hole
 at rest. The model of Parts 2 to 4 has no twist: it has one potential for every body, space curved across the flow,
@@ -86,3 +91,7 @@ momentum, which is the true path through the flow ([The Step and the Geodesic](.
   couples to the orbit; by the same moving potentials it should be general relativity's, but that isn't run.
 
 *The code: studies/frame_dragging.py (the orbits, the comparison with exact Kerr in engine/exact.py, and the player).*
+
+!!! example "Going further"
+    - [Rotating Black Holes](../part1/rotating-black-holes.md): one spinning hole, exactly.
+    - [References: rotating holes](../appendix-c/references.md#rotating-holes): Kerr's solution and frame dragging.

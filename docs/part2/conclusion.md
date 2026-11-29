@@ -1,5 +1,10 @@
 # Conclusion
 
+!!! abstract "Key points"
+    - For bodies at rest, a flow with no swirl and space stretched across it is general relativity to the first order beyond Newton.
+    - It passes every test with light and clocks. A mass moving among several bodies still needs a further correction.
+    - Every body so far was held still, and real bodies move.
+
 ## Where we started
 
 Part 1 ended with a single body, where flowing space is general relativity exactly. A second body raised a problem
@@ -63,3 +68,7 @@ is put, while moving it changes paths by only tens of metres in a million kilome
 The second is the bodies. Every test in Part 2 held them still. Real bodies move: the Moon round the Earth, the Earth
 round the Sun, two stars round each other. Moving bodies carry their flows with them, and that is where the next tests
 are.
+
+!!! example "Going further"
+    - [The Discarded Models](../appendix-b/discarded-models.md): models 2.A and 2.B in full.
+    - [Two Checks on Every Model](../appendix-b/two-checks.md): two quick checks applied to every model in Part 2.

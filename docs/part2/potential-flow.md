@@ -1,5 +1,10 @@
 # Potential Flow
 
+!!! abstract "Key points"
+    - Model 2.1 takes the flow's speed from the bodies' potentials added together, and its direction from the rule that the flow has no swirl.
+    - Space then falls at exactly Newton's $g$ and clocks keep general relativity's rates.
+    - Each body has its own region of the flow, and the regions meet at a seam where the flow's direction jumps.
+
 [The Two Body Problem](two-body-problem.md) left us with a speed for space but no direction: the two bodies'
 potentials added say how fast space must flow, but nothing says which way. The [Hollow Sphere](hollow-sphere.md)
 showed two things. A flow can change direction abruptly at a boundary, and something crossing it changes reference
@@ -120,3 +125,8 @@ laser ranging, the distance to the Moon measured to millimetres. That is where [
 
 *The code: studies/two_body_tests.py (orbits round both holes), studies/multi_body_clocks.py (clocks); the flow
 itself: engine/two_centre.py.*
+
+!!! example "Going further"
+    - [Two Checks on Every Model](../appendix-b/two-checks.md): how each model does on energy and on falling at $g$.
+    - [Flows With Curl](../appendix-b/flows-with-curl.md): what happens if the flow is allowed to swirl.
+    - [2.A Added Flows](../appendix-b/added-flows.md): the model the clocks are compared with.

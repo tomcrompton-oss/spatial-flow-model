@@ -1,5 +1,10 @@
 # Black Holes
 
+!!! abstract "Key points"
+    - In the model every body is a black hole: a point that space flows into, reaching the speed of light at the Schwarzschild radius.
+    - The horizon is where space falls in at the speed of light, so light aimed straight out stands still there and nothing inside gets out.
+    - Signals sent by a traveller falling in arrive when exact general relativity says they do.
+
 So far we have looked at bodies in the solar system: the Sun, the Earth, Mercury and Venus. But in the model every
 one of them is a black hole. A body is a point that space flows into at the escape speed,
 
@@ -244,3 +249,8 @@ where the coordinates came from:
 
 *The code: studies/black_holes.py (fall, flashes and probe), checked against exact general relativity in
 Gullstrand–Painlevé time; the diagrams: scripts/draw_diagrams.py.*
+
+!!! example "Going further"
+    - [White Holes](white-holes.md): the same flow run backwards.
+    - [Part 6](../part6/index.md): what the flow at a horizon has to do with Hawking radiation.
+    - [References: space as a flowing river](../appendix-c/references.md#the-model-space-as-a-flowing-river): Gullstrand, Painlevé and the river model.

@@ -1,5 +1,9 @@
 # Hypothesis
 
+!!! abstract "Key points"
+    - A clock held still in a gravitational field runs slow by exactly the amount that special relativity gives a clock moving at the escape speed.
+    - The hypothesis takes that literally: space falls into a body at the escape speed, and a clock is slowed only by its speed through the space it is in.
+
 Classically the vacuum was treated as nothing, defined only by what it lacks. But with quantum mechanics, and the
 various possible explanations of dark energy, the once empty vacuum may now be seething with zero-point energy,
 virtual particles or dark energy.
@@ -52,3 +56,7 @@ relativity to test the model, and to make sure that it stays on track.
     through it, is the Schwarzschild solution in Gullstrand–Painlevé coordinates (1921–22), and Hamilton and Lisle's
     ["river model of black holes"](https://arxiv.org/abs/gr-qc/0411060) (2008) develops the picture, including a
     spinning hole (see [Rotating Black Holes](rotating-black-holes.md)).
+
+!!! example "Going further"
+    - [Mechanics of Spatial Flow](mechanics/index.md): the next page, which turns the idea into rules.
+    - [References: space as a flowing river](../appendix-c/references.md#the-model-space-as-a-flowing-river): where the picture has appeared before.

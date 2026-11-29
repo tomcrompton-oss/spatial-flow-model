@@ -1,5 +1,9 @@
 # The Model, Step by Step
 
+!!! abstract "Key points"
+    - The finished model has eleven steps, each adding one thing and keeping everything before it.
+    - With step 3.3 it is general relativity's whole first step beyond Newton, written in the time of clocks that fall with space.
+
 The model was built up one feature at a time, from a Newtonian flow to the flow that is general relativity for bodies
 moving each other. Parts 1 to 5 tell that story with every rule that failed along the way. Here only the steps that
 stay are listed: each adds one thing and keeps everything before it. The models that were tried and not kept have
@@ -125,3 +129,8 @@ at its horizon, and [Part 6](../part6/index.md) follows that from the flow as it
   about 10⁻⁸ of its speed. By step 4.1 the bodies move by general relativity's two-body equations. An eccentric binary followed with those equations turns by general relativity's amount, and the pair's centre stays put. No binary has been stepped through the flow itself, orbit after orbit. The Nordtvedt effect needs a pair falling in a third body's field, which has not been run, so its absence is argued.
 - **Spin off the plane.** The engine is planar, so frame dragging's tilt of an orbit (LAGEOS, Gravity Probe B) isn't
   run; step 4.2's equatorial orbits match exact Kerr's to the first order in the spin.
+
+!!! example "Going further"
+    - [The Discarded Models](../appendix-b/discarded-models.md): the steps that were not kept.
+    - [Models](../appendix-a/models.md): the code for each step.
+    - [Prior Work](../appendix-c/prior-work.md): each step against the published literature.

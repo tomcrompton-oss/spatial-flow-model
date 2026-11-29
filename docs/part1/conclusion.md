@@ -1,5 +1,10 @@
 # Conclusion
 
+!!! abstract "Key points"
+    - Round a single body, space falling in at the escape speed is exact general relativity. It passes all four classic tests and describes black holes.
+    - The picture is general relativity in coordinates that Gullstrand and Painlevé found, reached here from Newton and special relativity.
+    - It is not yet a full account of gravity, because everything so far has one body.
+
 ## Where we started
 
 Part 1 began with a simple observation. A clock held still at some point in a gravitational field runs slow, by
@@ -49,3 +54,7 @@ Not yet. There is an elephant in the room that we have ignored so far. Everythin
 body: one sun, one black hole, with space flowing straight into it. What happens when we introduce a second massive
 body? Each body's flow on its own is simple. How the two combine is not, and that is where
 [Part 2](../part2/two-body-problem.md) begins.
+
+!!! example "Going further"
+    - [Prior Work](../appendix-c/prior-work.md): how Part 1 compares with what is published.
+    - [How Much Gravity Can Go in the Clocks?](../appendix-b/clocks.md): other ways of writing the same one-body result.

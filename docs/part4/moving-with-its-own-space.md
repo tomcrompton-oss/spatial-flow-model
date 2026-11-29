@@ -1,5 +1,10 @@
 # Moving With Its Own Space
 
+!!! abstract "Key points"
+    - Model 4.1 moves each body with the space round it, averaged over a small sphere.
+    - On any orbit that gives each body exactly the acceleration of general relativity's two-body equations.
+    - It needs each body's potential carried at its velocity. Without that the orbit turns a third as fast.
+
 [Each body in the others' flow](each-body-in-the-others-flow.md) left each body's own flow out, and failed three tests
 for comparable masses: the binary's orbit turned 17% too fast, its centre accelerated by itself, and a falling pair
 fell differently from a single body. This page keeps each body's own flow.
@@ -130,3 +135,8 @@ metres a year. [Part 5](../part5.md) asks whether flowing space can carry those 
 *The code: studies/binary_regularized.py (the flow round the Earth, the circular binary worked out exactly, and the
 orbit's turning); studies/eccentric_bodies.py (each body's space off circles, on the flow of
 studies/eccentric_flow.py); studies/binary_model_time.py (the circular binary in the model's own time, and the control); studies/binary_any_orbit.py and studies/binary_centre.py (each body's acceleration and the pair's centre on any orbit); studies/binary_eccentric_orbit.py (the eccentric binary followed, with fourth-order Runge–Kutta at 4,000 and 8,000 steps an orbit).*
+
+!!! example "Going further"
+    - [What Is Still Open](../conclusion/still-open.md): what this result rests on and what has not been run.
+    - [References: beyond Newton](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): general relativity's two-body equations.
+    - [Prior Work](../appendix-c/prior-work.md): where the averaging rule comes from.

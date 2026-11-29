@@ -1,5 +1,9 @@
 # Dynamic Models
 
+!!! abstract "Key points"
+    - When bodies move, each carries its flow with it, the seams move, and no single frame has every body at rest.
+    - Part 3 moves the bodies on given paths. Part 4 lets the flow move them.
+
 ## Where we are
 
 Parts 1 and 2 held every body still. Part 1 showed that round a single body, space flowing in at the escape speed is

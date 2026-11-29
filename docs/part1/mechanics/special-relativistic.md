@@ -1,5 +1,9 @@
 # Special Relativistic
 
+!!! abstract "Key points"
+    - Special relativity limits a particle's speed through the space it is in. It does not limit the speed of space itself, or the speed seen from far away.
+    - With that rule, flowing space turns light twice as much as Newton's gravity does.
+
 Now we add special relativity. The first question is where it applies.
 
 ## Parallel movement through space
@@ -92,3 +96,7 @@ where it is.
 For the flow round a body, this extra turn comes out the same size as Newton's fall. So light is bent twice as much
 as Newton's gravity says. [The Bending of Light](../tests/bending.md) runs it: the Newtonian rule gives half the
 measured bending, and the relativistic rule gives all of it.
+
+!!! example "Going further"
+    - [The Simulator](../../appendix-a/simulator.md): the step with special relativity in it.
+    - [How Much Gravity Can Go in the Clocks?](../../appendix-b/clocks.md): models that slow clocks by more than their speed.

@@ -1,5 +1,9 @@
 # The Precession of Mercury
 
+!!! abstract "Key points"
+    - The flow model turns Mercury's orbit by 43.01 arcseconds a century, within 0.01% of exact general relativity.
+    - The agreement holds for orbits scaled down to 65 Schwarzschild radii, where the turning is 300,000 times larger.
+
 
 In Newtonian gravity an isolated planet traces a fixed ellipse round the Sun, its closest point (perihelion) staying
 put. In reality the other planets, and to a much lesser degree the Sun's oblateness, make the perihelia precess
@@ -73,3 +77,7 @@ general relativity gives 19.5° for those apsides – while the Newtonian ellips
 watch the orbits build up.* [Open full screen](../../../viewer/index.html?run=../runs/strongOrbit/orbit.full.json){ target=_blank }
 
 *The code: studies/four_tests.py (precession), against exact general relativity in engine/exact.py.*
+
+!!! example "Going further"
+    - [Results](../../appendix-a/results.md): the runs behind this page.
+    - [References: one body](../../appendix-c/references.md#one-body-the-exact-results-it-is-checked-against): the exact results the simulation is checked against.

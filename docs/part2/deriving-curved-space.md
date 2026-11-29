@@ -1,5 +1,9 @@
 # Deriving Curved Space
 
+!!! abstract "Key points"
+    - General relativity for bodies at rest, with time kept by clocks falling from far away, gives exactly the flow and the stretched space of the last page.
+    - Round one body the stretch can be removed by relabelling distances, which is why Part 1 could use flat space.
+
 [Curved Space](curved-space.md) said that its curved space isn't a guess: that general relativity, with time measured
 by clocks falling from rest far away, gives it. This page shows the steps, for bodies held still, to the first order
 beyond Newton.
@@ -90,3 +94,7 @@ the stretch go away: there, it is a real curvature, and it carries the bodies' e
 
 *The first post-Newtonian metric of bodies at rest is the standard one: see, for example, C. M. Will, Theory and
 Experiment in Gravitational Physics (2nd edition, 2018).*
+
+!!! example "Going further"
+    - [References: beyond Newton](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): the standard first post-Newtonian metric.
+    - [What Comes From Outside](../conclusion/from-outside.md): which of these ingredients the flow could supply itself.

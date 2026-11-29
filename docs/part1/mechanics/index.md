@@ -1,5 +1,9 @@
 # Mechanics of Spatial Flow
 
+!!! abstract "Key points"
+    - A particle's velocity as seen from far away is the velocity of the space it is in plus its own velocity through that space: $v = u + w$.
+    - Things have no inertia against the motion of space itself, so they do not feel space speeding up.
+
 ## The basics
 
 A particle has a location and a velocity relative to the region of space it is in.

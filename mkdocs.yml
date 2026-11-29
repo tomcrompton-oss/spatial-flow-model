@@ -24,6 +24,8 @@ theme:
 
 nav:
   - Synopsis: index.md
+  - About This Work: about.md
+  - Using the Players: using-the-players.md
   - Preface: preface.md
   - Part 1 – Flow around a Single Body:
       - Hypothesis: part1/hypothesis.md
@@ -68,8 +70,10 @@ nav:
       - conclusion/index.md
       - The Model, Step by Step: conclusion/step-by-step.md
       - What Comes From Outside: conclusion/from-outside.md
+      - What Is Still Open: conclusion/still-open.md
   - Appendix A – Simulations:
       - appendix-a/index.md
+      - Running Your Own Simulations: appendix-a/running-your-own.md
       - The Simulator: appendix-a/simulator.md
       - Models: appendix-a/models.md
       - Viewers: appendix-a/viewers.md

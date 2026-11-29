@@ -4,6 +4,10 @@
     This page is an aside. White holes are a curiosity of the theory, and nothing later depends on them, so it can be
     skipped without missing anything in the main discussion.
 
+!!! abstract "Key points"
+    - A white hole is a black hole with time run backwards: space flows out of it.
+    - Gravity near a white hole still pulls inward, and a traveller's signals arrive just as they would from a black hole.
+
 ## Why white holes have to exist, in theory
 
 The laws of physics, as far as we know them, don't care which way time runs. Film almost any motion and run the film

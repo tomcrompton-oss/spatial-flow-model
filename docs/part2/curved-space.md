@@ -1,5 +1,10 @@
 # Curved Space
 
+!!! abstract "Key points"
+    - The potential flow in flat space fails lunar laser ranging by 11 cm.
+    - Model 2.2 stretches space across the flow by $u^2/c^2$. It then passes lunar laser ranging and light past Jupiter.
+    - For bodies at rest this is general relativity to the first order beyond Newton.
+
 The [potential flow](potential-flow.md) passes every test at Newton's level, and keeps clocks at general relativity's
 rates. This page starts with the first test it fails, and the change that fixes it: space that is no longer flat.
 
@@ -167,3 +172,8 @@ Every test so far has held the bodies still, though. Real bodies move, and the n
 *The code: studies/lapse_two_bodies.py (lunar ranging and light past Jupiter, flat and curved, against general
 relativity's first post-Newtonian metric), studies/hollow_sphere_curved.py (the hollow sphere); the curved-space
 engine: engine/metric.py.*
+
+!!! example "Going further"
+    - [Deriving Curved Space](deriving-curved-space.md): the steps from general relativity to this curved space.
+    - [References: measurements](../appendix-c/references.md#measurements): lunar laser ranging and light past Jupiter.
+    - [How Much Gravity Can Go in the Clocks?](../appendix-b/clocks.md): the other ways general relativity can be divided.

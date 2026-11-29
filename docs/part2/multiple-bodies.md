@@ -1,5 +1,9 @@
 # Multiple Bodies
 
+!!! abstract "Key points"
+    - The potential flow and curved space work for any number of bodies, by the same rule.
+    - For three or more bodies the simulation builds the flow numerically.
+
 Nothing in the potential flow, or in curved space, is special to two bodies. The flow's speed comes from all the
 bodies' potentials added together, and it has no swirl:
 
@@ -76,3 +80,7 @@ round three bodies as round two. The tests that needed it, lunar laser ranging a
 two bodies, where the third body of the solar system adds only small corrections.
 
 *The code: studies/three_bodies.py; the flow for any number of bodies: engine/eikonal.py.*
+
+!!! example "Going further"
+    - [Models](../appendix-a/models.md): how the flow is built in code for two bodies and for more.
+    - [Results](../appendix-a/results.md): the three-body runs.

@@ -1,5 +1,10 @@
 # Conclusion
 
+!!! abstract "Key points"
+    - One potential, with space curved and its small corrections, is general relativity to the first order beyond Newton for bodies moving on given paths.
+    - It is the only model in Part 3 that passes every test it was run on.
+    - The bodies were told where to go. Part 4 lets the flow move them.
+
 ## Where we started
 
 Part 2 ended with a flow that is general relativity, to the first order beyond Newton, for any number of bodies at rest: space flowing with no swirl, at
@@ -51,3 +56,7 @@ Every body in Part 3 was given its path: the Earth on a circle round the Sun, Ju
 light to matter to the others, moved by the flow. In a real pair of stars, each moves by the other's flow, and the
 paths are the answer, not the question. [Part 4](../part4/bodies-moved-by-the-flow.md) lets the bodies move by the flow, and asks whether
 their orbits, and the pair as a whole, come out as general relativity says.
+
+!!! example "Going further"
+    - [The Discarded Models](../appendix-b/discarded-models.md): models 3.A, 3.B and 3.C in full.
+    - [What Comes From Outside](../conclusion/from-outside.md): where the small corrections come from.
