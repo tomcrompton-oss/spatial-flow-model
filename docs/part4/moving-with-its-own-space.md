@@ -114,7 +114,7 @@ These are for $GM/ac^2 = 10^{-5}$. The differences from 1 are the next order bey
 
 ## The tests it passes
 
-| Test | Each body in the others' flow | Moving with its own space |
+| Test | 4.A Bodies in each other's flow | 4.1 Moving with its own space |
 | --- | --- | --- |
 | A binary's orbit turning, equal masses (general relativity: 1) | ❌ 1.166 | ✅ 1, worked out exactly for circles, and within 0.004% on eccentric orbits followed with the rule's accelerations |
 | The pair's centre (general relativity: stays put) | ❌ 0.17 m/s² at mass ratio 0.1 | ✅ stays put: its acceleration is worked out to be exactly zero on any orbit |

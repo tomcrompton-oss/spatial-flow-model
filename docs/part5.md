@@ -51,7 +51,8 @@ $$
 with $N$ along the wave and $M$ across it. The first two terms in the bracket are a flow,
 $\mathbf u = \tfrac12 \dot h\,(\mathbf m\cdot\mathbf X)\,\mathbf m$. The last is not: it curves space, by how fast the
 flow changes along the wave, and flat space cannot hold it. Flat space alone gets slow things right, but light at an
-angle to the wave comes out wrong by up to half of the effect.
+angle to the wave comes out wrong by up to half of the effect. The wave as a flow of flat space is model 5.A, and it
+is not kept for this wave: [Wave Flow in Flat Space](appendix-b/wave-flow.md) has the account.
 
 But in the model as it now stands space *is* curved. [Curved Space](part2/curved-space.md) set its shape round the
 bodies. With the clocks as before and the same flow, that last term is simply space's
@@ -63,7 +64,7 @@ $$
 
 and the wave is held exactly, as the one through the plane is:
 
-| At $h = 10^{-6}$, against general relativity | Flat flow | Flow and curved space | general relativity's TT form (a check) |
+| At $h = 10^{-6}$, against general relativity | 5.A Flat flow | Flow and curved space | general relativity's TT form (a check) |
 | --- | --- | --- | --- |
 | Light to a mirror and back, any angle, 0.01–1 wavelength (error / $hL/c$) | 0.46 | $9 \times 10^{-6}$ | $5 \times 10^{-6}$ |
 | Particles moving along the wave at 0–0.99c (error / $h y_0$) | 2.9 | $1.2 \times 10^{-6}$ | 0 |

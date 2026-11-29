@@ -10,13 +10,11 @@ moving, on paths that were given, and asked what flow a moving body carries.
 
 [Carrying the Flow](carrying-the-flow.md) found that a body carries its space, not just the pattern of its flow: the
 space round the moving Earth moves at the Earth's velocity plus its fall towards it. Taking only the pattern along
-fails Newton's gravity at once. For the Sun and the Earth going round each other, the potential flow can be built in
-the frame turning with them: the turning flow. Its paths share one constant, chosen so that the Earth's flow is its
-own, and it passes Newton's gravity round the moving Earth and lunar laser ranging's Sun term.
-
-[Curving the Turning Flow](curving-the-turning-flow.md) showed the cost of that constant: it squeezes the Sun's space, and light
-grazing the Sun is bent 9.6 mas too little. Curving space across the flow, as in Part 2, fixed it, because light sees
-only the flow's speed.
+fails Newton's gravity at once. For the Sun and the Earth going round each other, it then tried the potential flow
+built in the frame turning with them: the turning flow, model 3.B. Its paths share one constant, chosen so that the
+Earth's flow is its own, and it passes Newton's gravity round the moving Earth and lunar laser ranging's Sun term.
+But that constant squeezes the Sun's space, and light grazing the Sun is bent 9.6 mas too little. Curving space
+across the flow, model 3.C, fixed that one test, because light sees only the flow's speed.
 
 [One Potential](one-potential.md) found where the constant can't be hidden: the Moon's de Sitter turn, and light
 past a moving Jupiter. Setting it to zero, as in Parts 1 and 2, gives one potential for the whole plane, keeping
@@ -25,9 +23,11 @@ general relativity gives with the bodies moving, it is general relativity, to th
 
 ## The scorecard
 
-Each model on each test.
+Each model on each test. The models with a letter were not kept, and
+[The Discarded Models](../appendix-b/discarded-models.md) has a page on each. The last column is models 3.2 and 3.3
+together: one potential with its corrections.
 
-| Test | Pattern taken along | Space carried | Turning flow | Turning flow, space curved | One potential |
+| Test | 3.A Carried pattern | 3.1 Carried space | 3.B Turning flow | 3.C Turning flow, curved | 3.2–3.3 One potential |
 | --- | --- | --- | --- | --- | --- |
 | A ball let go beside the moving Earth (Newton's $g$) | ❌ out by 26–52 m/s² | ✅ | ✅ | not run  | not run  |
 | Clocks on the moving Earth | ❌ 3.7 parts in 10⁹ | ✅ | not run  | not run  | not run  |

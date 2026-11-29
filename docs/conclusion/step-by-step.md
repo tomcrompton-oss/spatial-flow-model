@@ -2,7 +2,8 @@
 
 The model was built up one feature at a time, from a Newtonian flow to the flow that is general relativity for bodies
 moving each other. Parts 1 to 5 tell that story with every rule that failed along the way. Here only the steps that
-stay are listed: each adds one thing and keeps everything before it.
+stay are listed: each adds one thing and keeps everything before it. The models that were tried and not kept have
+letters in place of numbers, such as 2.A, and are listed in [The Discarded Models](../appendix-b/discarded-models.md).
 
 | No. | Model | Feature added | Where it comes from | New tests passed |
 | --- | --- | --- | --- | --- |

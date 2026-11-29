@@ -26,9 +26,10 @@ it is flat space in other coordinates, so Part 1 stands; with more, it carries t
 ## The scorecard
 
 Each model on each test. The first two are the obvious ways of combining two flows, from
-[The Two Body Problem](two-body-problem.md).
+[The Two Body Problem](two-body-problem.md). They were not kept, so they have letters in place of numbers, and
+[The Discarded Models](../appendix-b/discarded-models.md) has a page on each.
 
-| Test | Flows added as vectors | Speed from the potential, along g | Potential flow | Potential flow, space curved |
+| Test | 2.A Added flows | 2.B Flow along g | 2.1 Potential flow | 2.2 Curved space |
 | --- | --- | --- | --- | --- |
 | Space falls at Newton's g (at the Earth's surface, the Sun 1 AU away) | ❌ out by 74 m/s² | ❌ out by 0.54 m/s² | ✅ | ✅ |
 | Clocks on the Earth and in GPS orbit | ❌ out by 69 µs a day | not run  | ✅ | ✅ |
