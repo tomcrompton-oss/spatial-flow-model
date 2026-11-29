@@ -54,7 +54,6 @@ nav:
   - Part 3 – Dynamic Bodies (Fixed Paths):
       - Dynamic Models: part3/dynamic-models.md
       - Carrying the Flow: part3/carrying-the-flow.md
-      - Curving the Turning Flow: part3/curving-the-turning-flow.md
       - One Potential: part3/one-potential.md
       - Conclusion: part3/conclusion.md
   - Part 4 – Dynamic Bodies:
@@ -79,6 +78,16 @@ nav:
       - Symbols and Terms: appendix-a/symbols.md
   - Appendix B – Rabbit Holes:
       - appendix-b/index.md
+      - The Discarded Models:
+          - appendix-b/discarded-models.md
+          - 2.A Added Flows: appendix-b/added-flows.md
+          - 2.B Flow Along g: appendix-b/flow-along-g.md
+          - 3.A Carried Pattern: appendix-b/carried-pattern.md
+          - 3.B Turning Flow: appendix-b/turning-flow.md
+          - 3.C Turning Flow, Curved: appendix-b/turning-flow-curved.md
+          - 4.A Bodies in Each Other's Flow: appendix-b/bodies-in-each-others-flow.md
+          - 4.B Bodies in Each Other's Flow, Curved: appendix-b/bodies-in-each-others-flow-curved.md
+          - 5.A Wave Flow in Flat Space: appendix-b/wave-flow.md
       - How Much Gravity Can Go in the Clocks?: appendix-b/clocks.md
       - Each Body Separately: appendix-b/each-body-separately.md
       - Two Checks on Every Model: appendix-b/two-checks.md

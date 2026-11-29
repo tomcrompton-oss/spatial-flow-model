@@ -1,8 +1,10 @@
 # One Potential
 
-The [turning flow](carrying-the-flow.md) passes Newton's gravity round the moving Earth and lunar laser ranging's Sun
-term, and [with space curved](curving-the-turning-flow.md), light grazing the Sun. Every one of those tests looked at light, or
-at something held still near the Earth. This page starts with something that moves through the flow for months.
+[Carrying the Flow](carrying-the-flow.md) ended with two models that were not kept. The turning flow, model 3.B,
+passes Newton's gravity round the moving Earth and lunar laser ranging's Sun term. With space curved, model 3.C, it
+also passes light grazing the Sun. Every one of those tests looked at light, or at something held still near the
+Earth. This page starts with the two tests that rule both models out, and then builds the model that is kept. The
+first test follows something that moves through the flow for months.
 
 ## The test: the Moon's slow turn
 
@@ -28,8 +30,8 @@ One more step picks out relativity's part. Each model is run twice, with the spe
 | The Moon over 90 days | $k$ (0 = general relativity) | Left after the fit |
 | --- | --- | --- |
 | General relativity (the check) | −0.001 | 0.0005 m |
-| The turning flow, flat | +0.47 | 0.28 m |
-| The turning flow, space curved | +0.48 | 0.28 m |
+| 3.B The turning flow | +0.47 | 0.28 m |
+| 3.C The turning flow, space curved | +0.48 | 0.28 m |
 
 The turning flow's Moon turns about half as much as it should, and curving space doesn't change that. Lunar laser
 ranging would see it at once.
@@ -47,7 +49,7 @@ Jupiter's motion, about 50 microarcseconds, with positions good to about 10 ([Fo
 The simulation sends two rays from far away past Jupiter, on its orbit round the Sun, to one observer: one close to
 Jupiter and one 100 Jupiter radii out. Each ray starts 0.6 AU before Jupiter and ends 0.6 AU beyond it. It compares the angle between them with general relativity's.
 
-| Light passing Jupiter at | Jupiter held still, space curved | Jupiter moving, the turning flow, space curved |
+| Light passing Jupiter at | Jupiter held still, space curved (2.2) | Jupiter moving, the turning flow, space curved (3.C) |
 | --- | --- | --- |
 | 1 Jupiter radius | 0.1 µas off | 9.1 µas off |
 | 10 Jupiter radii | 0.1 µas off | 23.4 µas off |
@@ -115,7 +117,7 @@ Part 4 depends on it: without it, a binary of two equal masses turns a third as 
 
 ## The tests it passes
 
-| Test | Measured to | The turning flow, space curved | One potential |
+| Test | Measured to | 3.C The turning flow, space curved | One potential |
 | --- | --- | --- | --- |
 | Light grazing the Sun, at 2 solar radii | 0.01 mas | ✅ 0.0012 mas over | ✅ 0.0000 mas |
 | Light past moving Jupiter, at 1 Jupiter radius | about 10 µas | ✅ 9.1 µas off | ✅ 0.4 µas off |

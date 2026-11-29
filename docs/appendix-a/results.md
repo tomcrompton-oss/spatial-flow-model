@@ -32,7 +32,7 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | Falling into a hollow sphere, carried with the space | [Hollow Sphere](../part2/hollow-sphere.md) | `hollow_sphere.py` | [viewer](../../viewer/index.html?run=../runs/hollowSphere/hollowSphere_smooth.full.json){ target=_blank } |
 | Falling through a hollow sphere, changing reference frame | [Hollow Sphere](../part2/hollow-sphere.md) | `hollow_sphere.py` | [viewer](../../viewer/index.html?run=../runs/hollowSphere/hollowSphere_boundary.full.json){ target=_blank } |
 | Orbits round two holes in the potential flow | [Potential Flow](../part2/potential-flow.md) | `two_body_tests.py` | [viewer](../../viewer/index.html?run=../runs/twoBodyTests/twoBodyTests_bothHoles.full.json){ target=_blank } |
-| Clocks on the Earth and in GPS orbit | [Potential Flow](../part2/potential-flow.md) | `multi_body_clocks.py` | [viewer](../../viewer/index.html?run=../runs/multiBodyClocks/multiBody_clocks.full.json){ target=_blank } |
+| Clocks on the Earth and in GPS orbit | [Potential Flow](../part2/potential-flow.md), [2.A Added Flows](../appendix-b/added-flows.md) | `multi_body_clocks.py` | [viewer](../../viewer/index.html?run=../runs/multiBodyClocks/multiBody_clocks.full.json){ target=_blank } |
 | The extra lunar range by the Moon's angle from the Sun | [Curved Space](../part2/curved-space.md) | `multi_body_pn.py` | [viewer](../../viewer/index.html?run=../runs/multiBodyPN/multiBody_lunar.full.json){ target=_blank } |
 | Lunar range: flat space, curved space and general relativity | [Curved Space](../part2/curved-space.md) | `lapse_two_bodies.py` | [viewer](../../viewer/index.html?run=../runs/lapseTwoBodies/lapseTwoBodies_lunar.full.json){ target=_blank } |
 | Paths among three bodies in the potential flow | [Multiple Bodies](../part2/multiple-bodies.md) | `three_bodies.py` | [viewer](../../viewer/index.html?run=../runs/threeBodies/threeBodies.full.json){ target=_blank } |
@@ -42,16 +42,16 @@ json ([File Formats](formats.md)), and can be downloaded from the
 
 | Run | Page | Study | Open |
 | --- | --- | --- | --- |
-| Balls let go beside the moving Earth | [Carrying the Flow](../part3/carrying-the-flow.md) | `moving_bodies.py` | [viewer](../../viewer/index.html?run=../runs/movingBodies/multiBody_moving.full.json){ target=_blank } |
-| The turning flow's paths out of the Sun and the Earth | [Curving the Turning Flow](../part3/curving-the-turning-flow.md) | `turning_eikonal.py` | [viewer](../../viewer/index.html?run=../runs/turningEikonal/turning_paths.full.json){ target=_blank } |
+| Balls let go beside the moving Earth | [Carrying the Flow](../part3/carrying-the-flow.md), [3.A Carried Pattern](../appendix-b/carried-pattern.md) | `moving_bodies.py` | [viewer](../../viewer/index.html?run=../runs/movingBodies/multiBody_moving.full.json){ target=_blank } |
+| The turning flow's paths out of the Sun and the Earth | [3.B Turning Flow](../appendix-b/turning-flow.md) | `turning_eikonal.py` | [viewer](../../viewer/index.html?run=../runs/turningEikonal/turning_paths.full.json){ target=_blank } |
 | The Moon in each model against general relativity's | [One Potential](../part3/one-potential.md) | `lapse_moon.py residuals` | [viewer](../../viewer/index.html?run=../runs/lapseMoonResiduals/lapseMoon_residuals.full.json){ target=_blank } |
 
 ### Part 4: bodies moved by the flow
 
 | Run | Page | Study | Open |
 | --- | --- | --- | --- |
-| An equal-mass binary's periastron turning, against general relativity | [Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md) | `carried_bodies.py plots` | [viewer](../../viewer/index.html?run=../runs/carriedBodies/binary_periastron.full.json){ target=_blank } |
-| A binary's centre of mass drifting off | [Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md) | `carried_bodies.py plots` | [viewer](../../viewer/index.html?run=../runs/carriedBodies/binary_centre.full.json){ target=_blank } |
+| An equal-mass binary's periastron turning, against general relativity | [4.A Bodies in Each Other's Flow](../appendix-b/bodies-in-each-others-flow.md) | `carried_bodies.py plots` | [viewer](../../viewer/index.html?run=../runs/carriedBodies/binary_periastron.full.json){ target=_blank } |
+| A binary's centre of mass drifting off | [4.A Bodies in Each Other's Flow](../appendix-b/bodies-in-each-others-flow.md) | `carried_bodies.py plots` | [viewer](../../viewer/index.html?run=../runs/carriedBodies/binary_centre.full.json){ target=_blank } |
 | How nearly each body's averaged space moves with it, off circles | [Moving With Its Own Space](../part4/moving-with-its-own-space.md) | `eccentric_bodies.py` | [viewer](../../viewer/index.html?run=../runs/eccentricBodies/ownSpace.full.json){ target=_blank } |
 | Orbits with and against a body's spin | [Spinning Bodies](../part4/spinning-bodies.md) | `frame_dragging.py` | [viewer](../../viewer/index.html?run=../runs/frameDragging/frameDragging.full.json){ target=_blank } |
 

@@ -96,7 +96,7 @@ test.
 
 The flow's speed comes from both potentials, so clocks held still should keep general relativity's rates. Here the
 Sun is held 1 AU from the Earth, and a clock on the Earth's equator and one in GPS orbit are compared with general
-relativity over a day, in the potential flow and with the two bodies' flows simply added as vectors:
+relativity over a day, in the potential flow and with the two bodies' flows simply added as vectors ([model 2.A](../appendix-b/added-flows.md)):
 
 <iframe src="../../viewer/index.html?player&run=../runs/multiBodyClocks/multiBody_clocks.full.json" width="100%" height="440" loading="lazy" title="Clocks on the Earth and in GPS orbit"></iframe>
 
@@ -105,7 +105,7 @@ relativity over a day, in the potential flow and with the two bodies' flows simp
 zero.*
 [Open full screen](../../viewer/index.html?run=../runs/multiBodyClocks/multiBody_clocks.full.json){ target=_blank }
 
-| Clock | Flows added as vectors | Potential flow |
+| Clock | 2.A Added flows | 2.1 Potential flow |
 | --- | --- | --- |
 | On the equator | rate out by 5.2 parts in 10⁹: 69 µs a day | agrees, to the rounding of the arithmetic |
 | In GPS orbit | rate out by 2.6 parts in 10⁹: 20 µs a day | agrees, to the rounding of the arithmetic |

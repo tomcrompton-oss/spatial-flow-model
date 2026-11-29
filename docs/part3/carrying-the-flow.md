@@ -5,13 +5,14 @@ to a body's flow when the body moves?
 
 ## The test: a ball beside the moving Earth
 
-The obvious answer is that the flow's pattern goes with the body: wherever the Earth is now, space falls straight in
+The obvious answer, model 3.A, is that the flow's pattern goes with the body: wherever the Earth is now, space falls straight in
 towards it, as round the Earth at rest. The pattern is *taken along*, but the space itself doesn't move with the Earth.
 
 That fails at once. Let a ball go at rest beside the Earth, 100 km up, and follow it as the Earth moves at its
 orbital speed, 29.8 km/s. Seen from the Earth, the ball should fall straight down, as it does round an Earth at rest:
 motion at a steady speed changes nothing that can be measured nearby. Instead the balls drift sideways, by up to 575 km
 in two and a half minutes, and Newton's $g$ beside the Earth is out by 26–52 m/s², several times $g$ itself.
+[Carried Pattern](../appendix-b/carried-pattern.md) has the full account.
 
 ## The model: the space moves with the body
 
@@ -19,7 +20,7 @@ in two and a half minutes, and Newton's $g$ beside the Earth is out by 26–52 m
 
 *Seen from the moving Earth. Left, with the flow's pattern taken along, a ball let go beside the Earth is thrown forward and over the top. Right, with the space carried, the ball falls straight down.*
 
-The fix is that a body carries its space with it, not just the pattern. The space round the Earth moves at the
+The fix, model 3.1, is that a body carries its space with it, not just the pattern. The space round the Earth moves at the
 Earth's velocity, $\mathbf V$, plus its fall towards the Earth:
 
 $$
@@ -37,7 +38,7 @@ altogether. Blue (dashed): the space carried with the Earth; every ball falls st
 minutes. The background is the space as the Earth sees it (in full screen, the Background menu has both).*
 [Open full screen](../../viewer/index.html?run=../runs/movingBodies/multiBody_moving.full.json){ target=_blank }
 
-| Test, the Earth moving at 29.8 km/s | Pattern taken along | Space carried |
+| Test, the Earth moving at 29.8 km/s | 3.A Carried pattern | 3.1 Carried space |
 | --- | --- | --- |
 | A ball let go 100 km up | drifts up to 575 km sideways | falls 100.6 km straight down in 145 s, from every side |
 | Newton's $g$ beside the Earth | out by 26–52 m/s² | to 2 × 10⁻⁸ m/s² |
@@ -45,36 +46,60 @@ minutes. The background is the space as the Earth sees it (in full screen, the B
 
 ## Two bodies going round each other
 
-With the Sun as well, each body has to carry its own flow. The Earth goes round the Sun on a circle, so there is one
-frame where the pair are both still: a frame turning with them, once a year. In that frame the flow doesn't change
-with time, and the potential flow of Part 2 can be built in it: the *turning flow*. Each body's region of space now
-goes round with it.
+With the Sun as well, each body has to carry its own flow. Two models were tried here and not kept. Each has a page
+of its own in [the Rabbit Holes](../appendix-b/discarded-models.md), and this is the short account.
 
-There is one thing to choose. In the turning frame, the paths that the flow follows all share one constant, the energy
-they have in that frame, called $J$ (Jacobi's constant, after the mathematician who found it for the same paths). It
-is chosen so that the Earth's own flow is just its own, as if the Sun weren't there.
+**Model 3.B: the turning flow.** The Earth goes round the Sun on a circle, so there is one frame where the pair are
+both still: a frame turning with them, once a year. In that frame the flow doesn't change with time, and the
+potential flow of Part 2 can be built in it. Each body's region of space then goes round with it. It is worth trying
+because it reuses all of Part 2 and carries each body's space, as this page has just found it must.
 
-$J$ comes into the rule for the flow's speed. In Parts 1 and 2 that rule was $u^2/2 = \Phi$, with $\Phi$ the potential from all the bodies. With the bodies moving, the flow at each place changes with time, and the rule takes that in. With $S$ the flow's potential, as in Part 2 (the flow is minus its slope, $\mathbf u = -\nabla S$),
+There is one thing to choose. With the bodies moving, the flow at each place changes with time, and the rule for the
+flow's speed takes that in. In Parts 1 and 2 the rule was $u^2/2 = \Phi$, with $\Phi$ the potential from all the
+bodies. With $S$ the flow's potential, as in Part 2 (the flow is minus its slope, $\mathbf u = -\nabla S$), it
+becomes
 
 $$
 \frac{u^2}{2} - \frac{\partial S}{\partial t} = \Phi + J
 $$
 
-which is Bernoulli's equation for a flow with no swirl. The term $\partial S/\partial t$ is how fast the flow's potential is changing at a fixed place. $J$ is one number, the same everywhere. With the bodies still, that term is zero, and $J = 0$ gives Part 2's rule. The turning flow takes $J$ below zero, because that is what makes the Earth's flow its own.
+which is Bernoulli's equation for a flow with no swirl. The term $\partial S/\partial t$ is how fast the flow's
+potential is changing at a fixed place. $J$ is one number, the same everywhere. With the bodies still, that term is
+zero, and $J = 0$ gives Part 2's rule. The turning flow takes $J$ a little below zero, because that is what makes the
+Earth's flow just its own, as if the Sun weren't there.
 
-| Test | Expected | The turning flow |
-| --- | --- | --- |
-| Newton's $g$ at the moving Earth's surface | Newton's | to 9 × 10⁻⁵ m/s², the accuracy of the flow's tables |
-| Lunar laser ranging: the term following the Moon's angle from the Sun | (2.8 ± 4.1) mm | 1.8 × 10⁻⁸ m |
+It passes two tests. Space at the moving Earth's surface falls at Newton's $g$. And it passes lunar laser ranging's
+Sun term without curving space, where Part 2's flow with the bodies held still was out by 11 cm.
 
-The second line is worth noticing. Part 2's potential flow, with the bodies held still, failed lunar laser ranging by
-11 cm: the Sun's potential got into the speed of the Earth's flow. The turning flow passes it without curving space,
-because the Earth's flow is now the Earth's own.
+It fails the next one. The Cassini spacecraft measured how radio signals passing close to the Sun are bent, and
+confirmed general relativity to about 0.01 milliarcseconds for light grazing the Sun at 2 solar radii
+([Bertotti, Iess and Tortora, 2003](../appendix-c/references.md#measurements)). The turning flow bends that light
+9.6 milliarcseconds too little: a thousand times what Cassini allows. The constant that suits the Earth is wrong for
+the Sun. It makes the Sun's space fall a little slower than its escape speed, everywhere.
+[Turning Flow](../appendix-b/turning-flow.md) has the full account.
+
+**Model 3.C: the turning flow, curved.** Part 2 met the same kind of trouble and fixed it by stretching space across
+the flow, so the same was tried here. It does fix light past the Sun, to a tenth of Cassini's limit, because light in
+curved space sees only the flow's speed and not its direction.
+
+But it only hides the constant from light. The Moon, which moves through the flow for months, still sees it: its
+orbit turns half as much as it should. Light past a moving Jupiter is out by twice what radio telescopes can measure.
+[Turning Flow, Curved](../appendix-b/turning-flow-curved.md) has the full account, and the next page describes both
+tests.
+
+| Test | 3.B Turning flow | 3.C Turning flow, curved | Measured to |
+| --- | --- | --- | --- |
+| Newton's $g$ at the moving Earth's surface | ✅ to 9 × 10⁻⁵ m/s² | not run | |
+| Lunar laser ranging's Sun term | ✅ 1.8 × 10⁻⁸ m | not run | (2.8 ± 4.1) mm |
+| Light grazing the Sun at 2 solar radii | ❌ 9.59 mas short | ✅ 0.0012 mas over | 0.01 mas |
+| The Moon's de Sitter turn, $k$ (0 is general relativity's) | ❌ +0.47 | ❌ +0.48 | under 0.01 |
+| Light past a moving Jupiter, at 10 Jupiter radii | ❌ 23.2 µas off | ❌ 23.4 µas off | about 10 µas |
 
 ## Where it stops
 
-The constant chosen for the Earth is wrong for the Sun. It fails the next test, light grazing the Sun, which is where
-[Curving the Turning Flow](curving-the-turning-flow.md) begins.
+A body carries its space: that much is kept, as model 3.1. But a flow built in a turning frame, with a constant
+chosen for one body, is not the way to carry two. It also works only for two bodies on circles. The trouble is the
+constant $J$, and [One Potential](one-potential.md) removes it.
 
 *The code: studies/moving_bodies.py (the ball and the clocks beside the moving Earth), studies/turning_eikonal.py (the
 turning flow); the flow: engine/turning.py.*

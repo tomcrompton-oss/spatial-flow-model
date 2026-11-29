@@ -41,7 +41,7 @@ by hand, it sits at $\eta = -1$ instead of 0.
 
 **What it taught.** Cross terms between bodies only make sense once the bodies share one spacetime, solved together.
 Separate one-body flows can't give that, however they are combined. That is the lesson Part 4's
-[Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md) arrives at too, and the one potential of
+[Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md), model 4.A, arrives at too, and the one potential of
 [Part 3](../part3/one-potential.md) is what supplies the shared spacetime.
 
 *The code: engine/split.py; studies/split_bodies.py, split_checks.py, split_more.py, binary_pulsar.py,

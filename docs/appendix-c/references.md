@@ -96,7 +96,7 @@ infinity. [Potential Flow](../part2/potential-flow.md).
 [Overview](https://en.wikipedia.org/wiki/Jacobi_integral)
 Paths in the frame turning with two bodies on circles keep one constant, Jacobi's. The turning flow's paths are
 these, all with one value of it. [Carrying the Flow](../part3/carrying-the-flow.md),
-[Curving the Turning Flow](../part3/curving-the-turning-flow.md).
+[Carrying the Flow](../part3/carrying-the-flow.md) and [Turning Flow](../appendix-b/turning-flow.md).
 
 **R. Arnowitt, S. Deser and C. W. Misner, "The dynamics of general relativity", in *Gravitation: An Introduction to
 Current Research*, ed. L. Witten (Wiley, 1962), chapter 7, pages 227–265.** [arXiv:gr-qc/0405109](https://arxiv.org/abs/gr-qc/0405109) · [doi:10.1007/s10714-008-0661-1](https://doi.org/10.1007/s10714-008-0661-1) (reprinted 2008)
@@ -146,7 +146,7 @@ The relativistic corrections to GPS clocks, and the timing GPS needs. [Potential
 
 **B. Bertotti, L. Iess and P. Tortora, "A test of general relativity using radio links with the Cassini
 spacecraft", *Nature* 425, 374–376 (2003).** [doi:10.1038/nature01997](https://doi.org/10.1038/nature01997)
-Light's bending and delay past the Sun, to 2 parts in 10⁵. [Curving the Turning Flow](../part3/curving-the-turning-flow.md).
+Light's bending and delay past the Sun, to 2 parts in 10⁵. [Carrying the Flow](../part3/carrying-the-flow.md) and [Turning Flow](../appendix-b/turning-flow.md).
 
 **J. G. Williams, S. G. Turyshev and D. H. Boggs, "Progress in lunar laser ranging tests of relativistic gravity",
 *Physical Review Letters* 93, 261101 (2004).** [arXiv:gr-qc/0411113](https://arxiv.org/abs/gr-qc/0411113) · [doi:10.1103/PhysRevLett.93.261101](https://doi.org/10.1103/PhysRevLett.93.261101)

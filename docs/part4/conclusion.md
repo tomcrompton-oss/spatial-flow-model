@@ -25,7 +25,7 @@ frame dragging Part 1's river model gave with its twist.
 
 ## The scorecard
 
-| Test | Each body in the others' flow | … space curved | Moving with its own space, without the moving potentials | Moving with its own space |
+| Test | 4.A Bodies in each other's flow | 4.B The same, space curved | 4.1 Moving with its own space, without the moving potentials | 4.1 Moving with its own space |
 | --- | --- | --- | --- | --- |
 | A binary's orbit turning, equal masses (general relativity: 1; binary pulsars) | ❌ 1.166 | ❌ 1.333 | ❌ 0.33 | ✅ 1 |
 | The pair's centre, mass ratio 0.1 (general relativity: stays put) | ❌ 0.17 m/s² | ❌ 0.18 m/s² | not run  | ✅ stays put, worked out exactly for any orbit |

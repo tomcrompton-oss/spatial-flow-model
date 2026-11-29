@@ -1,12 +1,31 @@
 # Appendix B – Rabbit Holes
 
-!!! note "Still to be written"
-    This appendix's introduction will be written last, with the Synopsis, the Preface and the Conclusion, once the
-    rest of the document is final. The pages below are first drafts: each records a side path the model took, what
-    was found, and why it isn't on the main path.
+The main text tells the story of the model in a straight line: each Part adds one thing, tests it, and keeps it. The
+real work did not go in a straight line. Many ideas were tried, and most of them failed. This appendix is where they
+are kept.
 
-Not every idea tried on the way to the model made it into the main text. Some failed in instructive ways; some
-answered a question the main text doesn't need to ask. They are collected here.
+A rabbit hole here is a path that was followed far enough to learn something from it, and then left. Nothing in this
+appendix is needed to follow the main text. It is for the reader who asks "why not do it the obvious way?", and for
+anyone who wants to check that the obvious ways were tried.
+
+There are two kinds of page.
+
+## Models that were not kept
+
+Each Part of the main text tried models that failed before it reached the one it kept. The main text gives each of
+them a short account: why it was worth trying, and the test it failed. The full account of each, with its runs, is
+here.
+
+- **[The Discarded Models](discarded-models.md)** lists them all, with the number each is known by, the test that
+  ruled it out, and the model that replaced it.
+
+The numbers work like this. A model that was kept has a number such as 2.1 or 3.2: the Part that introduced it, then
+its place in that Part. A model that was not kept has a letter instead, such as 2.A or 3.B. So a number with a letter
+in it always means a model that failed.
+
+## Side questions
+
+These pages answer questions that the main text does not need to ask.
 
 - **[How Much Gravity Can Go in the Clocks?](clocks.md)** The flow model puts all of gravity into the flow. A whole
   family of models moves part of it into the clocks instead, and every member is general relativity.

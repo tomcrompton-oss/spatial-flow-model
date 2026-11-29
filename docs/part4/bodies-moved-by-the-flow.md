@@ -23,9 +23,9 @@ infinitely fast. "Move with the space where it is" has no answer at the body its
 Part 4 tries two ways out:
 
 - **[Each body in the others' flow](each-body-in-the-others-flow.md)**: leave each body's own flow out, and move it in
-  the flow the other bodies make.
+  the flow the other bodies make. This is model 4.A, and it is not kept.
 - **[Moving with its own space](moving-with-its-own-space.md)**: keep each body's own flow, and move the body with the
-  space round it, averaged over a small sphere.
+  space round it, averaged over a small sphere. This is model 4.1.
 
 ## The tests ahead
 
