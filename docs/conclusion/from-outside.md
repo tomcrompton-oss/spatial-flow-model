@@ -73,7 +73,7 @@ This explains the pattern of Part 2's scorecard. The potential flow with flat sp
 
 - the error a moving ball sees is of order $w^2/c^2$, which is the first order beyond Newton for bodies;
 - light is the fastest ball, $w = c$, so it sees the error at full strength. That is why light past Jupiter failed by
-  410 µas while every Newtonian test passed.
+  410 microarcseconds while every Newtonian test passed.
 
 Curving space (step 2.2) is what the ball law needs for balls moving through the flow. With it the constraint holds
 to 10⁻¹⁰. It isn't a fix brought in from elsewhere.

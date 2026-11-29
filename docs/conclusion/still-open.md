@@ -31,7 +31,7 @@ The pages of Parts 1 to 6 each say where their own model stops. This page gather
 [What Comes From Outside](from-outside.md) goes through these one by one.
 
 - **Three things have to come from outside**: special relativity, the bodies' masses, and Einstein's equation.
-- **The small corrections of model 3.3** were taken from general relativity's first post-Newtonian metric. An
+- **The small corrections of model 3.3** were taken from general relativity's metric to the first order beyond Newton. An
   argument says they follow from the flow, and no study derives them that way.
 - **The radiation reaction of Part 5** is general relativity's. The flow carries it correctly, but does not yet
   produce it.
@@ -47,7 +47,7 @@ The pages of Parts 1 to 6 each say where their own model stops. This page gather
   eccentric orbit, would need it worked out again.
 - **A plane.** Every simulation is in two dimensions.
 - **Waves beyond the leading order.** The waves and the energy they carry are right at the order of the quadrupole
-  formula. The next corrections to the waves are not in the model. ([Part 5](../part5.md#what-is-left))
+  formula. The next corrections to the waves are not in the model. ([Part 5](../part5/index.md#what-is-left))
 - **Quantum mechanics.** Part 6 shows the classical setting of Hawking radiation. The radiation itself is quantum
   mechanics, which the model does not include.
 

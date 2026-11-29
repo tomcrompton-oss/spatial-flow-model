@@ -55,6 +55,8 @@ Every test the kept models were run on, in the order the Parts took them.
 | A gravitational wave passing free particles and light | general relativity | ✅ to about 10⁻⁵ of the wave's effect | 5 |
 | The Hulse–Taylor pulsar's orbit shrinking | 0.9983 ± 0.0016 of general relativity's rate | ✅ 1.0000 ± 0.0001 of general relativity's rate | 5 |
 
+*In this table, µas stands for microarcseconds and mas for milliarcseconds. A milliarcsecond is a thousandth of an arcsecond, and a microarcsecond is a millionth of one.*
+
 Two rows need a word. The mass passing two Suns was run only with Part 2's model, which lacks one further small
 correction to the flow. The test has not been run again since. And the Hulse–Taylor result uses general relativity's own equations for both the motion and
 the energy loss, so it tests the simulation more than the model.

@@ -12,7 +12,7 @@ is, what happens to paths that cross it, and what it means. [More on Seams](../a
 further tests.
 
 !!! note "Reader's note"
-    This is conceptually the hardest part of the whole Spatial Flow model. Everywhere else, flowing space can be
+    This is conceptually the hardest part of the whole flow model. Everywhere else, flowing space can be
     pictured directly: space moves, and things move with it or through it. At a seam the picture has to give way to
     something less intuitive, the choice of whose clocks set the time. It is also the part that matters most for what
     the model says about the real world. If space really flows, a seam would be a place where space is created; this

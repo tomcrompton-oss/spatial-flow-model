@@ -67,7 +67,7 @@ passes close to one of the holes (Newton's path comes within 76,000 km of it, ab
 model has and Newton's gravity doesn't, start to matter. After that, the two paths separate, as paths among three
 bodies do. (Newton's own path is the same at half the step, to 5 × 10⁻⁸ AU, so the difference is not the step.)
 
-A separate run tests that explanation. General relativity's own first post-Newtonian equations, run from the same
+A separate run tests that explanation. General relativity's own equations to the first order beyond Newton, run from the same
 start, end 0.77 AU from Newton's path and 0.14 AU from the flow model's. So most of the separation from Newton is
 relativity's. The flow model's own end point moves by 0.08 AU when its step is halved, so part of the 0.14 AU is the
 step. The rest is expected, because the flow on this page has flat space and is not yet general relativity at this

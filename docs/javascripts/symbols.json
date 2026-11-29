@@ -502,6 +502,34 @@
   {
    "term": "TT",
    "text": "Transverse-traceless: the part of a disturbance in space that a gravitational wave carries."
+  },
+  {
+   "term": "escape speed",
+   "text": "√(2GM/r): the speed needed to get away from a body altogether, and the speed of something that has fallen from rest far away."
+  },
+  {
+   "term": "arcseconds",
+   "text": "An arcsecond is 1/3600 of a degree."
+  },
+  {
+   "term": "milliarcseconds",
+   "text": "A milliarcsecond is a thousandth of an arcsecond, which is 1/3600 of a degree."
+  },
+  {
+   "term": "microarcseconds",
+   "text": "A microarcsecond is a millionth of an arcsecond, which is 1/3600 of a degree."
+  },
+  {
+   "term": "mas",
+   "text": "Milliarcseconds: thousandths of an arcsecond."
+  },
+  {
+   "term": "µas",
+   "text": "Microarcseconds: millionths of an arcsecond."
+  },
+  {
+   "term": "strain",
+   "text": "The size of a gravitational wave: the fraction by which it stretches a length."
   }
  ]
 }

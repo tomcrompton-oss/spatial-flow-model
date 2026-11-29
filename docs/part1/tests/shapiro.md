@@ -23,7 +23,7 @@ can be compared directly.
 The simulation gives each leg's travel time. Out to Venus takes 859.7515 s, the return 859.7935 s, at 1 solar radius:
 the legs differ by **0.0420 s**, far more than the delay itself. Nothing has gone wrong with the light. Its velocity through the space it is in, $w$, is always $c$, but that space is flowing towards the Sun. Seen from a distance, light travelling with the flow covers ground faster than $c$, and light travelling against it slower. On the way out to Venus the light spends more of its path travelling with the flow than it does on the way back, so the way back takes longer. In the flow's time that difference is real. It is also exactly the amount by which the flow's time and the time of clocks held still disagree between the two planets (below). The experiment had no observer on Venus: the signal was echoed back to Earth, and it measured the round trip, where that difference cancels. The delay is the round trip less the time to cover the straight-line distance there and back at $c$:
 
-| Closest approach (solar radii) | Delay, simulated (µs) | Delay, exact GR (µs) | Simulated ÷ exact − 1 | At a third of the step | Shapiro's formula (µs) |
+| Closest approach (solar radii) | Delay, simulated (µs) | Delay, exact general relativity (µs) | Simulated ÷ exact − 1 | At a third of the step | Shapiro's formula (µs) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 212.6859 | 212.6860 | −5.2 × 10⁻⁷ | −5.4 × 10⁻⁸ | 232.4082 |
 | 2 | 185.3538 | 185.3539 | −4.5 × 10⁻⁷ | −8.0 × 10⁻⁸ | 205.0641 |
@@ -50,7 +50,7 @@ constant $2r_s/c = 19.7$ µs to the delay at every closest approach. The experim
 between Earth and Venus either, so it took readings before and after Venus passed behind the Sun and looked at the
 pattern – how the delay changes – where any constant cancels. Measured from the delay at 30 solar radii:
 
-| Closest approach (solar radii) | Simulated (µs) | Exact GR (µs) | Shapiro's formula (µs) |
+| Closest approach (solar radii) | Simulated (µs) | Exact general relativity (µs) | Shapiro's formula (µs) |
 | --- | --- | --- | --- |
 | 1 | 134.0783 | 134.0765 | 134.3760 |
 | 2 | 106.7463 | 106.7444 | 107.0318 |

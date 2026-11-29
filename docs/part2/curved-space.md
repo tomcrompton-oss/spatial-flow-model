@@ -106,7 +106,7 @@ and in general relativity:
 | --- | --- | --- |
 | Potential flow, flat space | −0.1111 m | −0.1207 m |
 | Potential flow, space stretched across it | +0.0096 m | 0.0000 m |
-| General relativity (first post-Newtonian) | +0.0096 m | |
+| General relativity, to the first order beyond Newton | +0.0096 m | |
 | Measured | | (2.8 ± 4.1) mm |
 
 *(General relativity's own +9.6 mm comes from the mirror being held at a fixed distance in these coordinates; what the
@@ -116,7 +116,7 @@ relativity's.
 ## Light past Jupiter
 
 A second test fails in flat space for the same reason. Radio telescopes measure the positions of distant sources
-near Jupiter to better than 10 microarcseconds ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)). In general relativity, light passing Jupiter, with the Sun 5.2 AU
+near Jupiter to better than 10 microarcseconds (µas) ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)). In general relativity, light passing Jupiter, with the Sun 5.2 AU
 away, bends by the Sun's bending plus Jupiter's: the two simply add, to first order. In flat flowing space they
 don't.
 
@@ -130,10 +130,10 @@ Each model's bending with both bodies, less its bending with each alone:
 | --- | --- | --- | --- |
 | Potential flow, flat space | +408 µas | +397 µas | +312 µas |
 | Potential flow, space stretched across it | +0.35 µas | −0.01 µas | −0.02 µas |
-| General relativity (first post-Newtonian) | +0.33 µas | −0.02 µas | −0.01 µas |
+| General relativity, to the first order beyond Newton | +0.33 µas | −0.02 µas | −0.01 µas |
 | Measured | | positions to under 10 µas | |
 
-*(The figures under 1 µas are good to about 0.04 µas: that is the most any of them moves when the simulation's step is halved.)*
+*(The figures under 1 microarcsecond are good to about 0.04 microarcseconds: that is the most any of them moves when the simulation's step is halved.)*
 
 In flat space the mismatch is 40 times what radio telescopes would see. With space stretched across the flow, it
 matches general relativity to a fraction of a microarcsecond.
@@ -165,8 +165,8 @@ simulation's faller then crosses in 0.000591059 s, general relativity's figure t
 ## Where it stops
 
 With the bodies held still, the potential flow with space stretched across it passes every test so far: Newton's
-gravity, the clocks, lunar laser ranging and light past Jupiter, all as general relativity has them at first
-post-Newtonian order. Nothing in it is special to two bodies: [Multiple Bodies](multiple-bodies.md) takes it to three.
+gravity, the clocks, lunar laser ranging and light past Jupiter, all as general relativity has them to the first
+order beyond Newton. Nothing in it is special to two bodies: [Multiple Bodies](multiple-bodies.md) takes it to three.
 Every test so far has held the bodies still, though. Real bodies move, and the next tests need them to.
 
 *The code: studies/lapse_two_bodies.py (lunar ranging and light past Jupiter, flat and curved, against general

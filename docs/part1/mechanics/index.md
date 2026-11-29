@@ -61,8 +61,8 @@ then shows what the special relativistic version means for time.
 
 ## The velocity of space
 
-We assume that space round such a body follows the path of test particles falling from rest far away. Then the space at distance $r$ from the body has a velocity equal to the
-classical escape velocity, towards the body (along the unit vector $\hat n$ pointing at it). We call this the
+We assume that space round such a body follows the path of test particles falling from rest far away. Then the space at distance $r$ from the body has a velocity whose size is the
+classical escape speed, and it points towards the body (along the unit vector $\hat n$ pointing at it). We call this the
 gravitational velocity:
 
 $$
@@ -72,7 +72,7 @@ $$
 The [Hypothesis](../hypothesis.md) wrote its size as $v_e$; from here on we write the velocity of space simply as
 $\mathbf u$, as in $\mathbf v = \mathbf u + \mathbf w$.
 
-- It is a true velocity (unlike the classical escape velocity, which is a speed).
+- It is a true velocity, with a direction. The classical escape speed is only a speed.
 - It always points directly at the body: round a body that doesn't spin, space only ever flows towards it. Unlike
   water down a drain, it does not spiral round it.
 - Its kinetic energy per unit mass is the Newtonian potential: $\tfrac12 u^2 = GM/r = \Phi$. This site takes the

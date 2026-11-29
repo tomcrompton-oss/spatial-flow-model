@@ -46,7 +46,7 @@ Each model on each test. The first two are the obvious ways of combining two flo
 
 *(Lunar ranging: the term that follows the Moon's angle from the Sun, less general relativity's. Light past Jupiter:
 the bending with the Sun and Jupiter together less each alone, for light passing 1 Jupiter radius out, which general
-relativity makes 0.33 µas. A mass passing two Suns: two bodies of the Sun's mass at rest, 200,000 km apart, and a mass moving past them
+relativity makes 0.33 microarcseconds (µas). A mass passing two Suns: two bodies of the Sun's mass at rest, 200,000 km apart, and a mass moving past them
 for about 900,000 km without crossing the seam, from [Seams](seams.md#paths-crossing). Light on a path beside it
 stays within 34 m of general relativity's.  The along-g flow keeps clocks held still right, since its speed is the potential's;
 for a moving clock the flow's direction matters too, and that wasn't run.)*

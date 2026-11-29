@@ -48,7 +48,7 @@ black hole. Yet nothing from outside can ever cross the horizon. In the white ho
 closer and closer, pulled ever harder, and never arrives. Something is pulling it in, and something is stopping it, and
 the usual picture of gravity as a force says nothing about what.
 
-## The spatial flow view
+## The flow model's view
 
 In flowing space, a white hole is a black hole with the flow reversed. Space flows *out* of it at the escape speed,
 $u = \sqrt{2GM/r}$: at the speed of light at the horizon, faster inside, and slower further out.

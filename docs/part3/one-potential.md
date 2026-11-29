@@ -16,7 +16,7 @@ first test follows something that moves through the flow for months.
 A spinning gyroscope carried round the Sun doesn't keep pointing the same way. General relativity says it turns,
 slowly, by an amount that depends on its speed through the Sun's field: de Sitter's precession. The Earth and Moon
 together are such a gyroscope, and the Moon's orbit is its spin. Going round the Sun once a year, the Moon's orbit
-turns by 19.2 milliarcseconds a year more than Newton says. Lunar laser ranging, timing laser pulses to the Moon
+turns by 19.2 milliarcseconds (mas) a year more than Newton says. Lunar laser ranging, timing laser pulses to the Moon
 and back for fifty years, measures that to better than 1% ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)).
 
 ![The Sun with the Earth's orbit round it, and the Earth at four places a quarter of a year apart. At each, the Moon's orbit is drawn as an ellipse with its long axis marked, against a fixed direction; the axis has turned a little further at each place: de Sitter's precession, hugely exaggerated](images/desitter.svg)
@@ -45,7 +45,7 @@ ranging would see it at once.
 
 On 8 September 2002, Jupiter passed 3.7 arcminutes from a distant quasar, about 14 of its own radii. Radio telescopes across the
 Earth timed the quasar's signal and measured how far Jupiter bent it, including the small part that comes from
-Jupiter's motion, about 50 microarcseconds, with positions good to about 10 ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)).
+Jupiter's motion, about 50 microarcseconds (µas), with positions good to about 10 ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)).
 
 ![A quasar far away on the left and radio telescopes on the right. Two rays travel between them: one passing close to Jupiter, which moves across at 13 km/s, bent towards it; and a reference ray passing 100 Jupiter radii out. The telescopes measure the angle between the two rays where they arrive](images/jupiterrays.svg)
 
@@ -63,7 +63,7 @@ With Jupiter held still, Part 2's flow passes. With Jupiter moving, the turning 
 telescopes' precision at 10 Jupiter radii, and is only just inside it at 1 Jupiter radius.
 
 Rays of 0.6 AU are as long as the simulation can take. With rays of 2 AU, general relativity itself, written in the
-model's time and run through the same simulation, comes out 13 µas from general relativity at 1 Jupiter radius. So
+model's time and run through the same simulation, comes out 13 microarcseconds from general relativity at 1 Jupiter radius. So
 longer rays would test the simulation, not the model.
 
 ## Why: the constant
@@ -95,7 +95,7 @@ bodies at rest and measured its time by clocks falling with space, and found the
 their speed through space, a potential flow keeping $u^2/2 = \Phi$, and space stretched across it. The same steps
 work with the bodies going round each other. They give Bernoulli's equation above with $J = 0$, the same clocks and
 the same curved space, plus small corrections to the flow, of the first order beyond Newton, from the bodies' motion.
-A run of light past Jupiter with those corrections in changes the result by 0.8 µas at 1 Jupiter radius and by 0.02 µas at 10 Jupiter radii, and those two figures are the same at half the step. That is far inside the 10 µas the test needs, so the light tests on this page are run without the corrections. For the Moon's orbit over months, they are kept.
+A run of light past Jupiter with those corrections in changes the result by 0.8 microarcseconds at 1 Jupiter radius and by 0.02 microarcseconds at 10 Jupiter radii, and those two figures are the same at half the step. That is far inside the 10 microarcseconds the test needs, so the light tests on this page are run without the corrections. For the Moon's orbit over months, they are kept.
 
 So the tests below use two versions of the model. The light tests use the flow without the small corrections. The
 Moon test uses the flow with them. With them, the model is general relativity's own description of the same bodies,

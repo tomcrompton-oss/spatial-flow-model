@@ -21,6 +21,8 @@ it on a huge scale:
 | One potential, space curved | 0.4 | 0.1 |
 | The carried flow, flat space | 200,000 | 180,000 |
 
+*In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
+
 That is a fifth of a second of arc, where one potential is within half a millionth of one. The test is the one on [One Potential](../part3/one-potential.md): the angle between a ray passing close to Jupiter and one passing 100 Jupiter radii out, with each ray 0.6 AU either side of Jupiter. The carried flow's figures are the same at three step sizes.
 
 **What it taught.** A model's regions have to share one time, or meet only where their times agree. Part 3's one

@@ -76,7 +76,7 @@ It passes two tests. Space at the moving Earth's surface falls at Newton's $g$. 
 Sun term without curving space, where Part 2's flow with the bodies held still was out by 11 cm.
 
 It fails the next one. The Cassini spacecraft measured how radio signals passing close to the Sun are bent, and
-confirmed general relativity to about 0.01 milliarcseconds for light grazing the Sun at 2 solar radii
+confirmed general relativity to about 0.01 milliarcseconds (mas) for light grazing the Sun at 2 solar radii
 ([Bertotti, Iess and Tortora, 2003](../appendix-c/references.md#measurements)). The turning flow bends that light
 9.6 milliarcseconds too little: a thousand times what Cassini allows. The constant that suits the Earth is wrong for
 the Sun. It makes the Sun's space fall a little slower than its escape speed, everywhere.
@@ -98,6 +98,8 @@ tests.
 | Light grazing the Sun at 2 solar radii | ❌ 9.59 mas short | ✅ 0.0012 mas over | 0.01 mas |
 | The Moon's de Sitter turn, $k$ (0 is general relativity's) | ❌ +0.47 | ❌ +0.48 | under 0.01 |
 | Light past a moving Jupiter, at 10 Jupiter radii | ❌ 23.2 µas off | ❌ 23.4 µas off | about 10 µas |
+
+*In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
 
 ## Where it stops
 

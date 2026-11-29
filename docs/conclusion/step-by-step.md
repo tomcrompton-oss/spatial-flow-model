@@ -80,7 +80,7 @@ $\mathbf u = \mathbf V + \mathbf u_\text{body}$. Taking only the flow's pattern 
 **3.2 One potential** ([One Potential](../part3/one-potential.md)). With the bodies moving, the flow keeps
 Bernoulli's equation, $u^2/2 - \partial S/\partial t = \Phi$, with no constant added: one potential over the
 whole plane. The turning flow, which chose a constant so that the Earth's flow was its own, failed light past the Sun
-by 9.6 mas, and with space curved still failed the Moon and light past a moving Jupiter.
+by 9.6 milliarcseconds, and with space curved still failed the Moon and light past a moving Jupiter.
 
 **3.3 Corrections** ([One Potential](../part3/one-potential.md)). The flow's first post-Newtonian corrections, from
 general relativity in this time: the flow slowed slightly, a correction that keeps clocks slowed only by their speed,
@@ -112,7 +112,7 @@ one body.
 
 ## 5. Waves
 
-**5.1 Radiation reaction** ([Part 5](../part5.md)). Far from the bodies, Einstein's evolution equation for space is a
+**5.1 Radiation reaction** ([Part 5](../part5/index.md)). Far from the bodies, Einstein's evolution equation for space is a
 wave equation, and the flow drops out of it: waves are space alone. The energy they carry off leaves through the
 flow: the radiation-reaction potential, put into Bernoulli's equation, changes the flow slightly, and the bodies,
 moving with their space, feel it. The Hulse–Taylor pulsar's orbital period then shrinks at 1.0000 ± 0.0001 of general

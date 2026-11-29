@@ -52,7 +52,7 @@ The first is to run the rest of it. Each body's acceleration is worked out exact
 
 The second is energy. A real binary loses energy to gravitational waves, and its orbit shrinks: the Hulse–Taylor
 pulsar's by 3.5 metres a year, which follows from the measured change in its period ([Weisberg and Huang, 2016](../appendix-c/references.md#measurements)). That is the order beyond what Parts 1 to 4 were built to, and it is where
-[Part 5](../part5.md) begins.
+[Part 5](../part5/index.md) begins.
 
 !!! example "Going further"
     - [The Discarded Models](../appendix-b/discarded-models.md): models 4.A and 4.B in full.

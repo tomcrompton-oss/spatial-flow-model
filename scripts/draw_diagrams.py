@@ -2262,18 +2262,78 @@ def spinswirl():
   shapes.append(arrow(pts[-3], pts[-1], 'v', 1.6))
   return W, H, shapes
 
+def wavering():
+  """a gravitational wave passing straight through the page: a ring of free particles at five moments of one period,
+  stretched one way and squeezed the other, then the reverse; the arrows are the flow of space that does it"""
+  W, H = 760, 300
+  shapes = []
+  R, cy = 46, 140
+  labels = ('start', 'a quarter period', 'half a period', 'three quarters', 'one period')
+  for k, label in enumerate(labels):
+    cx = 90 + 145*k
+    s = (0.0, 0.3, 0.0, -0.3, 0.0)[k]                      #the strain at this moment, much exaggerated
+    shapes += poly(circle_points(cx, cy, R, 0, 2*math.pi, 60), 'faint', 0.8, dash=True)
+    for j in range(12):
+      a = 2*math.pi*j/12
+      shapes.append(ellipse(cx + R*(1 + s)*math.cos(a), cy + R*(1 - s)*math.sin(a), 3.6, 3.6, 'v'))
+    shapes.append(text(cx, 250, label, 'ink', 0.85, anchor='middle'))
+  #the flow of space between the moments: out along one direction and in along the other, then the reverse
+  for k, sign in ((0, 1), (1, -1), (2, -1), (3, 1)):
+    cx = 90 + 145*k + 72
+    for dx, dy in ((1, 0), (-1, 0)):
+      a, b = ((cx + dx*4, cy - 78), (cx + dx*20, cy - 78)) if sign > 0 else ((cx + dx*20, cy - 78), (cx + dx*4, cy - 78))
+      shapes.append(arrow(a, b, 'u', 1.2))
+    for dy in (1, -1):
+      a, b = ((cx, cy - 78 + dy*20), (cx, cy - 78 + dy*4)) if sign > 0 else ((cx, cy - 78 + dy*4), (cx, cy - 78 + dy*20))
+      shapes.append(arrow(a, b, 'u', 1.2))
+  shapes += [arrow((40, 281), (70, 281), 'u', 1.2), text(80, 286, 'the flow of space between one moment and the next', 'ink', 0.85),
+             ellipse(470, 281, 3.6, 3.6, 'v'), text(482, 286, 'free particles, moving with their space', 'ink', 0.85)]
+  return W, H, shapes
+
+
+def wavedirections():
+  """the two ways a wave can meet the plane the simulation works in: straight through it, when the plane holds both
+  of the directions the wave stretches; and along it, when the plane holds the wave's direction of travel and only
+  one of the directions it stretches"""
+  W, H = 760, 330
+  shapes = []
+  #left: the plane seen at a slant, the wave coming straight through it
+  (ax, ay), (bx, by), (cx_, cy_), (dx, dy) = (60, 230), (290, 230), (350, 130), (120, 130)
+  shapes += poly([(ax, ay), (bx, by), (cx_, cy_), (dx, dy), (ax, ay)], 'ink', 1.0)
+  mx, my = 205, 180
+  shapes += poly([(mx + 62*math.cos(t) + 16*math.sin(t), my - 27*math.sin(t)) for t in [2*math.pi*k/60 for k in range(61)]], 'v', 1.6)
+  shapes += [arrow((mx, 290), (mx, 236), 'u', 1.8), line((mx, 228), (mx, 184), 'u', dash=True, width=1.4), arrow((mx, 150), (mx, 62), 'u', 1.8),
+             text(mx + 12, 80, 'the wave', 'u', 0.85),
+             text(205, 34, 'Through the plane', 'ink', 0.95, anchor='middle', bold=True),
+             text(205, 316, 'the ring is stretched and squeezed in the plane', 'ink', 0.8, anchor='middle')]
+  #right: the plane face on, the wave travelling across it from left to right
+  x0, x1, y0, y1 = 430, 720, 80, 250
+  shapes.append(rect(x0, y0, x1 - x0, y1 - y0))
+  for k in range(5):
+    x = x0 + 35 + 55*k
+    shapes.append(line((x, y0 + 8), (x, y1 - 8), 'faint', dash=True, width=0.9))
+    spread = (1.35, 1.0, 0.65, 1.0, 1.35)[k]
+    for j in (-2, -1, 0, 1, 2):
+      shapes.append(ellipse(x, (y0 + y1)/2 + 22*spread*j, 3.4, 3.4, 'v'))
+  shapes += [arrow((x0 + 20, y0 - 18), (x1 - 20, y0 - 18), 'u', 1.8), text((x0 + x1)/2, y0 - 26, 'the wave', 'u', 0.85, anchor='middle'),
+             text((x0 + x1)/2, 34, 'Across the plane', 'ink', 0.95, anchor='middle', bold=True),
+             text((x0 + x1)/2, 290, 'particles are spread apart and drawn together', 'ink', 0.8, anchor='middle'),
+             text((x0 + x1)/2, 308, 'across the way the wave travels', 'ink', 0.8, anchor='middle')]
+  return W, H, shapes
+
 TESTS = os.path.join(ROOT, 'docs', 'part1', 'tests', 'images')
 PART1 = os.path.join(ROOT, 'docs', 'part1', 'images')
 PART2 = os.path.join(ROOT, 'docs', 'part2', 'images')
 PART6 = os.path.join(ROOT, 'docs', 'part6', 'images')
 PART3 = os.path.join(ROOT, 'docs', 'part3', 'images')
 PART4 = os.path.join(ROOT, 'docs', 'part4', 'images')
+PART5 = os.path.join(ROOT, 'docs', 'part5', 'images')
 SIMS = os.path.join(ROOT, 'docs', 'appendix-a', 'images')
-DIAGRAMS = {'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'fourclocks': fourclocks,
+DIAGRAMS = {'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'fourclocks': fourclocks,
             'redshift': redshift, 'bending': bending, 'precession': precession, 'shapiro': shapiro,
             'funnel': funnel, 'falling': falling, 'spacetime': spacetime,
             'spacefall': spacefall, 'twister': twister, 'twobodies': twobodies, 'movingbodies': movingbodies, 'pipeline': pipeline, 'classes': classes, 'midpoint': midpoint, 'onepotential': onepotential, 'squeeze': squeeze, 'selfmoving': selfmoving, 'othersflow': othersflow, 'ownspace': ownspace, 'grazing': grazing, 'desitter': desitter, 'jupiterrays': jupiterrays, 'carrying': carrying, 'peeling': peeling, 'pairs': pairs, 'dumbhole': dumbhole, 'hollowsphere': hollowsphere, 'shelloptions': shelloptions, 'potentialflow': potentialflow, 'threebodies': threebodies, 'watershed': watershed, 'stretched': stretched, 'lunarranging': lunarranging, 'jupiterlight': jupiterlight, 'bounce': bounce, 'reverse': reverse, 'outflow': outflow, 'whitetime': whitetime}
-FOLDER = {'spinswirl': PART4, 'seamwhy': PART2, 'seamprofile': PART2, 'seamlevels': PART2, 'seamrule': PART2, 'seamframes': PART2, 'seamfold': PART2, 'redshift': TESTS, 'bending': TESTS, 'precession': TESTS, 'shapiro': TESTS,
+FOLDER = {'wavering': PART5, 'wavedirections': PART5, 'spinswirl': PART4, 'seamwhy': PART2, 'seamprofile': PART2, 'seamlevels': PART2, 'seamrule': PART2, 'seamframes': PART2, 'seamfold': PART2, 'redshift': TESTS, 'bending': TESTS, 'precession': TESTS, 'shapiro': TESTS,
           'funnel': PART1, 'falling': PART1, 'spacetime': PART1,
           'spacefall': PART1, 'twister': PART1, 'twobodies': PART2, 'movingbodies': PART3, 'pipeline': SIMS, 'classes': SIMS, 'midpoint': SIMS, 'onepotential': PART3, 'squeeze': PART3, 'selfmoving': PART4, 'othersflow': PART4, 'ownspace': PART4, 'grazing': PART3, 'desitter': PART3, 'jupiterrays': PART3, 'carrying': PART3, 'peeling': PART6, 'pairs': PART6, 'dumbhole': PART6, 'hollowsphere': PART2, 'shelloptions': PART2, 'potentialflow': PART2, 'threebodies': PART2, 'watershed': PART2, 'stretched': PART2, 'lunarranging': PART2, 'jupiterlight': PART2, 'bounce': PART1, 'reverse': PART1, 'outflow': PART1, 'whitetime': PART1}     #the rest go in OUT
 

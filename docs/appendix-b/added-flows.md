@@ -46,6 +46,8 @@ With the Sun held 1 AU from the Earth:
 | Lunar laser ranging, the term that follows the Moon's angle from the Sun | 1.07 m | (2.8 ± 4.1) mm |
 | Light past Jupiter at 1 Jupiter radius | 6,400 µas off | under 10 µas |
 
+*In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
+
 The first row is the plainest. The Sun is 150 million kilometres away, and its flow past the Earth is 42 km/s. Added
 to the Earth's own flow, it changes how fast space speeds up at the Earth's surface by several times $g$ itself.
 

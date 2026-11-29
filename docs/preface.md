@@ -24,7 +24,7 @@ give the reasons.
 | [2. Several bodies at rest](part2/two-body-problem.md) | How do two bodies' flows combine? | A flow with no swirl, with space stretched across it |
 | [3. Moving bodies on given paths](part3/dynamic-models.md) | What flow does a moving body carry? | One potential for all the bodies, with small corrections |
 | [4. Bodies moving each other](part4/bodies-moved-by-the-flow.md) | How does a body move in a flow that includes its own? | Each body moves with the space round it; spin comes for free |
-| [5. Gravitational waves](part5.md) | Can flowing space carry waves, and lose energy to them? | Yes, with the energy loss taken from general relativity |
+| [5. Gravitational waves](part5/index.md) | Can flowing space carry waves, and lose energy to them? | Yes, with the energy loss taken from general relativity |
 | [6. Hawking and Unruh radiation](part6/index.md) | What does the picture say about a horizon's glow? | Where the temperature comes from |
 
 The [Conclusion](conclusion/index.md) gathers the results into one scorecard, lists the model step by step, and says

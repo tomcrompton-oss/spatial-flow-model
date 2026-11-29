@@ -61,7 +61,7 @@ General relativity's own two-body equations (Einstein, Infeld and Hoffmann's) gi
 | The other body's field alone | $-3 + 3\nu$ | −2.25 |
 | *General relativity's two-body equations* | $-3 + \nu$ | −2.75 |
 
-What the first row computes is general relativity's first post-Newtonian spacetime, rearranged. With time kept by
+What the first row computes is general relativity's spacetime to the first order beyond Newton, rearranged. With time kept by
 clocks falling with space, one potential with all its corrections is that spacetime written another way: [Deriving
 Curved Space](../part2/deriving-curved-space.md) showed it for bodies at rest, and the same steps give the
 corrections of [One Potential](../part3/one-potential.md) with the bodies moving. The change of time doesn't change
@@ -107,7 +107,7 @@ the cases tried.*
 
 Further out it grows, as the other body's tide does, and close in it goes to zero: each body moves with its own space
 on the orbits tried. A body moving that way is a body moving by general relativity's two-body equations, which give the
-orbit's turning for every eccentricity, keep the pair's centre still, and have no Nordtvedt effect. The first two have been checked with the first post-Newtonian corrections in. On any orbit the rule gives each body exactly the acceleration of general relativity's two-body equations, and the pair's centre does not accelerate. An eccentric binary followed with those accelerations for 20 orbits turns by general relativity's amount:
+orbit's turning for every eccentricity, keep the pair's centre still, and have no Nordtvedt effect. The first two have been checked with the corrections of the first order beyond Newton in. On any orbit the rule gives each body exactly the acceleration of general relativity's two-body equations, and the pair's centre does not accelerate. An eccentric binary followed with those accelerations for 20 orbits turns by general relativity's amount:
 
 | Eccentricity | Turning per orbit / general relativity's, at mass ratios from very unequal to equal |
 | --- | --- |
@@ -130,7 +130,7 @@ These are for $GM/ac^2 = 10^{-5}$. The differences from 1 are the next order bey
 
 A pair of bodies moving round each other this way is general relativity's binary to the first order beyond Newton.
 Real bodies also spin, which [Spinning Bodies](spinning-bodies.md) takes up. And a real binary also loses energy, slowly, to gravitational waves: the Hulse–Taylor pulsar's orbit shrinks by 3.5
-metres a year. [Part 5](../part5.md) asks whether flowing space can carry those waves.
+metres a year. [Part 5](../part5/index.md) asks whether flowing space can carry those waves.
 
 *The code: studies/binary_regularized.py (the flow round the Earth, the circular binary worked out exactly, and the
 orbit's turning); studies/eccentric_bodies.py (each body's space off circles, on the flow of

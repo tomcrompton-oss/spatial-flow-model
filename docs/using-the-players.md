@@ -61,7 +61,7 @@ failures are part of the story. The caption under each player says which model i
   [Black Holes](part1/black-holes.md) explains why.
 - **Bend light past the Sun.** [The Bending of Light](part1/tests/bending.md) has a player of light passing the Sun.
   Open it full screen and zoom in on the Sun to see the bend, which is far too small to see at full scale.
-- **Watch two stars spiral together.** [Part 5](part5.md) has a binary losing energy to gravitational waves, beside
+- **Watch two stars spiral together.** [Part 5](part5/index.md) has a binary losing energy to gravitational waves, beside
   a ring of free particles stretched by the waves it sends out.
 
 ## Every run in one place
