@@ -6,6 +6,8 @@
     - Light past the Sun and past a moving Jupiter also agree with general relativity.
 
 !!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
     - [Orders of Approximation](../appendix-d/orders.md): what "to the first order beyond Newton" means.
     - [Units, Angles and Small Numbers](../appendix-d/units.md): seconds of arc, light-seconds and "parts in 10⁸".
 

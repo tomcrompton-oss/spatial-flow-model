@@ -5,6 +5,8 @@
     - With that rule, flowing space turns light twice as much as Newton's gravity does.
 
 !!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
     - [Special Relativity](../../appendix-d/special-relativity.md): why a moving clock runs slow.
 
 Now we add special relativity. The first question is where it applies.

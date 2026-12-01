@@ -6,6 +6,8 @@
     - The hypothesis takes that literally: space falls into a body at the escape speed, and a clock is slowed only by its speed through the space it is in.
 
 !!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
     - [Newton's Gravity](../appendix-d/newtonian-gravity.md): the pull, the potential and the escape speed, and how they differ.
     - [Special Relativity](../appendix-d/special-relativity.md): why a moving clock runs slow.
     - [General Relativity](../appendix-d/general-relativity.md): gravity as curved space and time, and what it predicts.

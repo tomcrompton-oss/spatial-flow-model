@@ -10,6 +10,8 @@
     - In the simulation Newton's apple falls 10 m in 1.4272 s against Newton's 1.4271 s, and orbits are fixed ellipses.
 
 !!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
     - [Newton's Gravity](../../appendix-d/newtonian-gravity.md): the pull, the potential and the escape speed, and how they differ.
     - [Reading a Flow](../../appendix-d/reading-a-flow.md): what slope, spreading and swirl mean for a flow.
 

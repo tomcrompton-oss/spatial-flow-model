@@ -5,6 +5,8 @@ classes at its core, the step that moves a particle, and how a study puts them t
 shortened from `engine/`.
 
 !!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
     - [Checking a Simulation](../appendix-d/checking-a-simulation.md): steps, halving the step, and what "converged" means.
 
 ## The core classes

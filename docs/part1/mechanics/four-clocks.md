@@ -6,6 +6,8 @@
     - A clock that falls with the space from far away keeps the same time as a clock far away.
 
 !!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
     - [Clocks and Coordinates](../../appendix-d/clocks-and-coordinates.md): whose clocks set the time, and what does not depend on the choice.
 
 Time dilation in flowing space comes down to one rule: a clock runs slow by special relativity's factor for its speed

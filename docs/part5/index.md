@@ -6,6 +6,8 @@
     - With general relativity's radiation reaction put into the flow, the Hulse–Taylor pulsar's orbit shrinks at general relativity's rate.
 
 !!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
     - [Energy and Momentum](../appendix-d/energy-and-momentum.md): the quantities that are kept, and why.
     - [Units, Angles and Small Numbers](../appendix-d/units.md): seconds of arc, light-seconds and "parts in 10⁸".
 

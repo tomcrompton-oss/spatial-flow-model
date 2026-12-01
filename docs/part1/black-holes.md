@@ -6,6 +6,8 @@
     - Signals sent by a traveller falling in arrive when exact general relativity says they do.
 
 !!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
     - [Clocks and Coordinates](../appendix-d/clocks-and-coordinates.md): whose clocks set the time, and what does not depend on the choice.
 
 So far we have looked at bodies in the solar system: the Sun, the Earth, Mercury and Venus. But in the model every

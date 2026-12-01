@@ -5,6 +5,8 @@ gravitational field, and the "anomalous" precession of Mercury's perihelion. A f
 added later. General relativity has passed all of them, and many more.
 
 !!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
     - [General Relativity](../../appendix-d/general-relativity.md): gravity as curved space and time, and what it predicts.
     - [Units, Angles and Small Numbers](../../appendix-d/units.md): seconds of arc, light-seconds and "parts in 10⁸".
 

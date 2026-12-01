@@ -6,6 +6,8 @@
     - For bodies at rest this is general relativity to the first order beyond Newton.
 
 !!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
     - [Orders of Approximation](../appendix-d/orders.md): what "to the first order beyond Newton" means.
 
 The [potential flow](potential-flow.md) passes every test at Newton's level, and keeps clocks at general relativity's
