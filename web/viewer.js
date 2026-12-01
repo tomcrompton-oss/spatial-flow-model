@@ -22,6 +22,8 @@ const DASHES = {solid: [], dashed: [8, 5], dotted: [2, 4]};
 const MARGIN = {left: 78, right: 18, top: 16, bottom: 44};
 const ARROW_SPACING = 40;   //pixels between background arrows
 const PLAYER = new URLSearchParams(location.search).has('player');   //the cut-down player, for embedding in pages
+//the studio: the viewer with saving, loading and running sims, when it is served by scripts/studio.py
+const STUDIO = !PLAYER && new URLSearchParams(location.search).has('studio');
 const REPLAY_SECONDS = 20;  //a whole run at 1x
 const ALL = 'All environments', SELECTED = "Selected result's environment";
 //the display options, by the desktop viewer's names (a run's prefs.json sets them); the ones the desktop viewer has on
@@ -3462,6 +3464,451 @@ async function openLinked(linked) {
   syncControls(); drawAll();
 }
 
+//---------------------------------------------------------------- menus
+
+/* the header's drop-down menus: a click opens one (closing any other), a click on a command or outside closes it */
+function setupMenus() {
+  const menus = [...document.querySelectorAll('header .menu')];
+  const close = except => {
+    for (const m of menus) if (m !== except) { m.querySelector('.menuItems').hidden = true; m.querySelector('.menuButton').setAttribute('aria-expanded', 'false'); }
+  };
+  for (const m of menus) {
+    const button = m.querySelector('.menuButton'), items = m.querySelector('.menuItems');
+    button.onclick = e => {
+      e.stopPropagation();
+      const open = items.hidden;
+      close(m);
+      items.hidden = !open; button.setAttribute('aria-expanded', String(open));
+      if (open) { const first = [...items.querySelectorAll('button')].find(b => b.offsetParent); if (first) first.focus(); }
+    };
+    items.addEventListener('click', e => { if (e.target.closest('button')) close(); });
+    items.addEventListener('keydown', e => {
+      const list = [...items.querySelectorAll('button')].filter(b => b.offsetParent), i = list.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); list[(i + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length].focus(); }
+      if (e.key === 'Escape') { close(); button.focus(); }
+    });
+  }
+  document.addEventListener('click', e => { if (!e.target.closest('header .menu')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+
+function togglePanel() {
+  const hide = !$('app').classList.contains('noPanel');
+  $('app').classList.toggle('noPanel', hide);
+  $('togglePanel').textContent = hide ? 'Show panel' : 'Hide panel';
+  $('togglePanel').dataset.tip = hide ? 'Show the panel again' : 'Hide the panel, to give the plot the whole width';
+  for (const p of panes) withPane(p, () => { if (state.view) equalise(); });
+  drawAll();
+}
+
+//---------------------------------------------------------------- the studio
+
+const studio = {config: null, sims: new Map(), timer: null, calculators: []};
+const SIM_UNITS = {
+  dist: [['m', 1], ['km', 1e3], ['AU', 1.495979e11], ['solar radii', 7e8]],
+  vel: [['m/s', 1], ['km/s', 1e3], ['c', C]],
+  mass: [['kg', 1], ['Earth masses', 5.972e24], ['solar masses', 1.98841e30]]};   //as engine/constants.py has them
+const SIM_ENDS = [['time', 'Elapsed time', 's'], ['properTime', 'Proper time', 's'], ['min', 'Closer than this to a body', 'dist'],
+                  ['max', 'Further than this from every body', 'dist'], ['orbits', 'Number of orbits', '']];
+
+async function api(path, body) {
+  const response = await fetch('/api/' + path, body === undefined ? {} :
+    {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Studio': '1'}, body: JSON.stringify(body)});
+  let doc = null;
+  try { doc = await response.json(); } catch (e) { /* below */ }
+  if (!response.ok || !doc) throw new Error(doc && doc.error || 'the studio server did not answer (' + response.status + ')');
+  return doc;
+}
+
+/* the studio's parts are shown only when scripts/studio.py is serving the page */
+async function setupStudio() {
+  if (!STUDIO) return;
+  try { await api('studio'); }
+  catch (e) {
+    message('the studio needs its server: run python3 scripts/studio.py from the project folder, and open the address it gives');
+    return;
+  }
+  document.body.classList.add('studio');
+  $('appTitle').textContent = 'Flow Studio';
+  document.title = 'Flow Studio';
+  $('openRun').onclick = () => openRunDialog(false);
+  $('addRun').onclick = () => openRunDialog(true);
+  $('loadConfig').onclick = () => openRunDialog(false, true);
+  $('saveConfig').onclick = () => studio.config ? saveConfig(studio.config) : openSaveDialog();
+  $('saveConfigAs').onclick = openSaveDialog;
+  $('newSim').onclick = () => openSimDialog(defaultSim());
+  $('simFromSelected').onclick = () => {
+    if (!state.selected || state.selected.derived) { message('select a result first'); return; }
+    openSimDialog(simFromResult(state.selected));
+  };
+  $('showSims').onclick = openSimsDialog;
+  $('runCancel').onclick = () => $('runDialog').close();
+  $('simsClose').onclick = () => $('simsDialog').close();
+  $('saveCancel').onclick = () => $('saveDialog').close();
+  setupSimDialog();
+  try { studio.calculators = (await api('calculators')).calculators; } catch (e) { message(e.message); }
+  watchSims();
+}
+
+function ago(seconds) {
+  const s = Date.now() / 1000 - seconds;
+  return s < 90 ? 'just now' : s < 5400 ? Math.round(s / 60) + ' minutes ago' : s < 129600 ? Math.round(s / 3600) + ' hours ago'
+       : new Date(seconds * 1000).toLocaleDateString();
+}
+
+/* the views the server can open (every full.json under logs/ and configs/), by folder, newest first */
+async function openRunDialog(add, configs = false) {
+  const dialog = $('runDialog'), list = $('runList');
+  $('runTitle').textContent = configs ? 'Load a config' : add ? 'Add a run' : 'Open a run';
+  $('runNote').textContent = configs ? 'The configs saved in configs/ and beside the runs in logs/, newest first. A config saved by the studio opens just as it was saved, both views included.'
+                                     : 'The views in the logs folder and the saved configs, newest first' + (add ? ': the one chosen is added to what is open.' : '.');
+  list.innerHTML = '<div class="none">Looking…</div>';
+  dialog.showModal();
+  let found;
+  try { found = (await api('runs')).runs; } catch (e) { list.innerHTML = ''; list.append(Object.assign(document.createElement('div'), {className: 'none', textContent: e.message})); return; }
+  if (configs) found = found.filter(r => r.folder.startsWith('configs') || !/_\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d$/.test(r.name));
+  list.innerHTML = '';
+  if (!found.length) { list.append(Object.assign(document.createElement('div'), {className: 'none', textContent: configs ? 'No configs saved yet.' : 'No runs in logs/ yet: run a study, or a sim from the Sim menu.'})); return; }
+  const folders = new Map();
+  for (const r of found) { if (!folders.has(r.folder)) folders.set(r.folder, []); folders.get(r.folder).push(r); }
+  for (const [folder, items] of folders) {
+    list.append(Object.assign(document.createElement('div'), {className: 'folder', textContent: folder + '/'}));
+    for (const r of items) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.append(Object.assign(document.createElement('span'), {textContent: r.name}), Object.assign(document.createElement('span'), {className: 'when', textContent: ago(r.modified)}));
+      b.onclick = () => { dialog.close(); openView(r.path, add); };
+      list.append(b);
+    }
+  }
+}
+
+/* open a full.json the server has: one the studio saved opens just as it was saved, both views and all */
+async function openView(path, add = false) {
+  const url = new URL('/' + path, location.href);
+  try {
+    const source = urlSource(new URL('.', url)), name = path.split('/').pop();
+    const full = JSON.parse(await source.read(name));
+    const config = full.config ? JSON.parse(await source.read(full.config)) : {};
+    if (config.studio && !add) {
+      activate(panes[0]);
+      if (panes.length > 1 && config.studio.views.length < 2) toggleSplit();
+      await openLinked(config.studio);
+    } else {
+      if (!add && panes.length > 1) { activate(panes[0]); toggleSplit(); }
+      await loadRun(source, name, {add: add && state.results.length > 0});
+    }
+    if (!add) studio.config = path;
+    message('opened ' + path);
+  } catch (e) { message('could not open ' + path + ': ' + e.message); }
+}
+
+/* the address of a result's csv relative to a folder of the project, for a config saved there */
+function relativeTo(folder, href) {
+  const from = folder.split('/').filter(Boolean), to = new URL(href).pathname.split('/').filter(Boolean).map(decodeURIComponent);
+  let k = 0;
+  while (k < from.length && k < to.length - 1 && from[k] === to[k]) k++;
+  return '../'.repeat(from.length - k) + to.slice(k).join('/');
+}
+
+function openSaveDialog() {
+  const linked = viewLinkState();
+  if (linked.error) { message(linked.error); return; }
+  const where = studio.config ? studio.config.split('/') : null;
+  let folder = where ? where.slice(0, -1).join('/') : 'configs';
+  if (!where && state.sources[0] && state.sources[0].source.url) {
+    const p = decodeURIComponent(new URL(state.sources[0].source.url).pathname).replace(/^\/|\/$/g, '');
+    if (/^(logs|configs)(\/|$)/.test(p)) folder = p;
+  }
+  $('saveFolder').value = folder;
+  $('saveName').value = where ? where[where.length - 1].replace(/\.full\.json$/, '') : 'view';
+  $('saveNote').textContent = ''; $('saveNote').className = 'note';
+  $('saveOk').onclick = async e => {
+    e.preventDefault();
+    const folderText = $('saveFolder').value.trim().replace(/^\/+|\/+$/g, ''), name = $('saveName').value.trim().replace(/\.full\.json$/, '');
+    if (!/^(logs|configs)(\/|$)/.test(folderText) || folderText.split('/').includes('..')) { saveError('the folder must be under logs/ or configs/'); return; }
+    if (!/^[\w][\w .,()-]*$/.test(name)) { saveError('give the config a name of letters, numbers, spaces and - _ . , ( )'); return; }
+    if (await saveConfig(folderText + '/' + name + '.full.json')) $('saveDialog').close();
+  };
+  $('saveDialog').showModal();
+}
+
+function saveError(text) { $('saveNote').textContent = text; $('saveNote').className = 'note error'; }
+
+/* the views as they are, as a full.json with a config and preferences beside it (docs/appendix-a/formats.md): the
+   config lists the selected view's results, as any viewer reads them, and keeps every view whole under "studio" */
+async function saveConfig(path) {
+  const linked = viewLinkState();
+  if (linked.error) { saveError(linked.error); message(linked.error); return false; }
+  const folder = path.split('/').slice(0, -1).join('/'), base = path.replace(/\.full\.json$/, ''), name = base.split('/').pop();
+  const results = state.results.filter(r => !r.derived && r.source.url).map(r => ({relative: relativeTo(folder, new URL(r.file, r.source.url).href), ...resultSettings(r)}));
+  const config = {kind: 'config', version: 1, results, selected: null, background: state.background || null, timeInterval: state.timeInterval || '',
+                  view: {mode: state.prefs.mode, logX: state.prefs.logX, logY: state.prefs.logY, unit: state.prefs.unit + 1}, studio: linked};
+  const prefs = {kind: 'preferences', version: 1, preferences: {...state.prefs, unit: state.prefs.unit + 1}};   //the desktop's units start with raw values
+  const full = {kind: 'full', version: 1, preferences: name + '.prefs.json', config: name + '.config.json'};
+  try {
+    await api('save', {path: base + '.prefs.json', text: JSON.stringify(prefs, null, 2)});
+    await api('save', {path: base + '.config.json', text: JSON.stringify(config, null, 2)});
+    await api('save', {path, text: JSON.stringify(full, null, 2)});
+  } catch (e) { saveError(e.message); message('could not save: ' + e.message); return false; }
+  studio.config = path;
+  message('saved ' + path);
+  return true;
+}
+
+//---------------------------------------------------------------- sims
+
+function defaultSim() {
+  return {name: 'sim', calculator: 'SpecialFlowCalculator, second order', bodies: [{mass: 1.98841e30, x: 0, y: 0, black: true, spin: 0}],
+          position: [0, 69820000000], velocity: [38860, 0], dt: 60, every: 43200, end: {kind: 'orbits', value: 3}};   //Mercury round the Sun
+}
+
+/* a sim starting where a result starts: a sim's own setup if it is one, else its bodies, start and velocity */
+function simFromResult(r) {
+  const m = (r.log && r.log.text || '').match(/^sim from (?:csv_viewer\.py|the viewer):\s*(\{.*\})\s*$/m);
+  if (m) { try { return JSON.parse(m[1]); } catch (e) { /* below */ } }
+  const cfg = defaultSim();
+  cfg.name = 'sim_' + r.name.replace(/[^\w.-]+/g, '_');
+  if (r.env && r.env.bodies && r.env.bodies.length) cfg.bodies = r.env.bodies.map(b => ({mass: b.mass, x: b.x, y: b.y, black: b.black !== false, spin: b.spin || 0}));
+  else if (r.log && r.log.bodies && r.log.bodies.length) cfg.bodies = r.log.bodies.map(b => ({...b}));
+  const c = r.data.columns, [xName, yName] = (r.selection && r.selection[0]) || ['pos_x', 'pos_y'];
+  if (c[xName] && c[yName]) {
+    const i = c[xName].findIndex((x, k) => isFinite(x) && isFinite(c[yName][k]));
+    if (i >= 0) {
+      cfg.position = [c[xName][i], c[yName][i]];
+      if (c.v_x && c.v_y && isFinite(c.v_x[i]) && isFinite(c.v_y[i])) cfg.velocity = [c.v_x[i], c.v_y[i]];
+      const t = c.t;
+      if (t && t.length > 1 && isFinite(t[t.length - 1])) cfg.end = {kind: 'time', value: t[t.length - 1] - t[i]};
+    }
+  }
+  return cfg;
+}
+
+function setupSimDialog() {
+  const fill = (select, list) => { select.innerHTML = ''; for (const [name] of list) select.add(new Option(name, name)); };
+  fill($('simDistUnit'), SIM_UNITS.dist); fill($('simVelUnit'), SIM_UNITS.vel); fill($('simMassUnit'), SIM_UNITS.mass);
+  for (const id of ['simEnd1', 'simEnd2']) {
+    $(id).innerHTML = '';
+    if (id === 'simEnd2') $(id).add(new Option('(nothing else)', ''));
+    for (const [kind, label] of SIM_ENDS) $(id).add(new Option(label, kind));
+    $(id).onchange = simEndUnits;
+  }
+  //changing a unit converts what is typed, so the values stay the same
+  const unitSelects = {simDistUnit: ['dist', () => ['simPx', 'simPy', ...simBodyInputs('x'), ...simBodyInputs('y'), ...simEndInputs('dist')]],
+                       simVelUnit: ['vel', () => ['simVx', 'simVy']],
+                       simMassUnit: ['mass', () => simBodyInputs('mass')]};
+  for (const [id, [kind, inputs]] of Object.entries(unitSelects)) {
+    const select = $(id);
+    select.dataset.was = select.value;
+    select.onchange = () => {
+      const factor = simUnit(kind, select.dataset.was) / simUnit(kind, select.value);
+      for (const input of inputs()) { const el = typeof input === 'string' ? $(input) : input; const v = parseFloat(el.value); if (isFinite(v)) el.value = simNumber(v * factor); }
+      select.dataset.was = select.value;
+      simEndUnits(); simStale();
+    };
+  }
+  $('simStepMode').onchange = () => { $('simFractionWrap').style.display = $('simStepMode').value === 'adaptive' ? '' : 'none'; simStale(); };
+  $('simAddBody').onclick = () => { simBodyRow({mass: simUnit('mass', $('simMassUnit').value), x: 0, y: 0, black: true, spin: 0}); simStale(); };
+  $('simCancel').onclick = () => $('simDialog').close();
+  $('simEstimate').onclick = () => simEstimate(false);
+  $('simRun').onclick = e => { e.preventDefault(); simEstimate(true); };
+  $('simDialog').addEventListener('input', simStale);
+}
+
+const simUnit = (kind, name) => (SIM_UNITS[kind].find(u => u[0] === name) || [null, 1])[1];
+const simNumber = v => String(+v.toPrecision(10));
+const simBodyInputs = key => [...document.querySelectorAll('#simBodies tbody input[data-key="' + key + '"]')];
+const simEndInputs = kind => ['1', '2'].filter(k => (SIM_ENDS.find(e => e[0] === $('simEnd' + k).value) || [])[2] === kind).map(k => $('simEndValue' + k));
+
+function simEndUnits() {
+  for (const k of ['1', '2']) {
+    const end = SIM_ENDS.find(e => e[0] === $('simEnd' + k).value);
+    $('simEndUnit' + k).textContent = !end ? '' : end[2] === 'dist' ? $('simDistUnit').value : end[2];
+    $('simEndValue' + k).style.visibility = end ? '' : 'hidden';
+  }
+}
+
+function simBodyRow(b) {
+  const row = document.createElement('tr'), dist = simUnit('dist', $('simDistUnit').value), mass = simUnit('mass', $('simMassUnit').value);
+  const cell = (key, value, type = 'text') => {
+    const input = Object.assign(document.createElement('input'), {type});
+    input.dataset.key = key;
+    if (type === 'checkbox') input.checked = value; else input.value = value;
+    const td = document.createElement('td'); td.append(input); row.append(td);
+  };
+  cell('mass', simNumber(b.mass / mass)); cell('x', simNumber((b.x || 0) / dist)); cell('y', simNumber((b.y || 0) / dist));
+  cell('black', b.black !== false, 'checkbox'); cell('spin', simNumber(b.spin || 0));
+  const remove = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Remove'});
+  remove.onclick = () => { row.remove(); simStale(); };
+  const td = document.createElement('td'); td.append(remove); row.append(td);
+  $('simBodies').tBodies[0].append(row);
+}
+
+/* the units that suit a config's sizes, as the desktop's Sim tab chooses them */
+function openSimDialog(cfg) {
+  const ends = Array.isArray(cfg.end) ? cfg.end : [cfg.end];
+  const scale = Math.max(...cfg.position.map(Math.abs), ...cfg.bodies.flatMap(b => [Math.abs(b.x || 0), Math.abs(b.y || 0)]),
+                         ...ends.filter(e => e.kind === 'min' || e.kind === 'max').map(e => e.value), 1);
+  const speed = Math.max(...cfg.velocity.map(Math.abs)), heaviest = Math.max(...cfg.bodies.map(b => b.mass));
+  const set = (id, value) => { $(id).value = value; $(id).dataset.was = value; };
+  set('simDistUnit', scale >= 0.01 * 1.495979e11 ? 'AU' : scale >= 1e6 ? 'km' : 'm');
+  set('simVelUnit', speed >= 0.1 * C ? 'c' : speed >= 100 ? 'km/s' : 'm/s');
+  set('simMassUnit', heaviest >= 1e-3 * 1.98841e30 ? 'solar masses' : heaviest >= 1e-3 * 5.972e24 ? 'Earth masses' : 'kg');
+  const dist = simUnit('dist', $('simDistUnit').value), vel = simUnit('vel', $('simVelUnit').value);
+  $('simName').value = cfg.name || 'sim';
+  const calc = $('simCalculator');
+  calc.innerHTML = '';
+  for (const name of studio.calculators) calc.add(new Option(name, name));
+  if (studio.calculators.includes(cfg.calculator)) calc.value = cfg.calculator;
+  $('simBodies').tBodies[0].innerHTML = '';
+  for (const b of cfg.bodies) simBodyRow(b);
+  $('simPx').value = simNumber(cfg.position[0] / dist); $('simPy').value = simNumber(cfg.position[1] / dist);
+  $('simVx').value = simNumber(cfg.velocity[0] / vel); $('simVy').value = simNumber(cfg.velocity[1] / vel);
+  $('simStepMode').value = cfg.stepFraction ? 'adaptive' : 'fixed';
+  $('simFractionWrap').style.display = cfg.stepFraction ? '' : 'none';
+  $('simDt').value = simNumber(cfg.dt); $('simFraction').value = cfg.stepFraction ? simNumber(cfg.stepFraction) : '0.001';
+  $('simEvery').value = simNumber(cfg.every);
+  for (const k of ['1', '2']) {
+    const e = ends[+k - 1];
+    $('simEnd' + k).value = e ? e.kind : '';
+    $('simEndValue' + k).value = e ? simNumber(e.kind === 'min' || e.kind === 'max' ? e.value / dist : e.value) : '';
+  }
+  simEndUnits(); simStale();
+  $('simDialog').showModal();
+}
+
+function simStale() {
+  studio.estimated = null;
+  $('simRun').textContent = 'Run';
+  $('simNote').textContent = ''; $('simNote').className = 'note';
+}
+
+function simError(text) { $('simNote').textContent = text; $('simNote').className = 'note error'; }
+
+/* the config the dialog describes, in SI units as studies/run_study.py takes it */
+function simConfig() {
+  const dist = simUnit('dist', $('simDistUnit').value), vel = simUnit('vel', $('simVelUnit').value), mass = simUnit('mass', $('simMassUnit').value);
+  const num = (id, what, positive) => {
+    const el = typeof id === 'string' ? $(id) : id, v = Number(el.value.trim());
+    if (el.value.trim() === '' || !isFinite(v)) throw new Error(what + ' needs a number');
+    if (positive && v <= 0) throw new Error(what + ' must be more than 0');
+    return v;
+  };
+  const bodies = [...$('simBodies').tBodies[0].rows].map((row, i) => {
+    const get = key => row.querySelector('input[data-key="' + key + '"]');
+    return {mass: num(get('mass'), 'body ' + (i + 1) + "'s mass", true) * mass, x: num(get('x'), 'body ' + (i + 1) + "'s x") * dist,
+            y: num(get('y'), 'body ' + (i + 1) + "'s y") * dist, black: get('black').checked, spin: num(get('spin'), 'body ' + (i + 1) + "'s spin")};
+  });
+  if (!bodies.length) throw new Error('add at least one body');
+  const ends = [];
+  for (const k of ['1', '2']) {
+    const kind = $('simEnd' + k).value;
+    if (!kind) continue;
+    const end = SIM_ENDS.find(e => e[0] === kind);
+    ends.push({kind, value: num('simEndValue' + k, 'the end at ' + end[1].toLowerCase(), true) * (end[2] === 'dist' ? dist : 1)});
+  }
+  if (!ends.length) throw new Error('choose an end');
+  const cfg = {name: $('simName').value.trim().replace(/[^\w.-]+/g, '_') || 'sim', calculator: $('simCalculator').value, bodies,
+               position: [num('simPx', 'the start x') * dist, num('simPy', 'the start y') * dist],
+               velocity: [num('simVx', 'the velocity x') * vel, num('simVy', 'the velocity y') * vel],
+               dt: num('simDt', 'dt', true), every: num('simEvery', 'the row interval', true), end: ends.length > 1 ? ends : ends[0]};
+  if ($('simStepMode').value === 'adaptive') cfg.stepFraction = num('simFraction', 'the step fraction', true);
+  return cfg;
+}
+
+function duration(seconds) {
+  return seconds < 1.5 ? 'a second' : seconds < 90 ? Math.round(seconds) + ' seconds' : seconds < 5400 ? (seconds / 60).toFixed(1) + ' minutes' : (seconds / 3600).toFixed(1) + ' hours';
+}
+
+/* how long the run would take; then, the first time Run is pressed, the button says so, and the second starts it */
+async function simEstimate(run) {
+  let cfg;
+  try { cfg = simConfig(); } catch (e) { simError(e.message); return; }
+  const key = JSON.stringify(cfg);
+  if (run && studio.estimated === key) { simStart(cfg); return; }
+  $('simNote').className = 'note'; $('simNote').textContent = 'Working out how long it will take…';
+  $('simRun').disabled = $('simEstimate').disabled = true;
+  try {
+    const e = await api('sim/estimate', {config: cfg});
+    const steps = e.steps == null ? '' : ' (' + (+e.steps.toPrecision(3)).toLocaleString() + ' steps, ' + (cfg.stepFraction ? 'adaptive' : 'steps of ' + cfg.dt + ' s') + ', ' + e.how + ')';
+    $('simNote').textContent = e.seconds == null ? 'How long it will take is not known: ' + e.how + '.' : 'About ' + duration(e.seconds) + steps + '.';
+    studio.estimated = key;
+    $('simRun').textContent = e.seconds == null ? 'Run anyway' : 'Run (about ' + duration(e.seconds) + ')';
+    if (run) $('simNote').textContent += ' Press Run again to start it.';
+  } catch (err) { simError(err.message); }
+  $('simRun').disabled = $('simEstimate').disabled = false;
+}
+
+async function simStart(cfg) {
+  try {
+    const {id} = await api('sim/start', {config: cfg});
+    studio.sims.set(id, {state: 'starting', name: cfg.name, open: true});   //opened when it finishes
+    $('simDialog').close();
+    message('started sim ' + cfg.name);
+    watchSims(true);
+  } catch (e) { simError(e.message); }
+}
+
+/* follow the sims: the strip in the header shows the running ones; a sim started here opens when it finishes */
+async function watchSims(now) {
+  clearTimeout(studio.timer);
+  let list = [];
+  try { list = (await api('sims')).sims; } catch (e) { studio.timer = setTimeout(watchSims, 5000); return; }
+  const running = list.filter(s => s.state === 'starting' || s.state === 'running');
+  for (const s of list) {
+    const mine = studio.sims.get(s.id);
+    if (mine && mine.open && s.state !== 'starting' && s.state !== 'running') {
+      mine.open = false;
+      if (s.state === 'done' && s.view) { message('sim ' + s.name + ' finished'); openView(s.view, state.results.length > 0); }
+      else message('sim ' + s.name + ' ' + s.state + (s.error ? ': ' + s.error.trim().split('\n').pop() : ''));
+    }
+    if (mine) mine.state = s.state;
+  }
+  $('simStrip').hidden = !running.length;
+  if (running.length) {
+    const p = running.reduce((a, s) => a + (s.progress || 0), 0) / running.length;
+    $('simStripText').textContent = running.length === 1 ? 'Sim ' + running[0].name + ': ' + Math.round(100 * (running[0].progress || 0)) + '%' : running.length + ' sims running';
+    $('simStripBar').value = p;
+  }
+  if ($('simsDialog').open) showSims(list);
+  studio.timer = setTimeout(watchSims, running.length || $('simsDialog').open ? 1000 : 10000);
+}
+
+function openSimsDialog() {
+  $('simsList').innerHTML = '<div class="none">Looking…</div>';
+  $('simsDialog').showModal();
+  watchSims(true);
+}
+
+function showSims(list) {
+  const box = $('simsList');
+  box.innerHTML = '';
+  if (!list.length) { box.append(Object.assign(document.createElement('div'), {className: 'none', textContent: 'No sims yet: set one up from the Sim menu.'})); return; }
+  for (const s of list) {
+    const row = document.createElement('div'), what = document.createElement('div');
+    row.className = 'simRow'; what.className = 'what';
+    const detail = s.state === 'failed' ? (s.error || '').trim().split('\n').pop() : s.file || '';
+    what.append(Object.assign(document.createElement('div'), {textContent: s.name + ': ' + s.state + (s.started ? ', started ' + ago(s.started) : '')}),
+                Object.assign(document.createElement('div'), {className: 'detail', textContent: detail}));
+    const bar = Object.assign(document.createElement('progress'), {max: 1, value: s.progress || 0});
+    if (s.state !== 'running' && s.state !== 'starting') bar.style.visibility = 'hidden';
+    const act = document.createElement('div');
+    if (s.state === 'running' || s.state === 'starting') {
+      const b = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Cancel'});
+      b.onclick = async () => { try { await api('sim/cancel', {id: s.id}); watchSims(true); } catch (e) { message(e.message); } };
+      act.append(b);
+    } else if (s.state === 'done' && s.view) {
+      const open = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Open'});
+      open.onclick = () => { $('simsDialog').close(); openView(s.view, false); };
+      const add = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Add'});
+      add.onclick = () => { $('simsDialog').close(); openView(s.view, true); };
+      act.append(open, ' ', add);
+    }
+    row.append(what, bar, act);
+    box.append(row);
+  }
+}
+
 //---------------------------------------------------------------- controls
 
 function message(text) { $('message').textContent = text; }
@@ -4023,6 +4470,9 @@ function setup() {
   $('addFolder').onclick = () => $('addInput').click();
   $('addInput').onchange = () => openFiles([...$('addInput').files], true);
   $('reload').onclick = reload;
+  $('togglePanel').onclick = togglePanel;
+  setupMenus();
+  setupStudio();
 
   //drop a run folder (or its files) on the plot
   const wrap = $('plotWrap');

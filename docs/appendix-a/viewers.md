@@ -6,17 +6,17 @@ beyond drawing what those files hold. The formulas they use are a few closed for
 and a spinning hole's photon orbits and innermost stable orbits.
 
 The browser viewer is the one being developed. It is to come in three forms of the same page: the **player**, which
-replays a run as its page set it up; the **viewer**, the player full screen with every display option; and later a
-**studio**, which also saves and loads settings and sets up and runs new simulations. The desktop viewer stays for
-now for what only it does: working backgrounds out live from the engine, and its Sim tab.
+replays a run as its page set it up; the **viewer**, the player full screen with every display option; and the
+**studio**, which also opens the runs in `logs/`, saves and loads configs, and sets up and runs new simulations. The
+desktop viewer stays for now for what only it does: working backgrounds out live from the engine.
 
-| | Desktop viewer | Browser viewer |
-| --- | --- | --- |
-| Code | `viewer/` (Python, tkinter) | `web/` (static HTML and JavaScript) |
-| Opens | any run in `logs/` | a run published to the website, or folders from your own computer |
-| Backgrounds | worked out live from the bodies | read from the run's backgrounds file |
-| Saves settings | yes: preferences and configs | no, it reads a run's |
-| Runs simulations | yes, from its Sim tab | no |
+| | Desktop viewer | Browser viewer | Studio |
+| --- | --- | --- | --- |
+| Code | `viewer/` (Python, tkinter) | `web/` (static HTML and JavaScript) | `web/`, served by `scripts/studio.py` |
+| Opens | any run in `logs/` | a run published to the website, or folders from your own computer | any run in `logs/`, saved configs, and folders from your own computer |
+| Backgrounds | worked out live from the bodies | read from the run's backgrounds file | read from the run's backgrounds file |
+| Saves settings | yes: preferences and configs | no, it reads a run's | yes: configs, with their preferences, both views included |
+| Runs simulations | yes, from its Sim tab | no | yes, from its Sim menu |
 
 ## Desktop viewer
 
@@ -47,10 +47,15 @@ an older run's background frames.
 The viewer embedded in these pages. It needs no server and nothing to install. The website copies `web/` to `viewer/`
 when it is built.
 
+The header has three menus. **Open** opens runs, adds them to what is open, and reloads them. **Layout** splits the
+window into two views or goes back to one, and hides the panel to give the plot the whole width. **Share** copies a
+link to the views as they are, or a player to embed in a page.
+
 ### Opening a run
 
 - `viewer/index.html?run=<path to a .full.json>` opens a run full screen.
-- **Open run folder…** chooses a run folder on your own computer, and dropping a folder on the plot does the same.
+- **Open run folder…**, in the Open menu, chooses a run folder on your own computer, and dropping a folder on the plot
+  does the same.
 - To open runs straight from `logs/`, serve the project folder (`python3 -m http.server` from it), then open
   `http://localhost:8000/web/index.html?run=../logs/<study>/<run>/<view>.full.json`.
 
@@ -172,6 +177,42 @@ slide.
 A run replays over 20 seconds at ×1, at speeds from ×0.1 to ×10. **Play** runs the shown results together; **play in
 turn** runs them one after another, each drawn over the last. The replay can pause, restart, loop, and be dragged to
 any moment.
+
+### The studio
+
+The studio is the viewer with the parts that need this computer: opening the runs in `logs/`, saving configs, and
+running simulations. It needs Python 3.9 or later with numpy (`pip install -r requirements.txt`), and is started from
+the project folder:
+
+```bash
+python3 scripts/studio.py
+```
+
+This serves the project on this computer only, and opens `http://localhost:8770/web/index.html?studio` in the
+browser. The page's title becomes **Flow Studio**, and the header gains two menus. Opened without the server, the
+address shows the viewer, and says how to start the studio.
+
+- **Open run…** and **Add run…**, in the Open menu, list every view in `logs/` and every saved config, by folder and
+  newest first.
+- The **Config** menu saves the views as they are as a config: a `.full.json` with a `.config.json` and a
+  `.prefs.json` beside it ([File Formats](formats.md)), in `configs/` or beside a run in `logs/`. The config lists the
+  selected view's results with their settings, so the desktop viewer and `?run=` read it too, and it also keeps every
+  view whole, so **Load config…** opens both views just as they were saved. **Save config** saves over the config
+  that is open; **Save config as…** chooses a new folder and name. A config names its runs where they are and
+  doesn't copy them.
+- The **Sim** menu sets up a simulation: one particle moving round fixed bodies, with the bodies, a calculator, a
+  start and a velocity, fixed or adaptive steps, and one or two ends (the run stops at whichever comes first).
+  **Sim from selected result…** starts from the selected result's setup: a sim's exact config, or another run's
+  bodies, start and velocity. **Run** first works out about how long the run will take, and a second press starts
+  it. Each run is `studies/run_study.py` in its own process, so it carries on if the studio or its server is closed.
+  A strip in the header shows its progress, and a run started in the studio opens when it finishes.
+- A sim's files go to `logs/<name up to its first _>/<name>_<date and time>`: its `.csv` and `.log`, its config as
+  `.json`, and a view (`.full.json`, `.config.json` and `.prefs.json`) so that it opens like any other run. Its
+  status file is in `logs/.sims/`, with the desktop viewer's. **Sims…** lists them, with each one's progress, and
+  opens, adds or cancels them.
+
+`logs/` and `configs/` stay on this computer: `logs/` is not in git. A run goes on the website only when it is
+published with `scripts/publish_run.py`.
 
 ### The player
 
