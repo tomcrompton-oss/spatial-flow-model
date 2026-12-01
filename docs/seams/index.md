@@ -6,6 +6,11 @@
     - With the crossing rule, a path that crosses a seam follows general relativity's path as closely as one that does not.
     - A seam is a fold in how the flow's time is kept. Moving it changes nothing that can be measured.
 
+!!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
+    - [Clocks and Coordinates](../appendix-d/clocks-and-coordinates.md): whose clocks set the time, and what does not depend on the choice.
+
 [Potential Flow](../part2/potential-flow.md) gave each body a region of its own, and a seam where the regions meet.
 Across the seam the flow's direction jumps, and something crossing it changes reference frame, as at the
 [Hollow Sphere](../part2/hollow-sphere.md)'s boundaries. Every model from here on has seams, so this section stops to

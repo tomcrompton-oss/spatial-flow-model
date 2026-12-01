@@ -4,6 +4,12 @@ In 1915 Einstein proposed three tests of general relativity: the gravitational r
 gravitational field, and the "anomalous" precession of Mercury's perihelion. A fourth, the Shapiro time delay, was
 added later. General relativity has passed all of them, and many more.
 
+!!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
+    - [General Relativity](../../appendix-d/general-relativity.md): gravity as curved space and time, and what it predicts.
+    - [Units, Angles and Small Numbers](../../appendix-d/units.md): seconds of arc, light-seconds and "parts in 10⁸".
+
 Here they are applied to the flow model, as a check that the flowing-space picture of the [Hypothesis](../hypothesis.md) and its [mechanics](../mechanics/index.md) are
 general relativity. Where possible we compare with observation, but mostly it is simpler and more accurate to compare
 with what general relativity predicts. That lets us use situations with no

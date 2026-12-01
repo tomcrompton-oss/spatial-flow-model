@@ -7,6 +7,11 @@
     - The tail of a closed seam needs the same rule, and with it paths cross the tail just as well.
     - Without the rule, paths kink at the seam.
 
+!!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
+    - [Energy and Momentum](../appendix-d/energy-and-momentum.md): the quantities that are kept, and why.
+
 ## The rule
 
 Something crossing the seam changes reference frame, as at the hollow sphere's boundaries. The seam is at rest and

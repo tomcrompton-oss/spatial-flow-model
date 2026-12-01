@@ -5,6 +5,11 @@
     - Space then falls at exactly Newton's $g$ and clocks keep general relativity's rates.
     - Each body has its own region of the flow, and the regions meet at a seam where the flow's direction jumps.
 
+!!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
+    - [Reading a Flow](../appendix-d/reading-a-flow.md): what slope, spreading and swirl mean for a flow.
+
 [The Two Body Problem](two-body-problem.md) left us with a speed for space but no direction: the two bodies'
 potentials added say how fast space must flow, but nothing says which way. The [Hollow Sphere](hollow-sphere.md)
 showed two things. A flow can change direction abruptly at a boundary, and something crossing it changes reference
