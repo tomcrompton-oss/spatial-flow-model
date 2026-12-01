@@ -106,6 +106,9 @@ def giveView(csv):
   writeJson(base + '.config.json', {'kind': 'config', 'version': 1, 'results': [{'relative': name + '.csv', 'visible': True}],
                                     'selected': None, 'background': None, 'timeInterval': ''})
   writeJson(base + '.full.json', {'kind': 'full', 'version': 1, 'preferences': name + '.prefs.json', 'config': name + '.config.json'})
+  when = os.path.getmtime(csv)   #dated as the run is, so it sorts with it, not as new
+  for ext in ('.prefs.json', '.config.json', '.full.json'):
+    os.utime(base + ext, (when, when))
   return base + '.full.json'
 
 
