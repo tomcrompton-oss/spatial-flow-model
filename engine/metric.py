@@ -296,7 +296,7 @@ class FlowSpacetime(Spacetime):
     """the velocity of the body whose flow x is in (its region; else the nearest body)"""
     if region is None:
       region = int(np.argmin([length(x - b.at(t)) for b in self.bodies]))
-    return bodyVelocityAt(self.bodies[region], t)
+    return bodyVelocityAt(self.bodies[region % len(self.bodies)], t)   #(a side of a tail is its body's: two_centre.py)
 
 
 class WaveSpacetime(Spacetime):

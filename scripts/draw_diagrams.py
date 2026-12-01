@@ -2321,6 +2321,116 @@ def wavedirections():
              text((x0 + x1)/2, 308, 'across the way the wave travels', 'ink', 0.8, anchor='middle')]
   return W, H, shapes
 
+def seamclosed():
+  """closed seams: with the constant between the two bodies' S taken far enough towards one body, the seam is a
+  closed curve round it, with a tail along the axis behind it where the other body's paths meet; for two equal
+  bodies, and for one ten times the other (studies/seam_smallest.py)"""
+  import numpy as np
+  sys.path.insert(0, ROOT)
+  sys.path.insert(0, os.path.join(ROOT, 'studies'))
+  import seam_smallest as ss
+  from engine.two_centre import TwoCentreField
+  from engine.backgrounds import seamAround
+  W, H = 760, 470
+  shapes = []
+  D = ss.D
+  panels = ((20, 'two equal bodies', ((1.0, 1, (0.1, 0.2, 0.3, 0.4), 'u'),)),
+            (400, 'one ten times the other', ((10.0, 1, (0.2, 0.4, 0.6, 0.8), 'u'), (0.1, -1, (0.03, 0.06, 0.09, 0.115), 'v'))))
+  for left, title, families in panels:
+    S, cx, cy, half = 106, left + 170, 215, 1.58
+    P = lambda x, y, cx=cx, cy=cy, S=S: (cx + S*x, cy - S*y)
+    inside = lambda x, y: abs(x) < half and abs(y) < half
+    shapes.append(rect(cx - S*half, cy - S*half, 2*S*half, 2*S*half, colour='faint'))
+    q0 = families[0][0]
+    engine = TwoCentreField(ss.bodies(q0))
+    for line_ in seamAround(lambda p: engine.region(p), np.zeros(2), 0.005*D, 3*D, cells=(120, 96)):
+      pts = [P(p[0]/D, p[1]/D) for p in line_ if inside(p[0]/D, p[1]/D)]
+      if len(pts) > 1:
+        shapes += poly(pts, 'ink', 2.0, dash=True)
+    for q, side, fractions, colour in families:
+      field = ss.bare(q)
+      L = ss.bodyValue(field, q)
+      for e in fractions:
+        thetas = np.linspace(1e-6, math.pi - 1e-6, 121)
+        r = [ss.seamRadius(field, -L + e*L, t) for t in thetas]
+        for sign in (1, -1):
+          pts = [P(side*(-0.5 + rr*math.cos(t)/D), sign*rr*math.sin(t)/D) for rr, t in zip(r, thetas)
+                 if rr < math.inf and inside(side*(-0.5 + rr*math.cos(t)/D), rr*math.sin(t)/D)]
+          if len(pts) > 1:
+            shapes += poly(pts, colour, 1.4)
+        back = r[-1]/D
+        if 0.5 + back < half:
+          shapes.append(line(P(side*(-0.5 - back), 0), P(side*(-half), 0), colour, dash=True, width=1.0))
+    masses = (q0, 1.0)
+    for bx, m in ((-0.5, masses[0]), (0.5, masses[1])):
+      rad = 5*m**(1/3)
+      shapes.append(ellipse(*P(bx, 0), rad, rad, 'sun', 0, 'sun'))
+      shapes.append(ellipse(*P(bx, 0), 1.6, 1.6, 'ink'))
+    shapes.append(text(cx, 24, title, 'ink', 0.95, anchor='middle'))
+  shapes += [line((40, 412), (74, 412), 'ink', dash=True, width=2.0), text(82, 417, "the engine's seam, through the point where g = 0", 'ink', 0.85),
+             line((40, 434), (74, 434), 'u', width=1.4), text(82, 439, 'closed seams round the left body, and (right panel, red) round the lighter body', 'ink', 0.85),
+             line((40, 456), (74, 456), 'u', dash=True, width=1.0), text(82, 461, "each closed seam's tail: a second seam on the axis behind the body", 'ink', 0.85)]
+  return W, H, shapes
+
+def seamflow(e, title):
+  """two equal bodies, the seam where S_0 = S_1 - L + e L (studies/seam_smallest.py: e = 1 is the engine's seam,
+  half way; below 0.487 the seam closes round the left body), and the flow everywhere: each body's own inside its
+  region. a closed seam has a tail on the axis behind the left body, where the right body's flow parts"""
+  import numpy as np
+  sys.path.insert(0, ROOT)
+  sys.path.insert(0, os.path.join(ROOT, 'studies'))
+  import seam_smallest as ss
+  W, H = 600, 650
+  D = ss.D
+  S, cx, cy, half = 165, 300, 320, 1.65
+  P = lambda x, y: (cx + S*x, cy - S*y)
+  inside = lambda x, y: abs(x) < half and abs(y) < half
+  field = ss.bare(1.0)
+  L = ss.bodyValue(field, 1.0)
+  a = -L + e*L
+  shapes = [rect(cx - S*half, cy - S*half, 2*S*half, 2*S*half, colour='faint')]
+  #the flow, on a grid: the left body's inside its region, the right body's outside
+  for i in range(-8, 9):
+    for j in range(-8, 9):
+      x, y = 0.2*i + 0.1, 0.2*j + 0.1
+      if y < 0:
+        continue                                         #the lower half is the upper half's mirror image
+      if min(math.hypot(x + 0.5, y), math.hypot(x - 0.5, y)) < 0.09:
+        continue
+      pos = np.array([x*D, y*D])
+      region = 0 if ss.difference(field, pos) < a else 1
+      d = field.direction(pos, region)
+      speed = math.sqrt(1/math.hypot(x + 0.5, y) + 1/math.hypot(x - 0.5, y))     #in units of sqrt(2GM/D)
+      n = min(0.085*speed, 0.17)
+      for sign in (1, -1):
+        shapes.append(arrow(P(x - d[0]*n/2, sign*(y - d[1]*n/2)), P(x + d[0]*n/2, sign*(y + d[1]*n/2)),
+                            'u' if region == 0 else 'w', 1.0))
+  #the seam, along rays out of the left body
+  thetas = np.linspace(1e-6, math.pi - 1e-6, 241)
+  r = [ss.seamRadius(field, a, t) for t in thetas]
+  for sign in (1, -1):
+    pts = [P(-0.5 + rr*math.cos(t)/D, sign*rr*math.sin(t)/D) for rr, t in zip(r, thetas)
+           if rr < math.inf and inside(-0.5 + rr*math.cos(t)/D, rr*math.sin(t)/D)]
+    if len(pts) > 1:
+      shapes += poly(pts, 'v', 2.2)
+  back = r[-1]/D
+  if back < math.inf:
+    shapes.append(line(P(-0.5 - min(back, half - 0.5), 0), P(-half, 0), 'v', dash=True, width=2.0))
+  for bx in (-0.5, 0.5):
+    shapes += [ellipse(*P(bx, 0), 8, 8, 'sun', 0, 'sun'), ellipse(*P(bx, 0), 2, 2, 'ink')]
+  shapes += [text(cx, 26, title, 'ink', 1.0, anchor='middle'),
+             arrow((40, 610), (74, 610), 'u', 1.0), text(82, 615, "the left body's flow", 'ink', 0.85),
+             arrow((230, 610), (264, 610), 'w', 1.0), text(272, 615, "the right body's flow", 'ink', 0.85),
+             line((430, 610), (464, 610), 'v', width=2.2), text(472, 615, 'the seam', 'ink', 0.85)]
+  if back < math.inf:
+    shapes += [line((430, 632), (464, 632), 'v', dash=True, width=2.0), text(472, 637, 'its tail', 'ink', 0.85)]
+  return W, H, shapes
+
+SEAMFLOWS = {'seamflow1': (1.0, "1. The engine's seam, half way between the bodies"),
+             'seamflow2': (0.6, '2. An open seam, moved towards the left body'),
+             'seamflow3': (0.3, '3. A closed seam round the left body, with its tail'),
+             'seamflow4': (0.1, '4. A small closed seam: nearly all the flow is the right body\'s')}
+
 TESTS = os.path.join(ROOT, 'docs', 'part1', 'tests', 'images')
 PART1 = os.path.join(ROOT, 'docs', 'part1', 'images')
 PART2 = os.path.join(ROOT, 'docs', 'part2', 'images')
@@ -2329,14 +2439,17 @@ PART3 = os.path.join(ROOT, 'docs', 'part3', 'images')
 PART4 = os.path.join(ROOT, 'docs', 'part4', 'images')
 PART5 = os.path.join(ROOT, 'docs', 'part5', 'images')
 SIMS = os.path.join(ROOT, 'docs', 'appendix-a', 'images')
-DIAGRAMS = {'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'fourclocks': fourclocks,
+DIAGRAMS = {'seamclosed': seamclosed, 'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'fourclocks': fourclocks,
             'redshift': redshift, 'bending': bending, 'precession': precession, 'shapiro': shapiro,
             'funnel': funnel, 'falling': falling, 'spacetime': spacetime,
             'spacefall': spacefall, 'twister': twister, 'twobodies': twobodies, 'movingbodies': movingbodies, 'pipeline': pipeline, 'classes': classes, 'midpoint': midpoint, 'onepotential': onepotential, 'squeeze': squeeze, 'selfmoving': selfmoving, 'othersflow': othersflow, 'ownspace': ownspace, 'grazing': grazing, 'desitter': desitter, 'jupiterrays': jupiterrays, 'carrying': carrying, 'peeling': peeling, 'pairs': pairs, 'dumbhole': dumbhole, 'hollowsphere': hollowsphere, 'shelloptions': shelloptions, 'potentialflow': potentialflow, 'threebodies': threebodies, 'watershed': watershed, 'stretched': stretched, 'lunarranging': lunarranging, 'jupiterlight': jupiterlight, 'bounce': bounce, 'reverse': reverse, 'outflow': outflow, 'whitetime': whitetime}
-FOLDER = {'wavering': PART5, 'wavedirections': PART5, 'spinswirl': PART4, 'seamwhy': PART2, 'seamprofile': PART2, 'seamlevels': PART2, 'seamrule': PART2, 'seamframes': PART2, 'seamfold': PART2, 'redshift': TESTS, 'bending': TESTS, 'precession': TESTS, 'shapiro': TESTS,
+FOLDER = {'seamclosed': PART2, 'wavering': PART5, 'wavedirections': PART5, 'spinswirl': PART4, 'seamwhy': PART2, 'seamprofile': PART2, 'seamlevels': PART2, 'seamrule': PART2, 'seamframes': PART2, 'seamfold': PART2, 'redshift': TESTS, 'bending': TESTS, 'precession': TESTS, 'shapiro': TESTS,
           'funnel': PART1, 'falling': PART1, 'spacetime': PART1,
           'spacefall': PART1, 'twister': PART1, 'twobodies': PART2, 'movingbodies': PART3, 'pipeline': SIMS, 'classes': SIMS, 'midpoint': SIMS, 'onepotential': PART3, 'squeeze': PART3, 'selfmoving': PART4, 'othersflow': PART4, 'ownspace': PART4, 'grazing': PART3, 'desitter': PART3, 'jupiterrays': PART3, 'carrying': PART3, 'peeling': PART6, 'pairs': PART6, 'dumbhole': PART6, 'hollowsphere': PART2, 'shelloptions': PART2, 'potentialflow': PART2, 'threebodies': PART2, 'watershed': PART2, 'stretched': PART2, 'lunarranging': PART2, 'jupiterlight': PART2, 'bounce': PART1, 'reverse': PART1, 'outflow': PART1, 'whitetime': PART1}     #the rest go in OUT
 
+for _name, (_e, _title) in SEAMFLOWS.items():
+  DIAGRAMS[_name] = lambda e=_e, title=_title: seamflow(e, title)
+  FOLDER[_name] = PART2
 
 # --- drawing ----------------------------------------------------------------------------------------------------------
 

@@ -544,6 +544,47 @@ class Engine(unittest.TestCase):
     with self.assertRaises(ValueError):
       Calculator([Body(), Body(MS, AU, 0.0), Body(MS, 0.0, AU)], 'eikonal-exact')
 
+  def testSeamTail(self):
+    """with the constant between the two S far enough towards one body the seam closes round it, and the other body's
+    paths meet on the axis behind it: the tail, a second seam (engine/two_centre.py). the field tells its two sides
+    apart there and nowhere else; a side's flow carried on across the axis is smooth, and still the escape speed's;
+    and light crossing the tail keeps its energy and is not turned"""
+    from engine.metric import MetricCalculator, FlowSpacetime
+    D = 2e8
+    bodies = [Body(MS, -D/2, 0.0), Body(MS, D/2, 0.0)]
+    calc = SpecialFlowCalculator(bodies, 2)
+    field = calc.rayField()
+    behind = np.array([-1.5*D, 0.01*D])
+    self.assertFalse(field.tail(0) or field.tail(1))          #the engine's seam is open: no tail
+    self.assertEqual(field.region(behind), 0)
+    L = field.sources[1].solve(np.array([-D/2, 1e-7*D]))[1]
+    field.offsets = [0.0, -0.7*L]                             #the seam closed round body 0
+    self.assertTrue(field.tail(1) and not field.tail(0))
+    self.assertEqual(field.region(behind), 3)
+    self.assertEqual(field.region(behind*np.array([1.0, -1.0])), 5)
+    self.assertEqual(field.region(np.array([0.2*D, -0.3*D])), 1)   #not behind body 0: no sides
+    self.assertEqual(field.region(np.array([-0.51*D, 0.0])), 0)    #inside the closed seam
+    above, below = field.direction(behind, 3), field.direction(behind*np.array([1.0, -1.0]), 3)
+    self.assertLess(length(above - below), 0.02)              #side 3's flow, either side of the axis: nearly the same
+    self.assertGreater(length(field.direction(behind*np.array([1.0, -1.0]), 5) - below), 1.0)   #the other side's is not
+    pos, h = np.array([-1.5*D, -0.01*D]), 1e3
+    S = lambda q: field.sources[1].solve(q, over=True)[1]
+    grad = np.array([S(pos + [h, 0.0]) - S(pos - [h, 0.0]), S(pos + [0.0, h]) - S(pos - [0.0, h])])/(2*h)
+    self.assertAlmostEqual(length(grad)/length(calc.flow(pos, 3)), 1.0, places=7)
+    self.assertLess(length(grad/length(grad) + field.direction(pos, 3)), 1e-6)
+    metric = MetricCalculator(FlowSpacetime(calc, transverse='flow'))
+    p = Particle()
+    p.pos = np.array([-1.5*D, -0.02*D])
+    metric.initLight(p, np.array([0.0, 1.0]))
+    energy = lambda: metric.spacetime.energy(p.pos, p.q, p.t, True, p.region)
+    start, before = energy(), p.v/length(p.v)
+    self.assertEqual(metric.sideOf(p), 5)
+    while p.pos[1] < 0.02*D:
+      metric.move(p, 2e-3)
+    self.assertEqual(p.region, 3)
+    self.assertLess(abs(energy()/start - 1), 1e-8)           #as well as the midpoint rule keeps it anywhere
+    self.assertLess(length(p.v/length(p.v) - before), 1e-6)
+
   def testGravitationalWave(self):
     """a plane wave through the plane is a flow of space (engine/waves.py): particles moving with it keep their TT
     coordinates, particles starting at rest move as geodesic deviation says, and light's round trip along an arm

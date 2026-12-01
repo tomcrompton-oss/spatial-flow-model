@@ -1,9 +1,9 @@
 # More on Seams
 
 [Seams](../part2/seams.md) says why two bodies' flows meet at a seam, where the seam is, and what happens to something
-that crosses it. This page has the further tests behind that page: the seam put somewhere else, an orbit that crosses
-it many times, crossing without the rule, the same rule on boundaries that are not seams, and seams as other
-observers would draw them.
+that crosses it. This page has the further tests behind that page: the seam put somewhere else, how far it can be
+moved, an orbit that crosses it many times, crossing without the rule, the same rule on boundaries that are not
+seams, and seams as other observers would draw them.
 
 The last two use moving bodies, which the main text reaches in [Part 3](../part3/dynamic-models.md).
 
@@ -40,6 +40,126 @@ of each other.*
 *(Each over a path of about a million kilometres.)* Moving the seam changes each path by tens of metres in a million
 kilometres, about 1 part in 10⁷. That is no more than the paths already differ from general relativity's with the seam
 where the simulation puts it.
+
+## How far can it be moved?
+
+All the way. The constant can take any value between two limits, and the limits are the two bodies themselves. As
+the constant moves from the middle towards one body, the seam passes through three stages. The four diagrams below
+show them for two equal bodies, with the flow drawn everywhere.
+
+![Two equal bodies with a straight seam half way between them. Arrows show the flow: on the left of the seam it runs towards the left body, and on the right towards the right body](../part2/images/seamflow1.svg)
+
+*The simulation's seam. Each body's flow fills its own half.*
+
+![The same two bodies with the seam moved towards the left body. It now curves round the left body and runs off to the left, above and below. Inside the curve the flow runs to the left body, and everywhere else to the right body](../part2/images/seamflow2.svg)
+
+*An open seam, moved towards the left body. The left body's region is a wedge that opens away from the other body
+and runs off to infinity.*
+
+![The seam is now a closed, egg-shaped curve round the left body, longer behind the body than in front. A dashed line, the tail, runs from the back of the egg away to the left along the line through the bodies. Outside the egg all the flow runs to the right body, and above and below the tail it points away from the tail](../part2/images/seamflow3.svg)
+
+*A closed seam. The left body keeps an egg-shaped region, about four times as long behind the body as in front.
+Everywhere else the flow is the right body's.*
+
+![The closed seam has shrunk until it is hidden under the left body. The dashed tail runs from the left body away to the left. Nearly all the flow runs to the right body](../part2/images/seamflow4.svg)
+
+*A small closed seam. It is too small to see at this scale, and nearly all the flow is the right body's.*
+
+**The seam closes at a definite value of the constant.** Measure the constant as a fraction of its whole range,
+starting from the body the seam is moved towards: 0 is that body, and 1 is the other body.
+
+| The bodies | The simulation's seam is at | The seam is closed below |
+| --- | --- | --- |
+| Two equal bodies | 0.50 | 0.24 |
+| One ten times the other, the seam moved towards the heavy body | 0.81 | 0.43 |
+| One ten times the other, the seam moved towards the light body | 0.19 | 0.061 |
+
+**A closed seam can be any size.** Just below the value at which it closes, the region inside it is as large as you
+like. As the constant goes to 0 the region shrinks to nothing, so there is no smallest region. Close to the body
+the seam has a fixed shape, four times as far from the body behind it as in front, and its area falls as the fourth
+power of the constant. Lengths below are in units of the distance $D$ between the bodies, and areas in $D^2$.
+
+| The bodies | The constant | In front of the body | Behind it | Area inside |
+| --- | --- | --- | --- | --- |
+| Two equal bodies | 0.15 | 0.055 | 0.74 | 0.14 |
+| | 0.05 | 0.0062 | 0.032 | 5.6 × 10⁻⁴ |
+| | 0.005 | 6.2 × 10⁻⁵ | 2.5 × 10⁻⁴ | 4.3 × 10⁻⁸ |
+| Round the heavy body of a 10 to 1 pair | 0.2 | 0.049 | 0.40 | 0.059 |
+| | 0.05 | 0.0031 | 0.014 | 1.2 × 10⁻⁴ |
+| | 0.005 | 3.1 × 10⁻⁵ | 1.2 × 10⁻⁴ | 1.0 × 10⁻⁸ |
+| Round the light body of a 10 to 1 pair | 0.05 | 0.028 | 1.7 | 0.22 |
+| | 0.025 | 0.0074 | 0.068 | 1.5 × 10⁻³ |
+| | 0.005 | 3.0 × 10⁻⁴ | 1.4 × 10⁻³ | 1.2 × 10⁻⁶ |
+
+*(The seam is found from the exact flow, so these figures do not depend on a step. The values at which the seam
+closes come from the flow at 100 and 1,000 times $D$ behind the body, carried on to infinity.)*
+
+![Two panels of closed seams. On the left, two equal bodies, with closed seams of several sizes round the left body. On the right, one body ten times the other, with closed seams round the heavy body on the left and, in red, smaller closed seams round the light body on the right. In both panels the simulation's own seam is a thick dashed line between the bodies, and each closed seam has a dashed tail along the line through the bodies, behind its body](../part2/images/seamclosed.svg)
+
+*Closed seams for two equal bodies (left) and for one body ten times the other (right), with the simulation's seam
+for comparison. Each box is 3.2 times the distance between the bodies across.*
+
+### The tail
+
+A closed seam is not the whole seam. Outside it the flow is the other body's everywhere. That body's paths pass the
+enclosed body on both sides and meet again on the line behind it. Where they meet, the flow's part across the line
+changes sign. So the line from the back of the closed seam outwards is a second seam, which this page calls the
+*tail*. The last two diagrams above show the flow pointing away from it on both sides.
+
+The tail meets every condition for a seam. The other body's $S$ is the same on both sides of it, by symmetry, so the
+two times agree. The flow leaves it on both sides. And it reaches neither body. It needs the same crossing rule,
+which the simulation now applies there. Paths are sent across the tail of a closed seam round one of two equal
+bodies (the constant at 0.15), with space curved, and compared with general relativity from the same start:
+
+| Path | With the rule: furthest from general relativity's path | Without the rule | The same path with the simulation's seam, which has no tail |
+| --- | --- | --- | --- |
+| light straight across the tail | 11 m | 15 km | 4 m |
+| light at 45° to it | 89 m | 3,600 km | 18 m |
+| light at 10° to it | 3 m | 520 km | 2 m |
+| a particle at 3,000 km/s straight across | 1.8 km | 66,000 km | 0.9 km |
+
+*(Each over about a million kilometres, except the path at 10°, which is half that. The figures with the rule change
+by less than a fifth when the step is halved. The step is 2 milliseconds for light, by the midpoint rule.)*
+
+With the rule, a path that crosses the tail follows general relativity's path about as well as the same path does
+when there is no tail to cross. Without the rule it kinks, as at any seam.
+
+### A body in the other body's flow
+
+Something else changes when a seam is closed. Light that passes close to the enclosed body, outside the closed seam,
+passes it in the other body's flow. These paths cross no seam at which the flow jumps, and yet they follow general
+relativity less closely than before:
+
+| Path, past both bodies | Seam closed round one of two equal bodies | The simulation's seam | Seam closed round the heavy body of a 10 to 1 pair | The simulation's seam |
+| --- | --- | --- | --- | --- |
+| light along the line's direction, 0.2 $D$ from it | 1,040 m | 24 m | 28 km | 125 m |
+| light 0.5 $D$ from it | 300 m | 10 m | 7.4 km | 65 m |
+| light 1 $D$ from it | 88 m | 6 m | 2.1 km | 34 m |
+
+*(Each over about 1.4 million kilometres, with the constant at 0.15 for the equal bodies and 0.2 for the 10 to 1 pair. These figures change by less than 1% when the step is halved, apart from
+the smallest, which are at the level of the step's own error.)*
+
+So moving the seam a little changes paths by tens of metres, but closing it round a body changes some paths by up
+to a kilometre in 1.4 million, about 8 parts in 10⁷, and by more when the enclosed body is the heavier one. This is not
+something the seam does to a path that crosses it. It is how well the flow describes a body that sits in another
+body's flow. The size is about the cube of the flow's speed as a fraction of the speed of light, which is the next
+order beyond the one the model is built to. That estimate gives 8 parts in 10⁷ for the equal bodies and 2 parts in 10⁵ for the heavy body, which is what the runs show, but the explanation has not been tested further. Round
+the light body of a 10 to 1 pair the same paths stay within 60 m.
+
+### The limit
+
+As the constant goes to 0, the closed seam shrinks onto its body and the tail reaches in to meet it. What is left
+is a single seam, a half-line from the body away from the other body. This is the seam that
+[one body has for observers who all arrive from one side](#in-other-frames-of-reference), further down this page:
+close to the enclosed body, the other body's observers are exactly such observers.
+
+In that limit all of space falls towards the other body, and the enclosed body has no region of its own. That breaks
+the third of [the conditions for a seam](../part2/seams.md#what-makes-a-seam), so the limit itself is excluded,
+though the seam can be taken as close to it as you like. Whether that third condition is really needed is not
+settled here. No run has been made in the limiting flow.
+
+*(The tail is in the simulation's exact flow for two bodies. The flow built from tables, which is used for three or
+more bodies, does not have it, and neither does the viewer's drawing of a seam.)*
 
 ## Round and round
 
@@ -161,6 +281,7 @@ because its observers fall straight in from every direction. (For two bodies wit
 paths cross many times, and the seams are too tangled for the simulation to map cleanly. All that can be said is that
 they aren't the seam of the bodies at rest.)
 
-*The code: studies/seam_rules.py (placement, and the rule away from seams), studies/seam_energy.py (the orbit's
+*The code: studies/seam_rules.py (placement, and the rule away from seams), studies/seam_smallest.py (how far the
+seam can be moved, the tail, and a body in the other body's flow), studies/seam_energy.py (the orbit's
 energy), studies/seam_crossing.py (with and without the rule), studies/seam_moving.py (a moving body),
 studies/seam_frames.py (other observers), studies/seam_players.py (the players on this page).*

@@ -68,6 +68,9 @@ far away out of each body and stores them as a table (`RayField`). Each body's r
 `Calculator` also runs the loop of a simulation (`steps`, `run`), finds the step size, and handles seams: a step that
 would cross one is split there (`seamStep`). The particle crosses keeping its momentum along the seam, with its energy
 in the seam's own frame unchanged (`crossSeam`), the rule found in [The Hollow Sphere](../part2/hollow-sphere.md).
+For two bodies, when the seam has been moved so far that it closes round one of them, the exact flow also marks the
+two sides of the tail behind that body, so the same rule is applied there
+([More on Seams](../appendix-b/more-on-seams.md#the-tail)).
 
 ### SpecialFlowCalculator: the flow model
 

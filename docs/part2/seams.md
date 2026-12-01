@@ -67,6 +67,12 @@ Nothing in the flow requires that constant. Any other constant gives a flow with
 the seam in a different place. Moving the seam 23,000 km changes each path by only tens of metres in a million
 kilometres. [More on Seams](../appendix-b/more-on-seams.md#somewhere-else) shows the runs.
 
+The seam can be moved much further than that. Taken far enough towards one body, it closes into an egg-shaped curve
+round that body, and the curve can be made as small as you like: there is no smallest region that a body must keep.
+A closed seam comes with a second seam, a *tail* that runs along the line through the bodies, behind the enclosed
+body, where the other body's flow meets itself. [More on Seams](../appendix-b/more-on-seams.md#how-far-can-it-be-moved)
+draws these and tests them.
+
 ## Crossing the seam
 
 Something crossing the seam changes reference frame, as at the hollow sphere's boundaries. The seam is at rest and
@@ -135,8 +141,8 @@ and something crossing carries its moment across. Three conditions follow.
 - **The rule must use the direction in which the two times differ**, the direction of the flow's jump, which is
   across the curves where $S_0 - S_1$ is constant. On a seam that is the seam's own direction across; on any other
   boundary it isn't.
-- **Each body must be in its own region.** The flow on each side comes from its own body's paths, so the seam stays
-  between the bodies, never reaching either. Taking the smaller $S$ does this; taking the larger would need each
+- **Each body must be in its own region.** The flow on each side comes from its own body's paths, so the seam never
+  reaches either body. It may run between them, or close round one of them. Taking the smaller $S$ does this; taking the larger would need each
   body's paths on the far side of the other body, where they don't go. It also makes the seam a place space flows
   away from, never into, so nothing carried by its space is carried into it.
 
@@ -202,6 +208,7 @@ from or goes: it is the flow's account of a change of observers, and it has no e
 | Why is there a seam? | Every point is on two paths of things falling from rest far away, one into each body; the flow must follow one, and can't turn round smoothly between the bodies |
 | Where is it? | Where the two bodies' $S$ are equal, up to a constant; the simulation's constant puts it through the point where $g = 0$ |
 | Could it be elsewhere? | Yes: any constant works, and moving it 23,000 km changes each path by tens of metres in a million kilometres |
+| How far can it be moved? | Until it closes round one body, at any size down to nothing. A closed seam has a tail behind its body, a second seam with the same crossing rule. Light passing the enclosed body then differs from general relativity by about a kilometre in 1.4 million for two equal bodies |
 | What happens crossing it? | The crosser keeps its energy and its momentum along the seam, which to first order keeps its velocity; paths match general relativity's to a few parts in 10⁸ |
 | Without the rule? | Paths kink, light by up to 10⁻², particles by up to 0.3 rad |
 | What makes a seam? | The two times must agree on it, the rule must use the direction of the flow's jump, and each body must stay in its own region |
@@ -209,7 +216,8 @@ from or goes: it is the flow's account of a change of observers, and it has no e
 | In other frames? | It moves with bodies that carry their space; observers arriving from one direction put seams elsewhere, even round one body |
 | What is it? | A fold in the flow's time, where it hands over from one body's observers to the other's; the space it appears to make is bookkeeping, and no conservation law is broken |
 
-*The code: studies/seam_crossing.py (paths crossing), studies/seam_space.py (space made at the seam),
+*The code: studies/seam_crossing.py (paths crossing), studies/seam_smallest.py (how far the seam can be moved),
+studies/seam_space.py (space made at the seam),
 studies/seam_players.py (the players on this page).*
 
 !!! example "Going further"
