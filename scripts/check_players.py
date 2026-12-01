@@ -61,9 +61,26 @@ def serve(folder, port):
     return server
 
 
+#a player in a page loads once it scrolls into view (an IntersectionObserver), and headless Chrome sometimes never says
+#it has: the check serves both viewers without one, so each player loads at once (the check is of how they draw)
+EAGER = b'<script>window.IntersectionObserver = undefined;</script>'
+
+
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+    def do_GET(self):
+        path = self.path.split('?')[0]
+        if path in ('/web/index.html', '/base/index.html'):
+            page = Path(self.translate_path(path)).read_bytes().replace(b'<head>', b'<head>' + EAGER, 1)
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(page)))
+            self.end_headers()
+            self.wfile.write(page)
+            return
+        return super().do_GET()
 
 
 def chrome():

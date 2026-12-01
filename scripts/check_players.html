@@ -49,6 +49,16 @@ async function settled(frame, timeout = 60000) {
   return null;
 }
 
+/* what a player that never settled shows: its loading note, its message, how many results it has */
+function why(frame) {
+  try {
+    const w = frame.contentWindow, d = w.document;
+    const notes = [...d.querySelectorAll('.loading')].map(l => (l.hidden ? 'hidden' : 'shown') + ' "' + l.textContent + '"');
+    return 'loading ' + notes.join(', ') + '; message "' + (d.getElementById('message') || {}).textContent + '"; results ' +
+           w.eval("typeof state === 'undefined' || !state ? 'none' : state.results.length") + '; visibility ' + d.visibilityState;
+  } catch (e) { return 'could not look: ' + e.message; }
+}
+
 function load(frame, src) {
   return new Promise(resolve => {
     frame.onload = () => {
@@ -94,7 +104,7 @@ function compareOne(a, b) {
       [a, b] = await Promise.all([settled(base), settled(next)]);
     }
     const row = {run, errors: [...(base.contentWindow.__errors || []).map(e => 'base: ' + e), ...(next.contentWindow.__errors || []).map(e => 'new: ' + e)]};
-    if (!a || !b) row.error = (!a ? 'base' : 'new') + ' never settled';
+    if (!a || !b) row.error = (!a ? 'base' : 'new') + ' never settled: ' + why(!a ? base : next);
     else {
       Object.assign(row, compare(a, b));
       if (row.differ) row.images = [a[0].toDataURL(), b[0].toDataURL()].concat(a.length > 1 ? [a[1].toDataURL(), b[1].toDataURL()] : []);
