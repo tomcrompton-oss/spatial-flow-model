@@ -95,17 +95,17 @@ infinity. [Potential Flow](../part2/potential-flow.md).
 **The cut locus.** [Overview](https://en.wikipedia.org/wiki/Cut_locus)
 The places that two different shortest routes from one point reach at the same distance. Each body's $S$ is a
 distance from that body, measured with the flow's speed, and the tail behind an enclosed body is the cut locus of
-the other body. [More on Seams](../appendix-b/more-on-seams.md#the-tail).
+the other body. [Where a Seam Can Be](../seams/where.md#the-tail).
 
 **Weighted Voronoi diagrams.** [Overview](https://en.wikipedia.org/wiki/Weighted_Voronoi_diagram)
 A Voronoi diagram divides space into the regions nearest each of several points. Adding a constant to one point's
 distances moves the boundaries, and a region vanishes once its constant exceeds the distance between the points.
 The seam is such a boundary, and moving it by a constant is this construction.
-[More on Seams](../appendix-b/more-on-seams.md#how-far-can-it-be-moved).
+[Where a Seam Can Be](../seams/where.md#how-far-can-it-be-moved).
 
 **M. G. Crandall and P.-L. Lions, "Viscosity solutions of Hamilton–Jacobi equations", *Transactions of the American Mathematical Society* 277, 1–42 (1983).** [doi:10.1090/S0002-9947-1983-0690039-8](https://doi.org/10.1090/S0002-9947-1983-0690039-8) · [Overview](https://en.wikipedia.org/wiki/Viscosity_solution)
 The standard way to pick one solution of an equation like the flow's where its paths cross. For the flow it is the
-rule the model uses: take the smaller $S$. [Seams](../part2/seams.md#why-there-is-a-seam).
+rule the model uses: take the smaller $S$. [Seams](../seams/index.md#why-there-is-a-seam).
 
 **M. Castelpietra and L. Rifford, "Regularity properties of the distance functions to conjugate and cut loci for viscosity solutions of Hamilton–Jacobi equations and applications in Riemannian geometry", *ESAIM: Control, Optimisation and Calculus of Variations* (2010).** [arXiv:0812.4107](https://arxiv.org/abs/0812.4107)
 Where a solution of that kind has its creases, and how regular they are.

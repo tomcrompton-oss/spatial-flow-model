@@ -47,7 +47,7 @@ Each model on each test. The first two are the obvious ways of combining two flo
 *(Lunar ranging: the term that follows the Moon's angle from the Sun, less general relativity's. Light past Jupiter:
 the bending with the Sun and Jupiter together less each alone, for light passing 1 Jupiter radius out, which general
 relativity makes 0.33 microarcseconds (µas). A mass passing two Suns: two bodies of the Sun's mass at rest, 200,000 km apart, and a mass moving past them
-for about 900,000 km without crossing the seam, from [Seams](seams.md#paths-crossing). Light on a path beside it
+for about 900,000 km without crossing the seam, from [Crossing a Seam](../seams/crossing.md#paths-crossing). Light on a path beside it
 stays within 34 m of general relativity's.  The along-g flow keeps clocks held still right, since its speed is the potential's;
 for a moving clock the flow's direction matters too, and that wasn't run.)*
 
@@ -61,7 +61,7 @@ Two things.
 
 The first was an open question about the flow itself. Where space meets itself, at the hollow sphere's walls or at
 the seams between bodies, the rule says how things cross, but not what the space does: it flows into a seam, or out of
-one, from both sides at once. [Seams](seams.md) finds that this is bookkeeping. A seam is a fold in the flow's time,
+one, from both sides at once. [Seams](../seams/index.md), the section after this Part, finds that this is bookkeeping. A seam is a fold in the flow's time,
 where it hands over from one body's observers to the other's, and how much space it seems to make depends on where it
 is put, while moving it changes paths by only tens of metres in a million kilometres.
 

@@ -18,7 +18,7 @@ The pages of Parts 1 to 6 each say where their own model stops. This page gather
   through the flow itself.
 - **A mass among several bodies.** Part 2's model puts a mass passing two Suns 8.7 km from general relativity's
   path, because a mass moving among several bodies needs one further small correction to the flow. The test has not
-  been run with a later model. ([Seams](../part2/seams.md))
+  been run with a later model. ([Crossing a Seam](../seams/crossing.md#paths-crossing))
 - **Spin out of the plane.** A spinning body tilts orbits that are not in its equator, and turns a gyroscope. The
   simulation works in a plane, so only orbits in the equator were run.
   ([Spinning Bodies](../part4/spinning-bodies.md))
@@ -57,7 +57,7 @@ As built, no. Wherever the flow had a choice, general relativity's equations mad
 with general relativity at the order to which it is built.
 
 The places where the picture is under most strain are the seams, where the flow from one body meets the flow from
-another and its direction jumps. [Seams](../part2/seams.md) finds that a seam is a fold in how the flow's time is
+another and its direction jumps. [Seams](../seams/index.md) finds that a seam is a fold in how the flow's time is
 kept, and that moving it changes nothing that can be measured. If the picture ever did part company with general
 relativity, a seam is where to look first. No run has found a difference there.
 

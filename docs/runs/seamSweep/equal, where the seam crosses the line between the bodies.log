@@ -1,0 +1,5 @@
+bodies: 2
+body 1: mass 1.988410e+30 kg (1 MS)  x -1.000000e+08 m  y 0.000000e+00 m  black
+body 2: mass 1.988410e+30 kg (1 MS)  x 1.000000e+08 m  y 0.000000e+00 m  black
+the seam swept from one body to the other (two equal bodies): the point where the seam crosses the line between the bodies, against the constant between the two bodies' S as a percentage of its range (in the time column)
+backgrounds: equal.backgrounds.json

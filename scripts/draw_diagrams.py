@@ -1928,7 +1928,7 @@ def movingbodies():
 
 
 
-# --- Part 2's Seams page -----------------------------------------------------------------------------------------
+# --- the Seams section (docs/seams/) -----------------------------------------------------------------------------------------
 
 def twoCentre(masses=(1.0, 1.0), shift=0.0):
   """the engine's exact potential flow round two bodies 1 AU apart at x = -0.5 and +0.5 AU, its seam moved by shift
@@ -2155,6 +2155,29 @@ def seamrule():
       shapes += [text(cx + 155, cy + 150*v1[1]/v1[0] + 8, 'kink', 'v', 0.85), text(cx + 120, cy + 150*v0[1]/v0[0] - 10, 'GR', 'faint', 0.8)]
   shapes += key(392, [(70, 'u', 'u', 'the flow'), (250, 'w', 'w', 'velocity through space'), (480, 'v', 'v', 'velocity, v = u + w')])
   return W, H + 10, shapes
+
+
+def seamkinds():
+  """the flow at a seam for three pairs of bodies, a little way off the line between them: two black bodies - space
+  leaves the seam on both sides; two white - space runs into it on both sides; a white body (left) beside a black one
+  (right) - the flow goes through the seam, its part across the seam the same on both sides and its part along the
+  seam reversed (studies/white_black_pair.py)"""
+  W, H = 780, 380
+  shapes = []
+  panels = ((20, 'two black bodies', (-58, 22), (58, 22), 'space leaves the seam on both sides', 'the clocks agree on the seam'),
+            (275, 'two white bodies', (58, -22), (-58, -22), 'space runs into the seam on both sides', 'the clocks agree on the seam'),
+            (530, 'a white body and a black body', (58, -22), (58, 22), 'space goes through, and slides along', 'the clocks disagree on the seam'))
+  for left, title, u0, u1, words, clocks in panels:
+    cx = left + 115
+    shapes += [line((cx, 60), (cx, 290), 'ink', dash=True, width=1.6), text(cx, 28, title, 'ink', 0.95, anchor='middle'),
+               text(cx, 318, words, 'ink', 0.85, anchor='middle'), text(cx, 340, clocks, 'ink', 0.85, anchor='middle')]
+    for side, u in ((-1, u0), (1, u1)):
+      for y in (105, 175, 245):
+        x = cx + side*62
+        shapes.append(arrow((x - u[0]/2, y - u[1]/2), (x + u[0]/2, y + u[1]/2), 'u', 2.0))
+  shapes += [arrow((300, 362), (334, 362), 'u', 2.0), text(344, 367, 'the flow', 'ink', 0.85),
+             line((430, 362), (464, 362), 'ink', dash=True, width=1.6), text(474, 367, 'the seam', 'ink', 0.85)]
+  return W, H, shapes
 
 
 def seamframes():
@@ -2439,11 +2462,11 @@ PART3 = os.path.join(ROOT, 'docs', 'part3', 'images')
 PART4 = os.path.join(ROOT, 'docs', 'part4', 'images')
 PART5 = os.path.join(ROOT, 'docs', 'part5', 'images')
 SIMS = os.path.join(ROOT, 'docs', 'appendix-a', 'images')
-DIAGRAMS = {'seamclosed': seamclosed, 'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'fourclocks': fourclocks,
+DIAGRAMS = {'seamkinds': seamkinds, 'seamclosed': seamclosed, 'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'fourclocks': fourclocks,
             'redshift': redshift, 'bending': bending, 'precession': precession, 'shapiro': shapiro,
             'funnel': funnel, 'falling': falling, 'spacetime': spacetime,
             'spacefall': spacefall, 'twister': twister, 'twobodies': twobodies, 'movingbodies': movingbodies, 'pipeline': pipeline, 'classes': classes, 'midpoint': midpoint, 'onepotential': onepotential, 'squeeze': squeeze, 'selfmoving': selfmoving, 'othersflow': othersflow, 'ownspace': ownspace, 'grazing': grazing, 'desitter': desitter, 'jupiterrays': jupiterrays, 'carrying': carrying, 'peeling': peeling, 'pairs': pairs, 'dumbhole': dumbhole, 'hollowsphere': hollowsphere, 'shelloptions': shelloptions, 'potentialflow': potentialflow, 'threebodies': threebodies, 'watershed': watershed, 'stretched': stretched, 'lunarranging': lunarranging, 'jupiterlight': jupiterlight, 'bounce': bounce, 'reverse': reverse, 'outflow': outflow, 'whitetime': whitetime}
-FOLDER = {'seamclosed': PART2, 'wavering': PART5, 'wavedirections': PART5, 'spinswirl': PART4, 'seamwhy': PART2, 'seamprofile': PART2, 'seamlevels': PART2, 'seamrule': PART2, 'seamframes': PART2, 'seamfold': PART2, 'redshift': TESTS, 'bending': TESTS, 'precession': TESTS, 'shapiro': TESTS,
+FOLDER = {'seamkinds': PART2, 'seamclosed': PART2, 'wavering': PART5, 'wavedirections': PART5, 'spinswirl': PART4, 'seamwhy': PART2, 'seamprofile': PART2, 'seamlevels': PART2, 'seamrule': PART2, 'seamframes': PART2, 'seamfold': PART2, 'redshift': TESTS, 'bending': TESTS, 'precession': TESTS, 'shapiro': TESTS,
           'funnel': PART1, 'falling': PART1, 'spacetime': PART1,
           'spacefall': PART1, 'twister': PART1, 'twobodies': PART2, 'movingbodies': PART3, 'pipeline': SIMS, 'classes': SIMS, 'midpoint': SIMS, 'onepotential': PART3, 'squeeze': PART3, 'selfmoving': PART4, 'othersflow': PART4, 'ownspace': PART4, 'grazing': PART3, 'desitter': PART3, 'jupiterrays': PART3, 'carrying': PART3, 'peeling': PART6, 'pairs': PART6, 'dumbhole': PART6, 'hollowsphere': PART2, 'shelloptions': PART2, 'potentialflow': PART2, 'threebodies': PART2, 'watershed': PART2, 'stretched': PART2, 'lunarranging': PART2, 'jupiterlight': PART2, 'bounce': PART1, 'reverse': PART1, 'outflow': PART1, 'whitetime': PART1}     #the rest go in OUT
 

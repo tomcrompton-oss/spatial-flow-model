@@ -1,5 +1,5 @@
 """
-the players for Part 2's Seams page: viewer runs of the seam investigation (studies/seam_crossing.py, seam_rules.py,
+the players for the Seams section (docs/seams/): viewer runs of the seam investigation (studies/seam_crossing.py, seam_rules.py,
 seam_moving.py, seam_energy.py, seam_frames.py), each a set of paths with a backgrounds file of the flow where it
 has one (engine/backgrounds.py), in one folder:
 
