@@ -106,8 +106,8 @@ print(sim.places())
 
 | Model | Python | Parameters | Used in |
 | --- | --- | --- | --- |
-| 5.A A plane wave as a flow of flat space | `SpecialFlowCalculator([], 2, wave=PlaneWave(...))` | `plus`, `cross`: the strains; `frequency`; `phasePlus`, `phaseCross`; `start`; `centre`; `along`, a direction in the plane for a wave crossing it (none: through it) | [Part 5](../part5.md) |
-| A wave with space curved, or in general relativity's form | `MetricCalculator(WaveSpacetime(wave, form))` | `form='flow'` or `'tt'` | [Part 5](../part5.md) |
+| 5.A A plane wave as a flow of flat space | `SpecialFlowCalculator([], 2, wave=PlaneWave(...))` | `plus`, `cross`: the strains; `frequency`; `phasePlus`, `phaseCross`; `start`; `centre`; `along`, a direction in the plane for a wave crossing it (none: through it) | [Part 5](../part5/index.md) |
+| A wave with space curved, or in general relativity's form | `MetricCalculator(WaveSpacetime(wave, form))` | `form='flow'` or `'tt'` | [Part 5](../part5/index.md) |
 
 ```python
 from engine.waves import PlaneWave

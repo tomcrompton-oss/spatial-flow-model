@@ -1,5 +1,9 @@
 # The Model, Step by Step
 
+!!! abstract "Key points"
+    - The finished model has eleven steps, each adding one thing and keeping everything before it.
+    - With step 3.3 it is general relativity's whole first step beyond Newton, written in the time of clocks that fall with space.
+
 The model was built up one feature at a time, from a Newtonian flow to the flow that is general relativity for bodies
 moving each other. Parts 1 to 5 tell that story with every rule that failed along the way. Here only the steps that
 stay are listed: each adds one thing and keeps everything before it. The models that were tried and not kept have
@@ -76,7 +80,7 @@ $\mathbf u = \mathbf V + \mathbf u_\text{body}$. Taking only the flow's pattern 
 **3.2 One potential** ([One Potential](../part3/one-potential.md)). With the bodies moving, the flow keeps
 Bernoulli's equation, $u^2/2 - \partial S/\partial t = \Phi$, with no constant added: one potential over the
 whole plane. The turning flow, which chose a constant so that the Earth's flow was its own, failed light past the Sun
-by 9.6 mas, and with space curved still failed the Moon and light past a moving Jupiter.
+by 9.6 milliarcseconds, and with space curved still failed the Moon and light past a moving Jupiter.
 
 **3.3 Corrections** ([One Potential](../part3/one-potential.md)). The flow's first post-Newtonian corrections, from
 general relativity in this time: the flow slowed slightly, a correction that keeps clocks slowed only by their speed,
@@ -108,7 +112,7 @@ one body.
 
 ## 5. Waves
 
-**5.1 Radiation reaction** ([Part 5](../part5.md)). Far from the bodies, Einstein's evolution equation for space is a
+**5.1 Radiation reaction** ([Part 5](../part5/index.md)). Far from the bodies, Einstein's evolution equation for space is a
 wave equation, and the flow drops out of it: waves are space alone. The energy they carry off leaves through the
 flow: the radiation-reaction potential, put into Bernoulli's equation, changes the flow slightly, and the bodies,
 moving with their space, feel it. The Hulse–Taylor pulsar's orbital period then shrinks at 1.0000 ± 0.0001 of general
@@ -125,3 +129,8 @@ at its horizon, and [Part 6](../part6/index.md) follows that from the flow as it
   about 10⁻⁸ of its speed. By step 4.1 the bodies move by general relativity's two-body equations. An eccentric binary followed with those equations turns by general relativity's amount, and the pair's centre stays put. No binary has been stepped through the flow itself, orbit after orbit. The Nordtvedt effect needs a pair falling in a third body's field, which has not been run, so its absence is argued.
 - **Spin off the plane.** The engine is planar, so frame dragging's tilt of an orbit (LAGEOS, Gravity Probe B) isn't
   run; step 4.2's equatorial orbits match exact Kerr's to the first order in the spin.
+
+!!! example "Going further"
+    - [The Discarded Models](../appendix-b/discarded-models.md): the steps that were not kept.
+    - [Models](../appendix-a/models.md): the code for each step.
+    - [Prior Work](../appendix-c/prior-work.md): each step against the published literature.

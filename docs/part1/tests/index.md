@@ -4,7 +4,7 @@ In 1915 Einstein proposed three tests of general relativity: the gravitational r
 gravitational field, and the "anomalous" precession of Mercury's perihelion. A fourth, the Shapiro time delay, was
 added later. General relativity has passed all of them, and many more.
 
-Here they are applied to spatial flow, as a check that the flowing-space picture of the [Hypothesis](../hypothesis.md) and its [mechanics](../mechanics/index.md) are
+Here they are applied to the flow model, as a check that the flowing-space picture of the [Hypothesis](../hypothesis.md) and its [mechanics](../mechanics/index.md) are
 general relativity. Where possible we compare with observation, but mostly it is simpler and more accurate to compare
 with what general relativity predicts. That lets us use situations with no
 measurements (such as light passing through the Sun) and ignore experimental factors. The tests rely on the

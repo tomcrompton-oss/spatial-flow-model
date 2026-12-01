@@ -40,7 +40,7 @@ space, because the Earth's flow is now the Earth's own.
 
 The Cassini spacecraft, on its way to Saturn, measured how much radio signals passing close to the Sun were delayed
 and bent. It confirmed general relativity to 2 parts in 10⁵ ([Bertotti, Iess and Tortora, 2003](../appendix-c/references.md#measurements)). For light grazing the Sun at 2 solar radii, that is a
-bending good to about 0.01 milliarcseconds.
+bending good to about 0.01 milliarcseconds (mas).
 
 ![A radio signal from a spacecraft passes 2 solar radii from the Sun's centre on its way to the Earth. Undeflected it would go straight on; general relativity bends it towards the Sun by 870 milliarcseconds; the turning flow bends it 9.6 milliarcseconds less. The bends are exaggerated](../part3/images/grazing.svg)
 
@@ -86,6 +86,8 @@ Two more tests, described on [One Potential](../part3/one-potential.md), go agai
 | --- | --- | --- |
 | The Moon's de Sitter turn, $k$ (0 is general relativity's) | +0.47, with 0.28 m left after the fit | under 0.01 |
 | Light past a moving Jupiter, at 10 Jupiter radii | 23.2 µas off | to about 10 µas |
+
+*In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
 
 It also works only for two bodies on circles. With a third body, or an eccentric orbit, there is no frame in which
 everything is still, and the flow cannot be built this way at all.

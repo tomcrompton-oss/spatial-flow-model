@@ -1,5 +1,9 @@
 # Multiple Bodies
 
+!!! abstract "Key points"
+    - The potential flow and curved space work for any number of bodies, by the same rule.
+    - For three or more bodies the simulation builds the flow numerically.
+
 Nothing in the potential flow, or in curved space, is special to two bodies. The flow's speed comes from all the
 bodies' potentials added together, and it has no swirl:
 
@@ -63,7 +67,7 @@ passes close to one of the holes (Newton's path comes within 76,000 km of it, ab
 model has and Newton's gravity doesn't, start to matter. After that, the two paths separate, as paths among three
 bodies do. (Newton's own path is the same at half the step, to 5 × 10⁻⁸ AU, so the difference is not the step.)
 
-A separate run tests that explanation. General relativity's own first post-Newtonian equations, run from the same
+A separate run tests that explanation. General relativity's own equations to the first order beyond Newton, run from the same
 start, end 0.77 AU from Newton's path and 0.14 AU from the flow model's. So most of the separation from Newton is
 relativity's. The flow model's own end point moves by 0.08 AU when its step is halved, so part of the 0.14 AU is the
 step. The rest is expected, because the flow on this page has flat space and is not yet general relativity at this
@@ -76,3 +80,7 @@ round three bodies as round two. The tests that needed it, lunar laser ranging a
 two bodies, where the third body of the solar system adds only small corrections.
 
 *The code: studies/three_bodies.py; the flow for any number of bodies: engine/eikonal.py.*
+
+!!! example "Going further"
+    - [Models](../appendix-a/models.md): how the flow is built in code for two bodies and for more.
+    - [Results](../appendix-a/results.md): the three-body runs.

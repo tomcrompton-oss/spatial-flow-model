@@ -5,6 +5,10 @@
     [*The river model of black holes*](https://arxiv.org/abs/gr-qc/0411060), American Journal of Physics 76, 519
     (2008). The summary below keeps to its main ideas; the paper has the mathematics.
 
+!!! abstract "Key points"
+    - Round a spinning black hole space twists as it falls in. This is Hamilton and Lisle's river model.
+    - Light and orbits in the hole's equator match exact general relativity (Kerr) to 2 parts in 10⁵ and 2 parts in 10⁴.
+
 ## The river model
 
 Hamilton and Lisle describe a black hole as space flowing, like a river, through a flat
@@ -100,3 +104,7 @@ the flow from the body's own rotating matter, and gives the same frame dragging:
 [Spinning Bodies](../part4/spinning-bodies.md) in Part 4.
 
 *The code: studies/kerr_paths.py (the players) and studies/kerr_comparison.py (the comparison with exact Kerr).*
+
+!!! example "Going further"
+    - [Spinning Bodies](../part4/spinning-bodies.md): spin for several bodies, in Part 4.
+    - [References: rotating holes](../appendix-c/references.md#rotating-holes): Hamilton and Lisle's paper and Kerr's solution.

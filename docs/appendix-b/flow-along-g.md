@@ -48,6 +48,8 @@ With the Sun held 1 AU from the Earth:
 | Lunar laser ranging, the term that follows the Moon's angle from the Sun | 0.60 m | (2.8 ± 4.1) mm |
 | Light past Jupiter at 1 Jupiter radius | 760 µas off | under 10 µas |
 
+*In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
+
 It is much closer than added flows, by a factor of a hundred in how fast space falls. But half a metre a second
 squared at the Earth's surface is still far from Newton's gravity. A moving clock was not run in this model. Its
 rate depends on the flow's direction as well as its speed.

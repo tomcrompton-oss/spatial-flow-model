@@ -1,5 +1,10 @@
 # Moving With Its Own Space
 
+!!! abstract "Key points"
+    - Model 4.1 moves each body with the space round it, averaged over a small sphere.
+    - On any orbit that gives each body exactly the acceleration of general relativity's two-body equations.
+    - It needs each body's potential carried at its velocity. Without that the orbit turns a third as fast.
+
 [Each body in the others' flow](each-body-in-the-others-flow.md) left each body's own flow out, and failed three tests
 for comparable masses: the binary's orbit turned 17% too fast, its centre accelerated by itself, and a falling pair
 fell differently from a single body. This page keeps each body's own flow.
@@ -56,7 +61,7 @@ General relativity's own two-body equations (Einstein, Infeld and Hoffmann's) gi
 | The other body's field alone | $-3 + 3\nu$ | −2.25 |
 | *General relativity's two-body equations* | $-3 + \nu$ | −2.75 |
 
-What the first row computes is general relativity's first post-Newtonian spacetime, rearranged. With time kept by
+What the first row computes is general relativity's spacetime to the first order beyond Newton, rearranged. With time kept by
 clocks falling with space, one potential with all its corrections is that spacetime written another way: [Deriving
 Curved Space](../part2/deriving-curved-space.md) showed it for bodies at rest, and the same steps give the
 corrections of [One Potential](../part3/one-potential.md) with the bodies moving. The change of time doesn't change
@@ -102,7 +107,7 @@ the cases tried.*
 
 Further out it grows, as the other body's tide does, and close in it goes to zero: each body moves with its own space
 on the orbits tried. A body moving that way is a body moving by general relativity's two-body equations, which give the
-orbit's turning for every eccentricity, keep the pair's centre still, and have no Nordtvedt effect. The first two have been checked with the first post-Newtonian corrections in. On any orbit the rule gives each body exactly the acceleration of general relativity's two-body equations, and the pair's centre does not accelerate. An eccentric binary followed with those accelerations for 20 orbits turns by general relativity's amount:
+orbit's turning for every eccentricity, keep the pair's centre still, and have no Nordtvedt effect. The first two have been checked with the corrections of the first order beyond Newton in. On any orbit the rule gives each body exactly the acceleration of general relativity's two-body equations, and the pair's centre does not accelerate. An eccentric binary followed with those accelerations for 20 orbits turns by general relativity's amount:
 
 | Eccentricity | Turning per orbit / general relativity's, at mass ratios from very unequal to equal |
 | --- | --- |
@@ -125,8 +130,13 @@ These are for $GM/ac^2 = 10^{-5}$. The differences from 1 are the next order bey
 
 A pair of bodies moving round each other this way is general relativity's binary to the first order beyond Newton.
 Real bodies also spin, which [Spinning Bodies](spinning-bodies.md) takes up. And a real binary also loses energy, slowly, to gravitational waves: the Hulse–Taylor pulsar's orbit shrinks by 3.5
-metres a year. [Part 5](../part5.md) asks whether flowing space can carry those waves.
+metres a year. [Part 5](../part5/index.md) asks whether flowing space can carry those waves.
 
 *The code: studies/binary_regularized.py (the flow round the Earth, the circular binary worked out exactly, and the
 orbit's turning); studies/eccentric_bodies.py (each body's space off circles, on the flow of
 studies/eccentric_flow.py); studies/binary_model_time.py (the circular binary in the model's own time, and the control); studies/binary_any_orbit.py and studies/binary_centre.py (each body's acceleration and the pair's centre on any orbit); studies/binary_eccentric_orbit.py (the eccentric binary followed, with fourth-order Runge–Kutta at 4,000 and 8,000 steps an orbit).*
+
+!!! example "Going further"
+    - [What Is Still Open](../conclusion/still-open.md): what this result rests on and what has not been run.
+    - [References: beyond Newton](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): general relativity's two-body equations.
+    - [Prior Work](../appendix-c/prior-work.md): where the averaging rule comes from.

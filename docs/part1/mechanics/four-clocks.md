@@ -1,5 +1,10 @@
 # The Four Clocks
 
+!!! abstract "Key points"
+    - A clock runs slow by special relativity's factor for its speed through the space it is in, and for nothing else.
+    - A clock held still on a body's surface is moving up through falling space at the escape speed, which gives general relativity's time dilation.
+    - A clock that falls with the space from far away keeps the same time as a clock far away.
+
 Time dilation in flowing space comes down to one rule: a clock runs slow by special relativity's factor for its speed
 *through the space it is in*,
 
@@ -73,3 +78,6 @@ flow's time, the time clocks 1 and 2 keep. When two clocks meet, their readings 
 comparisons are the same in flowing space as in general relativity: a clock carried up a tower and back down again
 comes back with the same reading in both. The [Black Holes](../black-holes.md) page uses
 signals sent between distant clocks to make the same point close to a black hole.
+
+!!! example "Going further"
+    - [How Much Gravity Can Go in the Clocks?](../../appendix-b/clocks.md): a family of models that share gravity between the flow and the clocks.
