@@ -8,7 +8,7 @@ simulations work, for anyone who wants to run them, check them, or add to them.
 - [Running Your Own Simulations](running-your-own.md): how to download the code, rerun a study and set up a simulation of your own.
 - [The Simulator](simulator.md): how the code is built, its core classes and the step that moves a particle.
 - [Models](models.md): each model in the documentation, and the Python that runs it.
-- [Viewers](viewers.md): the desktop and browser viewers, and the player embedded in the pages.
+- [Viewers](viewers/index.md): the desktop and browser viewers, and the player embedded in the pages.
 - [Results](results.md): every published run, with its page and study.
 - [File Formats](formats.md): what a study writes and a viewer reads.
 
@@ -106,7 +106,7 @@ python3 viewer/csv_viewer.py logs/<study>/<run>/<view>.full.json
 The **browser viewer** (`web/`) is the one embedded in these pages: static HTML and JavaScript, with no server. It
 shows a run's paths, replays them, and draws its backgrounds file. With `?player` it is the cut-down player the pages
 embed. Served by `scripts/studio.py`, it is the **studio**, which also opens any run in `logs/`, saves and loads
-configs, runs the studies, and sets up and runs single simulations. See [Viewers](viewers.md).
+configs, runs the studies, and sets up and runs single simulations. See [Viewers](viewers/index.md).
 
 ## Publishing a run
 

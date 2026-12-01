@@ -286,7 +286,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
   pane.loading = true; pane.loadingNote.hidden = false;
   progress('loading…');
   if (!add) {
-    state.results = []; state.environments = []; state.selected = null; state.backgrounds = null; state.sources = [];
+    state.results = []; state.environments = []; state.selected = null; state.backgrounds = null; state.liveBackgrounds = false; state.sources = [];
     state.trailStart = null; state.timeInterval = '';
   }
   stopReplay();
@@ -357,6 +357,9 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
   if (pane === active) syncControls();
   fit();
   usePane(active);
+  //in the studio, a run with no backgrounds file gets one worked out live (again when a run is added to it)
+  const st = pane.state, fromFiles = st.results.some(r => r.log && r.log.backgrounds);
+  if (document.body.classList.contains('studio') && !fromFiles && (!st.backgrounds || st.liveBackgrounds)) liveBackground(pane);
 }
 
 /* the settings a result has now, as a config entry has them (for Reload, and Choose paths) */
@@ -2517,6 +2520,7 @@ function hoverAt(e) {
   if ((front && front.p) !== (state.frontPath && state.frontPath.p)) { state.frontPath = front; draw(); }
   const tip = $('tip');
   if (!found) { if (!tipFor) tip.style.display = 'none'; return; }
+  if (tip.parentNode !== $('app')) $('app').append(tip);
   tipFor = null;
   tip.textContent = found.lines.join('\n');
   tip.style.whiteSpace = 'pre-line';
@@ -2809,6 +2813,9 @@ let tipFor = null;
 function showTip(el) {
   tipFor = el;
   const tip = $('tip');
+  //an open dialog is drawn above everything else on the page, so hover text for its controls goes inside it
+  const host = el.closest('dialog[open]') || $('app');
+  if (tip.parentNode !== host) host.append(tip);
   tip.textContent = el.dataset.tip;
   tip.style.whiteSpace = 'pre-line';
   tip.style.display = 'block';
@@ -3464,6 +3471,27 @@ async function openLinked(linked) {
   syncControls(); drawAll();
 }
 
+//---------------------------------------------------------------- help
+
+//the manual (docs/appendix-a/viewers/): on the site, beside the viewer; anywhere else, the published site's
+const MANUAL = 'https://tomcrompton-oss.github.io/spatial-flow-model/appendix-a/viewers/';
+function helpUrl(page) {
+  const onSite = /\/viewer\/[^/]*$/.test(location.pathname);
+  return onSite ? new URL('../appendix-a/viewers/' + page, location.href).href : MANUAL + page;
+}
+
+/* each ? button and each menu's Help opens its page of the manual in a new tab; the panel's ? opens the shown tab's */
+function setupHelpButtons() {
+  for (const el of document.querySelectorAll('[data-help]')) el.addEventListener('click', e => {
+    e.preventDefault();
+    window.open(helpUrl(el.dataset.help), '_blank', 'noopener');
+  });
+  $('helpTab').onclick = () => {
+    const tab = (document.querySelector('#tabs button[aria-selected="true"]') || {dataset: {}}).dataset.tab || 'results';
+    window.open(helpUrl({results: 'results/', view: 'view/', background: 'background/'}[tab]), '_blank', 'noopener');
+  };
+}
+
 //---------------------------------------------------------------- menus
 
 /* the header's drop-down menus: a click opens one (closing any other), a click on a command or outside closes it */
@@ -3503,7 +3531,7 @@ function togglePanel() {
 
 //---------------------------------------------------------------- the studio
 
-const studio = {config: null, sims: new Map(), timer: null, calculators: []};
+const studio = {config: null, sims: new Map(), timer: null, calculators: [], live: new Map()};   //live: the sims being drawn as they run, by id
 const SIM_UNITS = {
   dist: [['m', 1], ['km', 1e3], ['AU', 1.495979e11], ['solar radii', 7e8]],
   vel: [['m/s', 1], ['km/s', 1e3], ['c', C]],
@@ -3656,6 +3684,34 @@ async function saveConfig(path) {
   studio.config = path;
   message('saved ' + path);
   return true;
+}
+
+//---------------------------------------------------------------- live backgrounds
+
+/* in the studio, a run with no backgrounds file gets one worked out by the server from its logs (the bodies and the
+   flow's direction each names), so its flow is drawn as the model has it, not just straight in to each body */
+async function liveBackground(pane) {
+  const st = pane.state;
+  const logs = [...new Set(st.results.filter(r => !r.derived && r.source && r.source.url && r.log && (r.log.bodies.length
+                 || /through u = \(0, -k x\)|through the same flow/.test(r.log.text || '')))
+    .map(r => decodeURIComponent(new URL(r.file.replace(/\.csv$/, '.log'), r.source.url).pathname).replace(/^\//, '')))];
+  if (!logs.length) return;
+  const working = setTimeout(() => message('working out the background from the run\'s bodies…'), 400);
+  let doc;
+  try { doc = await api('background', {logs}); }
+  catch (e) { clearTimeout(working); message('could not work out a background: ' + e.message); return; }
+  clearTimeout(working);
+  if (!doc.text || (st.backgrounds && !st.liveBackgrounds) || !panes.includes(pane)) return;   //none to make, or the view has moved on
+  withPane(pane, () => {
+    const was = state.background;
+    state.backgrounds = parseBackgrounds(doc.text);
+    state.liveBackgrounds = true;
+    state.background = (state.backgrounds.find(b => b.name === was) || state.backgrounds[0]).name;
+    invalidatePlot(); state.marks.key = null;
+    if (pane === active) syncControls();
+    draw();
+  });
+  message('background worked out from the run\'s bodies');
 }
 
 //---------------------------------------------------------------- studies
@@ -3928,11 +3984,15 @@ async function watchSims(now) {
   try { list = (await api('sims')).sims; } catch (e) { studio.timer = setTimeout(watchSims, 5000); return; }
   const running = list.filter(s => s.state === 'starting' || s.state === 'running');
   for (const s of list) {
-    const mine = studio.sims.get(s.id);
+    const mine = studio.sims.get(s.id), live = studio.live.get(s.id);
+    //a sim started here is drawn as it runs, from its csv, once its first rows are written
+    if (mine && mine.open && s.state === 'running' && s.kind !== 'study' && s.file && !live) startLive(s);
+    if (live && s.state === 'running') tickLive(live);
     if (mine && mine.open && s.state !== 'starting' && s.state !== 'running') {
       mine.open = false;
       const what = s.kind === 'study' ? 'study ' : 'sim ';
-      if (s.state === 'done' && s.view) { message('sim ' + s.name + ' finished'); openView(s.view, state.results.length > 0); }
+      if (live) finishLive(live, s);
+      else if (s.state === 'done' && s.view) { message('sim ' + s.name + ' finished'); openView(s.view, state.results.length > 0); }
       else if (s.state === 'done' && s.views && s.views.length === 1) { message('study ' + s.name + ' finished'); openView(s.views[0], false); }
       else if (s.state === 'done' && s.views) message('study ' + s.name + ' finished: ' + (s.views.length ? s.views.length + ' views to open from Sim ▸ Sims…' : 'it wrote no views'));
       else message(what + s.name + ' ' + s.state + (s.error ? ': ' + s.error.trim().split('\n').pop() : ''));
@@ -3950,6 +4010,80 @@ async function watchSims(now) {
   }
   if ($('simsDialog').open) showSims(list);
   studio.timer = setTimeout(watchSims, running.length || $('simsDialog').open ? 1000 : 10000);
+}
+
+//---------------------------------------------------------------- a sim drawn as it runs
+
+/* a running sim's csv grows as it runs (studies/run_study.py writes its rows out with each progress line): it is
+   opened as a result, and each second the new rows (/api/tail) are added and it is drawn again. the view follows it
+   while nobody has moved it; when the run ends, the finished run takes its place */
+async function startLive(s) {
+  const live = {id: s.id, name: s.name, file: s.file, offset: 0, text: '', result: null, pane: active, fitted: null, busy: true};
+  studio.live.set(s.id, live);
+  try {
+    const got = await api('tail?path=' + encodeURIComponent(s.file) + '&from=0');
+    if (got.text.split('\n').filter(l => l.trim()).length < 2) { studio.live.delete(s.id); return; }   //no rows yet: the next look
+    live.text = got.text; live.offset = got.next;
+    const folder = new URL('/' + s.file.split('/').slice(0, -1).map(encodeURIComponent).join('/') + '/', location.href);
+    const csvName = s.file.split('/').pop(), files = urlSource(folder);
+    const source = {url: folder.href, names: () => [csvName], read: name => name === csvName ? Promise.resolve(live.text) : files.read(name)};
+    usePane(live.pane);
+    const add = state.results.length > 0;
+    await loadRun(source, null, {add});
+    withPane(live.pane, () => {
+      live.result = state.results.find(r => r.source === source) || null;
+      if (live.result) { live.result.live = true; live.result.ends = true; draw(); }
+      live.fitted = state.view && state.view.slice();
+    });
+    message('sim ' + s.name + ' running: drawn as it goes');
+  } catch (e) { message('could not draw the sim as it runs: ' + e.message); }
+  live.busy = false;
+}
+
+async function tickLive(live) {
+  if (live.busy || !live.result) return;
+  live.busy = true;
+  try {
+    const got = await api('tail?path=' + encodeURIComponent(live.file) + '&from=' + live.offset);
+    if (got.text) {
+      live.text += got.text; live.offset = got.next;
+      const logText = await live.result.source.read(live.result.file.replace(/\.csv$/, '.log')).catch(() => null);
+      withPane(live.pane, () => {
+        const r = live.result;
+        if (!state.results.includes(r)) return;   //closed while it ran
+        const settings = resultSettings(r), orbitsWere = (r.orbits || []).length;
+        r.data = parseCsv(live.text);
+        if (logText) { const env = r.env; r.log = parseLog(logText); r.env = env; }
+        r.paths = buildPaths(r, settings);
+        r.orbits = buildOrbits(r, settings.hiddenOrbits || []);
+        invalidatePlot(); state.marks.key = null;
+        //the view follows the run until it is moved by hand
+        const followed = live.fitted && state.view && live.fitted.every((v, i) => v === state.view[i]);
+        if (followed) { fit(); live.fitted = state.view.slice(); } else draw();
+        if (live.pane === active && r.orbits.length !== orbitsWere) syncControls();
+      });
+    }
+  } catch (e) { /* the next tick tries again */ }
+  live.busy = false;
+}
+
+/* the run has ended: a finished run replaces its live drawing; a cancelled or failed one is left as far as it got */
+async function finishLive(live, s) {
+  studio.live.delete(live.id);
+  if (s.state === 'done' && s.view) {
+    usePane(live.pane);
+    state.results = state.results.filter(r => r !== live.result);
+    if (state.selected === live.result) state.selected = state.results[0] || null;
+    const followed = live.fitted && state.view && live.fitted.every((v, i) => v === state.view[i]), view = state.view && state.view.slice();
+    //into the pane it was drawn in (openView would go back to one view)
+    const url = new URL('/' + s.view.split('/').map(encodeURIComponent).join('/'), location.href);
+    await loadRun(urlSource(new URL('.', url)), s.view.split('/').pop(), {add: state.results.length > 0});
+    if (!followed && view && panes.includes(live.pane)) withPane(live.pane, () => { state.view = view; equalise(); draw(); });
+    message('sim ' + s.name + ' finished');
+  } else {
+    if (live.result) live.result.live = false;
+    message('sim ' + s.name + ' ' + s.state + ': drawn as far as it got' + (s.error ? ' (' + s.error.trim().split('\n').pop() + ')' : ''));
+  }
 }
 
 function since(start) {
@@ -3980,6 +4114,12 @@ function showSims(list) {
     const bar = Object.assign(document.createElement('progress'), {max: 1, value: s.progress || 0});
     if ((s.state !== 'running' && s.state !== 'starting') || s.kind === 'study') bar.style.visibility = 'hidden';
     const act = document.createElement('div');
+    if ((s.state === 'running' || s.state === 'starting') && s.kind !== 'study' && s.file && !studio.live.has(s.id)) {
+      const watch = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Watch'});
+      watch.dataset.tip = 'Draw the sim as it runs; when it finishes, the finished run takes its place';
+      watch.onclick = () => { $('simsDialog').close(); studio.sims.set(s.id, {state: s.state, open: true}); startLive(s); };
+      act.append(watch);
+    }
     if (s.state === 'running' || s.state === 'starting') {
       const b = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Cancel'});
       b.onclick = async () => { try { await api('sim/cancel', {id: s.id}); watchSims(true); } catch (e) { message(e.message); } };
@@ -4569,6 +4709,7 @@ function setup() {
   $('reload').onclick = reload;
   $('togglePanel').onclick = togglePanel;
   setupMenus();
+  setupHelpButtons();
   setupStudio();
 
   //drop a run folder (or its files) on the plot
@@ -4704,11 +4845,11 @@ function setupTreeSplit() {
 /* the panel's tabs: Results, View and Background */
 function setupTabs() {
   const show = name => {
-    for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
+    for (const b of document.querySelectorAll('#tabs button[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
     for (const p of document.querySelectorAll('aside section[data-panel]')) p.hidden = p.dataset.panel !== name;
     remember('tab', name);
   };
-  for (const b of document.querySelectorAll('#tabs button')) b.onclick = () => show(b.dataset.tab);
+  for (const b of document.querySelectorAll('#tabs button[data-tab]')) b.onclick = () => show(b.dataset.tab);
   show(['results', 'view', 'background'].includes(recall('tab')) ? recall('tab') : 'results');
 }
 
@@ -4743,7 +4884,7 @@ function setupSplitter() {
 function setupHelp() {
   let timer = null, over = null;
   const leave = () => { clearTimeout(timer); timer = null; if (over) { over = null; hideTip(); } };
-  for (const area of [document.querySelector('header'), document.querySelector('aside'), $('splitter'), $('addDialog')]) {
+  for (const area of [document.querySelector('header'), document.querySelector('aside'), $('splitter'), ...document.querySelectorAll('dialog')]) {
     area.addEventListener('pointerover', e => {
       const el = e.target.closest('[data-tip]');
       if (!el || el === over || !area.contains(el)) return;

@@ -29,7 +29,7 @@ python3 scripts/studio.py
 ```
 
 It opens in your browser, at `http://localhost:8770/web/index.html?studio`, and runs on your computer only. Leave the
-command running while you use it, and stop it with Ctrl+C; anything it has started carries on. [Viewers](viewers.md)
+command running while you use it, and stop it with Ctrl+C; anything it has started carries on. [Viewers](viewers/index.md)
 describes it in full.
 
 ## Rerun a study
@@ -58,7 +58,8 @@ python3 studies/lapse_moon.py quick
 A run writes a new folder each time, in `logs/<study>/<study>_<date>_<time>/`. The numbers the pages quote are in
 its `summary.log`. To see the paths, open the run in a viewer.
 
-**In the studio.** **Open run…**, in the **Open** menu, lists every run in `logs/`, newest first.
+**In the studio.** **Open run…**, in the **Open** menu, lists every run in `logs/`, newest first. A run with no
+backgrounds file has its flow worked out from its bodies as it opens.
 
 **In the browser.** Open `web/index.html` in a browser, choose **Open run folder…** from the **Open** menu, and pick
 the run's folder. Dropping the folder onto the plot does the same.
@@ -69,7 +70,7 @@ the run's folder. Dropping the folder onto the plot does the same.
 python3 viewer/csv_viewer.py logs/<study>/<run>/<view>.full.json
 ```
 
-[Viewers](viewers.md) describes both, and [File Formats](formats.md) describes every file a run writes.
+[Viewers](viewers/index.md) describes both, and [File Formats](formats.md) describes every file a run writes.
 
 ## Set up a simulation of your own
 
