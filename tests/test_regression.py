@@ -277,6 +277,33 @@ class Engine(unittest.TestCase):
     self.assertNotEqual(p.region, before)
     self.assertLess(abs(S.energy(p.pos, p.q, p.t, False, p.region) - E), 1e-2)
 
+  def testSlowParticleCrossesTwoWhiteBodiesSeam(self):
+    """between two white bodies the flow runs into the seam from both sides. a particle at 1,000 km/s, slower than
+    the flow there (1,900 km/s), crosses it once and carries on, its energy and velocity changing across the crossing
+    step no more than across the steps either side (crossSeam's root was found from the momentum kept, which is
+    nearer the other root here: the particle went back the way it came, crossed again at once, and so on without end)"""
+    from engine.metric import MetricCalculator, FlowSpacetime
+    D = 2e8
+    calc = MetricCalculator(FlowSpacetime(SpecialFlowCalculator([Body(MS, -D/2, 0.0, black=False),
+                                                                 Body(MS, D/2, 0.0, black=False)]), transverse='flow'))
+    S = calc.spacetime
+    p = Particle()
+    p.pos = np.array([-3e7, 1e8])
+    calc.initPV(p, np.array([1e6, 0.0]))
+    before = calc.sideOf(p)
+    changes, crossed = [], None
+    for i in range(40):
+      E, v = S.energy(p.pos, p.q, p.t, False, p.region), p.v.copy()
+      calc.move(p, 1.0)
+      changes.append((abs(S.energy(p.pos, p.q, p.t, False, p.region) - E), length(p.v - v)))
+      if p.region != before and crossed is None:
+        crossed = i
+    self.assertIsNotNone(crossed)
+    self.assertEqual(p.region, 1 - before)   #across once, and still across
+    self.assertGreater(p.pos[0], 9e6)        #and carried on: 9,000 km past the seam after 10 s
+    for k in (0, 1):
+      self.assertLess(changes[crossed][k], 2*max(changes[crossed - 1][k], changes[crossed + 2][k]))
+
   def testSpaceFromTheFlow(self):
     """
     space curved across the flow by its own |u|^2/c^2, u relative to its body (FlowSpacetime transverse 'source'), on

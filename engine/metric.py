@@ -641,7 +641,13 @@ class MetricCalculator(Calculator):
     #a slow particle's kinetic energy was only kept to rounding in c^2 (a 1 km/s particle changed by about 2 cm/s)
     keepH = lambda q, side: S.energy(p.pos, q, p.t, p.light, side) - moving @ q
     target = keepH(p.q, before)
-    along, x = p.q - (p.q @ n)*n, p.q @ n
+    #keeping H has two roots. Newton's method starts from the momentum that keeps the coordinate velocity v (the root
+    #to first order, as engine/flow.py's rule starts), not from the momentum kept: where the flow runs into the seam
+    #from both sides (two white bodies) and a particle crosses slower than the flow, the momentum kept is nearer the
+    #other root, which sent the particle back the way it came, to cross again at once, over and over. light starts
+    #from its momentum kept (both are near the right root, and light's momentum has no set length to take from v)
+    along = p.q - (p.q @ n)*n
+    x = p.q @ n if p.light else S.momentum(p.pos, p.v, p.t, after) @ n
     for _ in range(30):
       q = along + x*n
       miss = keepH(q, after) - target
