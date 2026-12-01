@@ -58,7 +58,8 @@ python3 studies/lapse_moon.py quick
 A run writes a new folder each time, in `logs/<study>/<study>_<date>_<time>/`. The numbers the pages quote are in
 its `summary.log`. To see the paths, open the run in a viewer.
 
-**In the studio.** **Open run…**, in the **Open** menu, lists every run in `logs/`, newest first.
+**In the studio.** **Open run…**, in the **Open** menu, lists every run in `logs/`, newest first. A run with no
+backgrounds file has its flow worked out from its bodies as it opens.
 
 **In the browser.** Open `web/index.html` in a browser, choose **Open run folder…** from the **Open** menu, and pick
 the run's folder. Dropping the folder onto the plot does the same.

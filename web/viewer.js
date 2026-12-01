@@ -286,7 +286,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
   pane.loading = true; pane.loadingNote.hidden = false;
   progress('loading…');
   if (!add) {
-    state.results = []; state.environments = []; state.selected = null; state.backgrounds = null; state.sources = [];
+    state.results = []; state.environments = []; state.selected = null; state.backgrounds = null; state.liveBackgrounds = false; state.sources = [];
     state.trailStart = null; state.timeInterval = '';
   }
   stopReplay();
@@ -357,6 +357,9 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
   if (pane === active) syncControls();
   fit();
   usePane(active);
+  //in the studio, a run with no backgrounds file gets one worked out live (again when a run is added to it)
+  const st = pane.state, fromFiles = st.results.some(r => r.log && r.log.backgrounds);
+  if (document.body.classList.contains('studio') && !fromFiles && (!st.backgrounds || st.liveBackgrounds)) liveBackground(pane);
 }
 
 /* the settings a result has now, as a config entry has them (for Reload, and Choose paths) */
@@ -3656,6 +3659,34 @@ async function saveConfig(path) {
   studio.config = path;
   message('saved ' + path);
   return true;
+}
+
+//---------------------------------------------------------------- live backgrounds
+
+/* in the studio, a run with no backgrounds file gets one worked out by the server from its logs (the bodies and the
+   flow's direction each names), so its flow is drawn as the model has it, not just straight in to each body */
+async function liveBackground(pane) {
+  const st = pane.state;
+  const logs = [...new Set(st.results.filter(r => !r.derived && r.source && r.source.url && r.log && (r.log.bodies.length
+                 || /through u = \(0, -k x\)|through the same flow/.test(r.log.text || '')))
+    .map(r => decodeURIComponent(new URL(r.file.replace(/\.csv$/, '.log'), r.source.url).pathname).replace(/^\//, '')))];
+  if (!logs.length) return;
+  const working = setTimeout(() => message('working out the background from the run\'s bodies…'), 400);
+  let doc;
+  try { doc = await api('background', {logs}); }
+  catch (e) { clearTimeout(working); message('could not work out a background: ' + e.message); return; }
+  clearTimeout(working);
+  if (!doc.text || (st.backgrounds && !st.liveBackgrounds) || !panes.includes(pane)) return;   //none to make, or the view has moved on
+  withPane(pane, () => {
+    const was = state.background;
+    state.backgrounds = parseBackgrounds(doc.text);
+    state.liveBackgrounds = true;
+    state.background = (state.backgrounds.find(b => b.name === was) || state.backgrounds[0]).name;
+    invalidatePlot(); state.marks.key = null;
+    if (pane === active) syncControls();
+    draw();
+  });
+  message('background worked out from the run\'s bodies');
 }
 
 //---------------------------------------------------------------- studies

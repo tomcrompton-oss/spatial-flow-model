@@ -7,14 +7,15 @@ and a spinning hole's photon orbits and innermost stable orbits.
 
 The browser viewer is the one being developed. It is to come in three forms of the same page: the **player**, which
 replays a run as its page set it up; the **viewer**, the player full screen with every display option; and the
-**studio**, which also opens the runs in `logs/`, saves and loads configs, and sets up and runs new simulations. The
-desktop viewer stays for now for what only it does: working backgrounds out live from the engine.
+**studio**, which also opens the runs in `logs/`, saves and loads configs, sets up and runs new simulations, and
+works out a background from the bodies for a run that has no backgrounds file. The studio now does everything the
+desktop viewer does, which is to be retired.
 
 | | Desktop viewer | Browser viewer | Studio |
 | --- | --- | --- | --- |
 | Code | `viewer/` (Python, tkinter) | `web/` (static HTML and JavaScript) | `web/`, served by `scripts/studio.py` |
 | Opens | any run in `logs/` | a run published to the website, or folders from your own computer | any run in `logs/`, saved configs, and folders from your own computer |
-| Backgrounds | worked out live from the bodies | read from the run's backgrounds file | read from the run's backgrounds file |
+| Backgrounds | worked out live from the bodies | read from the run's backgrounds file | read from the run's backgrounds file, or worked out live from its bodies |
 | Saves settings | yes: preferences and configs | no, it reads a run's | yes: configs, with their preferences, both views included |
 | Runs simulations | yes, from its Sim tab | no | yes, from its Sim menu |
 
@@ -215,6 +216,12 @@ address shows the viewer, and says how to start the studio.
   study puts them, under `logs/`. When it finishes, the views it wrote can be opened from **Sims…**; a study that
   writes csv files with no view gets one view of all of them. **Cancel** stops the study and any worker processes it
   started.
+- A run with no backgrounds file, such as a sim or an older study, gets a background worked out live: the server
+  rebuilds the steady flow each result's log names, from its bodies and the flow's direction, as
+  `scripts/convert_backgrounds.py` does, on a grid sized to the run's paths. Results with different flows get a
+  background each. One body takes well under a second, and several bodies, whose flow is traced out from each, a few
+  seconds. Each background is kept in `logs/.studio/backgrounds/`, so the same runs open at once the next time, and
+  adding a run to a view works its background out again to cover both.
 - A sim's files go to `logs/<name up to its first _>/<name>_<date and time>`: its `.csv` and `.log`, its config as
   `.json`, and a view (`.full.json`, `.config.json` and `.prefs.json`) so that it opens like any other run. Its
   status file is in `logs/.sims/`, with the desktop viewer's. **Sims…** lists the sims and studies, with each one's

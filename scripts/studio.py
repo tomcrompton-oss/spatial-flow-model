@@ -16,6 +16,10 @@ the server listens on this computer only (127.0.0.1). it serves the project's fi
   GET  /api/studies                 the study files in studies/, each with its description
   GET  /api/study?file=<name>       a study file's named studies and their parameters (the files run by studies/cli.py)
   POST /api/study/start {file, study, params, args}   run a study file in its own process
+  POST /api/background {logs}       a background worked out live from the runs' logs, for runs without a backgrounds
+                                    file: the bodies and the flow's direction each log names (as
+                                    scripts/convert_backgrounds.py rebuilds them), on a grid sized to the run's paths;
+                                    kept in logs/.studio/backgrounds/, so the same runs are quick the next time
 a finished sim's csv gets a view (<run>.full.json, .config.json and .prefs.json beside it), so it opens like any run.
 a study runs under this script (--wrap), which keeps its status file up to date and, when it ends, lists the views it
 wrote; its output, and that of any workers it starts, goes to logs/.sims/<id>.out.txt. Cancel stops all of them
@@ -26,7 +30,9 @@ first (which it never does), so only the studio's own page can write files or st
 import argparse
 import ast
 import glob
+import hashlib
 import json
+import math
 import os
 import re
 import shlex
@@ -45,6 +51,8 @@ LOGS = os.path.join(ROOT, 'logs')
 CONFIGS = os.path.join(ROOT, 'configs')
 SIMS = os.path.join(LOGS, '.sims')   #the desktop viewer's Sim tab keeps its runs' status files here too
 STUDIES = os.path.join(ROOT, 'studies')
+READABLE = (LOGS, os.path.join(ROOT, 'docs', 'runs'))   #where the runs a background is worked out for may be
+BACKGROUNDS = os.path.join(LOGS, '.studio', 'backgrounds')
 NOT_STUDIES = {'__init__.py', 'cli.py', 'run_study.py'}   #helpers, and the sims' runner (the Sim menu's New sim)
 WRITABLE = (LOGS, CONFIGS)
 sys.path.insert(0, ROOT)
@@ -252,6 +260,100 @@ def wrap(statusPath, command):
   writeJson(statusPath, status)
 
 
+def extent(csv):
+  """the box the run's x / y paths cover (pos_x and pos_y), or None"""
+  box = [math.inf, -math.inf, math.inf, -math.inf]
+  try:
+    with open(csv) as f:
+      header = None
+      for line in f:
+        if not line.strip() or line.lstrip().startswith('#'):
+          continue
+        cells = line.split(',')
+        if header is None:
+          header = [c.strip() for c in cells]
+          if 'pos_x' not in header or 'pos_y' not in header:
+            return None
+          ix, iy = header.index('pos_x'), header.index('pos_y')
+          continue
+        try:
+          x, y = float(cells[ix]), float(cells[iy])
+        except (ValueError, IndexError):
+          continue
+        if math.isfinite(x) and math.isfinite(y):
+          box = [min(box[0], x), max(box[1], x), min(box[2], y), max(box[3], y)]
+  except OSError:
+    return None
+  return box if box[0] <= box[1] else None
+
+
+def liveBackground(logs):
+  """
+  a backgrounds file (engine/backgrounds.py) for runs that have none: each log's steady flow, rebuilt from the bodies
+  and the flow's direction it names (scripts/convert_backgrounds.py's calcFor), on a polar grid round the bodies sized
+  to the paths of the results that share it. one background for each different flow. returns its text, or None if no
+  log names a flow this can rebuild
+  """
+  sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+  from convert_backgrounds import calcFor, BODY
+  from engine.backgrounds import Backgrounds, steadyBackground, describeFlow
+  groups = {}
+  for path in logs:
+    full = inside(path, READABLE)
+    if not full or not full.endswith('.log'):
+      raise ValueError('not a run log: %s' % path)
+    try:
+      with open(full) as f:
+        text = f.read()
+    except OSError:
+      continue
+    bodies = tuple(BODY.findall(text))
+    direction = (re.search(r'^flow direction: (.+)$', text, re.M) or [None, ''])[1]
+    shear = 'through u = (0, -k x)' in text or 'through the same flow' in text
+    if not bodies and not shear:
+      continue
+    box = extent(full[:-4] + '.csv')
+    key = (bodies, direction, shear)
+    if key not in groups:
+      groups[key] = [text, box]
+    elif box:
+      old = groups[key][1] or box
+      groups[key][1] = [min(old[0], box[0]), max(old[1], box[1]), min(old[2], box[2]), max(old[3], box[3])]
+  if not groups:
+    return None
+  sign = hashlib.sha1(json.dumps(sorted([list(k[0]), k[1], k[2], [float('%.3g' % v) for v in (b or [])]]
+                                        for k, (t, b) in groups.items())).encode()).hexdigest()[:16]
+  cached = os.path.join(BACKGROUNDS, sign + '.backgrounds.json')
+  if os.path.exists(cached):
+    with open(cached) as f:
+      return f.read()
+  bg = Backgrounds()
+  made = 0
+  for n, (key, (text, box)) in enumerate(groups.items(), 1):
+    calc = calcFor(text)
+    if calc is None:
+      continue
+    bodies = getattr(calc, 'bodies', None) or []
+    if not box:   #no x / y paths: a box round the bodies
+      xs = [b.x for b in bodies] or [0.0]
+      ys = [b.y for b in bodies] or [0.0]
+      size = max(max(xs) - min(xs), max(ys) - min(ys), 1e3*max([b.GM for b in bodies] or [1.0])/9e16)
+      box = [min(xs) - size, max(xs) + size, min(ys) - size, max(ys) + size]
+    if box[1] - box[0] <= 0 and box[3] - box[2] <= 0:
+      box = [box[0] - 1.0, box[1] + 1.0, box[2] - 1.0, box[3] + 1.0]
+    name = 'the flow' if len(groups) == 1 else 'the flow (%d of %d)' % (n, len(groups))
+    import numpy as np
+    with np.errstate(all='ignore'):   #a point at a body's centre has no flow: it is left out, not worth a warning
+      steadyBackground(bg, calc, tuple(box), name, describeFlow(calc) + ' Worked out by the studio from the run\'s log.')
+    made += 1
+  if not made:
+    return None
+  os.makedirs(BACKGROUNDS, exist_ok=True)
+  bg.write(cached)
+  with open(cached) as f:
+    return f.read()
+
+
 def checkConfig(cfg):
   """a sim's config as studies/run_study.py takes it, or a ValueError saying what is wrong"""
   import engine.flow as flow
@@ -401,6 +503,8 @@ class Handler(SimpleHTTPRequestHandler):
         return self.reply(estimate(checkConfig(doc.get('config'))))
       if path == '/api/sim/start':
         return self.reply(start(checkConfig(doc.get('config'))))
+      if path == '/api/background':
+        return self.reply({'text': liveBackground(doc.get('logs') or [])})
       if path == '/api/study/start':
         return self.reply(startStudy(doc))
       if path == '/api/sim/cancel':
