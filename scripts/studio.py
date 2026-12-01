@@ -459,7 +459,10 @@ class Handler(SimpleHTTPRequestHandler):
     super().__init__(*args, directory=ROOT, **kwargs)
 
   def log_message(self, format, *args):
-    if not self.path.startswith('/api/'):   #the files are many; the api is what is worth seeing
+    #only what changes something (starting or cancelling a run, saving) and what goes wrong: the files are many, and
+    #the page asks how the runs are going every second while one runs
+    quiet = self.command == 'GET' and (not self.path.startswith('/api/') or self.path.startswith(('/api/sims', '/api/tail')))
+    if quiet and not (len(args) > 1 and str(args[1]).startswith(('4', '5'))):
       return
     super().log_message(format, *args)
 
