@@ -4,6 +4,9 @@ The simulator moves particles and light through flowing space. This page describ
 classes at its core, the step that moves a particle, and how a study puts them together. The code quoted here is
 shortened from `engine/`.
 
+!!! question "Explanatory notes"
+    - [Checking a Simulation](../appendix-d/checking-a-simulation.md): steps, halving the step, and what "converged" means.
+
 ## The core classes
 
 ![Two families of classes. Left, the flow model in engine/flow.py: Body and Particle; Calculator, which gives the flow u; NewtonianCalculator, SpecialFlowCalculator (the flow model, dx/dt = u + w, the momentum step) and GeodesicCalculator are kinds of Calculator, and KerrFlowCalculator, for a rotating hole, is a kind of SpecialFlowCalculator. Right, spacetimes in engine/metric.py and carried.py: Spacetime gives the lapse, the flow and the curved space; FlowSpacetime, PostNewtonian, CarriedSpacetime and FreeFallTurning are kinds of Spacetime. FlowSpacetime holds a flow calculator and uses its flow. MetricCalculator, a kind of Calculator, moves a particle through any Spacetime by Hamilton's equations](images/classes.svg)

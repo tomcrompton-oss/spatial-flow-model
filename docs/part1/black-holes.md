@@ -5,6 +5,9 @@
     - The horizon is where space falls in at the speed of light, so light aimed straight out stands still there and nothing inside gets out.
     - Signals sent by a traveller falling in arrive when exact general relativity says they do.
 
+!!! question "Explanatory notes"
+    - [Clocks and Coordinates](../appendix-d/clocks-and-coordinates.md): whose clocks set the time, and what does not depend on the choice.
+
 So far we have looked at bodies in the solar system: the Sun, the Earth, Mercury and Venus. But in the model every
 one of them is a black hole. A body is a point that space flows into at the escape speed,
 

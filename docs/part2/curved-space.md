@@ -5,6 +5,9 @@
     - Model 2.2 stretches space across the flow by $u^2/c^2$. It then passes lunar laser ranging and light past Jupiter.
     - For bodies at rest this is general relativity to the first order beyond Newton.
 
+!!! question "Explanatory notes"
+    - [Orders of Approximation](../appendix-d/orders.md): what "to the first order beyond Newton" means.
+
 The [potential flow](potential-flow.md) passes every test at Newton's level, and keeps clocks at general relativity's
 rates. This page starts with the first test it fails, and the change that fixes it: space that is no longer flat.
 

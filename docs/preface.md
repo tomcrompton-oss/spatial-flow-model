@@ -36,18 +36,25 @@ School physics is enough for most pages: speed, acceleration, Newton's law of gr
 relativity that a moving clock runs slow. A few pages use vector calculus. Each of those opens with a Reader's note
 that says what can be skipped.
 
+!!! question "Explanatory notes"
+    If any of that is rusty, [Appendix D, the Explanatory Notes](appendix-d/index.md) goes over it for a reader who
+    is new to it: Newton's gravity, special and general relativity, what "to the first order" means, and more.
+
 Symbols and terms are explained where they first appear, and hovering over one on any page shows its meaning.
 [Symbols and Terms](appendix-a/symbols.md) lists them all.
 
 ## The boxes
 
-Three kinds of box appear throughout.
+Four kinds of box appear throughout.
 
 !!! note "Reader's note"
     How to read the page: what it needs, and whether it can be skipped.
 
 !!! abstract "Key points"
     The page's result, in at most three sentences. Reading only these boxes gives the whole story.
+
+!!! question "Explanatory notes"
+    Background for a reader new to the physics a page uses, in [Appendix D](appendix-d/index.md).
 
 !!! example "Going further"
     Where to look next: the Rabbit Holes, the simulations behind the page, and outside reading.

@@ -5,6 +5,10 @@
     - With space curved and the flow's small corrections (model 3.3), the Moon's orbit turns as general relativity says, to within 1%.
     - Light past the Sun and past a moving Jupiter also agree with general relativity.
 
+!!! question "Explanatory notes"
+    - [Orders of Approximation](../appendix-d/orders.md): what "to the first order beyond Newton" means.
+    - [Units, Angles and Small Numbers](../appendix-d/units.md): seconds of arc, light-seconds and "parts in 10⁸".
+
 [Carrying the Flow](carrying-the-flow.md) ended with two models that were not kept. The turning flow, model 3.B,
 passes Newton's gravity round the moving Earth and lunar laser ranging's Sun term. With space curved, model 3.C, it
 also passes light grazing the Sun. Every one of those tests looked at light, or at something held still near the

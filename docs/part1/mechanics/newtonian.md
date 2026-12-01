@@ -9,6 +9,10 @@
     - Moving particles step by step through flowing space, with Newton's mechanics alone, gives Newton's law of gravity exactly.
     - In the simulation Newton's apple falls 10 m in 1.4272 s against Newton's 1.4271 s, and orbits are fixed ellipses.
 
+!!! question "Explanatory notes"
+    - [Newton's Gravity](../../appendix-d/newtonian-gravity.md): the pull, the potential and the escape speed, and how they differ.
+    - [Reading a Flow](../../appendix-d/reading-a-flow.md): what slope, spreading and swirl mean for a flow.
+
 First we look at the mechanics of flowing space using Newtonian mechanics alone. If the approach is valid, the
 results should be indistinguishable from ordinary gravity in the Newtonian limit. The approach may seem overly
 complicated for the Newtonian case, but it is the basis for adding [special relativity](special-relativistic.md) later.

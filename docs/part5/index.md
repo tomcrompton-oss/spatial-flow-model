@@ -5,6 +5,10 @@
     - Space's own wave equation gives the standard formula for the waves a binary sends out.
     - With general relativity's radiation reaction put into the flow, the Hulse–Taylor pulsar's orbit shrinks at general relativity's rate.
 
+!!! question "Explanatory notes"
+    - [Energy and Momentum](../appendix-d/energy-and-momentum.md): the quantities that are kept, and why.
+    - [Units, Angles and Small Numbers](../appendix-d/units.md): seconds of arc, light-seconds and "parts in 10⁸".
+
 ## Where we are
 
 Part 4 ended with bodies that move each other as general relativity's do, to the first order beyond Newton. Nothing

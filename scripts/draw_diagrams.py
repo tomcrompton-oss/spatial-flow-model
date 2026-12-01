@@ -2454,6 +2454,215 @@ SEAMFLOWS = {'seamflow1': (1.0, "1. The engine's seam, half way between the bodi
              'seamflow3': (0.3, '3. A closed seam round the left body, with its tail'),
              'seamflow4': (0.1, '4. A small closed seam: nearly all the flow is the right body\'s')}
 
+# --- Appendix D, Explanatory Notes ------------------------------------------------------------------------------------
+
+def gravitywell():
+  """Newton's potential round the Earth as a well, against distance from the centre in Earth radii: at any point the
+  slope of the curve is the pull g, the depth below the top is the potential, and the speed needed to climb from
+  there to the top is the escape speed"""
+  W, H = 760, 465
+  x0, x1, top, base = 90, 700, 90, 350                 #r = 0 at x0; the top is potential 0; the base is the surface's depth
+  sx = (x1 - x0)/7.0
+  P = lambda r, phi: (x0 + sx*r, top - (base - top)*phi)     #phi = -1/r, in units of the surface's depth
+  rs = [1 + 6*i/300 for i in range(301)]
+  shapes = [rect(x0, top - 40, sx, base - top + 80, 'fill', colour='faint'),
+            text(x0 + sx/2, base + 28, 'the Earth', 'ink', 0.85, anchor='middle'),
+            line((x0, top), (x1 + 20, top), 'ink', dash=True, width=0.9),
+            text(x1 + 20, top - 8, 'far away: potential 0', 'ink', 0.85, anchor='end')]
+  shapes += poly([P(r, -1/r) for r in rs], 'ink', 2.2)
+  shapes += [line((x0, base + 50), (x1 + 20, base + 50), 'ink', width=0.8)]
+  for k in range(1, 8):
+    shapes += [line((x0 + sx*k, base + 46), (x0 + sx*k, base + 54), 'ink', width=0.8),
+               text(x0 + sx*k, base + 70, '%d' % k, 'ink', 0.8, anchor='middle')]
+  shapes.append(text((x0 + x1)/2 + 60, base + 70 + 18, "distance from the Earth's centre, in Earth radii", 'ink', 0.85, anchor='middle'))
+  #a ball at 2 radii: the slope (the pull), the depth (the potential), and the climb (the escape speed)
+  r = 2.0
+  bx, by = P(r, -1/r)
+  slope = (base - top)/r**2/sx                          #dy/dx on screen: downwards towards the Earth
+  d = 62
+  n = math.hypot(1, slope)
+  shapes += [line((bx - d/n, by + d*slope/n), (bx + d/n, by - d*slope/n), 'u', width=2.4),
+             text(bx + 24, by + 46, 'the slope here is the pull, g', 'u', 0.9),
+             arrow((bx, by - 20), (bx, top + 3), 'v', 2.0), arrow((bx, top + 3), (bx, by - 20), 'v', 2.0),
+             text(bx + 10, top + 34, 'the depth here is the potential, Φ', 'v', 0.9),
+             ellipse(bx, by - 9, 9, 9, 'apple', 0, 'ink')]
+  #the climb out: an arrow up the curve from the ball
+  climb = [P(q, -1/q) for q in (2.5 + 3.6*i/40 for i in range(41))]
+  shapes += poly([(x, y + 16) for x, y in climb[:-1]], 'w', 2.0)
+  shapes.append(arrow((climb[-2][0], climb[-2][1] + 16), (climb[-1][0] + 8, climb[-1][1] + 15.4), 'w', 2.0))
+  shapes.append(text(P(4.6, 0)[0], P(4.6, -1/4.6)[1] + 50, 'the speed needed to climb out from here', 'w', 0.9, anchor='middle'))
+  shapes.append(text(P(4.6, 0)[0], P(4.6, -1/4.6)[1] + 70, 'is the escape speed', 'w', 0.9, anchor='middle'))
+  shapes.append(text(W/2, 28, "Newton's gravity round the Earth, drawn as a well", 'ink', 1.0, anchor='middle'))
+  return W, H, shapes
+
+
+def gravitycurves():
+  """how the pull, the potential's depth and the escape speed each fall with distance from a body: as 1/r^2, 1/r and
+  1/sqrt(r). each curve is 1 at the surface; at twice the distance they are a quarter, a half and 0.71"""
+  W, H = 780, 330
+  shapes = []
+  panels = ((30, 'the pull, g', 'falls as 1/r²', lambda r: 1/r**2, '¼', 'u'),
+            (285, "the potential's depth, |Φ|", 'falls as 1/r', lambda r: 1/r, '½', 'v'),
+            (540, 'the escape speed', 'falls as 1/√r', lambda r: 1/math.sqrt(r), '0.71', 'w'))
+  for left, title, law, f, at2, colour in panels:
+    x0, x1, top, base = left + 30, left + 215, 90, 250
+    sx, sy = (x1 - x0)/5.0, base - top
+    P = lambda r: (x0 + sx*(r - 1), base - sy*f(r))
+    shapes += [line((x0, base), (x1, base), 'ink', width=0.8), line((x0, base), (x0, top - 8), 'ink', width=0.8),
+               text((x0 + x1)/2, 30, title, 'ink', 0.95, anchor='middle'), text((x0 + x1)/2, 52, law, colour, 0.9, anchor='middle'),
+               text(x0 - 8, top + 5, '1', 'ink', 0.8, anchor='end'), text(x0 - 8, base + 5, '0', 'ink', 0.8, anchor='end')]
+    for k in range(1, 7):
+      shapes += [line((x0 + sx*(k - 1), base - 3), (x0 + sx*(k - 1), base + 3), 'ink', width=0.8),
+                 text(x0 + sx*(k - 1), base + 20, '%d' % k, 'ink', 0.8, anchor='middle')]
+    shapes += poly([P(1 + 5*i/200) for i in range(201)], colour, 2.2)
+    px, py = P(2)
+    shapes += [line((px, base), (px, py), 'faint', dash=True, width=1.0), line((x0, py), (px, py), 'faint', dash=True, width=1.0),
+               ellipse(px, py, 3.5, 3.5, colour, 0, colour), text(px + 8, py - 6, at2, colour, 0.9)]
+  shapes.append(text(W/2, 300, "distance from the body's centre, in units of its radius; each curve is 1 at the surface", 'ink', 0.85, anchor='middle'))
+  return W, H, shapes
+
+
+def lightclock():
+  """a light clock, two mirrors with a flash of light going between them: at rest, one tick is the light going up and
+  back; seen moving, the light has to travel a slanting path that is longer, at the same speed, so the tick takes
+  longer"""
+  W, H = 760, 380
+  top, base = 110, 270
+  shapes = [text(160, 30, 'a light clock at rest', 'ink', 0.95, anchor='middle'),
+            text(520, 30, 'the same clock, seen moving past', 'ink', 0.95, anchor='middle')]
+  mirror = lambda x: [line((x - 30, top), (x + 30, top), 'ink', width=3.0), line((x - 30, base), (x + 30, base), 'ink', width=3.0)]
+  shapes += mirror(160)
+  shapes += [arrow((152, base - 4), (152, top + 6), 'v', 2.0), arrow((168, top + 4), (168, base - 6), 'v', 2.0),
+             text(160, 310, 'one tick: the light goes', 'ink', 0.85, anchor='middle'),
+             text(160, 330, 'straight up and back', 'ink', 0.85, anchor='middle'),
+             text(205, (top + base)/2 + 5, 'L', 'ink', 0.95, math_=True),
+             line((196, top + 4), (196, base - 4), 'faint', width=1.0)]
+  xs = (380, 520, 660)
+  for k, x in enumerate(xs):
+    for m in mirror(x):
+      shapes.append(m if k != 1 else m)
+  shapes += [arrow((xs[0], base - 4), (xs[1] - 3, top + 6), 'v', 2.0), arrow((xs[1] + 3, top + 4), (xs[2], base - 6), 'v', 2.0),
+             arrow((xs[0] - 20, base + 26), (xs[2] + 20, base + 26), 'u', 2.0),
+             text(xs[1], base + 20, '', 'ink'), text(xs[2] + 28, base + 31, 'v', 'u', 1.1, math_=True),
+             text(520, 330, 'the light travels a longer, slanting path at the same speed,', 'ink', 0.85, anchor='middle'),
+             text(520, 350, 'so the tick takes longer', 'ink', 0.85, anchor='middle')]
+  return W, H, shapes
+
+
+def orderscale():
+  """how strong gravity is in different places, as GM/(r c^2), which is about v^2/c^2 for something in orbit there: on
+  a scale of powers of ten from 10^-10 to 1. each order beyond Newton is smaller than the last by this factor"""
+  W, H = 780, 330
+  x0, x1, y = 60, 730, 170
+  sx = (x1 - x0)/10.0
+  X = lambda value: x1 + sx*math.log10(value)
+  sup = {'-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'}
+  shapes = [line((x0, y), (x1, y), 'ink', width=1.2),
+            text(W/2, 28, 'How strong gravity is: GM/rc², about v²/c² for an orbit there', 'ink', 1.0, anchor='middle')]
+  for k in range(-10, 1):
+    label = '1' if k == 0 else '10' + ''.join(sup[ch] for ch in str(k))
+    shapes += [line((X(10.0**k), y - 5), (X(10.0**k), y + 5), 'ink', width=1.0)]
+    shapes.append(text(X(10.0**k), y + 24, label, 'ink', 0.8, anchor='middle'))
+  places = ((6.96e-10, "the Earth's surface", -1, 0), (9.9e-9, "the Earth's orbit round the Sun", 1, 0),
+            (2.55e-8, "Mercury's orbit", -1, 1), (2.1e-6, "the Sun's surface", -1, 0),
+            (5e-6, 'a close pair of neutron stars', 1, 1), (0.17, "a neutron star's surface", -1, 0),
+            (0.5, "a black hole's horizon", 1, 0))
+  for value, words, side, level in places:
+    px = X(value)
+    if side < 0:
+      ty = y - 34 - 26*level
+      shapes += [line((px, y - 6), (px, ty + 6), 'faint', width=1.0), text(px, ty, words, 'ink', 0.85, anchor='middle')]
+    else:
+      ty = y + 60 + 26*level
+      shapes += [line((px, y + 30), (px, ty - 14), 'faint', width=1.0), text(px, ty, words, 'ink', 0.85, anchor='middle')]
+    shapes.append(ellipse(px, y, 4.5, 4.5, 'v', 0, 'v'))
+  shapes += [arrow((x0 + 40, 292), (x0, 292), 'u', 1.6), text(x0 + 48, 297, "weak: Newton's gravity is nearly exact", 'u', 0.85),
+             arrow((x1 - 40, 292), (x1, 292), 'v', 1.6), text(x1 - 48, 297, 'strong: every order matters', 'v', 0.85, anchor='end')]
+  return W, H, shapes
+
+
+def moments():
+  """the same events round one body, labelled by two families of clocks. space across, time up, the body's world line
+  at the left of each panel. left: the moments of clocks held still are level lines, and events A and B are at the
+  same time. right: the moments of clocks falling with space, T = t + S/c^2, are curves that are highest at the body
+  and fall away with distance, and the same A and B are at different times"""
+  W, H = 780, 410
+  shapes = []
+  for left, title, curved in ((40, 'moments of clocks held still', False), (410, 'moments of clocks falling with space', True)):
+    x0, x1, top, base = left + 30, left + 320, 80, 320
+    shapes += [text((x0 + x1)/2, 30, title, 'ink', 0.95, anchor='middle'),
+               line((x0, base + 14), (x0, top - 20), 'ink', width=2.6), text(x0, top - 30, 'the body', 'ink', 0.85, anchor='middle'),
+               arrow((x0 - 22, base), (x0 - 22, top), 'faint', 1.2), text(x0 - 28, top + 4, 'time', 'ink', 0.8, anchor='end'),
+               arrow((x0 + 30, base + 34), (x1, base + 34), 'faint', 1.2), text(x1, base + 54, 'distance from the body', 'ink', 0.8, anchor='end')]
+    drop = lambda x: 62*math.sqrt((x - x0)/(x1 - x0)) if curved else 0.0
+    for k in range(5):
+      y = base - 20 - 46*k
+      shapes += poly([(x0 + (x1 - x0)*i/60, y + drop(x0 + (x1 - x0)*i/60) - (62 if curved else 0)*0.5) for i in range(61)],
+                     'u' if curved else 'w', 1.6)
+    ax, bx, y = x0 + 60, x0 + 250, base - 20 - 46*2
+    for x, name in ((ax, 'A'), (bx, 'B')):
+      shapes += [ellipse(x, y, 5, 5, 'v', 0, 'v'), text(x + 9, y + 22, name, 'v', 1.0, bold=True)]
+    shapes.append(text((x0 + x1)/2, base + 82, 'A and B are on the same moment' if not curved else 'the same A and B are on different moments',
+                       'ink', 0.85, anchor='middle'))
+  return W, H, shapes
+
+
+def flowreading():
+  """three things a field of arrows can do: point down a slope (the arrows are the slope of a map of heights, drawn
+  as rings); spread (more leaves a region than enters it); and swirl (the arrows go round)"""
+  W, H = 780, 330
+  shapes = []
+  panels = ((30, 'slope', 'the arrows point downhill', 'on a map of heights'),
+            (285, 'spreading', 'more flows out of the ring', 'than into it'),
+            (540, 'swirl', 'the flow goes round,', 'and would turn a paddle wheel'))
+  for k, (left, title, a, b) in enumerate(panels):
+    cx, cy = left + 105, 150
+    shapes += [text(cx, 30, title, 'ink', 1.0, anchor='middle', bold=True), text(cx, 272, a, 'ink', 0.85, anchor='middle'),
+               text(cx, 292, b, 'ink', 0.85, anchor='middle')]
+    if k == 0:
+      for r in (28, 54, 80):
+        shapes.append(('rect', cx - r, cy - r, 2*r, 2*r, None, False, 'faint', r))
+    else:
+      shapes.append(('rect', cx - 46, cy - 46, 92, 92, None, True, 'faint', 46))
+    for j in range(8):
+      t = 2*math.pi*j/8 + (0.0 if k != 0 else math.pi/8)
+      c, s_ = math.cos(t), math.sin(t)
+      if k == 0:                                  #down the slope, towards the middle
+        shapes.append(arrow((cx + 76*c, cy + 76*s_), (cx + 40*c, cy + 40*s_), 'u', 1.8))
+      elif k == 1:                                #outward, growing
+        shapes += [arrow((cx + 14*c, cy + 14*s_), (cx + 34*c, cy + 34*s_), 'u', 1.4),
+                   arrow((cx + 52*c, cy + 52*s_), (cx + 92*c, cy + 92*s_), 'u', 2.0)]
+      else:                                       #round
+        for r, n in ((30, 20), (70, 34)):
+          shapes.append(arrow((cx + r*c + n/2*s_, cy + r*s_ - n/2*c), (cx + r*c - n/2*s_, cy + r*s_ + n/2*c), 'u', 1.8))
+  return W, H, shapes
+
+
+def convergence():
+  """how a simulation's error shrinks as its step is halved: a first-order step's error halves each time, and a
+  second-order step's falls to a quarter"""
+  W, H = 780, 380
+  x0, x1, top, base = 110, 520, 70, 290
+  steps = (1.0, 0.5, 0.25, 0.125)
+  X = lambda h: x0 + (x1 - x0)*(1 - math.log2(1/h)/3.4)
+  Y = lambda e: base - (base - top)*e
+  shapes = [line((x0 - 40, base), (x1 + 10, base), 'ink', width=0.8), line((x0 - 40, base), (x0 - 40, top - 14), 'ink', width=0.8),
+            text(x0 - 48, top + 5, '1', 'ink', 0.8, anchor='end'), text(x0 - 48, base + 5, '0', 'ink', 0.8, anchor='end'),
+            text(x0 - 48, (top + base)/2 + 5, '½', 'ink', 0.8, anchor='end'),
+            text(x0 - 40, top - 24, 'the error, as a share of its size at the full step', 'ink', 0.85),
+            text((x0 + x1)/2, base + 58, 'the step', 'ink', 0.85, anchor='middle')]
+  for h, name in zip(steps, ('full', 'half', 'a quarter', 'an eighth')):
+    shapes += [line((X(h), base - 4), (X(h), base + 4), 'ink', width=0.8), text(X(h), base + 24, name, 'ink', 0.85, anchor='middle')]
+  for order, colour, words, dy in ((1, 'v', 'a first-order step:', 0), (2, 'u', 'a second-order step:', 0)):
+    pts = [(X(h), Y(h**order)) for h in steps]
+    shapes += poly(pts, colour, 2.0)
+    for q in pts:
+      shapes.append(ellipse(q[0], q[1], 4.5, 4.5, colour, 0, colour))
+    shapes.append(text(x1 + 30, Y(0.75 if order == 1 else 0.45), words, colour, 0.9))
+    shapes.append(text(x1 + 30, Y(0.75 if order == 1 else 0.45) + 20, 'the error halves' if order == 1 else 'the error falls to a quarter', colour, 0.9))
+  return W, H, shapes
+
+
 TESTS = os.path.join(ROOT, 'docs', 'part1', 'tests', 'images')
 PART1 = os.path.join(ROOT, 'docs', 'part1', 'images')
 PART2 = os.path.join(ROOT, 'docs', 'part2', 'images')
@@ -2462,6 +2671,7 @@ PART3 = os.path.join(ROOT, 'docs', 'part3', 'images')
 PART4 = os.path.join(ROOT, 'docs', 'part4', 'images')
 PART5 = os.path.join(ROOT, 'docs', 'part5', 'images')
 SIMS = os.path.join(ROOT, 'docs', 'appendix-a', 'images')
+NOTES = os.path.join(ROOT, 'docs', 'appendix-d', 'images')
 DIAGRAMS = {'seamkinds': seamkinds, 'seamclosed': seamclosed, 'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'fourclocks': fourclocks,
             'redshift': redshift, 'bending': bending, 'precession': precession, 'shapiro': shapiro,
             'funnel': funnel, 'falling': falling, 'spacetime': spacetime,
@@ -2469,6 +2679,11 @@ DIAGRAMS = {'seamkinds': seamkinds, 'seamclosed': seamclosed, 'wavering': waveri
 FOLDER = {'seamkinds': PART2, 'seamclosed': PART2, 'wavering': PART5, 'wavedirections': PART5, 'spinswirl': PART4, 'seamwhy': PART2, 'seamprofile': PART2, 'seamlevels': PART2, 'seamrule': PART2, 'seamframes': PART2, 'seamfold': PART2, 'redshift': TESTS, 'bending': TESTS, 'precession': TESTS, 'shapiro': TESTS,
           'funnel': PART1, 'falling': PART1, 'spacetime': PART1,
           'spacefall': PART1, 'twister': PART1, 'twobodies': PART2, 'movingbodies': PART3, 'pipeline': SIMS, 'classes': SIMS, 'midpoint': SIMS, 'onepotential': PART3, 'squeeze': PART3, 'selfmoving': PART4, 'othersflow': PART4, 'ownspace': PART4, 'grazing': PART3, 'desitter': PART3, 'jupiterrays': PART3, 'carrying': PART3, 'peeling': PART6, 'pairs': PART6, 'dumbhole': PART6, 'hollowsphere': PART2, 'shelloptions': PART2, 'potentialflow': PART2, 'threebodies': PART2, 'watershed': PART2, 'stretched': PART2, 'lunarranging': PART2, 'jupiterlight': PART2, 'bounce': PART1, 'reverse': PART1, 'outflow': PART1, 'whitetime': PART1}     #the rest go in OUT
+
+for _name, _make in (('gravitywell', gravitywell), ('gravitycurves', gravitycurves), ('lightclock', lightclock), ('orderscale', orderscale),
+                     ('moments', moments), ('flowreading', flowreading), ('convergence', convergence)):
+  DIAGRAMS[_name] = _make
+  FOLDER[_name] = NOTES
 
 for _name, (_e, _title) in SEAMFLOWS.items():
   DIAGRAMS[_name] = lambda e=_e, title=_title: seamflow(e, title)
