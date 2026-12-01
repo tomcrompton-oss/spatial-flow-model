@@ -31,6 +31,17 @@ flow is -grad S, S_x + i S_y proportional to
   field.region(pos)                 index of the body whose region pos is in (smallest S)
   field.action(pos, i)              body i's S at pos, with its constant
   field.direction(pos, region)      the direction from region's paths, either side of the seam
+
+the tail. a body's paths pass the other body on both sides and meet again on the axis behind it (nu = pi), where the
+part of the flow across the axis changes sign: S is the same from either side, its slope is not. while the seam is
+open that stretch of axis is in the other body's region, and nothing shows. but with the constant between the two S
+far enough towards the other body, the seam closes round it (studies/seam_smallest.py), and the axis from the back
+of the closed seam outwards is in this body's region: a second seam, the tail. region then tells its two sides
+apart, behind the other body: 2 + i above the axis and 4 + i below it (i the body whose flow it is; elsewhere just
+i). a region's direction at a point across the tail from it is the same paths carried on past the axis (nu beyond
+pi), not the other side's, so a step that starts on one side takes its flow and its slopes from that side all the
+way, and crossSeam finds the jump. the line through the other body, across the axis, is where the labels start; the
+flow is the same on both sides of it
 """
 import cmath
 import math
@@ -123,6 +134,7 @@ class Source:
     self.guess = 0.0                             #log((k + beta)/(c - beta)) of the last path found, to start from
     self.slope = None                            #and the rate of change of nu with it there
     self.last = None                             #(pos, result) of the last point
+    self.overGuess, self.overSlope = 0.0, None   #guess and slope for the paths carried on past the axis (solve, over)
 
   def coordinates(self, pos):
     """mu, nu (0 to pi) of pos, w/2 = (mu + i nu)/2 as a complex number, and whether pos is below the local x axis"""
@@ -265,15 +277,29 @@ class Source:
         break
     return x
 
-  def solve(self, pos):
-    """(unit direction of the flow, S) at pos, from this body's paths"""
-    key = (float(pos[0]), float(pos[1]))
+  def behind(self, pos):
+    """whether pos is behind the other body (beyond it, seen from this one), and whether it is below the local axis"""
+    d = np.asarray(pos, dtype=float) - self.origin
+    return float(np.dot(d, self.ex)) < -2*self.a, float(np.dot(d, self.ey)) < 0
+
+  def solve(self, pos, over=False):
+    """(unit direction of the flow, S) at pos, from this body's paths. over: from the paths that have come round the
+    other body on the far side of the axis from pos and carried on across it (nu beyond pi), not those on pos's side"""
+    key = (float(pos[0]), float(pos[1]), over)
     if self.last is not None and self.last[0] == key:
       return self.last[1]
     mu, nu, half, below = self.coordinates(pos)
-    Smu, Snu, S = self.path(mu, nu)
-    grad = complex(Smu, Snu)*cmath.sinh(2*half)  #proportional to S_x + i S_y, in the local axes
-    gx, gy = grad.real, (-grad.imag if below else grad.imag)
+    if over:
+      #the paths above the axis, carried on to the point below it at mu + i (2 pi - nu); for a point above, the mirror
+      (self.guess, self.slope), kept = (self.overGuess, self.overSlope), (self.guess, self.slope)
+      Smu, Snu, S = self.path(mu, 2*math.pi - nu)
+      (self.overGuess, self.overSlope), (self.guess, self.slope) = (self.guess, self.slope), kept
+      grad = complex(Smu, Snu)*cmath.sinh(2*half).conjugate()
+      gx, gy = grad.real, (grad.imag if below else -grad.imag)
+    else:
+      Smu, Snu, S = self.path(mu, nu)
+      grad = complex(Smu, Snu)*cmath.sinh(2*half)  #proportional to S_x + i S_y, in the local axes
+      gx, gy = grad.real, (-grad.imag if below else grad.imag)
     g = gx*self.ex + gy*self.ey
     size = float(np.hypot(g[0], g[1]))
     if size == 0:                                #at the source itself
@@ -296,6 +322,7 @@ class TwoCentreField:
     self.offsets = [0.0, 0.0]
     saddle = self.saddle(0, 1)
     self.offsets[1] = self.action(saddle, 0) - self.action(saddle, 1)
+    self.tails = None                            #(offsets, which bodies' tails are in their own regions): see tail
 
   def saddle(self, i, j):
     """the point between bodies i and j where g is 0: d from i, with GM_i/d^2 = GM_j/(D - d)^2"""
@@ -304,13 +331,41 @@ class TwoCentreField:
 
   def action(self, pos, i):
     """body i's S at pos - the integral of |u| along its zero-energy path from the body - with its constant"""
+    i = i % 2
     return self.sources[i].solve(pos)[1] + self.offsets[i]
 
-  def region(self, pos):
+  def body(self, pos):
     """index of the body whose region pos is in: the one whose S there is smallest"""
     return 0 if self.action(pos, 0) <= self.action(pos, 1) else 1
 
+  def tail(self, i):
+    """whether body i's tail is a seam: whether the axis far behind the other body (1,000 times their distance) is
+    in body i's region, as it is once the seam has closed round the other body. (a seam that closes further out than
+    that is taken as open.) worked out once for each pair of constants"""
+    key = tuple(self.offsets)
+    if self.tails is None or self.tails[0] != key:
+      far = [self.pos[1 - j] + 1000*(self.pos[1 - j] - self.pos[j]) for j in (0, 1)]
+      self.tails = (key, [self.body(far[j]) == j for j in (0, 1)])
+    return self.tails[1][i]
+
+  def region(self, pos):
+    """the region pos is in: the index i of the body whose S there is smallest; or, behind the other body when body
+    i's tail is a seam, 2 + i above the axis and 4 + i below it (the two sides of the tail)"""
+    i = self.body(pos)
+    if self.tail(i):
+      behind, below = self.sources[i].behind(pos)
+      if behind:
+        return (4 if below else 2) + i
+    return i
+
   def direction(self, pos, region=None):
-    """the unit direction of the flow at pos, back down region's path through pos (by default the region pos is in)"""
-    i = self.region(pos) if region is None else region
+    """the unit direction of the flow at pos, back down region's path through pos (by default the region pos is in);
+    for a side of a tail, at a point behind the other body and across the axis from that side, down that side's paths
+    carried on across the axis"""
+    code = self.region(pos) if region is None else region
+    i = code % 2
+    if code >= 2:
+      behind, below = self.sources[i].behind(pos)
+      if behind and below != (code >= 4):
+        return self.sources[i].solve(pos, over=True)[0]
     return self.sources[i].solve(pos)[0]

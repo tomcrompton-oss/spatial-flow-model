@@ -51,8 +51,14 @@ nav:
       - Curved Space: part2/curved-space.md
       - Deriving Curved Space: part2/deriving-curved-space.md
       - Multiple Bodies: part2/multiple-bodies.md
-      - Seams: part2/seams.md
       - Conclusion: part2/conclusion.md
+  - Interlude – Seams:
+      - seams/index.md
+      - Where a Seam Can Be: seams/where.md
+      - Crossing a Seam: seams/crossing.md
+      - What Makes a Seam: seams/conditions.md
+      - A White Body Beside a Black Body: seams/white-and-black.md
+      - What a Seam Means: seams/meaning.md
   - Part 3 – Dynamic Bodies (Fixed Paths):
       - Dynamic Models: part3/dynamic-models.md
       - Carrying the Flow: part3/carrying-the-flow.md
@@ -110,7 +116,6 @@ nav:
       - Each Body Separately: appendix-b/each-body-separately.md
       - Two Checks on Every Model: appendix-b/two-checks.md
       - Flows With Curl: appendix-b/flows-with-curl.md
-      - More on Seams: appendix-b/more-on-seams.md
       - One Time or Many: appendix-b/one-time-or-many.md
       - The Step and the Geodesic: appendix-b/step-and-geodesic.md
   - Appendix C – References:

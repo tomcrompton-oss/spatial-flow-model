@@ -176,5 +176,5 @@ open, and one that comes up again at the seams of [Potential Flow](potential-flo
 *The code: studies/hollow_sphere.py.*
 
 !!! example "Going further"
-    - [Seams](seams.md): the same kind of boundary between two bodies.
+    - [Seams](../seams/index.md): the same kind of boundary between two bodies.
     - [Results](../appendix-a/results.md): the hollow sphere's runs.

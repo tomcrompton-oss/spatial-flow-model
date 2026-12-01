@@ -68,7 +68,9 @@ so nothing carried with the space is carried into it. Only something moving thro
 passes straight through.
 
 What the seam doesn't say is where the space flowing away from it comes from. That is the same open question as
-the hollow sphere's meeting points. [Seams](seams.md), at the end of this Part, takes both up, along with where a seam is and what crossing it does.
+the hollow sphere's meeting points. [Seams](../seams/index.md), the section after this Part, takes both up, along with where a seam is and what crossing it
+does. It also tries a body that space flows out of beside one that space flows into, where the flow does not reverse
+at the seam but passes through it.
 
 ## Does it work?
 

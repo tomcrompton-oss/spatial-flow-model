@@ -152,5 +152,8 @@ The two holes differ only in their own time, which is a choice of how to set clo
 hole's is the time kept by clocks falling in with its space; the white hole's, by clocks carried out with its space.
 What the traveller's clock reads, and when each signal arrives, doesn't depend on that choice, and is the same.
 
+A white hole beside a black hole is tried in [A White Body Beside a Black Body](../seams/white-and-black.md). There
+the two bodies' times cannot be made to agree where their regions meet, and paths still come out the same.
+
 *The code: studies/white_holes.py (the fall and the flashes, checked against exact general relativity in the white
 hole's time) and studies/black_holes.py; the diagrams: scripts/draw_diagrams.py.*

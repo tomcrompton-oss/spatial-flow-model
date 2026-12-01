@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "tenToOne.prefs.json",
+  "config": "tenToOne.config.json"
+}

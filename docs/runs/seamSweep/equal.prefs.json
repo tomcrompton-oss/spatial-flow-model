@@ -1,0 +1,19 @@
+{
+  "kind": "preferences",
+  "version": 1,
+  "preferences": {
+    "mode": "xy",
+    "equalAspect": true,
+    "showFlow": true,
+    "showTimeMarks": false,
+    "showMarkers": true,
+    "showBodies": true,
+    "showPathLegend": false,
+    "showFieldKey": true,
+    "showGravity": false,
+    "showSeam": true,
+    "unit": 4,
+    "replaySpeed": "0.5",
+    "replayLoop": true
+  }
+}

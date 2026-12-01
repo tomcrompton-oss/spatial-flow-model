@@ -13,7 +13,7 @@ give the same paths and times in all three. the models (docs/appendix-a/models.m
             rest 3.2 (one potential, space from Einstein's constraint) is exactly this: |u|^2 = 2 Phi, so
             (2 Phi delta - u u)/c^2 = (|u|^2 delta - u u)/c^2, and for equal masses its constant (none) is 2.1's
             and its own seam rule (MetricCalculator.crossSeam)
-  2.2 seam  2.2 with the seam rule as the Seams page words it: the momentum along the seam's own line kept (Rule)
+  2.2 seam  2.2 with the seam rule as the Seams section first worded it: the momentum along the seam's own line kept (Rule)
   2.2 v     2.2 with the direction of the coordinate velocity kept across the seam, and the energy (Rule)
   2.2 t     2.2 with the static time carried across the seam instead of the flow's time (Rule): for two of a kind the
             engine's rule; for a white body and a black one the flow's time jumps at the seam
@@ -116,7 +116,7 @@ class Rule(MetricCalculator):
       for a path crossing it squarely, so the two roots are close. from light's momentum kept, light crossing from
       the black region into the white one found neither and was turned by 4e-4 rad; the engine now starts light from
       the momentum that keeps its direction, which fixes this
-  rule 'seam': the Seams page's words - the momentum along the seam's own line kept (the seam's normal from the two
+  rule 'seam': the Seams section's first wording - the momentum along the seam's own line kept (the seam's normal from the two
   bodies' S, grad(S before - S after)), the momentum across it changed to keep H, from the momentum that keeps the
   coordinate velocity v. for two of a kind this is the engine's rule
   rule 'velocity': the direction of the coordinate velocity kept, and its size set to keep H
@@ -477,7 +477,8 @@ def writeViewer(folder, scale):
     if made:
       name = pair.replace(' ', '_')
       writeViewerFiles(folder, name, made, frames=SpecialFlowCalculator(bodies(pair), 2),
-                       background=('the flow: ' + pair, DESCRIPTIONS[pair]))
+                       background=('the flow: ' + pair, DESCRIPTIONS[pair]),
+                       preferences={'showFlow': True, 'showSeam': True, 'unit': 4})
 
 
 def main():

@@ -36,7 +36,18 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | The extra lunar range by the Moon's angle from the Sun | [Curved Space](../part2/curved-space.md) | `multi_body_pn.py` | [viewer](../../viewer/index.html?run=../runs/multiBodyPN/multiBody_lunar.full.json){ target=_blank } |
 | Lunar range: flat space, curved space and general relativity | [Curved Space](../part2/curved-space.md) | `lapse_two_bodies.py` | [viewer](../../viewer/index.html?run=../runs/lapseTwoBodies/lapseTwoBodies_lunar.full.json){ target=_blank } |
 | Paths among three bodies in the potential flow | [Multiple Bodies](../part2/multiple-bodies.md) | `three_bodies.py` | [viewer](../../viewer/index.html?run=../runs/threeBodies/threeBodies.full.json){ target=_blank } |
-| Light crossing the seam | [Seams](../part2/seams.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/crossing.full.json){ target=_blank } |
+| The seam swept from one body to the other, two equal bodies | [Where a Seam Can Be](../seams/where.md) | `seam_sweep.py` | [viewer](../../viewer/index.html?run=../runs/seamSweep/equal.full.json){ target=_blank } |
+| The seam swept from one body to the other, one body ten times the other | [Where a Seam Can Be](../seams/where.md) | `seam_sweep.py` | [viewer](../../viewer/index.html?run=../runs/seamSweep/tenToOne.full.json){ target=_blank } |
+| Light crossing the seam | [Crossing a Seam](../seams/crossing.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/crossing.full.json){ target=_blank } |
+| Light crossing seams in different places | [Where a Seam Can Be](../seams/where.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/placement.full.json){ target=_blank } |
+| An orbit round both bodies, crossing the seam | [Crossing a Seam](../seams/crossing.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/orbit.full.json){ target=_blank } |
+| The orbit's energy over the run | [Crossing a Seam](../seams/crossing.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/orbitEnergy.full.json){ target=_blank } |
+| Crossing the seam without the rule | [Crossing a Seam](../seams/crossing.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/without.full.json){ target=_blank } |
+| Light past a moving body, crossing a boundary between two times | [What Makes a Seam](../seams/conditions.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/moving.full.json){ target=_blank } |
+| Observers arriving from one side, round one body | [What Makes a Seam](../seams/conditions.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/observers.full.json){ target=_blank } |
+| Particles past a white body and a black body | [A White Body Beside a Black Body](../seams/white-and-black.md) | `white_black_pair.py` | [viewer](../../viewer/index.html?run=../runs/whiteBlackPair/white_and_black.full.json){ target=_blank } |
+| Particles past two white bodies | [A White Body Beside a Black Body](../seams/white-and-black.md) | `white_black_pair.py` | [viewer](../../viewer/index.html?run=../runs/whiteBlackPair/two_white.full.json){ target=_blank } |
+| Particles past two black bodies | [A White Body Beside a Black Body](../seams/white-and-black.md) | `white_black_pair.py` | [viewer](../../viewer/index.html?run=../runs/whiteBlackPair/two_black.full.json){ target=_blank } |
 
 ### Part 3: bodies on given paths
 
@@ -69,12 +80,6 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | Run | Page | Study | Open |
 | --- | --- | --- | --- |
 | Light crossing a flow with curl: the step and the geodesic | [The Step and the Geodesic](../appendix-b/step-and-geodesic.md) | `part1_examples.py` | [viewer](../../viewer/index.html?run=../runs/curlRegions/part1_regions.full.json){ target=_blank } |
-| Light crossing seams in different places | [More on Seams](../appendix-b/more-on-seams.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/placement.full.json){ target=_blank } |
-| An orbit round both bodies, crossing the seam | [More on Seams](../appendix-b/more-on-seams.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/orbit.full.json){ target=_blank } |
-| The orbit's energy over the run | [More on Seams](../appendix-b/more-on-seams.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/orbitEnergy.full.json){ target=_blank } |
-| Crossing the seam without the rule | [More on Seams](../appendix-b/more-on-seams.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/without.full.json){ target=_blank } |
-| Light past a moving body, crossing a boundary between two times | [More on Seams](../appendix-b/more-on-seams.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/moving.full.json){ target=_blank } |
-| Observers arriving from one side, round one body | [More on Seams](../appendix-b/more-on-seams.md) | `seam_players.py` | [viewer](../../viewer/index.html?run=../runs/seams/observers.full.json){ target=_blank } |
 
 ## Other published runs
 

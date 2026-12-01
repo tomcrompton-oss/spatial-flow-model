@@ -59,7 +59,8 @@ twists as it falls. Light and orbits match exact Kerr in the equatorial plane, t
 **2.1 Potential flow** ([The Hollow Sphere](../part2/hollow-sphere.md), [Potential Flow](../part2/potential-flow.md)).
 For several bodies the flow is the slope of one potential, $\mathbf u = -\nabla S$ with $|\nabla S|^2 = \sum
 2GM_i/d_i$: no swirl, and the paths of things falling from rest far away. Each body has a region, and something
-crossing a seam between regions keeps its energy and its momentum along the seam. Only a flow with no swirl falls at
+crossing a seam between regions keeps its energy and the part of its momentum at right angles to the flow's jump,
+which between two bodies of the same kind is its momentum along the seam. Only a flow with no swirl falls at
 $g$; the flows added as vectors, or pointed along $g$, don't. Newton's gravity and the clocks hold, but with flat
 space lunar ranging fails by 11 cm.
 
