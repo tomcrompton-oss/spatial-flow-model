@@ -105,7 +105,8 @@ python3 viewer/csv_viewer.py logs/<study>/<run>/<view>.full.json
 
 The **browser viewer** (`web/`) is the one embedded in these pages: static HTML and JavaScript, with no server. It
 shows a run's paths, replays them, and draws its backgrounds file. With `?player` it is the cut-down player the pages
-embed. See [Viewers](viewers.md).
+embed. Served by `scripts/studio.py`, it is the **studio**, which also opens any run in `logs/`, saves and loads
+configs, runs the studies, and sets up and runs single simulations. See [Viewers](viewers.md).
 
 ## Publishing a run
 

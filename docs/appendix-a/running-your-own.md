@@ -6,7 +6,8 @@ their own.
 
 !!! note "Reader's note"
     This needs a little Python. You do not need to be a programmer to rerun a study that already exists, which is
-    one command. Setting up a new simulation means editing a short script.
+    one command, or a few clicks in the studio. Setting up a new simulation of one particle can also be done in the
+    studio; anything more means editing a short script.
 
 ## What you need
 
@@ -18,6 +19,19 @@ their own.
 
 Everything below is run from the project folder.
 
+## The studio
+
+The studio is the browser viewer with the parts that need your own computer: it opens any run in `logs/`, runs the
+studies, and sets up and runs simulations of its own. Start it from the project folder:
+
+```bash
+python3 scripts/studio.py
+```
+
+It opens in your browser, at `http://localhost:8770/web/index.html?studio`, and runs on your computer only. Leave the
+command running while you use it, and stop it with Ctrl+C; anything it has started carries on. [Viewers](viewers.md)
+describes it in full.
+
 ## Rerun a study
 
 A study is a script that sets up an experiment, runs one or more models, and compares them with general relativity.
@@ -26,6 +40,8 @@ There are about eighty, in `studies/`. To run one:
 ```bash
 python3 studies/four_tests.py
 ```
+
+In the studio, **Run study…** in the **Sim** menu does the same, and opens what the study wrote when it finishes.
 
 Each study's opening notes say what it tests, how long it takes and what answer to expect. Most finish in seconds or
 minutes. A few take an hour or more, and five of those have a quick version that takes a few minutes and has a known
@@ -42,8 +58,10 @@ python3 studies/lapse_moon.py quick
 A run writes a new folder each time, in `logs/<study>/<study>_<date>_<time>/`. The numbers the pages quote are in
 its `summary.log`. To see the paths, open the run in a viewer.
 
-**In the browser.** Open `web/index.html` in a browser, choose **Open run folder…**, and pick the run's folder.
-Dropping the folder onto the plot does the same.
+**In the studio.** **Open run…**, in the **Open** menu, lists every run in `logs/`, newest first.
+
+**In the browser.** Open `web/index.html` in a browser, choose **Open run folder…** from the **Open** menu, and pick
+the run's folder. Dropping the folder onto the plot does the same.
 
 **In the desktop viewer.** It opens any run, and works the flow out live from the bodies:
 
@@ -57,8 +75,9 @@ python3 viewer/csv_viewer.py logs/<study>/<run>/<view>.full.json
 
 There are two ways.
 
-**Without writing code.** The desktop viewer's *Sim* tab sets up and runs a single simulation: the bodies, a model,
-where the particle starts, and when to stop.
+**Without writing code.** In the studio, **New sim…** in the **Sim** menu sets up and runs a single simulation: the
+bodies, a model, where the particle starts, and when to stop. It says about how long the run will take before it
+starts, and opens the result when it finishes. The desktop viewer's *Sim* tab does the same.
 
 **With a short script.** A simulation has four parts: bodies, a calculator (the model), a particle or a ray of
 light, and steps. This sends light past the Sun at one solar radius, in the flow model:

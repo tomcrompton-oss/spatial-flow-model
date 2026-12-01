@@ -38,8 +38,9 @@ In the viewer you can:
   between two points.
 - **Plot something else.** *Add…* makes a new graph from the results that are open, such as the distance between two
   paths, or how far an orbit's closest point moves each time round.
-- **Compare two views.** *Split view* puts two views side by side, played on one clock.
-- **Share what you see.** *Copy link* copies a link that reopens the viewer exactly as you left it.
+- **Compare two views.** *Split view*, in the *Layout* menu, puts two views side by side, played on one clock.
+- **Share what you see.** *Copy link*, in the *Share* menu, copies a link that reopens the viewer exactly as you left
+  it.
 
 Every control has help that appears when the pointer rests on it. [Viewers](appendix-a/viewers.md) describes all of
 them.
