@@ -14,8 +14,8 @@ free-fall frame in the space the other bodies' flows carry past it.
 It passes most tests: Newton's $g$, clocks on the Earth and in GPS orbit, light past Jupiter, radar to a mirror at the
 Moon's distance, the whole system moving together, and particles near light's speed never outrunning light.
 
-The Moon's own orbit is harder. With free-fall frames, its de Sitter precession comes out about half of GR's. Carrying
-the Earth's flow in the Sun's space where the Moon is ("heavier-only" frames) fixes that: GR's precession, and lunar
+The Moon's own orbit is harder. With free-fall frames, its de Sitter precession comes out about half of general relativity's. Carrying
+the Earth's flow in the Sun's space where the Moon is ("heavier-only" frames) fixes that: it gives general relativity's precession, and lunar
 ranging within the test's floor. But then a bound pair falling towards the Sun falls too slowly, the Nordtvedt effect,
 a million times what lunar ranging allows.
 
@@ -24,7 +24,7 @@ a million times what lunar ranging allows.
 In a binary each body moves in the other's flow. General relativity's orbit turning is exact for any mass ratio, and
 the model drifts from it as the masses become comparable:
 
-| Mass ratio | Free-fall frames: model / GR | Lorentz frames: model / GR | The pair's centre |
+| Mass ratio | Free-fall frames: model / general relativity | Lorentz frames: model / general relativity | The pair's centre |
 | --- | --- | --- | --- |
 | 1 | 0.834 | 1.250 | still (by symmetry) |
 | 0.1 | 0.946 | 1.083 | accelerates at 0.17 m/s² |

@@ -1,5 +1,10 @@
 # Hawking and Unruh Radiation
 
+!!! abstract "Key points"
+    - A horizon is where the flow reaches the speed of the waves in it, for light at a black hole and for sound in a fluid.
+    - The temperature of the glow is set by how fast the flow speeds up as it crosses the horizon.
+    - The radiation itself is quantum mechanics, which the model does not include.
+
 In 1974 Stephen Hawking showed that black holes are not quite black. Once quantum fields are taken into account, a
 black hole glows like a warm body, at a temperature that is higher the smaller the hole is. Seven years later, William
 Unruh showed that a fluid flowing faster than sound should glow in the same way, with sound in place of light.
@@ -151,3 +156,7 @@ why a black hole and a fluid should behave alike, and where the temperature come
 reaches the speed of the waves in it, and the temperature is set by how fast the flow speeds up as it crosses.
 
 *The code: studies/horizon_peeling.py (light peeling off the horizon, against exact general relativity).*
+
+!!! example "Going further"
+    - [Black Holes](../part1/black-holes.md): the flow at a horizon.
+    - [References: Hawking and Unruh radiation](../appendix-c/references.md#hawking-and-unruh-radiation): the original papers.

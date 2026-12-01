@@ -4,6 +4,10 @@
     This page is an aside. White holes are a curiosity of the theory, and nothing later depends on them, so it can be
     skipped without missing anything in the main discussion.
 
+!!! abstract "Key points"
+    - A white hole is a black hole with time run backwards: space flows out of it.
+    - Gravity near a white hole still pulls inward, and a traveller's signals arrive just as they would from a black hole.
+
 ## Why white holes have to exist, in theory
 
 The laws of physics, as far as we know them, don't care which way time runs. Film almost any motion and run the film
@@ -44,7 +48,7 @@ black hole. Yet nothing from outside can ever cross the horizon. In the white ho
 closer and closer, pulled ever harder, and never arrives. Something is pulling it in, and something is stopping it, and
 the usual picture of gravity as a force says nothing about what.
 
-## The spatial flow view
+## The flow model's view
 
 In flowing space, a white hole is a black hole with the flow reversed. Space flows *out* of it at the escape speed,
 $u = \sqrt{2GM/r}$: at the speed of light at the horizon, faster inside, and slower further out.

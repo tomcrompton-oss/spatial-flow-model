@@ -1,5 +1,9 @@
 # The Two Body Problem
 
+!!! abstract "Key points"
+    - With two bodies, their potentials say how fast space must flow, but nothing says in which direction.
+    - The two obvious answers fail: adding the two flows (model 2.A) and pointing the flow along Newton's $g$ (model 2.B).
+
 ## Where we are
 
 Part 1 took one idea: that space flows into a body at the escape speed, $u = \sqrt{2GM/r}$, and that clocks run slow
@@ -85,3 +89,8 @@ give the flow a little swirl, so space falls at the wrong rate: by 0.54 m/s² at
 With one body, the speed of space and its direction came from the same place: the body. With two, they come apart.
 The potential says how fast space must move, but nothing says which way. That is the two body problem, and the rest
 of Part 2 is about how to resolve it.
+
+!!! example "Going further"
+    - [2.A Added Flows](../appendix-b/added-flows.md): the full account of the first model that failed.
+    - [2.B Flow Along g](../appendix-b/flow-along-g.md): the full account of the second.
+    - [Each Body Separately](../appendix-b/each-body-separately.md): a third way of combining bodies, with no single flow.

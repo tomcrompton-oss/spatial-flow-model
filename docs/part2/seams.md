@@ -1,5 +1,10 @@
 # Seams
 
+!!! abstract "Key points"
+    - A flow with no swirl round two bodies must have a seam between their regions.
+    - With the crossing rule, light that crosses a seam follows general relativity's path as closely as light that does not.
+    - A seam is a fold in how the flow's time is kept. Moving it changes nothing that can be measured.
+
 [Potential Flow](potential-flow.md) gave each body a region of its own, and a seam where the regions meet. Across the
 seam the flow's direction jumps, and something crossing it changes reference frame, as at the
 [Hollow Sphere](hollow-sphere.md)'s boundaries. This page looks at seams closely: why there has to be one, where it
@@ -7,7 +12,7 @@ is, what happens to paths that cross it, and what it means. [More on Seams](../a
 further tests.
 
 !!! note "Reader's note"
-    This is conceptually the hardest part of the whole Spatial Flow model. Everywhere else, flowing space can be
+    This is conceptually the hardest part of the whole flow model. Everywhere else, flowing space can be
     pictured directly: space moves, and things move with it or through it. At a seam the picture has to give way to
     something less intuitive, the choice of whose clocks set the time. It is also the part that matters most for what
     the model says about the real world. If space really flows, a seam would be a place where space is created; this
@@ -206,3 +211,8 @@ from or goes: it is the flow's account of a change of observers, and it has no e
 
 *The code: studies/seam_crossing.py (paths crossing), studies/seam_space.py (space made at the seam),
 studies/seam_players.py (the players on this page).*
+
+!!! example "Going further"
+    - [More on Seams](../appendix-b/more-on-seams.md): the further tests behind this page.
+    - [One Time or Many](../appendix-b/one-time-or-many.md): what goes wrong at a moving seam when the two sides' times disagree.
+    - [Prior Work](../appendix-c/prior-work.md): what is known about folds like this in general relativity.

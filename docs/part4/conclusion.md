@@ -1,5 +1,10 @@
 # Conclusion
 
+!!! abstract "Key points"
+    - With each body moving with its own space, the model is general relativity's two-body motion to the first order beyond Newton.
+    - That is worked out exactly for two bodies on any orbit, and argued for a pair falling in a third body's field.
+    - Spin needs nothing new.
+
 ## Where we started
 
 Part 3 ended with one potential for the whole plane, space curved across it and the small corrections general
@@ -47,4 +52,8 @@ The first is to run the rest of it. Each body's acceleration is worked out exact
 
 The second is energy. A real binary loses energy to gravitational waves, and its orbit shrinks: the Hulse–Taylor
 pulsar's by 3.5 metres a year, which follows from the measured change in its period ([Weisberg and Huang, 2016](../appendix-c/references.md#measurements)). That is the order beyond what Parts 1 to 4 were built to, and it is where
-[Part 5](../part5.md) begins.
+[Part 5](../part5/index.md) begins.
+
+!!! example "Going further"
+    - [The Discarded Models](../appendix-b/discarded-models.md): models 4.A and 4.B in full.
+    - [What Is Still Open](../conclusion/still-open.md): the tests Part 4 has not run.

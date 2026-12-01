@@ -1,5 +1,10 @@
 # Each Body in the Others' Flow
 
+!!! abstract "Key points"
+    - Moving each body in the other bodies' flow, with its own left out (model 4.A), fails: an equal-mass binary's orbit turns 17% too fast.
+    - Curving space (model 4.B) makes every error bigger.
+    - What is missing is a body's own field changing how the other's acts on it.
+
 [One potential](../part3/one-potential.md) moves a light body, the Moon, with the space it is in. A body with a field
 of its own sits at the centre of its own flow, where that flow is infinitely fast, so the same rule gives it no
 answer. This page tries the simplest way round that, and finds that it fails. The two models here were not kept. Each
@@ -68,3 +73,8 @@ a body moves in a flow that holds its own.
 
 *The code: studies/carried_bodies.py (the binary and the pair falling); the bodies: engine/carried.py's
 CarriedBodies. The runs, the players and the Moon in this flow are on the two Rabbit Holes pages.*
+
+!!! example "Going further"
+    - [4.A Bodies in Each Other's Flow](../appendix-b/bodies-in-each-others-flow.md): the runs and the players.
+    - [4.B Bodies in Each Other's Flow, Curved](../appendix-b/bodies-in-each-others-flow-curved.md): the same with space curved.
+    - [Each Body Separately](../appendix-b/each-body-separately.md): a close relation that fails the same way.

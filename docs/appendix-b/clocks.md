@@ -7,7 +7,7 @@ slow by the potential, and space is curved. Are there models in between?
 Take the one-body flow and move a fraction $\lambda$ of gravity into the clocks, the lapse, and curve space by a
 fraction $\kappa$. Run an orbit 200–600 Schwarzschild radii out, and light passing at 300:
 
-| $\lambda$ | $\kappa$ | Precession / GR's | Bending / GR's |
+| $\lambda$ | $\kappa$ | Precession / general relativity's | Bending / general relativity's |
 | --- | --- | --- | --- |
 | 0 | 0 | 1.0000 | 1.0000 |
 | 1 | 0 | 0.3305 | 0.4988 |
@@ -32,7 +32,7 @@ N^2 = 1 - \frac{2\lambda\Phi}{c^2} + \frac{2\big(\lambda + 2\kappa(1 - \lambda)\
 $$
 
 and **$\kappa = \lambda$ is general relativity at first order for any $\lambda$**: a one-parameter family, from the
-flow model ($\lambda = 0$, all of gravity in the flow) to conventional post-Newtonian GR ($\lambda = 1$, none). Curved
+flow model ($\lambda = 0$, all of gravity in the flow) to conventional post-Newtonian general relativity ($\lambda = 1$, none). Curved
 space alone ($\lambda = 0$, $\kappa = 1$) bends light half as much again as it should.
 
 **Why it is a rabbit hole.** Every member of the family is the same spacetime with its clocks set differently, which is

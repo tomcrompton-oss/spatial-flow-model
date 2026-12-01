@@ -1,6 +1,6 @@
 # 5.A Wave Flow in Flat Space
 
-*A model that was not kept, for one kind of wave. It is introduced in [Part 5](../part5.md).*
+*A model that was not kept, for one kind of wave. It is introduced in [Part 5](../part5/index.md).*
 
 ## The idea
 

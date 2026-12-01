@@ -1,5 +1,9 @@
 # The Gravitational Redshift of Light
 
+!!! abstract "Key points"
+    - Light climbing away from a body is redshifted because the clock that sends it runs slower than the clock that receives it.
+    - The flow model gives general relativity's redshift for a neutron star, a white dwarf and the Sun, since its clock rates are general relativity's.
+
 
 General relativity predicts that light climbing out of a gravitational well is redshifted, because of time dilation:
 an oscillator driving a transmitter deep in the well runs slower, so it produces waves of lower frequency.
@@ -62,3 +66,7 @@ to the precision of the arithmetic, and each pulse's climb agrees with general r
 **Test — passed**
 
 *The code: studies/redshift_pulses.py.*
+
+!!! example "Going further"
+    - [Results](../../appendix-a/results.md): the runs behind this page.
+    - [References: measurements](../../appendix-c/references.md#measurements): Pound and Rebka's experiment.

@@ -5,6 +5,10 @@
     without losing the thread: what matters is the procedure in the numbered steps, and the result that it gives
     Newton's law of gravity exactly, shown in the two examples at the end.
 
+!!! abstract "Key points"
+    - Moving particles step by step through flowing space, with Newton's mechanics alone, gives Newton's law of gravity exactly.
+    - In the simulation Newton's apple falls 10 m in 1.4272 s against Newton's 1.4271 s, and orbits are fixed ellipses.
+
 First we look at the mechanics of flowing space using Newtonian mechanics alone. If the approach is valid, the
 results should be indistinguishable from ordinary gravity in the Newtonian limit. The approach may seem overly
 complicated for the Newtonian case, but it is the basis for adding [special relativity](special-relativistic.md) later.
@@ -151,3 +155,7 @@ The procedure as the steps above have it is first order, and its error shows in 
 closest approach creeps out by 4 km an orbit, and with steps of 0.05 s by 2 km — half as much at half the step, so it
 is the step, not the mechanics. Its second-order form (each step taken half way first, then the whole step at the
 middle's rates) is the one used for the orbit here. (`studies/newtonian_flow.py`)
+
+!!! example "Going further"
+    - [The Simulator](../../appendix-a/simulator.md): how the code takes each step.
+    - [The Step and the Geodesic](../../appendix-b/step-and-geodesic.md): when this procedure and the true path through flowing space differ.

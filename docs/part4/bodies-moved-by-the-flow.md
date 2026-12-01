@@ -1,5 +1,9 @@
 # Bodies Moved by the Flow
 
+!!! abstract "Key points"
+    - The bodies now move by the flow, and their orbits are the answer the model has to give.
+    - A pair of comparable masses tests what a light body cannot: how fast the orbit turns, whether the pair's centre stays put, and how a pair falls.
+
 ## Where we are
 
 Part 3 set the bodies moving, on paths that were given: the Earth on a circle round the Sun, Jupiter on its orbit. It

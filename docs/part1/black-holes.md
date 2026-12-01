@@ -1,5 +1,10 @@
 # Black Holes
 
+!!! abstract "Key points"
+    - In the model every body is a black hole: a point that space flows into, reaching the speed of light at the Schwarzschild radius.
+    - The horizon is where space falls in at the speed of light, so light aimed straight out stands still there and nothing inside gets out.
+    - Signals sent by a traveller falling in arrive when exact general relativity says they do.
+
 So far we have looked at bodies in the solar system: the Sun, the Earth, Mercury and Venus. But in the model every
 one of them is a black hole. A body is a point that space flows into at the escape speed,
 
@@ -111,7 +116,7 @@ For the traveller, the trip is uneventful. It reaches the horizon after **2323.3
 and the centre **26.3 s** later. With w = 0 throughout, its clock keeps the flow's time exactly. The observer sees
 something quite different:
 
-| Signal sent (traveller's clock, s) | Sent from ($r_s$) | Arrives at $20\,r_s$ (s) | Exact GR (s) | Gap since the last (s) |
+| Signal sent (traveller's clock, s) | Sent from ($r_s$) | Arrives at $20\,r_s$ (s) | Exact general relativity (s) | Gap since the last (s) |
 | --- | --- | --- | --- | --- |
 | 240 | 18.61 | 310.72 | 310.72 | |
 | 480 | 17.17 | 625.03 | 625.03 | 314.3 |
@@ -191,14 +196,14 @@ On the way, it sends a light signal straight back out every 5 minutes by its own
 to the observer at $20\,r_s$. Solid line: the hole. Dotted: its horizon.*
 [Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_probe.full.json){ target=_blank }
 
-| Stage | Probe's clock (s) | Flow's time (s) | Exact GR (s) |
+| Stage | Probe's clock (s) | Flow's time (s) | Exact general relativity (s) |
 | --- | --- | --- | --- |
 | Down, $20 \to 1.5625\,r_s$ | 2298.3 | 2298.3 | 2298.3 |
 | Held at $1.5625\,r_s$ | 2298.3 | 3830.5 | 2298.3 by its clock, 3830.5 of the flow's |
 | Up, back to $20\,r_s$ | 2298.9 | 2944.1 | 2298.9 and 2944.1 |
 | The whole trip | 6895.4 (1 h 55 min) | 9072.9 (2 h 31 min) | |
 
-*(The climb ends a step past $20\,r_s$, at $20.003\,r_s$, which is why it takes 0.5 s more than the fall. Exact GR is
+*(The climb ends a step past $20\,r_s$, at $20.003\,r_s$, which is why it takes 0.5 s more than the fall. Exact general relativity is
 taken to the same point.)*
 
 **For the probe, the trip is symmetrical.** The climb takes as long by its clock as the fall, even though it falls
@@ -244,3 +249,8 @@ where the coordinates came from:
 
 *The code: studies/black_holes.py (fall, flashes and probe), checked against exact general relativity in
 Gullstrand–Painlevé time; the diagrams: scripts/draw_diagrams.py.*
+
+!!! example "Going further"
+    - [White Holes](white-holes.md): the same flow run backwards.
+    - [Part 6](../part6/index.md): what the flow at a horizon has to do with Hawking radiation.
+    - [References: space as a flowing river](../appendix-c/references.md#the-model-space-as-a-flowing-river): Gullstrand, Painlevé and the river model.

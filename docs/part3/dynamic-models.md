@@ -1,5 +1,9 @@
 # Dynamic Models
 
+!!! abstract "Key points"
+    - When bodies move, each carries its flow with it, the seams move, and no single frame has every body at rest.
+    - Part 3 moves the bodies on given paths. Part 4 lets the flow move them.
+
 ## Where we are
 
 Parts 1 and 2 held every body still. Part 1 showed that round a single body, space flowing in at the escape speed is
@@ -29,7 +33,7 @@ Once they move, three things change.
 
 General relativity has effects that come only from motion, and the model will have to find them. A gyroscope carried
 round the Sun turns slowly, by an amount that depends on its motion through the Sun's field: de Sitter's precession,
-19.2 milliarcseconds a year for the Earth and Moon, which lunar laser ranging measures to better than 1% ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)). Light passing
+19.2 milliarcseconds (mas) a year for the Earth and Moon, which lunar laser ranging measures to better than 1% ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)). Light passing
 a moving body is bent by an amount that depends on the body's velocity, which radio telescopes measured as Jupiter
 passed close to a distant quasar in 2002 ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)).
 

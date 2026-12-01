@@ -4,7 +4,7 @@
 
 ## The idea
 
-[The turning flow](turning-flow.md), model 3.B, bends light past the Sun 9.6 milliarcseconds too little. Part 2 met
+[The turning flow](turning-flow.md), model 3.B, bends light past the Sun 9.6 milliarcseconds (mas) too little. Part 2 met
 the same kind of trouble with bodies at rest, and fixed it with [curved space](../part2/curved-space.md), model 2.2:
 space is stretched across the flow by $u^2/c^2$. This model applies the same stretch to the turning flow. The stretch
 is measured from the flow relative to the body it belongs to, so that it is the same in every frame.
@@ -37,6 +37,8 @@ light that passes a body which is itself moving, still sees it.
 | What the Moon's fit leaves over 90 days | 0.28 m | 0.28 m | millimetres |
 | Light past a moving Jupiter, at 1 Jupiter radius | not run | 9.1 µas off | to about 10 µas |
 | Light past a moving Jupiter, at 10 Jupiter radii | 23.2 µas off | 23.4 µas off | to about 10 µas |
+
+*In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
 
 The Moon's orbit turns about half as much as it should as the Earth carries it round the Sun, and curving space does
 not change that at all. Lunar laser ranging measures that turn to better than 1%, so it would see the error at once.

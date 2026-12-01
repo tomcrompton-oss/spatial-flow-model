@@ -1,54 +1,99 @@
 # Hypothesis
 
-Classically the vacuum was treated as nothing, defined only by what it lacks. But with quantum mechanics, and the
-various possible explanations of dark energy, the once empty vacuum may now be seething with zero-point energy,
-virtual particles or dark energy.
+!!! abstract "Key points"
+    - Newton describes gravity as a force, and general relativity describes it as the curving of space and time.
+    - In general relativity, a clock held still near a body runs slow by exactly the amount that special relativity gives a clock moving at the escape speed.
+    - The hypothesis takes that literally: space falls into a body at the escape speed, and a clock is slowed only by its speed through the space it is in.
 
-So if a vacuum can have energy, does it become a *something*? If we could identify a small region of space, would
-the same space be there later, or would it have moved? Is space fungible? If everything were consumed by a black
-hole, would space be any different?
+## Two views of gravity
 
-If space were attracted by gravity, we might expect it to move towards a gravitational source at the same rate as a
-test particle. A particle falling in a straight line from infinity moves at the escape velocity:
+**Newton's view** is that gravity is a force. Every mass pulls on every other mass, across empty space, with a
+strength that falls off as the square of the distance between them. Space is a fixed stage on which this happens, and
+time passes at the same rate for everyone. This view explains the fall of an apple and the orbits of the planets, and
+it is still what engineers use to send a spacecraft to Jupiter.
 
-$$
-v_e = \sqrt{\frac{2GM}{r}}
-$$
+It is not quite right, though. Mercury's orbit turns a little faster than Newton's law allows. Light passing the Sun
+is bent twice as much as a Newtonian calculation gives. And Newton's view says nothing at all about clocks.
 
-![Space falling into a body from every direction, faster closer in, at the escape speed u = √(2GM/r); a particle that has fallen from rest far away moves just as the space around it does](images/spacefall.svg)
+**Einstein's view**, general relativity, has no force of gravity. A mass curves space and time around it, and a
+falling body is simply moving as straight as it can through that curved spacetime. General relativity gets Mercury
+and the bending of light right. It also says that a clock near a mass runs slower than a clock far away, which has
+been measured many times, and which satellite navigation has to allow for every day.
 
-*Space falls into a body from every side, faster closer in. Something that has fallen from rest far away moves exactly as the space round it does.*
+General relativity is the accepted theory, and this site uses it as the standard to test against. But curved
+spacetime is hard to picture. The hypothesis on this page comes from looking for a picture that is easier to hold in
+the mind.
 
-Special relativity introduces time dilation: a clock moving at any speed $v$ runs slow, recording a time $\tau$
-while a time $t$ passes for a clock at rest,
+## A coincidence between two clocks
+
+Relativity slows clocks in two different ways.
+
+The first is in special relativity, which has no gravity in it. A clock moving at a speed $v$ runs slow. While a time
+$t$ passes for a clock at rest, the moving clock records a shorter time $\tau$:
 
 $$
 \frac{d\tau}{dt} = \sqrt{1 - \frac{v^2}{c^2}}
 $$
 
-General relativity also has time dilation, caused by the gravitational potential. Outside a non-rotating sphere a
-stationary clock runs at
+The second is in general relativity. A clock held still at a distance $r$ from the centre of a body of mass $M$ runs
+slow compared with a clock far away. Outside a body that is round and does not spin, the rate is
 
 $$
-\frac{d\tau}{dt} = \sqrt{1 - \frac{2GM}{rc^2}} = \sqrt{1 - \frac{r_s}{r}} = \sqrt{1 - \frac{v_e^2}{c^2}}
+\frac{d\tau}{dt} = \sqrt{1 - \frac{2GM}{rc^2}}
 $$
 
-The last step is an identity, $v_e^2/c^2 = 2GM/rc^2$, not an approximation. So the gravitational time dilation of a
-clock in a gravity well is exactly the special relativistic time dilation of a clock moving at the speed it would
-need to escape from the well – or, if the surrounding space were falling into the well, the speed a clock would need
-to "swim against the tide" just to stay where it is.
+Now recall the *escape speed* from Newton's gravity. It is the speed that something at a distance $r$ needs in order
+to get away from the body altogether. It is also the speed that something has at $r$ if it started at rest far away
+and fell straight in:
+
+$$
+v_e = \sqrt{\frac{2GM}{r}}
+$$
+
+Put that speed into the first formula, and the second formula comes out:
+
+$$
+\sqrt{1 - \frac{v_e^2}{c^2}} = \sqrt{1 - \frac{2GM}{rc^2}}
+$$
+
+This is exact. It is not an approximation that holds only for weak gravity. A clock held still in a gravitational
+field runs slow by exactly the amount that special relativity gives a clock moving at the escape speed, which is also
+the speed of something falling past it from far away.
+
+## The model: space falling into a body
+
+The hypothesis is that this is not a coincidence.
+
+Suppose space is not a fixed stage. Suppose it moves, and that it falls into a body from every side, at the escape
+speed for each distance. Then something that has fallen from rest far away is not moving through space at all. It is
+being carried along by its space.
+
+![Space falling into a body from every direction, faster closer in, at the escape speed u = √(2GM/r); a particle that has fallen from rest far away moves just as the space around it does](images/spacefall.svg)
+
+*Space falls into a body from every side, faster closer in. Something that has fallen from rest far away moves exactly as the space round it does.*
+
+A clock held still near the body is then not really still. Space is streaming inward past it, so the clock is moving
+outward through its space at the escape speed, like a swimmer who has to swim against the tide just to stay in one
+place. Special relativity slows a moving clock, and for this speed it slows the clock by exactly the amount that
+general relativity requires.
 
 That gives the two ideas this view of gravity rests on:
 
-1. Space moves (flows) towards a gravitational body, at a speed equal to the classical escape velocity.
-2. The time dilation general relativity attributes to the gravitational potential is the special relativistic time
-   dilation of moving through that flowing space.
+1. Space flows towards a body, at a speed equal to the escape speed.
+2. The slowing of clocks that general relativity puts down to gravity is the slowing that special relativity gives a
+   clock for moving through that flowing space.
 
-This is a way of describing general relativity, not a replacement for it. In fact, we will be using general
-relativity to test the model, and to make sure that it stays on track.
+This is a way of describing general relativity, not a replacement for it. General relativity is used throughout the
+site to test the model, and to make sure that it stays on track.
 
 !!! note "Reader's note"
-    This approach is not new. Space flowing in at $v_e$ through flat space, with clocks slowed only by their speed
-    through it, is the Schwarzschild solution in Gullstrand–Painlevé coordinates (1921–22), and Hamilton and Lisle's
+    This approach is not new. Space flowing in at the escape speed through flat space, with clocks slowed only by
+    their speed through it, is the standard solution for a single body (the Schwarzschild solution) written in
+    Gullstrand–Painlevé coordinates (1921–22). Hamilton and Lisle's
     ["river model of black holes"](https://arxiv.org/abs/gr-qc/0411060) (2008) develops the picture, including a
     spinning hole (see [Rotating Black Holes](rotating-black-holes.md)).
+
+!!! example "Going further"
+    - [Mechanics of Spatial Flow](mechanics/index.md): the next page, which turns the idea into rules.
+    - [The Four Tests](tests/index.md): Mercury's orbit, the bending of light and two more, tried on the flow.
+    - [References: space as a flowing river](../appendix-c/references.md#the-model-space-as-a-flowing-river): where the picture has appeared before.

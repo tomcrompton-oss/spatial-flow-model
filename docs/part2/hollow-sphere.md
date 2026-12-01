@@ -1,5 +1,10 @@
 # Hollow Sphere
 
+!!! abstract "Key points"
+    - Inside a hollow shell nothing pulls, yet the potential is deep, so space must be moving and nothing says which way.
+    - A flow can change direction abruptly at a boundary, and something crossing the boundary changes reference frame.
+    - Whatever the direction is, it has to be chosen, because the speed alone does not give one.
+
 Two bodies are hard to think about all at once. A simpler case has the same problem at its heart: a hollow sphere, a
 thin shell of matter with nothing inside it. It has a place where nothing pulls but the potential is deep, just like
 the point midway between two bodies, and it is simple enough to work through. So we will use it as a way into the two
@@ -169,3 +174,7 @@ open, and one that comes up again at the seams of [Potential Flow](potential-flo
     [Curved Space](curved-space.md).
 
 *The code: studies/hollow_sphere.py.*
+
+!!! example "Going further"
+    - [Seams](seams.md): the same kind of boundary between two bodies.
+    - [Results](../appendix-a/results.md): the hollow sphere's runs.

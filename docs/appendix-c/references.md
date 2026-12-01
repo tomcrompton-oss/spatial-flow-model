@@ -133,7 +133,7 @@ Reviews in Relativity* 17, 2 (2014).** [arXiv:1310.1528](https://arxiv.org/abs/1
 [doi:10.12942/lrr-2014-2](https://doi.org/10.12942/lrr-2014-2) (the 2014 article; the arXiv listing now opens its 2024 revision)
 How point masses are moved in post-Newtonian theory, with Hadamard's finite part averaging away each body's own
 field, and the radiation that follows. [Moving With Its Own Space](../part4/moving-with-its-own-space.md),
-[Part 5](../part5.md).
+[Part 5](../part5/index.md).
 
 ## Measurements
 
@@ -178,7 +178,7 @@ The proposal to test it with the Moon's orbit.
 L51–L53 (1975).** [doi:10.1086/181708](https://doi.org/10.1086/181708) ·
 **J. M. Weisberg and Y. Huang, "Relativistic measurements from timing the binary pulsar PSR B1913+16",
 *The Astrophysical Journal* 829, 55 (2016).** [arXiv:1606.02744](https://arxiv.org/abs/1606.02744) · [doi:10.3847/0004-637X/829/1/55](https://doi.org/10.3847/0004-637X/829/1/55)
-The binary pulsar, and the shrinking of its orbit as it loses energy to gravitational waves. [Part 5](../part5.md), [Part 4's conclusion](../part4/conclusion.md).
+The binary pulsar, and the shrinking of its orbit as it loses energy to gravitational waves. [Part 5](../part5/index.md), [Part 4's conclusion](../part4/conclusion.md).
 
 **M. Kramer et al., "Strong-field gravity tests with the double pulsar", *Physical Review X* 11, 041050 (2021).**
 [arXiv:2112.06795](https://arxiv.org/abs/2112.06795) · [doi:10.1103/PhysRevX.11.041050](https://doi.org/10.1103/PhysRevX.11.041050)
@@ -197,20 +197,20 @@ Frame dragging and de Sitter's precession turning gyroscopes in orbit round the 
 [Publisher](https://global.oup.com/academic/product/gravitational-waves-9780198570745)
 The transverse-traceless (TT) gauge, the proper detector frame and geodesic deviation: the general relativity results
 the wave studies check against, and the change to proper distance that turns a wave through the plane into a flow of
-space. [Part 5](../part5.md).
+space. [Part 5](../part5/index.md).
 
 **P. C. Peters and J. Mathews, "Gravitational radiation from point masses in a Keplerian orbit", *Physical Review*
 131, 435–440 (1963)** · **P. C. Peters, "Gravitational radiation and the motion of two point masses", *Physical
 Review* 136, B1224–B1232 (1964).** [doi:10.1103/PhysRev.131.435](https://doi.org/10.1103/PhysRev.131.435) ·
 [doi:10.1103/PhysRev.136.B1224](https://doi.org/10.1103/PhysRev.136.B1224)
-The energy and angular momentum a binary loses to waves, and how fast its orbit shrinks. [Part 5](../part5.md).
+The energy and angular momentum a binary loses to waves, and how fast its orbit shrinks. [Part 5](../part5/index.md).
 
 **W. L. Burke, "Gravitational radiation damping of slowly moving systems calculated using matched asymptotic
 expansions", *Journal of Mathematical Physics* 12, 401–418 (1971).** [doi:10.1063/1.1665603](https://doi.org/10.1063/1.1665603)
-The radiation-reaction potential (Burke–Thorne) that the model puts into its flow. [Part 5](../part5.md).
+The radiation-reaction potential (Burke–Thorne) that the model puts into its flow. [Part 5](../part5/index.md).
 
 **K. S. Thorne, "Nonradial pulsation of general-relativistic stellar models. IV. The weak-field limit", *The Astrophysical Journal* 158, 997 (1969).** [doi:10.1086/150259](https://doi.org/10.1086/150259)
-The other half of the Burke–Thorne potential's name. [Part 5](../part5.md).
+The other half of the Burke–Thorne potential's name. [Part 5](../part5/index.md).
 
 ## Hawking and Unruh radiation
 

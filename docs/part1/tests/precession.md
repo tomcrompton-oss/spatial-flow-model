@@ -1,5 +1,9 @@
 # The Precession of Mercury
 
+!!! abstract "Key points"
+    - The flow model turns Mercury's orbit by 43.01 arcseconds a century, within 0.01% of exact general relativity.
+    - The agreement holds for orbits scaled down to 65 Schwarzschild radii, where the turning is 300,000 times larger.
+
 
 In Newtonian gravity an isolated planet traces a fixed ellipse round the Sun, its closest point (perihelion) staying
 put. In reality the other planets, and to a much lesser degree the Sun's oblateness, make the perihelia precess
@@ -25,7 +29,7 @@ amount that halved with $dt$, swamping the precession.
 The simulation now takes second-order steps that shrink near the Sun, each moving at most a set fraction of the
 distance to it. Mercury's real orbit, round the Sun alone, ten orbits at each step:
 
-| Step (fraction of the distance) | Precession (rad/orbit) | Exact GR (rad/orbit) | Simulated ÷ exact − 1 | Arcseconds a century | Run time |
+| Step (fraction of the distance) | Precession (rad/orbit) | Exact general relativity (rad/orbit) | Simulated ÷ exact − 1 | Arcseconds a century | Run time |
 | --- | --- | --- | --- | --- | --- |
 | 3 × 10⁻⁴ | 4.5932 × 10⁻⁷ | 5.0208 × 10⁻⁷ | −8.5% | 39.35 | 22 s |
 | 1 × 10⁻⁴ | 4.9733 × 10⁻⁷ | 5.0208 × 10⁻⁷ | −0.95% | 42.60 | 69 s |
@@ -55,7 +59,7 @@ $$
 ($\sigma$ the shift in radians per orbit, $a$ the semi-major axis, $T$ the orbital period and $e$ the eccentricity),
 which is only the first term of general relativity's result. Against exact general relativity, six orbits:
 
-| Scaled down | Semi-major axis (Schwarzschild radii) | Step 1 × 10⁻³ | Step 3 × 10⁻⁴ | Step 1 × 10⁻⁴ | Exact GR (rad/orbit) |
+| Scaled down | Semi-major axis (Schwarzschild radii) | Step 1 × 10⁻³ | Step 3 × 10⁻⁴ | Step 1 × 10⁻⁴ | Exact general relativity (rad/orbit) |
 | --- | --- | --- | --- | --- | --- |
 | 10,000 | 1,960 | −9.5 × 10⁻⁵ | −8.5 × 10⁻⁶ | −9.5 × 10⁻⁷ | 0.0050280 |
 | 100,000 | 196 | −9.6 × 10⁻⁶ | −8.6 × 10⁻⁷ | −9.5 × 10⁻⁸ | 0.050934 |
@@ -73,3 +77,7 @@ general relativity gives 19.5° for those apsides – while the Newtonian ellips
 watch the orbits build up.* [Open full screen](../../../viewer/index.html?run=../runs/strongOrbit/orbit.full.json){ target=_blank }
 
 *The code: studies/four_tests.py (precession), against exact general relativity in engine/exact.py.*
+
+!!! example "Going further"
+    - [Results](../../appendix-a/results.md): the runs behind this page.
+    - [References: one body](../../appendix-c/references.md#one-body-the-exact-results-it-is-checked-against): the exact results the simulation is checked against.

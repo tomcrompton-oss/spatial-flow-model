@@ -23,6 +23,8 @@ why each was worth trying and why it failed, and these pages give the full accou
 | 4.B | [Bodies in each other's flow, curved](bodies-in-each-others-flow-curved.md) | The same, with space stretched across the flow | The same binary turns 33% too fast | 4.1 Moving with its own space |
 | 5.A | [Wave flow in flat space](wave-flow.md) | A gravitational wave as a flow of flat space | Light crossing a wave at an angle is out by up to half the wave's effect | The same flow with space curved, as model 2.2 curves it |
 
+*In this table, mas stands for milliarcseconds. A milliarcsecond is a thousandth of an arcsecond.*
+
 ## What the failures have in common
 
 Read together, the eight pages say three things.

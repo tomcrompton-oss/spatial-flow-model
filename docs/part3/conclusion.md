@@ -1,5 +1,10 @@
 # Conclusion
 
+!!! abstract "Key points"
+    - One potential, with space curved and its small corrections, is general relativity to the first order beyond Newton for bodies moving on given paths.
+    - It is the only model in Part 3 that passes every test it was run on.
+    - The bodies were told where to go. Part 4 lets the flow move them.
+
 ## Where we started
 
 Part 2 ended with a flow that is general relativity, to the first order beyond Newton, for any number of bodies at rest: space flowing with no swirl, at
@@ -13,7 +18,7 @@ space round the moving Earth moves at the Earth's velocity plus its fall towards
 fails Newton's gravity at once. For the Sun and the Earth going round each other, it then tried the potential flow
 built in the frame turning with them: the turning flow, model 3.B. Its paths share one constant, chosen so that the
 Earth's flow is its own, and it passes Newton's gravity round the moving Earth and lunar laser ranging's Sun term.
-But that constant squeezes the Sun's space, and light grazing the Sun is bent 9.6 mas too little. Curving space
+But that constant squeezes the Sun's space, and light grazing the Sun is bent 9.6 milliarcseconds (mas) too little. Curving space
 across the flow, model 3.C, fixed that one test, because light sees only the flow's speed.
 
 [One Potential](one-potential.md) found where the constant can't be hidden: the Moon's de Sitter turn, and light
@@ -36,6 +41,8 @@ together: one potential with its corrections.
 | Light past moving Jupiter, at 10 Jupiter radii (about 10 µas) | not run  | not run  | ❌ 23.2 µas | ❌ 23.4 µas | ✅ 0.1 µas |
 | The Moon's de Sitter turn, $k$ (measured: under 0.01) | not run  | not run  | ❌ 0.47 | ❌ 0.48 | ✅ −0.009 |
 
+*In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
+
 *(Space carried: one body moving at a steady speed. Light past Jupiter: the angle between a ray passing at 10 Jupiter
 radii and one at 100, less general relativity's. The Moon: $k = 0$ is general relativity's de Sitter turn, $k = 1$ none.
 )*
@@ -51,3 +58,7 @@ Every body in Part 3 was given its path: the Earth on a circle round the Sun, Ju
 light to matter to the others, moved by the flow. In a real pair of stars, each moves by the other's flow, and the
 paths are the answer, not the question. [Part 4](../part4/bodies-moved-by-the-flow.md) lets the bodies move by the flow, and asks whether
 their orbits, and the pair as a whole, come out as general relativity says.
+
+!!! example "Going further"
+    - [The Discarded Models](../appendix-b/discarded-models.md): models 3.A, 3.B and 3.C in full.
+    - [What Comes From Outside](../conclusion/from-outside.md): where the small corrections come from.
