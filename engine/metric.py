@@ -645,9 +645,15 @@ class MetricCalculator(Calculator):
     #to first order, as engine/flow.py's rule starts), not from the momentum kept: where the flow runs into the seam
     #from both sides (two white bodies) and a particle crosses slower than the flow, the momentum kept is nearer the
     #other root, which sent the particle back the way it came, to cross again at once, over and over. light starts
-    #from its momentum kept (both are near the right root, and light's momentum has no set length to take from v)
+    #from the momentum that keeps its direction, scaled to keep H (H is in proportion to light's momentum): with a
+    #white body and a black one the jump is along the seam, the two roots are close, and from light's momentum kept,
+    #crossing from the black region into the white one, Newton's method found neither and turned the light
     along = p.q - (p.q @ n)*n
-    x = p.q @ n if p.light else S.momentum(p.pos, p.v, p.t, after) @ n
+    if p.light:
+      start = S.lightMomentum(p.pos, p.v/length(p.v), p.t, after)[0]
+      x = start @ n * target/S.energy(p.pos, start, p.t, True, after)
+    else:
+      x = S.momentum(p.pos, p.v, p.t, after) @ n
     for _ in range(30):
       q = along + x*n
       miss = keepH(q, after) - target

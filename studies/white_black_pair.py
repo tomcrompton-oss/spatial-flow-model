@@ -113,8 +113,9 @@ class Rule(MetricCalculator):
       keeps its coordinate velocity, which fixes this (a run that still bounces is stopped, and says it bounced)
     - with a white body and a black one the jump is along the seam, not across it, so it is the momentum along the
       seam that is found from H. but H changes with that momentum at the velocity along the seam, which is about 0
-      for a path crossing it squarely, so the root is a double one and is found badly. light still starts from its
-      momentum kept, and light crossing from the black region into the white one is turned at the seam
+      for a path crossing it squarely, so the two roots are close. from light's momentum kept, light crossing from
+      the black region into the white one found neither and was turned by 4e-4 rad; the engine now starts light from
+      the momentum that keeps its direction, which fixes this
   rule 'seam': the Seams page's words - the momentum along the seam's own line kept (the seam's normal from the two
   bodies' S, grad(S before - S after)), the momentum across it changed to keep H, from the momentum that keeps the
   coordinate velocity v. for two of a kind this is the engine's rule

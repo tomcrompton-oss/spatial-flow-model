@@ -304,6 +304,33 @@ class Engine(unittest.TestCase):
     for k in (0, 1):
       self.assertLess(changes[crossed][k], 2*max(changes[crossed - 1][k], changes[crossed + 2][k]))
 
+  def testLightCrossesFromBlackIntoWhite(self):
+    """with a white body beside a black one the flow's jump at the seam is along the seam, and the two roots that keep
+    H are close. light 30,000 km off the line between them, crossing from the black body's region into the white
+    one's, keeps its direction to 1e-6 rad across the crossing step (crossSeam's root was found from light's momentum
+    kept, which found neither root and turned the light by 4e-4 rad, putting it 236 km off GR's path 500,000 km on;
+    the step from the momentum that keeps light's direction turns it by 9e-8 rad, as the steps either side do)"""
+    from engine.metric import MetricCalculator, FlowSpacetime
+    D = 2e8
+    calc = MetricCalculator(FlowSpacetime(SpecialFlowCalculator([Body(MS, -D/2, 0.0, black=False),
+                                                                 Body(MS, D/2, 0.0, black=True)]), transverse='flow'))
+    S = calc.spacetime
+    p = Particle()
+    p.pos = np.array([5e8, 3e7])   #500,000 km out: from nearer the seam the old turn was smaller (3e-6 from 10,000 km)
+    calc.initLight(p, np.array([-1.0, 0.0]))
+    before = calc.sideOf(p)
+    crossed = None
+    for i in range(840):
+      E, v = S.energy(p.pos, p.q, p.t, True, p.region), p.v.copy()
+      calc.move(p, 2e-3)
+      if p.region != before and crossed is None:
+        crossed = i
+        turn = abs(math.atan2(v[0]*p.v[1] - v[1]*p.v[0], v @ p.v))
+        self.assertLess(turn, 1e-6)
+        self.assertLess(abs(S.energy(p.pos, p.q, p.t, True, p.region) - E), 1e-9*abs(E))
+    self.assertIsNotNone(crossed)
+    self.assertEqual(p.region, 1 - before)
+
   def testSpaceFromTheFlow(self):
     """
     space curved across the flow by its own |u|^2/c^2, u relative to its body (FlowSpacetime transverse 'source'), on
