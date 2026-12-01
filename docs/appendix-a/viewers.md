@@ -206,7 +206,10 @@ address shows the viewer, and says how to start the studio.
   **Sim from selected result…** starts from the selected result's setup: a sim's exact config, or another run's
   bodies, start and velocity. **Run** first works out about how long the run will take, and a second press starts
   it. Each run is `studies/run_study.py` in its own process, so it carries on if the studio or its server is closed.
-  A strip in the header shows its progress, and a run started in the studio opens when it finishes.
+  A strip in the header shows its progress. A run started in the studio is drawn as it runs: its path grows about
+  once a second, with an arrow where the particle is now, and the view follows it until it is moved by hand. When
+  the run finishes, the finished run takes its place; a run cancelled or stopped is left drawn as far as it got.
+  **Watch**, in **Sims…**, does the same for a sim that is already running.
 - **Run study…**, in the Sim menu, runs one of the study files in `studies/`, the ones the pages' runs come from. It
   shows each file's description. The four files that hold several named studies (`orbits.py`, `light.py`,
   `descents.py` and `two_bodies.py`) also offer a choice of study and its parameters, each starting at its default; a

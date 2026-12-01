@@ -16,6 +16,8 @@ the server listens on this computer only (127.0.0.1). it serves the project's fi
   GET  /api/studies                 the study files in studies/, each with its description
   GET  /api/study?file=<name>       a study file's named studies and their parameters (the files run by studies/cli.py)
   POST /api/study/start {file, study, params, args}   run a study file in its own process
+  GET  /api/tail?path=<csv>&from=<byte>   a file's whole lines from a byte on, and where the next read starts: a
+                                    running sim's new rows, without reading again the ones already drawn
   POST /api/background {logs}       a background worked out live from the runs' logs, for runs without a backgrounds
                                     file: the bodies and the flow's direction each log names (as
                                     scripts/convert_backgrounds.py rebuilds them), on a grid sized to the run's paths;
@@ -133,7 +135,8 @@ def sims():
       status['last'] = lastLine(os.path.join(SIMS, status['id'] + '.out.txt'))
     if status.get('state') == 'done' and status.get('file') and os.path.exists(status['file']):
       status['view'] = relative(giveView(status['file']))
-      status['file'] = relative(status['file'])
+    if status.get('file') and os.path.isabs(status['file']):
+      status['file'] = relative(status['file'])   #a running sim's csv too, so the studio can draw it as it goes
     out.append(status)
   return sorted(out, key=lambda s: -(s.get('started') or 0))
 
@@ -258,6 +261,18 @@ def wrap(statusPath, command):
       views.append(relative(base + '.full.json'))
     status.update(state='done', views=views)
   writeJson(statusPath, status)
+
+
+def tail(path, start):
+  """a file's whole lines from byte start on (a line still being written is left for the next read)"""
+  full = inside(path, READABLE)
+  if not full:
+    raise ValueError('not a run file: %s' % path)
+  with open(full, 'rb') as f:
+    f.seek(max(0, int(start)))
+    data = f.read()
+  end = data.rfind(b'\n') + 1
+  return {'text': data[:end].decode('utf-8', 'replace'), 'next': max(0, int(start)) + end, 'size': os.path.getsize(full)}
 
 
 def extent(csv):
@@ -475,6 +490,9 @@ class Handler(SimpleHTTPRequestHandler):
         return self.reply({'studies': studyFiles()})
       if path == '/api/study':
         return self.reply(studyDetail((parse_qs(urlparse(self.path).query).get('file') or [''])[0]))
+      if path == '/api/tail':
+        query = parse_qs(urlparse(self.path).query)
+        return self.reply(tail((query.get('path') or [''])[0], (query.get('from') or ['0'])[0]))
       if path == '/api/calculators':
         import engine.flow as flow
         return self.reply({'calculators': list(flow.CALCULATORS)})

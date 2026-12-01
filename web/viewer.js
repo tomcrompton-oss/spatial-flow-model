@@ -3506,7 +3506,7 @@ function togglePanel() {
 
 //---------------------------------------------------------------- the studio
 
-const studio = {config: null, sims: new Map(), timer: null, calculators: []};
+const studio = {config: null, sims: new Map(), timer: null, calculators: [], live: new Map()};   //live: the sims being drawn as they run, by id
 const SIM_UNITS = {
   dist: [['m', 1], ['km', 1e3], ['AU', 1.495979e11], ['solar radii', 7e8]],
   vel: [['m/s', 1], ['km/s', 1e3], ['c', C]],
@@ -3959,11 +3959,15 @@ async function watchSims(now) {
   try { list = (await api('sims')).sims; } catch (e) { studio.timer = setTimeout(watchSims, 5000); return; }
   const running = list.filter(s => s.state === 'starting' || s.state === 'running');
   for (const s of list) {
-    const mine = studio.sims.get(s.id);
+    const mine = studio.sims.get(s.id), live = studio.live.get(s.id);
+    //a sim started here is drawn as it runs, from its csv, once its first rows are written
+    if (mine && mine.open && s.state === 'running' && s.kind !== 'study' && s.file && !live) startLive(s);
+    if (live && s.state === 'running') tickLive(live);
     if (mine && mine.open && s.state !== 'starting' && s.state !== 'running') {
       mine.open = false;
       const what = s.kind === 'study' ? 'study ' : 'sim ';
-      if (s.state === 'done' && s.view) { message('sim ' + s.name + ' finished'); openView(s.view, state.results.length > 0); }
+      if (live) finishLive(live, s);
+      else if (s.state === 'done' && s.view) { message('sim ' + s.name + ' finished'); openView(s.view, state.results.length > 0); }
       else if (s.state === 'done' && s.views && s.views.length === 1) { message('study ' + s.name + ' finished'); openView(s.views[0], false); }
       else if (s.state === 'done' && s.views) message('study ' + s.name + ' finished: ' + (s.views.length ? s.views.length + ' views to open from Sim ▸ Sims…' : 'it wrote no views'));
       else message(what + s.name + ' ' + s.state + (s.error ? ': ' + s.error.trim().split('\n').pop() : ''));
@@ -3981,6 +3985,80 @@ async function watchSims(now) {
   }
   if ($('simsDialog').open) showSims(list);
   studio.timer = setTimeout(watchSims, running.length || $('simsDialog').open ? 1000 : 10000);
+}
+
+//---------------------------------------------------------------- a sim drawn as it runs
+
+/* a running sim's csv grows as it runs (studies/run_study.py writes its rows out with each progress line): it is
+   opened as a result, and each second the new rows (/api/tail) are added and it is drawn again. the view follows it
+   while nobody has moved it; when the run ends, the finished run takes its place */
+async function startLive(s) {
+  const live = {id: s.id, name: s.name, file: s.file, offset: 0, text: '', result: null, pane: active, fitted: null, busy: true};
+  studio.live.set(s.id, live);
+  try {
+    const got = await api('tail?path=' + encodeURIComponent(s.file) + '&from=0');
+    if (got.text.split('\n').filter(l => l.trim()).length < 2) { studio.live.delete(s.id); return; }   //no rows yet: the next look
+    live.text = got.text; live.offset = got.next;
+    const folder = new URL('/' + s.file.split('/').slice(0, -1).map(encodeURIComponent).join('/') + '/', location.href);
+    const csvName = s.file.split('/').pop(), files = urlSource(folder);
+    const source = {url: folder.href, names: () => [csvName], read: name => name === csvName ? Promise.resolve(live.text) : files.read(name)};
+    usePane(live.pane);
+    const add = state.results.length > 0;
+    await loadRun(source, null, {add});
+    withPane(live.pane, () => {
+      live.result = state.results.find(r => r.source === source) || null;
+      if (live.result) { live.result.live = true; live.result.ends = true; draw(); }
+      live.fitted = state.view && state.view.slice();
+    });
+    message('sim ' + s.name + ' running: drawn as it goes');
+  } catch (e) { message('could not draw the sim as it runs: ' + e.message); }
+  live.busy = false;
+}
+
+async function tickLive(live) {
+  if (live.busy || !live.result) return;
+  live.busy = true;
+  try {
+    const got = await api('tail?path=' + encodeURIComponent(live.file) + '&from=' + live.offset);
+    if (got.text) {
+      live.text += got.text; live.offset = got.next;
+      const logText = await live.result.source.read(live.result.file.replace(/\.csv$/, '.log')).catch(() => null);
+      withPane(live.pane, () => {
+        const r = live.result;
+        if (!state.results.includes(r)) return;   //closed while it ran
+        const settings = resultSettings(r), orbitsWere = (r.orbits || []).length;
+        r.data = parseCsv(live.text);
+        if (logText) { const env = r.env; r.log = parseLog(logText); r.env = env; }
+        r.paths = buildPaths(r, settings);
+        r.orbits = buildOrbits(r, settings.hiddenOrbits || []);
+        invalidatePlot(); state.marks.key = null;
+        //the view follows the run until it is moved by hand
+        const followed = live.fitted && state.view && live.fitted.every((v, i) => v === state.view[i]);
+        if (followed) { fit(); live.fitted = state.view.slice(); } else draw();
+        if (live.pane === active && r.orbits.length !== orbitsWere) syncControls();
+      });
+    }
+  } catch (e) { /* the next tick tries again */ }
+  live.busy = false;
+}
+
+/* the run has ended: a finished run replaces its live drawing; a cancelled or failed one is left as far as it got */
+async function finishLive(live, s) {
+  studio.live.delete(live.id);
+  if (s.state === 'done' && s.view) {
+    usePane(live.pane);
+    state.results = state.results.filter(r => r !== live.result);
+    if (state.selected === live.result) state.selected = state.results[0] || null;
+    const followed = live.fitted && state.view && live.fitted.every((v, i) => v === state.view[i]), view = state.view && state.view.slice();
+    //into the pane it was drawn in (openView would go back to one view)
+    const url = new URL('/' + s.view.split('/').map(encodeURIComponent).join('/'), location.href);
+    await loadRun(urlSource(new URL('.', url)), s.view.split('/').pop(), {add: state.results.length > 0});
+    if (!followed && view && panes.includes(live.pane)) withPane(live.pane, () => { state.view = view; equalise(); draw(); });
+    message('sim ' + s.name + ' finished');
+  } else {
+    if (live.result) live.result.live = false;
+    message('sim ' + s.name + ' ' + s.state + ': drawn as far as it got' + (s.error ? ' (' + s.error.trim().split('\n').pop() + ')' : ''));
+  }
 }
 
 function since(start) {
@@ -4011,6 +4089,12 @@ function showSims(list) {
     const bar = Object.assign(document.createElement('progress'), {max: 1, value: s.progress || 0});
     if ((s.state !== 'running' && s.state !== 'starting') || s.kind === 'study') bar.style.visibility = 'hidden';
     const act = document.createElement('div');
+    if ((s.state === 'running' || s.state === 'starting') && s.kind !== 'study' && s.file && !studio.live.has(s.id)) {
+      const watch = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Watch'});
+      watch.dataset.tip = 'Draw the sim as it runs; when it finishes, the finished run takes its place';
+      watch.onclick = () => { $('simsDialog').close(); studio.sims.set(s.id, {state: s.state, open: true}); startLive(s); };
+      act.append(watch);
+    }
     if (s.state === 'running' || s.state === 'starting') {
       const b = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Cancel'});
       b.onclick = async () => { try { await api('sim/cancel', {id: s.id}); watchSims(true); } catch (e) { message(e.message); } };

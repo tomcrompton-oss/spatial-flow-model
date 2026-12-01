@@ -21,7 +21,9 @@ config (SI units):
                 {"kind": "orbits", "value": n}        n whole orbits (the part orbit before the first boundary aside)
 
 while running it prints 'progress <fraction>' lines, and at the end 'file <csv path>'; with --status <path> it also
-keeps a small json status file up to date (pid, state, progress, file), which is how the viewer follows a run -
+keeps a small json status file up to date (pid, state, progress, file), which is how the viewer follows a run - the
+file (its csv) is named from the start, and the rows so far are written out with each progress line, so the studio
+can draw the run as it goes -
 the run doesn't depend on the viewer, so it carries on if the viewer is closed, and the viewer picks up the result
 when it is next opened. a SIGTERM (the viewer's Cancel) stops the run and marks it cancelled
 
@@ -186,6 +188,7 @@ def run(cfg, configPath=None, statusPath=None):
   log.print('initial v', p.v)
   with open(log.file.name[:-4] + '.json', 'w') as f:
     json.dump(cfg, f, indent=2)
+  writeStatus(statusPath, file=log.csvFile.name)   #where its rows go, so a viewer can draw the run as it goes
 
   last = [0.0]
   def progress(ending, t, p):
@@ -193,6 +196,7 @@ def run(cfg, configPath=None, statusPath=None):
     if now - last[0] > PROGRESS_EVERY:
       f = ending.progress(t, p)
       say('progress %.4f' % f)
+      log.csvFile.flush()   #the rows so far, for a viewer drawing the run as it goes
       writeStatus(statusPath, progress=f)
       last[0] = now
   calc.run(p, stepConfig(cfg), log, ends(cfg), progress)
