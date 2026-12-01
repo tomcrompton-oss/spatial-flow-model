@@ -5,9 +5,12 @@ of the constants and calculators, e.g.
   python3 studies/descents.py astroDescend --m 4000000*MS --a 1.025*AU --dt 0.01
   python3 studies/orbits.py compareSingleBodyOrbits --days 24
   python3 studies/light.py list            (the studies in the file, with their defaults)
+  python3 studies/light.py listjson        (the same as json, for the studio)
 """
 import argparse
 import inspect
+import json
+import sys
 import math
 import engine.constants
 import engine.flow
@@ -28,6 +31,11 @@ def main(studies, description):
   """
   studies: {name: (function, {parameter: default expression})} - run the one named on the command line
   """
+  if sys.argv[1:] == ['listjson']:   #for the studio (scripts/studio.py): each study, its help and its parameters with their defaults
+    print(json.dumps({name: {'doc': inspect.getdoc(function) or '',
+                             'params': [[p, defaults.get(p)] for p in inspect.signature(function).parameters]}
+                      for name, (function, defaults) in studies.items()}))
+    return
   parser = argparse.ArgumentParser(description=description)
   sub = parser.add_subparsers(dest='study', metavar='study')
   sub.add_parser('list', help='list the studies and their defaults')

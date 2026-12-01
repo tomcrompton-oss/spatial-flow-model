@@ -402,7 +402,7 @@ function pickPrefs(prefs) {
 }
 
 function studyName(file) {
-  return file.replace(/\.csv$/, '').replace(/_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}$/, '');
+  return file.split('/').pop().replace(/\.csv$/, '').replace(/_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}$/, '');   //a config's csv in another folder: its name alone
 }
 
 /* each selected pair of a result as a path: the rows, broken where a row is empty */
@@ -3542,6 +3542,8 @@ async function setupStudio() {
     openSimDialog(simFromResult(state.selected));
   };
   $('showSims').onclick = openSimsDialog;
+  $('runStudy').onclick = openStudyDialog;
+  $('studyCancel').onclick = () => $('studyDialog').close();
   $('runCancel').onclick = () => $('runDialog').close();
   $('simsClose').onclick = () => $('simsDialog').close();
   $('saveCancel').onclick = () => $('saveDialog').close();
@@ -3654,6 +3656,76 @@ async function saveConfig(path) {
   studio.config = path;
   message('saved ' + path);
   return true;
+}
+
+//---------------------------------------------------------------- studies
+
+/* the study files: each one's description, and for the files studies/cli.py runs, their named studies with each
+   parameter's default (an expression of the constants and calculators, as on the command line) */
+async function openStudyDialog() {
+  const file = $('studyFile');
+  $('studyNote').textContent = ''; $('studyNote').className = 'note';
+  if (!studio.studies) {
+    try { studio.studies = (await api('studies')).studies; }
+    catch (e) { message(e.message); return; }
+    file.innerHTML = '';
+    for (const st of studio.studies) file.add(new Option(st.file + ': ' + (st.doc.split('\n').find(l => l.trim() && !/^\w+\.py$/.test(l.trim())) || '').slice(0, 90), st.file));
+    file.onchange = showStudyFile;
+    $('studyName').onchange = showStudyName;
+    $('studyRun').onclick = e => { e.preventDefault(); startStudy(); };
+  }
+  $('studyDialog').showModal();
+  showStudyFile();
+}
+
+async function showStudyFile() {
+  const st = studio.studies.find(s => s.file === $('studyFile').value);
+  if (!st) return;
+  $('studyDoc').textContent = st.doc || '(no description)';
+  $('studyNamedWrap').hidden = true;
+  $('studyArgs').value = '';
+  if (!st.named) return;
+  $('studyNote').textContent = 'Reading its studies…'; $('studyNote').className = 'note';
+  try {
+    if (!st.detail) st.detail = (await api('study?file=' + encodeURIComponent(st.file))).studies;
+  } catch (e) { $('studyNote').textContent = e.message; $('studyNote').className = 'note error'; return; }
+  if ($('studyFile').value !== st.file) return;
+  $('studyNote').textContent = '';
+  const name = $('studyName');
+  name.innerHTML = '';
+  for (const n of Object.keys(st.detail)) name.add(new Option(n, n));
+  $('studyNamedWrap').hidden = false;
+  showStudyName();
+}
+
+function showStudyName() {
+  const st = studio.studies.find(s => s.file === $('studyFile').value), one = st && st.detail && st.detail[$('studyName').value];
+  const box = $('studyParams');
+  box.innerHTML = '';
+  if (!one) return;
+  $('studyNameDoc').textContent = one.doc;
+  for (const [param, value] of one.params) {
+    const label = Object.assign(document.createElement('label'), {className: 'row'});
+    label.dataset.tip = 'Leave it as it is for the default, ' + value + '. A value can be any expression of the constants and calculators, such as 1.025*AU';
+    const input = Object.assign(document.createElement('input'), {value: value == null ? '' : value});
+    input.dataset.param = param; input.dataset.default = value == null ? '' : value;
+    label.append(Object.assign(document.createElement('span'), {textContent: param}), input);
+    box.append(label);
+  }
+}
+
+async function startStudy() {
+  const st = studio.studies.find(s => s.file === $('studyFile').value);
+  if (!st) return;
+  const params = {};
+  if (st.named) for (const input of $('studyParams').querySelectorAll('input')) if (input.value.trim() !== input.dataset.default) params[input.dataset.param] = input.value.trim();
+  try {
+    const {id} = await api('study/start', {file: st.file, study: st.named ? $('studyName').value : null, params, args: $('studyArgs').value});
+    studio.sims.set(id, {state: 'starting', open: true});
+    $('studyDialog').close();
+    message('started ' + st.file);
+    watchSims(true);
+  } catch (e) { $('studyNote').textContent = e.message; $('studyNote').className = 'note error'; }
 }
 
 //---------------------------------------------------------------- sims
@@ -3859,19 +3931,30 @@ async function watchSims(now) {
     const mine = studio.sims.get(s.id);
     if (mine && mine.open && s.state !== 'starting' && s.state !== 'running') {
       mine.open = false;
+      const what = s.kind === 'study' ? 'study ' : 'sim ';
       if (s.state === 'done' && s.view) { message('sim ' + s.name + ' finished'); openView(s.view, state.results.length > 0); }
-      else message('sim ' + s.name + ' ' + s.state + (s.error ? ': ' + s.error.trim().split('\n').pop() : ''));
+      else if (s.state === 'done' && s.views && s.views.length === 1) { message('study ' + s.name + ' finished'); openView(s.views[0], false); }
+      else if (s.state === 'done' && s.views) message('study ' + s.name + ' finished: ' + (s.views.length ? s.views.length + ' views to open from Sim ▸ Sims…' : 'it wrote no views'));
+      else message(what + s.name + ' ' + s.state + (s.error ? ': ' + s.error.trim().split('\n').pop() : ''));
     }
     if (mine) mine.state = s.state;
   }
   $('simStrip').hidden = !running.length;
   if (running.length) {
     const p = running.reduce((a, s) => a + (s.progress || 0), 0) / running.length;
-    $('simStripText').textContent = running.length === 1 ? 'Sim ' + running[0].name + ': ' + Math.round(100 * (running[0].progress || 0)) + '%' : running.length + ' sims running';
+    const one = running[0];
+    $('simStripText').textContent = running.length > 1 ? running.length + ' runs going'
+      : one.kind === 'study' ? 'Study ' + one.name + ': running for ' + since(one.started) : 'Sim ' + one.name + ': ' + Math.round(100 * (one.progress || 0)) + '%';
+    $('simStripBar').hidden = running.every(s => s.kind === 'study');
     $('simStripBar').value = p;
   }
   if ($('simsDialog').open) showSims(list);
   studio.timer = setTimeout(watchSims, running.length || $('simsDialog').open ? 1000 : 10000);
+}
+
+function since(start) {
+  const s = Math.max(0, Date.now() / 1000 - start);
+  return s < 90 ? Math.round(s) + ' s' : s < 5400 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1) + ' hours';
 }
 
 function openSimsDialog() {
@@ -3887,11 +3970,15 @@ function showSims(list) {
   for (const s of list) {
     const row = document.createElement('div'), what = document.createElement('div');
     row.className = 'simRow'; what.className = 'what';
-    const detail = s.state === 'failed' ? (s.error || '').trim().split('\n').pop() : s.file || '';
-    what.append(Object.assign(document.createElement('div'), {textContent: s.name + ': ' + s.state + (s.started ? ', started ' + ago(s.started) : '')}),
+    const detail = s.kind === 'study'
+      ? (s.command || '') + (s.state === 'running' && s.last ? '\n' + s.last : s.state === 'failed' ? '\n' + (s.error || s.last || '') : '')
+          + (s.state === 'done' ? '\n' + (s.views && s.views.length ? s.views.length + ' views written' : 'no views written') : '')
+      : s.state === 'failed' ? (s.error || '').trim().split('\n').pop() : s.file || '';
+    what.append(Object.assign(document.createElement('div'), {textContent: (s.kind === 'study' ? 'Study ' : '') + s.name + ': ' + s.state
+                  + (s.state === 'running' && s.kind === 'study' ? ' for ' + since(s.started) : s.started ? ', started ' + ago(s.started) : '')}),
                 Object.assign(document.createElement('div'), {className: 'detail', textContent: detail}));
     const bar = Object.assign(document.createElement('progress'), {max: 1, value: s.progress || 0});
-    if (s.state !== 'running' && s.state !== 'starting') bar.style.visibility = 'hidden';
+    if ((s.state !== 'running' && s.state !== 'starting') || s.kind === 'study') bar.style.visibility = 'hidden';
     const act = document.createElement('div');
     if (s.state === 'running' || s.state === 'starting') {
       const b = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Cancel'});
@@ -3902,7 +3989,17 @@ function showSims(list) {
       open.onclick = () => { $('simsDialog').close(); openView(s.view, false); };
       const add = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Add'});
       add.onclick = () => { $('simsDialog').close(); openView(s.view, true); };
-      act.append(open, ' ', add);
+      act.append(open, add);
+    } else if (s.state === 'done' && s.views && s.views.length) {
+      //a study's views: each one opens or adds
+      const pick = document.createElement('select');
+      for (const v of s.views) pick.add(new Option(v.startsWith('logs/.sims/') ? 'its csv files' : v.split('/').pop().replace(/\.full\.json$/, ''), v));
+      const open = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Open'});
+      open.onclick = () => { $('simsDialog').close(); openView(pick.value, false); };
+      const add = Object.assign(document.createElement('button'), {type: 'button', textContent: 'Add'});
+      add.onclick = () => { $('simsDialog').close(); openView(pick.value, true); };
+      pick.style.maxWidth = '16em';
+      act.append(pick, open, add);
     }
     row.append(what, bar, act);
     box.append(row);

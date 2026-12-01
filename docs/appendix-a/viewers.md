@@ -206,10 +206,19 @@ address shows the viewer, and says how to start the studio.
   bodies, start and velocity. **Run** first works out about how long the run will take, and a second press starts
   it. Each run is `studies/run_study.py` in its own process, so it carries on if the studio or its server is closed.
   A strip in the header shows its progress, and a run started in the studio opens when it finishes.
+- **Run study…**, in the Sim menu, runs one of the study files in `studies/`, the ones the pages' runs come from. It
+  shows each file's description. The four files that hold several named studies (`orbits.py`, `light.py`,
+  `descents.py` and `two_bodies.py`) also offer a choice of study and its parameters, each starting at its default; a
+  value can be any expression of the constants and calculators, as on the command line. Anything else a study reads
+  from its command line can be typed under **Arguments**. A study runs in its own process, under `scripts/studio.py`,
+  which keeps its status file up to date, and its output goes to `logs/.sims/<id>.out.txt`. Its files go where the
+  study puts them, under `logs/`. When it finishes, the views it wrote can be opened from **Sims…**; a study that
+  writes csv files with no view gets one view of all of them. **Cancel** stops the study and any worker processes it
+  started.
 - A sim's files go to `logs/<name up to its first _>/<name>_<date and time>`: its `.csv` and `.log`, its config as
   `.json`, and a view (`.full.json`, `.config.json` and `.prefs.json`) so that it opens like any other run. Its
-  status file is in `logs/.sims/`, with the desktop viewer's. **Sims…** lists them, with each one's progress, and
-  opens, adds or cancels them.
+  status file is in `logs/.sims/`, with the desktop viewer's. **Sims…** lists the sims and studies, with each one's
+  progress, and opens, adds or cancels them.
 
 `logs/` and `configs/` stay on this computer: `logs/` is not in git. A run goes on the website only when it is
 published with `scripts/publish_run.py`.

@@ -12,17 +12,24 @@ the server listens on this computer only (127.0.0.1). it serves the project's fi
   GET  /api/sims                    the sims started from a viewer (logs/.sims/), newest first
   POST /api/sim/estimate {config}   how long a sim would take (studies/run_study.py's estimate)
   POST /api/sim/start    {config}   start a sim in its own process: it carries on if the studio is closed
-  POST /api/sim/cancel   {id}       stop a sim
-a finished sim's csv gets a view (<run>.full.json, .config.json and .prefs.json beside it), so it opens like any run
+  POST /api/sim/cancel   {id}       stop a sim, or a study
+  GET  /api/studies                 the study files in studies/, each with its description
+  GET  /api/study?file=<name>       a study file's named studies and their parameters (the files run by studies/cli.py)
+  POST /api/study/start {file, study, params, args}   run a study file in its own process
+a finished sim's csv gets a view (<run>.full.json, .config.json and .prefs.json beside it), so it opens like any run.
+a study runs under this script (--wrap), which keeps its status file up to date and, when it ends, lists the views it
+wrote; its output, and that of any workers it starts, goes to logs/.sims/<id>.out.txt. Cancel stops all of them
 
 POST requests must carry the header X-Studio: 1. a page from another site can't add it without the server agreeing
 first (which it never does), so only the studio's own page can write files or start runs
 """
 import argparse
+import ast
 import glob
 import json
 import os
 import re
+import shlex
 import signal
 import subprocess
 import sys
@@ -31,12 +38,14 @@ import time
 import webbrowser
 from datetime import datetime
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOGS = os.path.join(ROOT, 'logs')
 CONFIGS = os.path.join(ROOT, 'configs')
 SIMS = os.path.join(LOGS, '.sims')   #the desktop viewer's Sim tab keeps its runs' status files here too
+STUDIES = os.path.join(ROOT, 'studies')
+NOT_STUDIES = {'__init__.py', 'cli.py', 'run_study.py'}   #helpers, and the sims' runner (the Sim menu's New sim)
 WRITABLE = (LOGS, CONFIGS)
 sys.path.insert(0, ROOT)
 
@@ -109,11 +118,135 @@ def sims():
     if status.get('state') in ('starting', 'running') and status.get('pid') and not alive(status['pid']):
       status['state'] = 'failed'   #it stopped without saying so
       status.setdefault('error', 'the run stopped unexpectedly: see %s.out.txt' % status['id'])
+    if status.get('kind') == 'study' and status.get('state') in ('starting', 'running', 'failed'):
+      status['last'] = lastLine(os.path.join(SIMS, status['id'] + '.out.txt'))
     if status.get('state') == 'done' and status.get('file') and os.path.exists(status['file']):
       status['view'] = relative(giveView(status['file']))
       status['file'] = relative(status['file'])
     out.append(status)
   return sorted(out, key=lambda s: -(s.get('started') or 0))
+
+
+def lastLine(path):
+  """the last line a run printed (a progress bar's last state, if it redraws one line)"""
+  try:
+    with open(path, 'rb') as f:
+      f.seek(max(0, os.path.getsize(path) - 4000))
+      text = f.read().decode('utf-8', 'replace')
+  except OSError:
+    return ''
+  lines = [l.strip() for l in re.split(r'[\r\n]+', text) if l.strip()]
+  return lines[-1][:300] if lines else ''
+
+
+def studyFiles():
+  """the study files, each with its description (its docstring, read without running it)"""
+  out = []
+  for path in sorted(glob.glob(os.path.join(STUDIES, '*.py'))):
+    name = os.path.basename(path)
+    if name in NOT_STUDIES:
+      continue
+    with open(path) as f:
+      source = f.read()
+    try:
+      doc = ast.get_docstring(ast.parse(source)) or ''
+    except SyntaxError:
+      doc = ''
+    out.append({'file': name, 'doc': doc, 'named': 'from studies.cli import main' in source})
+  return out
+
+
+def studyDetail(name):
+  """a study file's named studies (studies/cli.py's listjson), or none if it runs as a whole"""
+  study = next((s for s in studyFiles() if s['file'] == name), None)
+  if study is None:
+    raise ValueError('no study file %s' % name)
+  if not study['named']:
+    return {'file': name, 'studies': None}
+  done = subprocess.run([sys.executable, os.path.join(STUDIES, name), 'listjson'], cwd=ROOT, capture_output=True,
+                        text=True, timeout=120, env=dict(os.environ, PYTHONPATH=ROOT))
+  if done.returncode:
+    raise ValueError('could not list the studies in %s: %s' % (name, done.stderr.strip().split('\n')[-1]))
+  return {'file': name, 'studies': json.loads(done.stdout)}
+
+
+def startStudy(doc):
+  """run a study file in its own process group, under --wrap, which keeps its status file up to date"""
+  name = doc.get('file')
+  study = next((s for s in studyFiles() if s['file'] == name), None)
+  if study is None:
+    raise ValueError('choose a study file')
+  command = [sys.executable, '-u', os.path.join(STUDIES, name)]
+  if study['named']:
+    which = doc.get('study')
+    if not which or not re.fullmatch(r'\w+', which):
+      raise ValueError('choose one of the studies in %s' % name)
+    command.append(which)
+    for key, value in (doc.get('params') or {}).items():
+      if not re.fullmatch(r'\w+', key):
+        raise ValueError('no parameter %r' % key)
+      if str(value).strip():
+        command += ['--' + key, str(value).strip()]
+  try:
+    command += shlex.split(doc.get('args') or '')
+  except ValueError as e:
+    raise ValueError('the arguments: %s' % e)
+  os.makedirs(SIMS, exist_ok=True)
+  run = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
+  while os.path.exists(os.path.join(SIMS, run + '.status.json')):
+    run += 'b'
+  base = os.path.join(SIMS, run)
+  label = name[:-3] + (' ' + doc['study'] if study['named'] else '')
+  writeJson(base + '.status.json', {'kind': 'study', 'name': label, 'command': ' '.join(shlex.quote(c) for c in ['studies/' + name] + command[3:]),
+                                    'state': 'starting', 'started': time.time()})
+  with open(base + '.out.txt', 'w') as out:
+    subprocess.Popen([sys.executable, os.path.abspath(__file__), '--wrap', base + '.status.json', '--'] + command, cwd=ROOT,
+                     stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True,
+                     env=dict(os.environ, PYTHONPATH=ROOT))
+  return {'id': run}
+
+
+def wrap(statusPath, command):
+  """run a study, keeping its status file up to date: running, then done (with the views it wrote), failed or
+  cancelled. this process leads the study's process group, so Cancel stops the study and any workers it started"""
+  status = readJson(statusPath, {})
+  started = status.get('started') or time.time()
+  cancelled = []
+  def stop(signum, frame):
+    cancelled.append(True)
+  signal.signal(signal.SIGTERM, stop)
+  status.update(pid=os.getpid(), group=os.getpgid(0), state='running')
+  writeJson(statusPath, status)
+  child = subprocess.Popen(command, cwd=ROOT)
+  while True:
+    try:
+      code = child.wait()
+      break
+    except InterruptedError:
+      continue
+  status = readJson(statusPath, status)
+  status['finished'] = time.time()
+  if cancelled:
+    status['state'] = 'cancelled'
+  elif code:
+    status.update(state='failed', error=lastLine(statusPath.replace('.status.json', '.out.txt')) or 'it stopped with code %d' % code)
+  else:
+    views = [r['path'] for r in runs() if r['modified'] >= started - 1]
+    #an older study writes csvs and no view: one view of every new csv that no new view's folder holds
+    covered = {os.path.dirname(os.path.join(ROOT, v)) for v in views}
+    loose = sorted(p for p in glob.glob(os.path.join(LOGS, '**', '*.csv'), recursive=True)
+                   if os.path.getmtime(p) >= started - 1 and os.sep + '.sims' + os.sep not in p
+                   and os.path.dirname(p) not in covered and not os.path.basename(p).startswith('background_'))
+    if loose:
+      base = statusPath[:-len('.status.json')]
+      name = os.path.basename(base)
+      writeJson(base + '.prefs.json', {'kind': 'preferences', 'version': 1, 'preferences': {}})
+      writeJson(base + '.config.json', {'kind': 'config', 'version': 1, 'selected': None, 'background': None, 'timeInterval': '',
+                                        'results': [{'relative': os.path.relpath(p, SIMS).replace(os.sep, '/'), 'visible': True} for p in loose]})
+      writeJson(base + '.full.json', {'kind': 'full', 'version': 1, 'preferences': name + '.prefs.json', 'config': name + '.config.json'})
+      views.append(relative(base + '.full.json'))
+    status.update(state='done', views=views)
+  writeJson(statusPath, status)
 
 
 def checkConfig(cfg):
@@ -191,7 +324,9 @@ def cancel(run):
   status = readJson(path)
   if status is None:
     raise ValueError('no such sim')
-  if status.get('state') in ('starting', 'running') and status.get('pid') and alive(status['pid']):
+  if status.get('state') in ('starting', 'running') and status.get('group') and alive(status.get('pid')):
+    os.killpg(status['group'], signal.SIGTERM)   #a study, its wrapper and any workers it started
+  elif status.get('state') in ('starting', 'running') and status.get('pid') and alive(status['pid']):
     os.kill(status['pid'], signal.SIGTERM)   #run_study.py marks itself cancelled
   elif status.get('state') in ('starting', 'running'):
     status['state'] = 'cancelled'
@@ -231,10 +366,16 @@ class Handler(SimpleHTTPRequestHandler):
         return self.reply({'runs': runs()})
       if path == '/api/sims':
         return self.reply({'sims': sims()})
+      if path == '/api/studies':
+        return self.reply({'studies': studyFiles()})
+      if path == '/api/study':
+        return self.reply(studyDetail((parse_qs(urlparse(self.path).query).get('file') or [''])[0]))
       if path == '/api/calculators':
         import engine.flow as flow
         return self.reply({'calculators': list(flow.CALCULATORS)})
       return self.reply({'error': 'no such request'}, 404)
+    except ValueError as e:
+      return self.reply({'error': str(e)}, 400)
     except Exception as e:
       return self.reply({'error': str(e)}, 500)
 
@@ -257,6 +398,8 @@ class Handler(SimpleHTTPRequestHandler):
         return self.reply(estimate(checkConfig(doc.get('config'))))
       if path == '/api/sim/start':
         return self.reply(start(checkConfig(doc.get('config'))))
+      if path == '/api/study/start':
+        return self.reply(startStudy(doc))
       if path == '/api/sim/cancel':
         return self.reply(cancel(doc.get('id')))
       return self.reply({'error': 'no such request'}, 404)
@@ -267,6 +410,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main():
+  if len(sys.argv) > 3 and sys.argv[1] == '--wrap' and sys.argv[3] == '--':
+    return wrap(sys.argv[2], sys.argv[4:])
   parser = argparse.ArgumentParser(description='the studio: the browser viewer, with saving and running sims')
   parser.add_argument('--port', type=int, default=8770)
   parser.add_argument('--no-browser', action='store_true', help="don't open the studio in the browser")

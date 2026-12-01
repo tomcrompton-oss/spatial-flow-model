@@ -136,10 +136,17 @@
   #simDialog .pair input { width: 9em; }
   #simNote, #saveNote { min-height: 1.4em; }
   #simNote.error, #saveNote.error { color: #c0392b; }
+  #studyDoc, #studyNameDoc { white-space: pre-wrap; font: 12px/1.45 ui-monospace, Menlo, monospace; color: var(--ink2); max-height: 24vh; overflow: auto;
+                               margin: 6px 0; padding: 6px 8px; background: var(--page); border-radius: 6px; }
+  #studyNameDoc:empty { display: none; }
+  #studyParams label.row span:first-child { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  #studyParams input { width: 22em; }
+  #studyNote.error { color: #c0392b; }
   .simRow { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 10px; align-items: center; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
   .simRow .what { min-width: 0; }
-  .simRow .detail { color: var(--ink2); font-size: 12px; overflow-wrap: anywhere; }
+  .simRow .detail { color: var(--ink2); font-size: 12px; overflow-wrap: anywhere; white-space: pre-line; }
   .simRow progress { width: 100px; }
+  .simRow > div:last-child { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
   #measureOut { white-space: pre-wrap; font: 12px/1.45 -apple-system, Helvetica, Arial, sans-serif; margin: 4px 0; }
   #measure[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
   #follow { max-width: 100%; }
@@ -308,10 +315,11 @@
       </div>
     </div>
     <div class="menu studioOnly" id="simMenu">
-      <button class="menuButton" aria-haspopup="true" aria-expanded="false" data-tip="Set up and run new simulations, and follow those running">Sim ▾</button>
+      <button class="menuButton" aria-haspopup="true" aria-expanded="false" data-tip="Set up and run new simulations or the studies, and follow those running">Sim ▾</button>
       <div class="menuItems" role="menu" hidden>
         <button id="newSim" role="menuitem" data-tip="Set up a new simulation: bodies, a calculator, a start and an end">New sim…</button>
         <button id="simFromSelected" role="menuitem" data-tip="Set up a simulation starting from the selected result: its bodies, calculator and start">Sim from selected result…</button>
+        <button id="runStudy" role="menuitem" data-tip="Run one of the study files in studies/, the ones the pages' runs come from">Run study…</button>
         <hr>
         <button id="showSims" role="menuitem" data-tip="The simulations started from the studio (or the desktop viewer): their progress, and the finished ones to open">Sims…</button>
       </div>
@@ -543,10 +551,30 @@
       </div>
     </form>
   </dialog>
+  <dialog id="studyDialog" class="box wide" aria-labelledby="studyTitle">
+    <form method="dialog">
+      <h2 id="studyTitle">Run a study</h2>
+      <p class="note">A study file from studies/, run in its own process: it keeps running if the studio is closed. Its
+        files go where the study puts them, under logs/, and its output to logs/.sims/.</p>
+      <label class="row" data-tip="The study file to run"><span>Study file</span> <select id="studyFile" style="max-width: 30em"></select></label>
+      <pre id="studyDoc"></pre>
+      <div id="studyNamedWrap">
+        <label class="row" data-tip="The study in the file to run"><span>Study</span> <select id="studyName"></select></label>
+        <pre id="studyNameDoc"></pre>
+        <div id="studyParams"></div>
+      </div>
+      <label class="row" data-tip="Anything else to pass to the study on its command line, as you would type it after the file's name"><span>Arguments</span> <input id="studyArgs" style="width: 24em" placeholder="none"></label>
+      <p id="studyNote" class="note"></p>
+      <div class="buttons">
+        <button id="studyRun" class="primary">Run</button>
+        <button id="studyCancel" type="button">Cancel</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="simsDialog" class="box wide" aria-labelledby="simsTitle">
-    <h2 id="simsTitle">Sims</h2>
-    <p class="note">The simulations started from the studio or the desktop viewer, newest first. Their status files are
-      in logs/.sims/.</p>
+    <h2 id="simsTitle">Sims and studies</h2>
+    <p class="note">The simulations and studies started from the studio, and the simulations started from the desktop
+      viewer, newest first. Their status files and output are in logs/.sims/.</p>
     <div id="simsList" class="pickList"></div>
     <div class="buttons"><button id="simsClose" type="button">Close</button></div>
   </dialog>
