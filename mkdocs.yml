@@ -78,7 +78,19 @@ nav:
       - Running Your Own Simulations: appendix-a/running-your-own.md
       - The Simulator: appendix-a/simulator.md
       - Models: appendix-a/models.md
-      - Viewers: appendix-a/viewers.md
+      - Viewers:
+          - appendix-a/viewers/index.md
+          - Opening Runs: appendix-a/viewers/opening-runs.md
+          - The Results Panel: appendix-a/viewers/results.md
+          - Added Results: appendix-a/viewers/added-results.md
+          - The View Panel: appendix-a/viewers/view.md
+          - The Background Panel: appendix-a/viewers/background.md
+          - Replay: appendix-a/viewers/replay.md
+          - Layout: appendix-a/viewers/layout.md
+          - Sharing and the Player: appendix-a/viewers/sharing.md
+          - The Studio: appendix-a/viewers/studio.md
+          - Sims and Studies: appendix-a/viewers/sims.md
+          - The Desktop Viewer: appendix-a/viewers/desktop.md
       - Results: appendix-a/results.md
       - File Formats: appendix-a/formats.md
       - Symbols and Terms: appendix-a/symbols.md

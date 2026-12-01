@@ -42,7 +42,7 @@ In the viewer you can:
 - **Share what you see.** *Copy link*, in the *Share* menu, copies a link that reopens the viewer exactly as you left
   it.
 
-Every control has help that appears when the pointer rests on it. [Viewers](appendix-a/viewers.md) describes all of
+Every control has help that appears when the pointer rests on it. [Viewers](appendix-a/viewers/index.md) describes all of
 them.
 
 ## Which model to trust

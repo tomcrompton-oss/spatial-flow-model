@@ -2520,6 +2520,7 @@ function hoverAt(e) {
   if ((front && front.p) !== (state.frontPath && state.frontPath.p)) { state.frontPath = front; draw(); }
   const tip = $('tip');
   if (!found) { if (!tipFor) tip.style.display = 'none'; return; }
+  if (tip.parentNode !== $('app')) $('app').append(tip);
   tipFor = null;
   tip.textContent = found.lines.join('\n');
   tip.style.whiteSpace = 'pre-line';
@@ -2812,6 +2813,9 @@ let tipFor = null;
 function showTip(el) {
   tipFor = el;
   const tip = $('tip');
+  //an open dialog is drawn above everything else on the page, so hover text for its controls goes inside it
+  const host = el.closest('dialog[open]') || $('app');
+  if (tip.parentNode !== host) host.append(tip);
   tip.textContent = el.dataset.tip;
   tip.style.whiteSpace = 'pre-line';
   tip.style.display = 'block';
@@ -3465,6 +3469,27 @@ async function openLinked(linked) {
   }
   activate(panes[Math.min(linked.active || 0, panes.length - 1)]);
   syncControls(); drawAll();
+}
+
+//---------------------------------------------------------------- help
+
+//the manual (docs/appendix-a/viewers/): on the site, beside the viewer; anywhere else, the published site's
+const MANUAL = 'https://tomcrompton-oss.github.io/spatial-flow-model/appendix-a/viewers/';
+function helpUrl(page) {
+  const onSite = /\/viewer\/[^/]*$/.test(location.pathname);
+  return onSite ? new URL('../appendix-a/viewers/' + page, location.href).href : MANUAL + page;
+}
+
+/* each ? button and each menu's Help opens its page of the manual in a new tab; the panel's ? opens the shown tab's */
+function setupHelpButtons() {
+  for (const el of document.querySelectorAll('[data-help]')) el.addEventListener('click', e => {
+    e.preventDefault();
+    window.open(helpUrl(el.dataset.help), '_blank', 'noopener');
+  });
+  $('helpTab').onclick = () => {
+    const tab = (document.querySelector('#tabs button[aria-selected="true"]') || {dataset: {}}).dataset.tab || 'results';
+    window.open(helpUrl({results: 'results/', view: 'view/', background: 'background/'}[tab]), '_blank', 'noopener');
+  };
 }
 
 //---------------------------------------------------------------- menus
@@ -4684,6 +4709,7 @@ function setup() {
   $('reload').onclick = reload;
   $('togglePanel').onclick = togglePanel;
   setupMenus();
+  setupHelpButtons();
   setupStudio();
 
   //drop a run folder (or its files) on the plot
@@ -4819,11 +4845,11 @@ function setupTreeSplit() {
 /* the panel's tabs: Results, View and Background */
 function setupTabs() {
   const show = name => {
-    for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
+    for (const b of document.querySelectorAll('#tabs button[data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
     for (const p of document.querySelectorAll('aside section[data-panel]')) p.hidden = p.dataset.panel !== name;
     remember('tab', name);
   };
-  for (const b of document.querySelectorAll('#tabs button')) b.onclick = () => show(b.dataset.tab);
+  for (const b of document.querySelectorAll('#tabs button[data-tab]')) b.onclick = () => show(b.dataset.tab);
   show(['results', 'view', 'background'].includes(recall('tab')) ? recall('tab') : 'results');
 }
 
@@ -4858,7 +4884,7 @@ function setupSplitter() {
 function setupHelp() {
   let timer = null, over = null;
   const leave = () => { clearTimeout(timer); timer = null; if (over) { over = null; hideTip(); } };
-  for (const area of [document.querySelector('header'), document.querySelector('aside'), $('splitter'), $('addDialog')]) {
+  for (const area of [document.querySelector('header'), document.querySelector('aside'), $('splitter'), ...document.querySelectorAll('dialog')]) {
     area.addEventListener('pointerover', e => {
       const el = e.target.closest('[data-tip]');
       if (!el || el === over || !area.contains(el)) return;

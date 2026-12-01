@@ -100,4 +100,4 @@ python3 scripts/publish_run.py logs/<study>/<run> [name]
 This copies the run to `docs/runs/<name>/` (the name defaults to the study's, such as `gravWave`). It leaves out the
 absolute paths in the viewer config, which would show where the project lives on the computer that ran it. If the
 run has a backgrounds file, it also leaves out the older background frames its logs name. Then embed the run in a
-page (see [Viewers](viewers.md)) and add a row here.
+page (see [Viewers](viewers/index.md)) and add a row here.

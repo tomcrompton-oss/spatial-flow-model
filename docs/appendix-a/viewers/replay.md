@@ -1,0 +1,19 @@
+# Replay
+
+The controls under the plot replay a run, drawing its paths as they went. A run replays over 20 seconds at ×1.
+
+- **Play** and **Pause**: the large button in the middle.
+- **Restart**: stop, clear, and go back to the start, paused, with nothing drawn yet.
+- **End**: stop, and show the whole run.
+- **Together or in turn**: the button on the left switches between playing the shown results together and playing
+  them in turn, one after another, each drawn over the last. It appears when more than one result is shown.
+- **Loop**: start again at the end, or play once.
+- **Speed**: from ×0.1 to ×10.
+- **The track**: click or drag to go to any moment in the run. The time beside it is the replay's time.
+
+When it is stopped, the replay shows the whole run.
+
+With [two views](layout.md), **Play** plays both views on one clock, so both are always at the same time.
+
+In a [player](sharing.md) embedded in a page, the button on the right opens the run full screen. In the full viewer
+opened from a player, the same button closes it.
