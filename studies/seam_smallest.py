@@ -30,6 +30,16 @@ a tenth as heavy
             not cross, to tell the seam's effect from that of passing close to the body. each is run at the step
             and at half the step
 
+  why       why the last of those paths do worse with a closed seam. general relativity's first post-Newtonian metric
+            for bodies at rest, written exactly in the flow's time T = t + S/c^2 (engine/carried.py FreeFallPN's
+            form), has the flow (1 - 2U) u, the lapse 1 - 3 U^2 and the space (1 + 2U) delta - (1 - 2U) u u / c^2,
+            with u the eikonal flow and U = Phi/c^2. the model of Part 2 has the lapse 1 and the flow
+            sqrt(1 - U) u instead. the two differ by 3/2 U u in the flow, which is a change of the time's zero
+            from place to place only if it has no curl - only where the flow runs along the pull, grad U. the
+            paths along the axis's direction are run in both, for both seams, and with the masses a quarter as
+            large (the flow half as fast): the exact form should match GR with either seam, and the model's
+            difference should fall by 8
+
 settings (environment): SEAM_RATIOS, body 0's mass over body 1's, comma separated (default 1,10,0.1); SEAM_SIZES, the
 front crossings tried for light, in units of D (default 0.1,0.03,0.01,0.003,0.001); SEAM_WORKERS (default 6); SEAM_LIGHT=0 leaves the light runs out
 
@@ -44,7 +54,7 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   #the project folder, for engine/
 import numpy as np
 from engine.flow import Body, Particle, SpecialFlowCalculator
-from engine.metric import MetricCalculator, FlowSpacetime, PostNewtonian
+from engine.metric import MetricCalculator, FlowSpacetime, PostNewtonian, potential
 from engine.two_centre import TwoCentreField
 from engine.logger import LOG_DIR
 from engine.constants import MS, C, G
@@ -219,6 +229,49 @@ def tailRun(job):
   return job, (np.array(pts), turns)
 
 
+class Resliced(FlowSpacetime):
+  """general relativity's first post-Newtonian metric for bodies at rest, written exactly in the flow's time"""
+
+  def lapseOffset(self, x, t):
+    U = potential(self.bodies, x, t)/C**2
+    return math.sqrt(1 - 6*U*U) - 1
+
+  def flow(self, x, t, region=None):
+    U = potential(self.bodies, x, t)/C**2
+    return self.calc.flow(x, region, t)*(1 - 2*U)/(1 + 4*U*U)
+
+  def space(self, x, t, region=None):
+    U = potential(self.bodies, x, t)/C**2
+    u = self.calc.flow(x, self.calc.region(x, t) if region is None else region, t)
+    return 2*U*np.eye(2) - (1 - 2*U)*np.outer(u, u)/C**2
+
+
+WHY = [(1.0, 1.0, 0.2), (1.0, 1.0, 0.5), (1.0, 0.25, 0.2), (10.0, 1.0, 0.2)]   #(body 0's mass ratio, masses' scale, y / D)
+
+
+def whyRun(job):
+  q, scale, y, seam, form, halve = job
+  pair = [Body(MS*q*scale, -D/2, 0.0), Body(MS*scale, D/2, 0.0)]
+  if form == 'GR':
+    calc = MetricCalculator(PostNewtonian(pair))
+  else:
+    flow = SpecialFlowCalculator(pair, 2)
+    f = flow.rayField()
+    if seam == 'closed':
+      r = 1e-7*D
+      L = f.sources[1].solve(np.array([-D/2, r]))[1] + 2*math.sqrt(f.GM[0]*r)
+      f.offsets = [0.0, -(1 - TAIL[q])*L]
+    calc = MetricCalculator((Resliced if form == 'exact' else FlowSpacetime)(flow, transverse='flow'))
+  p = Particle()
+  p.pos = np.array([-3.0, y])*D
+  calc.initLight(p, np.array([1.0, 0.0]))
+  pts = [p.pos.copy()]
+  while np.linalg.norm(p.pos) < 4.0*D:
+    calc.move(p, 2e-3/halve)
+    pts.append(p.pos.copy())
+  return job, np.array(pts)
+
+
 def furthest(model, gr):
   """the largest distance from the model's points to general relativity's path"""
   worst = 0.0
@@ -270,6 +323,17 @@ def main():
           turns = tails[(q, which, k, 1)][1]
           lines.append('    %-15s %10.3e (%10.3e)   crossings %d, largest turn %.1e' % (name, d1, d2, len(turns), max(turns) if turns else 0.0))
     print('\n'.join(lines[lines.index('paths across the tail of a closed seam, against GR: the furthest from GR\'s path in m (and at half the') - 1:]), flush=True)
+    forms = [('closed', 'model'), ('closed', 'exact'), ('engine', 'model'), ('engine', 'exact')]
+    why = dict(pool.map(whyRun, [(q, sc, y, seam, form, h) for q, sc, y in WHY
+                                 for seam, form in [('-', 'GR')] + forms for h in (1, 2)], chunksize=1))
+    lines += ['', 'why: light along the axis\'s direction, the model and GR written exactly in the flow\'s time, against GR:',
+              'the furthest from GR\'s path in m (and at half the step)']
+    for q, sc, y in WHY:
+      lines.append('  body 0 is %g times body 1, the masses times %g, the path %.1f D from the axis' % (q, sc, y))
+      for seam, form in forms:
+        d = [furthest(why[(q, sc, y, seam, form, h)], why[(q, sc, y, '-', 'GR', h)]) for h in (1, 2)]
+        lines.append('    %-14s %-6s %10.3e (%10.3e)' % ('closed seam' if seam == 'closed' else 'engine\'s seam', form, d[0], d[1]))
+    print('\n'.join(lines[lines.index('why: light along the axis\'s direction, the model and GR written exactly in the flow\'s time, against GR:') - 1:]), flush=True)
     jobs = [(q, s, seam, h) for q in RATIOS for s in (SIZES if LIGHT else []) for seam in ('GR', 'closed', 'engine') for h in (1, 2)]
     out = dict(pool.map(light, jobs, chunksize=1))
   for q in RATIOS:

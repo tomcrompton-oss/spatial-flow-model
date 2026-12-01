@@ -140,11 +140,38 @@ relativity less closely than before:
 the smallest, which are at the level of the step's own error.)*
 
 So moving the seam a little changes paths by tens of metres, but closing it round a body changes some paths by up
-to a kilometre in 1.4 million, about 8 parts in 10⁷, and by more when the enclosed body is the heavier one. This is not
-something the seam does to a path that crosses it. It is how well the flow describes a body that sits in another
-body's flow. The size is about the cube of the flow's speed as a fraction of the speed of light, which is the next
-order beyond the one the model is built to. That estimate gives 8 parts in 10⁷ for the equal bodies and 2 parts in 10⁵ for the heavy body, which is what the runs show, but the explanation has not been tested further. Round
+to a kilometre in 1.4 million, about 8 parts in 10⁷, and by more when the enclosed body is the heavier one. Round
 the light body of a 10 to 1 pair the same paths stay within 60 m.
+
+**The seam is not the cause.** General relativity's metric can be written exactly in the flow's time, for either
+seam. In that form the same paths follow general relativity's own to within a few metres, and the little that is
+left shrinks as the step does:
+
+| Light 0.2 $D$ from the line, past two equal bodies | Seam closed round one body | The simulation's seam |
+| --- | --- | --- |
+| The model of Part 2 | 1,040 m | 24 m |
+| General relativity written exactly in the flow's time | 7 m | 10 m |
+| The model of Part 2, with both masses a quarter as large | 130 m | 4 m |
+
+*(At half the step the first and third rows change by less than 1% with the closed seam, and the second row falls
+to 2 m.)*
+
+**The cause is a shortcut in Part 2's model.** Written exactly in the flow's time, general relativity has clocks
+that run very slightly slow even when they move with the flow, and a flow slowed by a factor $1 - 2\Phi/c^2$.
+Part 2's model keeps its clocks slowed only by their speed, and slows its flow by $\sqrt{1 - \Phi/c^2}$ instead.
+The two differ by a small extra flow, $\tfrac32(\Phi/c^2)\,\mathbf u$. Where the flow runs straight down the pull of
+gravity, that extra flow only resets the clocks by a different amount in different places, which changes no path.
+Each body's flow in its own region nearly does run that way, so with the simulation's seam the shortcut costs almost
+nothing. A body sitting in the other body's flow is different: there the flow sweeps past the body, across its pull,
+and the extra flow can no longer be absorbed into the clocks.
+
+The size bears this out. The extra flow is about the cube of the flow's speed as a fraction of the speed of light,
+so halving the flow's speed should cut the error by 8. With the masses a quarter as large, which halves the flow's
+speed, the error falls from 1,040 m to 130 m.
+
+This is one order beyond what Part 2's model is built to, so it is not a failure of that model. The corrections of
+model 3.3 in [One Potential](../part3/one-potential.md) are the ones that keep clocks slowed only by their speed for
+any flow, and they should remove it. That has not been run with a closed seam.
 
 ### The limit
 

@@ -92,6 +92,24 @@ coordinates. That separation is what lets `engine/two_centre.py` find the exact 
 Why the flow round two bodies must have a seam: a smooth flow that never stops can't run into two points and out to
 infinity. [Potential Flow](../part2/potential-flow.md).
 
+**The cut locus.** [Overview](https://en.wikipedia.org/wiki/Cut_locus)
+The places that two different shortest routes from one point reach at the same distance. Each body's $S$ is a
+distance from that body, measured with the flow's speed, and the tail behind an enclosed body is the cut locus of
+the other body. [More on Seams](../appendix-b/more-on-seams.md#the-tail).
+
+**Weighted Voronoi diagrams.** [Overview](https://en.wikipedia.org/wiki/Weighted_Voronoi_diagram)
+A Voronoi diagram divides space into the regions nearest each of several points. Adding a constant to one point's
+distances moves the boundaries, and a region vanishes once its constant exceeds the distance between the points.
+The seam is such a boundary, and moving it by a constant is this construction.
+[More on Seams](../appendix-b/more-on-seams.md#how-far-can-it-be-moved).
+
+**M. G. Crandall and P.-L. Lions, "Viscosity solutions of Hamilton–Jacobi equations", *Transactions of the American Mathematical Society* 277, 1–42 (1983).** [doi:10.1090/S0002-9947-1983-0690039-8](https://doi.org/10.1090/S0002-9947-1983-0690039-8) · [Overview](https://en.wikipedia.org/wiki/Viscosity_solution)
+The standard way to pick one solution of an equation like the flow's where its paths cross. For the flow it is the
+rule the model uses: take the smaller $S$. [Seams](../part2/seams.md#why-there-is-a-seam).
+
+**M. Castelpietra and L. Rifford, "Regularity properties of the distance functions to conjugate and cut loci for viscosity solutions of Hamilton–Jacobi equations and applications in Riemannian geometry", *ESAIM: Control, Optimisation and Calculus of Variations* (2010).** [arXiv:0812.4107](https://arxiv.org/abs/0812.4107)
+Where a solution of that kind has its creases, and how regular they are.
+
 **The restricted three-body problem and Jacobi's constant.**
 [Overview](https://en.wikipedia.org/wiki/Jacobi_integral)
 Paths in the frame turning with two bodies on circles keep one constant, Jacobi's. The turning flow's paths are
@@ -290,6 +308,19 @@ The first order beyond Newton for dust with no vorticity, in coordinates moving 
 
 **S. M. Kopeikin and Y. Xie, "Post-Newtonian reference frames for advanced theory of the lunar motion and a new generation of lunar laser ranging", *Acta Physica Slovaca* 60, 393–495 (2010).** [arXiv:0902.2416](https://arxiv.org/abs/0902.2416) · Y. Xie and S. M. Kopeikin, "Reference frames, gauge transformations and gravitomagnetism in the post-Newtonian theory of the lunar motion", [arXiv:0905.2424](https://arxiv.org/abs/0905.2424)
 A family of gauges for the Sun, Earth and Moon, one case of which they call Gullstrand–Painlevé.
+
+**V. Sahni and P. Coles, "Approximation methods for non-linear gravitational clustering", *Physics Reports* 262, 1–135 (1995).** [arXiv:astro-ph/9505005](https://arxiv.org/abs/astro-ph/9505005)
+In cosmology, matter moved by a flow with a potential runs into the same difficulty as the model's flow: its
+streams cross. This review covers the Zel'dovich approximation, where that happens, and the adhesion model, which
+repairs it.
+
+**J. Hidding, R. van de Weygaert, G. Vegter and B. J. T. Jones, "Adhesion and the geometry of the cosmic web" (2012).** [arXiv:1211.5385](https://arxiv.org/abs/1211.5385)
+The adhesion model's solution written as a weighted Voronoi diagram, the same geometry as a seam moved by a
+constant.
+
+**C.-Y. Lin and C. Soo, "Generalized Painlevé–Gullstrand metrics" (2008).** [arXiv:0810.2161](https://arxiv.org/abs/0810.2161)
+Flowing-space coordinates for one round body when flat space cannot be kept. Like the rest of the river-model
+literature it treats a single body, so it has no seam.
 
 **T. W. Baumgarte and S. L. Shapiro, "Numerical relativity and compact binaries", *Physics Reports* 376, 41–131 (2003).** [arXiv:gr-qc/0211028](https://arxiv.org/abs/gr-qc/0211028)
 A review of numerical relativity, cited for the failure of free-fall slicing where paths cross.
