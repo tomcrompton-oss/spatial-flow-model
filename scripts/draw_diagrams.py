@@ -2663,6 +2663,113 @@ def convergence():
   return W, H, shapes
 
 
+def parcelshape():
+  """a small cube of space followed as it falls towards one body (studies/space_conservation.py): drawn at five
+  distances, to the same scale. it is stretched along the flow as r^-1/2 and squeezed across it as r, so its volume
+  falls as r^3/2"""
+  W, H = 780, 330
+  shapes = [text(W/2, 28, 'A cube of space followed as it falls towards one body', 'ink', 1.0, anchor='middle')]
+  size, y = 44, 150
+  xs = (80, 195, 320, 465, 645)
+  for x, r in zip(xs, (1.0, 0.56, 0.32, 0.18, 0.10)):
+    along, across = size*r**-0.5, size*r
+    shapes += [rect(x - along/2, y - across/2, along, across, 'fill', colour='u'),
+               text(x, y + 62, '1 (the start)' if r == 1 else '%.2f' % r, 'ink', 0.85, anchor='middle'),
+               text(x, y + 84, 'volume %s' % ('1' if r == 1 else '%.2f' % r**1.5), 'ink', 0.85, anchor='middle')]
+  shapes += [text(xs[0], y + 62, '', 'ink'), arrow((60, 262), (700, 262), 'faint', 1.4),
+             text(710, 267, 'the body', 'ink', 0.85), ellipse(770, 262, 0, 0, 'ink'),
+             text(W/2, 300, 'the numbers are the distance from the body, as a share of the starting distance', 'ink', 0.85, anchor='middle')]
+  return W, H, shapes
+
+
+def parcelvolume():
+  """the volume of a followed piece of space against time, each as a share of its start and of the time it takes to
+  reach 400 km from a body (studies/space_conservation.py): round one body it falls in a straight line; round two
+  equal bodies, from the seam and from far away, it falls faster at first and slower later"""
+  import numpy as np
+  sys.path.insert(0, ROOT)
+  sys.path.insert(0, os.path.join(ROOT, 'studies'))
+  import space_conservation as sc
+  W, H = 780, 400
+  x0, x1, top, base = 90, 520, 60, 320
+  P = lambda t, v: (x0 + (x1 - x0)*t, base - (base - top)*v)
+  D = sc.D
+  equal = sc.Flow([(1.0, -D/2), (1.0, D/2)])
+  runs = [('one body: a straight line', [(0.0, 1.0), (1.0, 0.0)], 'ink'),
+          ('two equal bodies, from the seam', sc.follow(equal, -1e-4*D, 0.3*D, 0.02, sc.NEAR*D, 0), 'v'),
+          ('two equal bodies, from far away', sc.follow(equal, -3.0*D, 4.0*D, 0.02, sc.NEAR*D), 'u')]
+  shapes = [line((x0, base), (x1 + 10, base), 'ink', width=0.8), line((x0, base), (x0, top - 12), 'ink', width=0.8),
+            text(x0 - 8, top + 5, '1', 'ink', 0.8, anchor='end'), text(x0 - 8, base + 5, '0', 'ink', 0.8, anchor='end'),
+            text(x0 - 8, (top + base)/2 + 5, '½', 'ink', 0.8, anchor='end'),
+            text(x0, top - 22, 'volume, as a share of the start', 'ink', 0.85),
+            text(x0, base + 24, 'start', 'ink', 0.8, anchor='middle'), text(x1, base + 24, 'reaches the body', 'ink', 0.8, anchor='middle'),
+            text((x0 + x1)/2, base + 52, 'time, as a share of the whole fall', 'ink', 0.85, anchor='middle')]
+  for k, (words, rows, colour) in enumerate(runs):
+    if len(rows) == 2:
+      pts = [P(*q) for q in rows]
+    else:
+      end = rows[-1][0]
+      pts = [P(r[0]/end, r[6]) for r in rows]
+    shapes += poly(pts, colour, 2.2 if colour == 'ink' else 2.0)
+    shapes += [line((x1 + 40, top + 40 + 30*k), (x1 + 70, top + 40 + 30*k), colour, width=2.2),
+               text(x1 + 78, top + 45 + 30*k, words, 'ink', 0.85)]
+  return W, H, shapes
+
+
+def twoflows():
+  """one place between two equal bodies, and a small square of space followed from it three ways
+  (studies/space_conservation.py): in the left body's flow, in the right body's flow, and in the left body's flow for
+  ten seconds and then handed to the right body's. each square is drawn at several moments with the shape it has then,
+  enlarged, in the plane through both bodies"""
+  import numpy as np
+  sys.path.insert(0, ROOT)
+  sys.path.insert(0, os.path.join(ROOT, 'studies'))
+  import space_conservation as sc
+  W, H = 780, 440
+  D = sc.D
+  equal = sc.Flow([(1.0, -D/2), (1.0, D/2)])
+  S = 600/(2.3e8)
+  P = lambda x, y: (W/2 + S*x, 330 - S*y)
+  x0, s0, size = -0.25*D, 0.3*D, 11
+  shapes = [text(W/2, 26, 'A square of space followed from one place, three ways', 'ink', 1.0, anchor='middle'),
+            line(P(0, -0.06e8), P(0, 0.78e8), 'ink', dash=True, width=1.4),
+            text(P(0, 0.78e8)[0], P(0, 0.78e8)[1] - 8, "the simulation's seam", 'ink', 0.8, anchor='middle')]
+  for bx, name in ((-D/2, 'left body'), (D/2, 'right body')):
+    shapes += [ellipse(*P(bx, 0), 8, 8, 'sun', 0, 'sun'), ellipse(*P(bx, 0), 2, 2, 'ink'),
+               text(P(bx, 0)[0], P(bx, 0)[1] + 26, name, 'ink', 0.85, anchor='middle')]
+
+  def square(pos, F, colour):
+    corners = [(-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1)]
+    cx, cy = P(pos[0], pos[1])
+    return poly([(cx + size*(F[0, 0]*a + F[0, 1]*b), cy - size*(F[1, 0]*a + F[1, 1]*b)) for a, b in corners], colour, 1.8)
+
+  def leg(region, times, colour, pos=(x0, s0), F=None, t0=0.0, dash=False):
+    """the path, and the square at each of times; returns where and how it ends"""
+    pos, F = np.array(pos, dtype=float), (np.eye(3) if F is None else F)
+    t, out = t0, []
+    for until in times:
+      rows, pos, F = sc.follow(equal, pos[0], pos[1], 0.02, sc.NEAR*D, region, F0=F, t0=t, until=until, full=True)
+      t = rows[-1][0]
+      out += poly([P(r[1], r[2]) for r in rows], colour, 1.2, dash=dash)
+      out += square(pos, F, colour)
+    rows = sc.follow(equal, pos[0], pos[1], 0.02, 8e-3*D, region, F0=F, t0=t)
+    out += poly([P(r[1], r[2]) for r in rows], colour, 1.2, dash=dash)
+    return out, pos, F
+
+  shapes += square((x0, s0), np.eye(3), 'ink')
+  left, _, _ = leg(0, (7.0, 14.0, 20.0), 'u')
+  right, _, _ = leg(1, (15.0, 30.0, 45.0, 57.0), 'v')
+  first, pos, F = leg(0, (10.0,), 'w')
+  handed, _, _ = leg(1, (30.0, 50.0, 66.0), 'w', pos, F, 10.0, dash=True)
+  shapes += first + left + right + handed
+  shapes += [text(P(x0, s0)[0], P(x0, s0)[1] - 22, 'the start', 'ink', 0.85, anchor='middle'),
+             line((60, 395), (94, 395), 'u', width=2.0), text(102, 400, "in the left body's flow", 'ink', 0.85),
+             line((270, 395), (304, 395), 'v', width=2.0), text(312, 400, "in the right body's flow", 'ink', 0.85),
+             line((490, 395), (524, 395), 'w', dash=True, width=2.0), text(532, 400, 'handed over after 10 s', 'ink', 0.85),
+             text(W/2, 425, 'each outline is the square at a later moment, drawn larger than life', 'ink', 0.8, anchor='middle')]
+  return W, H, shapes
+
+
 TESTS = os.path.join(ROOT, 'docs', 'part1', 'tests', 'images')
 PART1 = os.path.join(ROOT, 'docs', 'part1', 'images')
 PART2 = os.path.join(ROOT, 'docs', 'part2', 'images')
@@ -2684,6 +2791,10 @@ for _name, _make in (('gravitywell', gravitywell), ('gravitycurves', gravitycurv
                      ('moments', moments), ('flowreading', flowreading), ('convergence', convergence)):
   DIAGRAMS[_name] = _make
   FOLDER[_name] = NOTES
+
+for _name, _make in (('parcelshape', parcelshape), ('parcelvolume', parcelvolume), ('twoflows', twoflows)):
+  DIAGRAMS[_name] = _make
+  FOLDER[_name] = os.path.join(ROOT, 'docs', 'appendix-b', 'images')
 
 for _name, (_e, _title) in SEAMFLOWS.items():
   DIAGRAMS[_name] = lambda e=_e, title=_title: seamflow(e, title)
