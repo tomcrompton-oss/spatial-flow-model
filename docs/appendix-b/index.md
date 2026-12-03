@@ -35,6 +35,9 @@ These pages answer questions that the main text does not need to ask.
   space fall at Newton's $g$? The two checks pull opposite ways.
 - **[Flows With Curl](flows-with-curl.md)** The other way out of Part 3's problem of one constant for every body, and
   why Einstein's equations close it.
+- **[What Is Kept for Space](space-conservation.md)** The flow treated as a fluid: what is kept and what is not for a
+  box fixed in place and for a volume of space followed as it falls, round one body and two. Its place in the site is
+  still to be decided.
 - **[One Time or Many](one-time-or-many.md)** What goes wrong at a moving seam when the two sides' times don't agree.
 - **[The Step and the Geodesic](step-and-geodesic.md)** Where the flow has curl, Part 1's procedure and the true path
   through flowing space part company.
