@@ -33,11 +33,16 @@ parts:
            phase apart, as at any focus on a line), and the standard wave that stays finite on the line,
                sqrt(pi t/2) [(A_a + A_b) J0(t) - i (A_b - A_a) J1(t)] exp(-i (S_a + S_b)/2 kappa),  t = (S_b - S_a)/2 kappa
            which turns into the first away from the line. also the brightness across the tail (tail.json)
+  unequal  a body ten times the other. each stream through a box across the seam; the two streams on the seam and
+           where their densities are equal; and each stream far out, in every direction, to see what the relative
+           strength of the two streams could be set by: each stream's density times r^(3/2), and the weight of the
+           heavy body's stream that makes the two together most nearly the same in every direction
   grid     S_0, S_1, rho_0 and rho_1 on a grid over the upper half plane, for the diagram (grid.json)
 
 the densities come from a volume followed down each flow to near its body (space_conservation.follow: fourth-order
 Runge-Kutta, each step a share of (distance to the nearer body)/(the flow's speed)), set so that each body takes
-space in evenly from all round and, for unequal bodies, in proportion to the square root of its mass. the shares and
+space in evenly from all round and, for unequal bodies, at a rate in proportion to its mass (so that one body
+alone has a density in proportion to the square root of its mass at a given distance). the shares and
 the stopping distance are in the summary
 
 settings (environment variables, or KEY=value arguments):
@@ -62,7 +67,7 @@ import space_conservation as sc
 for _arg in sys.argv[1:]:
   if '=' in _arg:
     os.environ[_arg.split('=', 1)[0]] = _arg.split('=', 1)[1]
-ONLY = [s for s in os.environ.get('SUPER_ONLY', 'one,streams,mean,residual,tail,grid').split(',') if s]
+ONLY = [s for s in os.environ.get('SUPER_ONLY', 'one,streams,mean,residual,tail,unequal,grid').split(',') if s]
 WORKERS = int(os.environ.get('SUPER_WORKERS', '6'))
 
 D = sc.D
@@ -307,6 +312,110 @@ def tail(lines, folder):
     json.dump(curve, f)
 
 
+def densityJob(job):
+  """for a worker: the density of one stream at one place. job is (masses, x, s, region, share, stop)"""
+  masses, x, s, region, share, stop = job
+  return density(pair(masses), x, s, region, share, stop)
+
+
+def unequal(lines):
+  masses = (10.0, 1.0)
+  flow = pair(masses)
+  field = flow.calc.rayField()
+  seam = lambda h: sc.seamAt(flow, h*D, -0.45*D, 0.45*D)
+  streamBox(lines, masses, (seam(0.3), 0.3*D, 0.0), 'a body ten times the other (the heavy one on the left)')
+  centre = (masses[0]*(-D/2) + masses[1]*(D/2))/sum(masses)
+  angles = [10.0, 35.0, 60.0, 90.0, 120.0, 145.0, 170.0]
+  jobs, index = [], {}
+
+  def ask(key, x, s, share=FINE[1]):
+    index[key] = len(jobs)
+    jobs.extend([(masses, x, s, region, share, FINE[2]) for region in (0, 1)])
+
+  for h in (0.05, 0.3, 1.0):
+    ask(('seam', h), seam(h), h*D)
+    ask(('seam coarse', h), seam(h), h*D, FINE[0])
+  line = [-0.45 + 0.9*k/36 for k in range(37)]                 #along a line 0.05 D off the axis, between the bodies
+  for px in line:
+    ask(('line', px), px*D, 0.05*D, FINE[0])
+  for r in (30.0, 100.0):
+    for a in angles:
+      ask(('far', r, a), centre + r*D*math.cos(math.radians(a)), r*D*math.sin(math.radians(a)), FINE[0])
+  #the point between the bodies where their pulls cancel, for several pairs: a little off the line, at two distances
+  ratios_ = (2.0, 3.0, 10.0, 30.0, 100.0)
+  cancel = lambda q: -D/2 + D*math.sqrt(q)/(1 + math.sqrt(q))
+  for q in ratios_:
+    for off, share in ((1e-3, FINE[1]), (3e-3, FINE[1]), (1e-3, FINE[0])):
+      index[('cancel', q, off, share)] = len(jobs)
+      jobs.extend([((q, 1.0), cancel(q), off*D, region, share, FINE[2]) for region in (0, 1)])
+  places = [(-0.3, 1e-3), (0.0, 1e-3), (0.2, 1e-3), (0.4, 1e-3), (0.26, 0.05), (0.0, 0.3), (-0.25, 0.3), (-0.4, 0.1),
+            (-0.8, 0.3), (0.3, 1.0), (-2.0, 0.5), (1.0, 3.0)]
+  for px, ps in places:
+    ask(('current', px, ps), px*D, ps*D, FINE[0])
+  with Pool(WORKERS) as pool:
+    out = pool.map(densityJob, jobs, chunksize=2)
+  both = lambda key: (out[index[key]], out[index[key] + 1])
+  lines += ['THE TWO STREAMS, a body ten times the other: densities with each body taking space in evenly from all round'
+            ' and at a rate in proportion to its mass (1 = a solar mass alone at D)',
+            '    on the seam: distance from the line (D), where the seam is (D); density of the heavy body\'s stream and the'
+            ' light body\'s (at the coarser step); their ratio; the fringes\' depth; the mean flow\'s speed over the escape speed']
+  for h in (0.05, 0.3, 1.0):
+    x, s = seam(h), h*D
+    r0, r1 = both(('seam', h))
+    c0, c1 = both(('seam coarse', h))
+    u0, u1 = flow.plane(x, s, 0), flow.plane(x, s, 1)
+    mean = (r0*u0 + r1*u1)/(r0 + r1)
+    lines.append('    %.2f  %+.5f  %.5e  %.5e  (%.5e  %.5e)  %.4f  %.4f  %.4f'
+                 % (h, x/D, r0, r1, c0, c1, r0/r1, 2*math.sqrt(r0*r1)/(r0 + r1), np.linalg.norm(mean)/math.sqrt(2*flow.potential(x, s))))
+  #where the two streams are equally dense, on the line 0.05 D off the axis
+  ratios = [both(('line', px))[0]/both(('line', px))[1] for px in line]
+  equal = None
+  for k in range(len(line) - 1):
+    if (ratios[k] - 1)*(ratios[k + 1] - 1) <= 0:
+      equal = line[k] + (line[k + 1] - line[k])*(1 - ratios[k])/(ratios[k + 1] - ratios[k])
+  lines.append('    0.05 D off the axis: the seam is at x = %+.4f D; the two streams are equally dense at x = %s D; the heavy'
+               ' stream over the light one runs from %.3f at x = %+.2f D to %.3f at x = %+.2f D'
+               % (seam(0.05)/D, ('%+.4f' % equal) if equal is not None else 'nowhere between the bodies', ratios[0], line[0],
+                  ratios[-1], line[-1]))
+  lines.append('    far out: distance from the centre of mass (D), angle from the line through the bodies, measured from the'
+               ' light body\'s side (degrees); the heavy body\'s stream\'s density x r^(3/2) and the light body\'s (D^(3/2))')
+  for r in (30.0, 100.0):
+    table = []
+    for a in angles:
+      r0, r1 = both(('far', r, a))
+      table.append((r0*r**1.5, r1*r**1.5))
+      lines.append('    %6.1f  %6.1f  %.6e  %.6e' % (r, a, table[-1][0], table[-1][1]))
+    h0, h1 = np.array([t[0] for t in table]), np.array([t[1] for t in table])
+    spread = lambda v: (v.max() - v.min())/v.mean()
+    #the weight w of the heavy stream for which w h0 + h1 varies least with direction: least squares on the deviations
+    d0, d1 = h0 - h0.mean(), h1 - h1.mean()
+    w = -(d0 @ d1)/(d0 @ d0)
+    lines.append('    at %.0f D: the heavy stream varies with direction by %.3e of itself, the light stream by %.3e; with the'
+                 ' weights as they are the two together vary by %.3e; the weight on the heavy stream that makes them most'
+                 ' even is %.4f, leaving %.3e' % (r, spread(h0), spread(h1), spread(h0 + h1), w,
+                                                 spread(w*h0 + h1) if w > 0 else float('nan')))
+
+
+  lines.append('    where the two bodies\' pulls cancel: heavy body over light; where that is (D); the heavy stream\'s density over'
+               ' the light stream\'s there, %.0e D and %.0e D off the line (and at the coarser step); the power of the mass'
+               ' the intake would have to go as for them to be equal' % (1e-3, 3e-3))
+  for q in ratios_:
+    r = [out[index[('cancel', q, off, share)]]/out[index[('cancel', q, off, share)] + 1]
+         for off, share in ((1e-3, FINE[1]), (3e-3, FINE[1]), (1e-3, FINE[0]))]
+    lines.append('    %6.1f  %+.5f  %.6f  %.6f  (%.6f)  %.5f' % (q, cancel(q)/D, r[0], r[1], r[2], 1 - math.log(r[0])/math.log(q)))
+  c = D**1.5*math.sqrt(2/(G*MS))                  #one body alone: its density x its flow is c x its pull, in these units
+  lines.append('    the two streams\' current, rho_0 u_0 + rho_1 u_1, against Newton\'s pull g times %.4f s (what one body alone'
+               ' gives): place (D); the current\'s size over c g\'s; the angle between them (degrees)' % c)
+  for px, ps in places:
+    x, s = px*D, ps*D
+    r0, r1 = both(('current', px, ps))
+    j = r0*flow.plane(x, s, 0) + r1*flow.plane(x, s, 1)
+    g = c*flow.pull(x, s)
+    cos = (j @ g)/(np.linalg.norm(j)*np.linalg.norm(g))
+    lines.append('    (%+.2f, %.3f)  %.5f  %.3f' % (px, ps, np.linalg.norm(j)/np.linalg.norm(g),
+                                                math.degrees(math.acos(max(-1.0, min(1.0, cos))))))
+
+
 def oneBody(lines):
   import mpmath
   GM = G*MS
@@ -332,12 +441,12 @@ def oneBody(lines):
                                                          3/(8*z*z), flux/first - 1))
 
 
-def streamBox(lines):
-  flow = pair()
-  centre, side = np.array([0.0, 0.3*D, 0.0]), sc.SIDE
+def streamBox(lines, masses=MASSES, centre=None, words='two equal bodies'):
+  flow = pair(masses)
+  centre, side = np.array([0.0, 0.3*D, 0.0]) if centre is None else np.array(centre), sc.SIDE
   lo, hi = centre - side/2, centre + side/2
-  lines += ['EACH STREAM THROUGH A BOX ACROSS THE SEAM: two equal bodies, a cube of side %.0f km centred at (%.4g, %.4g, 0) km'
-            % (side/1e3, centre[0]/1e3, centre[1]/1e3)]
+  lines += ['EACH STREAM THROUGH A BOX ACROSS THE SEAM: %s, a cube of side %.0f km centred at (%.4g, %.4g, 0) km'
+            % (words, side/1e3, centre[0]/1e3, centre[1]/1e3)]
   for n, share in ((3, FINE[0]), (4, FINE[1])):
     xs, ws = sc.gauss(n)
     totals = [[0.0, 0.0], [0.0, 0.0]]            #for each stream: in, out
@@ -358,8 +467,9 @@ def streamBox(lines):
       into, out = -totals[region][0], totals[region][1]
       lines.append('    %d points a side, step share %.3g: the %s body\'s stream: in %.8e, out %.8e (units of space per s),'
                    ' out less in as a share of in %+.2e' % (n, share, 'left' if region == 0 else 'right', into, out, (out - into)/into))
-  lines.append('    (the single flow, with its seam, makes 3.793 box-fulls of space a second in this box:'
-               ' studies/space_conservation.py)')
+  if masses == MASSES:
+    lines.append('    (the single flow, with its seam, makes 3.793 box-fulls of space a second in this box:'
+                 ' studies/space_conservation.py)')
 
 
 def meanFlow(lines):
@@ -389,7 +499,7 @@ def main():
            ' Runge-Kutta, each step %.3g (coarser) or %.3g of (distance to the nearer body)/(flow\'s speed), to %.3g D from'
            ' its body; figures are at the finer step. The grid: one share, %.3g, to %.3g D.'
            % (D/1e3, FINE[0], FINE[1], FINE[2], COARSE[0], COARSE[1]), '']
-  for name, part in (('one', oneBody), ('streams', streamBox), ('mean', meanFlow), ('residual', residual)):
+  for name, part in (('one', oneBody), ('streams', streamBox), ('mean', meanFlow), ('residual', residual), ('unequal', unequal)):
     if name in ONLY:
       start = len(lines)
       part(lines)

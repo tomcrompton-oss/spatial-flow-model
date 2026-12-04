@@ -8,7 +8,8 @@
     - The two bodies' flows cannot be added as flows. Their mean is too slow to be the model's flow.
     - They can be added as waves. The rule each flow obeys is the short-wave limit of a wave equation, and waves superpose.
     - Round one body the wave is known exactly. Its density and its flow are the model's, with a correction that vanishes as the wavelength shrinks.
-    - With both flows present everywhere, no space is made at the seam. Each stream's amount is kept straight through it.
+    - With both flows present everywhere, no space is made at the seam. Each stream's amount is kept straight through it, for equal bodies and for a ten to one pair.
+    - For unequal bodies the strength of one stream against the other is a free number. Letting each body take in space in proportion to its mass makes the two streams balance exactly where the bodies' pulls cancel, which is where the simulation draws its seam.
     - The two streams' waves solve the wave equation well wherever the wavelength is short beside the distance to a body. On the seam they do better than round one body.
     - At each stream's tail the rays come to a focus. The wave there is finite: a bright line with rings round it, which solves the wave equation to a fifth of a percent where the rays are wrong by factors of tens.
     - The places where the two waves are in step are exactly the curves on which a seam can be put.
@@ -120,7 +121,112 @@ seam is the far body's stream, which the single flow stops counting at the seam.
 
 This also removes a difficulty that [What Is Kept for Space](space-conservation.md) ended on. For unequal bodies no
 density could be made to agree on both sides of the seam. With two streams nothing needs to agree, because neither
-stream ends there. That has been argued here and not yet run for unequal bodies.
+stream ends there. The next section runs it.
+
+## Unequal bodies
+
+Everything above is for two equal bodies. Here the left body has ten times the mass of the right one.
+
+**Each stream still goes straight through the seam.** The box is the same size as before, centred on the seam
+60,000 km from the line through the bodies.
+
+| For each stream, through a cube 1,000 km across, centred on the seam | In (units of space a second) | Out | Out less in, as a share |
+| --- | --- | --- | --- |
+| The heavy body's stream | 1.9827 × 10¹⁹ | 1.9827 × 10¹⁹ | 9 × 10⁻¹² |
+| The light body's stream | 1.3574 × 10¹⁹ | 1.3574 × 10¹⁹ | 5 × 10⁻¹¹ |
+
+*(The same to eight digits with 3 and with 4 points along each side of the cube, and at two step sizes.)*
+
+So the claim holds. With two streams no space is made at the seam of an unequal pair either, and the mismatch of
+densities across it does not matter, because neither stream stops there.
+
+**But the two streams are no longer equal partners on the seam.** For equal bodies the two streams had the same
+density all along the seam, so their fringes were fully dark there. For the ten to one pair they do not.
+
+| On the simulation's seam, at this distance from the line | Heavy body's stream, over the light body's | Depth of the fringes | Mean flow, as a share of the escape speed |
+| --- | --- | --- | --- |
+| 0.05 $D$ | 1.02 | 1.00 | 12% |
+| 0.3 $D$ | 1.63 | 0.97 | 62% |
+| 1 $D$ | 5.68 | 0.71 | 94% |
+
+*(With each body taking space in evenly from all round, at a rate in proportion to its mass. The densities are the
+same to six digits at two step sizes.)*
+
+The ratio of the two streams changes by a factor of more than five along the seam. Changing the relative strength
+of the two streams multiplies every ratio by the same number, so no choice of strength makes them equal all along
+it. Near the line through the bodies the two are equally dense at 0.264 $D$ from the middle, where the seam is at
+0.262 $D$. That is close, but the surface of equal density is not a seam, and further out it parts from the seam
+entirely. For unequal bodies the simulation's seam is no longer the place where the two streams balance.
+
+**What sets the strength of one stream against the other?** For equal bodies symmetry settles it. For unequal
+bodies it is a free number, which the single flow does not have. Two candidates were tried.
+
+*Evenness far away fails.* The first idea was to choose the strength so that the two streams together arrive evenly
+from every direction far away, as the flow round a single body does. It does not work, because neither stream is
+even on its own.
+
+| Direction far out, measured from the light body's side of the line | Heavy body's stream | Light body's stream |
+| --- | --- | --- |
+| 10° | 4.94 | 0.117 |
+| 35° | 2.97 | 0.119 |
+| 90° | 2.80 | 0.144 |
+| 145° | 2.81 | 0.280 |
+| 170° | 2.81 | 0.877 |
+
+*(Each stream's density times the distance to the power 3/2, at 100 $D$ from the centre of mass. At 30 $D$ the
+figures differ by up to a fifth. Checked at two step sizes at 30 $D$, where they agree to seven digits.)*
+
+Each stream is brightest along its own tail. The heavy body's stream is nearly even, to about 6%, except towards
+the far side of the light body, where the light body focuses it. The light body's stream is seven times denser
+behind the heavy body than on its own side, and the heavy body bends it over a wide angle. No weighting evens the
+two out.
+
+*Intake in proportion to mass works.* The second idea is to let each body take space in at a rate in proportion
+to its mass. That is the weighting used in the tables above, and it has a simple meaning for one body alone: the
+current of space, its density times its flow, is then the body's pull $\mathbf g$ times a constant that is the
+same for every body. With it, the two streams are equally dense at one particular place.
+
+| Heavy body's mass, over the light body's | The heavy stream's density over the light stream's, where the two pulls cancel | The power of the mass that would make them exactly equal |
+| --- | --- | --- |
+| 2 | 1.000007 | 0.99999 |
+| 3 | 1.000013 | 0.99999 |
+| 10 | 1.000046 | 0.99998 |
+| 30 | 1.000129 | 0.99996 |
+| 100 | 1.000380 | 0.99992 |
+
+*(Measured 0.001 $D$ off the line through the bodies. At 0.003 $D$ off it the differences from 1 are about three and
+a half times larger, so they are the effect of being off the line and go to nothing on it. The same to six digits
+at two step sizes.)*
+
+**With intake in proportion to mass, the two streams balance where the two bodies' pulls cancel.** For mass
+ratios from 2 to 100 the two differ there by between 7 parts in a million and 4 parts in ten thousand, and that
+difference shrinks towards the line. No other power of the mass does it. The point where the
+pulls cancel is the point the simulation's seam is drawn through. So the rule ties the two-stream picture to the
+single flow's own seam: the streams are equal at the one point the seam is pinned to, and the fringes there are
+fully dark. This has been found by measurement and not derived.
+
+The rule has a second consequence, which is close but not exact. The two streams' currents can be added, and with
+this weighting the sum is nearly the pull itself, times the same constant.
+
+| Place, for the ten to one pair | The two streams' current, over the constant times the pull | Angle between them |
+| --- | --- | --- |
+| On the line, between the bodies | 0.98 to 0.99 | 0° |
+| Above the middle, 0.3 $D$ from the line | 0.98 | 0.1° |
+| 0.14 $D$ from the heavy body | 1.00 | 0.1° |
+| 1 $D$ from the line | 0.96 | 1.2° |
+| Far out, 3 $D$ from the line | 0.93 | 1.5° |
+
+*(Away from the tails, where each stream has a second sheet that is not counted here.)*
+
+The current of the two streams points along Newton's pull to within a degree or two between and around the bodies,
+and is a few percent smaller. It vanishes where the pull vanishes. It is not the pull exactly: the two differ by
+up to 8% far out, and by three degrees behind the heavy body. Both lose
+nothing between the bodies and both are swallowed by each body in proportion to its mass, which is why they are so
+alike, but the pull has no swirl and the current has a little.
+
+So for unequal bodies the two-stream picture holds together, and there is a rule that sets its one free number:
+each body takes in space in proportion to its mass. Why that rule should make the streams balance exactly where
+the pulls cancel is not understood.
 
 ## How well the two waves solve the wave equation
 
@@ -352,8 +458,9 @@ through Davies and Widrow's account of it, and Penrose's own 1996 paper, known t
 - **The tail further out and closer in.** The wave at the tail was tested at one distance behind the body. Close
   behind the body, where the wavelength is not short beside the distance to it, it has not been tried.
 - **The exact wave close to the bodies**, where the wavelength is no longer short.
-- **Unequal bodies.** Everything run here is for equal bodies. For unequal ones the relative strength of the two
-  waves is a free choice.
+- **Why intake in proportion to mass balances the streams where the pulls cancel.** It was measured, not derived.
+- **The waves and the tails for unequal bodies.** The wave equation's error and the wave at the tail were measured
+  for equal bodies only.
 - **The part of the current that comes from the fringes.** Where two waves overlap, the flow of their sum wiggles
   from fringe to fringe. Only its mean has been looked at.
 - **Both sheets of a stream behind the other body.** Each stream meets itself on its tail

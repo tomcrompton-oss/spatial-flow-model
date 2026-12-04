@@ -213,8 +213,7 @@ Pieces of space round two bodies have two kinds of history. Some come in from fa
 | Ten to one, the same place, light side | 8.7 | 3.9 × 10⁻⁴ | 21% | 4.34 |
 
 *(The one-body row is to the centre. Densities are in units of the density that one solar mass alone would need at
-the distance $D$, with each body taking space in evenly from all round and in proportion to the square root of its
-mass. The figures are the same to seven digits at two step sizes.)*
+the distance $D$, with each body taking space in evenly from all round, at a rate in proportion to its mass. The figures are the same to seven digits at two step sizes.)*
 
 - **Shape and volume go as before.** Each piece is stretched along the flow and squeezed across it, and close to
   the body it ends up behaving as it would round that body alone.
