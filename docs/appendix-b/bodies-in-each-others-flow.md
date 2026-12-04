@@ -1,5 +1,8 @@
 # 4.A Bodies in Each Other's Flow
 
+!!! wrong-turn "Wrong turn"
+    Each body is moved by the other bodies' flow, with its own left out. That works where one body is light, but an equal-mass binary's orbit turns 17% too fast.
+
 *A model that was not kept. It is introduced in [Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md).*
 
 ## The idea

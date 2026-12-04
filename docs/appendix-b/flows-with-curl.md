@@ -1,5 +1,8 @@
 # Flows With Curl
 
+!!! dead-end "Dead end"
+    Letting the flow swirl would give each body its own constant, which is the other way out of Part 3's problem. Einstein's equations close it: the swirl would need matter streaming through space in amounts that are not there.
+
 [Part 3](../part3/one-potential.md) found that a moving flow with no swirl has one constant for the whole plane,
 Bernoulli's: $u^2/2 - \partial S/\partial t = \Phi + J$. No value of $J$ suits both the Sun, whose space falls from
 rest far away ($J = 0$), and the Earth, whose space it carries. Part 3 chose $J = 0$ and curved space.

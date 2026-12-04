@@ -1,5 +1,8 @@
 # 3.C Turning Flow, Curved
 
+!!! wrong-turn "Wrong turn"
+    The turning flow with space stretched across it. That mends the bending of light, but the Moon's orbit then turns half as fast as it should.
+
 *A model that was not kept. It is introduced in [Carrying the Flow](../part3/carrying-the-flow.md).*
 
 ## The idea

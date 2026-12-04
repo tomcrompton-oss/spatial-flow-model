@@ -1,5 +1,8 @@
 # What Is Kept for Space
 
+!!! open-passage "Open passage"
+    The flow treated as a fluid, to see what is kept. It does not change the model, but two of its results may be worth coming back to: space loses volume at a rate tied to its curvature, and no density of space survives a move of the seam.
+
 !!! abstract "Key points"
     - The volume of space is not kept. More flows into any fixed region than flows out, except at a seam, where space appears.
     - Each piece of space keeps a total energy of exactly zero: its energy of motion always equals the depth of the potential it is in.
