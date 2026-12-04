@@ -213,9 +213,60 @@ The size bears this out. The extra flow is about the cube of the flow's speed as
 so halving the flow's speed should cut the error by 8. With the masses a quarter as large, which halves the flow's
 speed, the error falls from 1,040 m to 130 m.
 
-This is one order beyond what Part 2's model is built to, so it is not a failure of that model. The corrections of
-model 3.3 in [One Potential](../part3/one-potential.md) are the ones that keep clocks slowed only by their speed for
-any flow, and they should remove it. That has not been run with a closed seam.
+This is one order beyond what Part 2's model is built to, so it is not a failure of that model.
+
+### With the flow corrected
+
+[The Flow Corrected](../part2/corrected-flow.md) adds a correction to the flow that keeps clocks slowed only by
+their speed, and so makes model 2.3. Every other test on this page uses model 2.2, which leaves the correction out.
+The correction matters most wherever the flow does not run along the pull. General relativity written in the flow's time has clocks that run very slightly slow even
+when they move with space. Shifting the time a little more, by an amount built up along each flow line out from its
+body, puts that right, and the flow gains a small correction with it. Here the correction is worked out for each
+body's flow over the whole plane, and the same light is sent past again.
+
+| Light along the line's direction, 0.2 $D$ from it | The simulation's seam | Seam closed round the left body | All of space the left body's flow | All of space the right body's flow |
+| --- | --- | --- | --- | --- |
+| **Two equal bodies** | | | | |
+| Model 2.2 | 21 m | 1,047 m | 835 m | 1,047 m |
+| General relativity written exactly in the flow's time | 2.4 m | 1.8 m | 1.8 m | 1.8 m |
+| Model 2.3: clocks slowed only by their speed, the flow corrected | 2.4 m | 1.8 m | 1.8 m | 1.8 m |
+| **The left body ten times the right** | | | | |
+| Model 2.2 | 116 m | 28 km | 1.8 km | 28 km |
+| General relativity written exactly in the flow's time | 5.5 m | 4.6 m | 11 m | 4.6 m |
+| Model 2.3: clocks slowed only by their speed, the flow corrected | 5.5 m | 42 m | 12 m | 42 m |
+
+*(Furthest from general relativity's path, over about 1.4 million km, at a step of 1 millisecond by the midpoint
+rule. At 2 milliseconds the first row of each block changes by less than 1% where it is large. The other rows are
+four times larger at 2 milliseconds, so they are the step's own error, except the two figures of 42 m. Those are
+set by the grid the correction is kept on, which is 0.02 $D$ apart: with the grid twice as coarse they are 105 m,
+and no other figure in the table changes by more than 1 m.)*
+
+- **With the flow corrected, the seam can be put anywhere.** Light follows general relativity's path as closely
+  as general relativity written exactly in the flow's time does, wherever the seam is, including the limit where
+  one body has no region at all. Its clocks are slowed only by their speed. The one case that is further out, 42 m
+  for the ten to one pair, is the error of the grid and not of the correction.
+- **The correction is small.** Round two equal bodies it is about 80 to 140 metres a second, where the flow is
+  between 2,200 and 2,500 kilometres a second: 4 to 6 parts in 100,000.
+- **In a body's own region it points almost straight back along the flow,** to within 2° to 7°. A correction along
+  the flow only changes the flow's speed, which is what Part 2's shortcut already does. That is why Part 2's model
+  works for light with the simulation's seam.
+- **Where a body sits in the other body's flow it swings sideways,** by up to 56° behind the left body in the right
+  body's flow. Part 2's shortcut cannot make a sideways correction, and that is where it fails.
+
+One choice had to be made. The correction can be counted along each flow line from far away, where the falling
+clocks start, or from the body, where they arrive. Counted from far away it blows up all along the line between the
+bodies, because the flow lines that arrive there have first passed close to the other body. Counted from the body
+it is smooth throughout that body's own region. The flow's own $S$ is counted from the body, and the correction
+here is too.
+
+### A fast mass
+
+Light is a forgiving test of this correction, because for light it matters only at the order beyond the one Part 2
+works to. For a mass it matters at Part 2's own order. [The Flow Corrected](../part2/corrected-flow.md#the-test)
+runs a mass at 3,000 km/s past the two equal bodies with the simulation's seam. With the correction it ends 127 m
+from general relativity's path if it stays on one side of the seam, where Part 2's model without the correction
+ends 9.0 km from it. If it crosses the seam it ends 544 m from general relativity's path, of which about 400 m is
+not the step's error and has not been explained.
 
 So the simulation's seam is the best of the seams for Part 2's model, though not the only one. It keeps each body
 in the flow that runs most nearly along that body's own pull.
@@ -245,6 +296,6 @@ with a particle.
 more bodies, does not have it, and neither does the viewer's own drawing of a seam. The players on this page draw
 the tail from the study's own lines.)*
 
-*The code: studies/seam_rules.py (placement), studies/seam_smallest.py (how far the seam can be moved, and a body in
+*The code: studies/seam_unit_lapse.py (the flow corrected), studies/seam_rules.py (placement), studies/seam_smallest.py (how far the seam can be moved, and a body in
 the other body's flow), studies/seam_sweep.py (the players that sweep the seam), studies/seam_players.py (the
 placement player).*

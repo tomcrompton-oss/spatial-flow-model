@@ -69,7 +69,7 @@ model's paths lie on general relativity's. (The particles are in the player unde
 
 For light, a path that crosses the seam follows general relativity as closely as one that never does, to a few parts in
 10⁸, and its turn at the seam is no bigger than an ordinary step's. For the particles, the kilometres are not the seam's: a mass moving between two bodies needs one further small
-correction to the flow, which is left out here. The one that crosses
+correction to the flow, which is left out here. [The Flow Corrected](../part2/corrected-flow.md) puts it in, and the particle that never crosses then ends 127 m from general relativity's path. The one that crosses
 is within a few times the one that doesn't.
 
 ## Round and round

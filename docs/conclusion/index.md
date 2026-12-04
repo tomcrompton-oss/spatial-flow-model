@@ -44,7 +44,7 @@ Every test the kept models were run on, in the order the Parts took them.
 | Clocks on the Earth and in GPS orbit | general relativity | ✅ | 2 |
 | Lunar laser ranging, the term that follows the Sun | (2.8 ± 4.1) mm | ✅ 0.0 mm | 2 |
 | Light past Jupiter, held still | under 10 µas | ✅ 0.35 µas, where general relativity gives 0.33 | 2 |
-| A mass passing two Suns | general relativity's path | ❌ 8.7 km off: a mass among several bodies needs a further correction that Part 2's model lacks | 2 |
+| A mass passing two Suns | general relativity's path | ✅ 127 m off, the run's own error, with the flow corrected (8.7 km off without) | 2 |
 | Light grazing the Sun, the Earth moving | Cassini: 0.01 mas | ✅ 0.0000 mas | 3 |
 | Light past a moving Jupiter | about 10 µas | ✅ 0.1 µas | 3 |
 | The Moon's de Sitter turn, $k$ | under 0.01 | ✅ −0.009 | 3 |
@@ -57,8 +57,9 @@ Every test the kept models were run on, in the order the Parts took them.
 
 *In this table, µas stands for microarcseconds and mas for milliarcseconds. A milliarcsecond is a thousandth of an arcsecond, and a microarcsecond is a millionth of one.*
 
-Two rows need a word. The mass passing two Suns was run only with Part 2's model, which lacks one further small
-correction to the flow. The test has not been run again since. And the Hulse–Taylor result uses general relativity's own equations for both the motion and
+Two rows need a word. The mass passing two Suns passes only with the flow's correction for a moving mass
+([The Flow Corrected](../part2/corrected-flow.md)), and only for a mass that stays on one side of the seam: one that crosses the seam
+ends about 400 m further off, for a reason not yet found. And the Hulse–Taylor result uses general relativity's own equations for both the motion and
 the energy loss, so it tests the simulation more than the model.
 
 ## The pages that follow

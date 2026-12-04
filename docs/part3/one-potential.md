@@ -120,8 +120,13 @@ beyond Newton, written in the time kept by clocks falling with space. None is fi
 | Correction | What it is | What fixes it |
 | --- | --- | --- |
 | The flow slowed slightly | Close to the bodies, the flow is a little slower than the escape speed: $u^2 = 2\Phi(1 - \Phi/c^2)$. Part 2 already had this for bodies at rest. | Clocks falling with space must keep the time. |
-| A correction that keeps clocks slowed only by their speed | With the bodies moving, the flow needs one more small change, so that a clock is still slowed only by its speed through space. | The same rule about clocks, now with the bodies moving. In Einstein's equations it is Raychaudhuri's equation. |
+| A correction that keeps clocks slowed only by their speed | The flow needs one more small change, so that a clock is still slowed only by its speed through space. Part 2 has it for bodies at rest, as [model 2.3](../part2/corrected-flow.md). | The same rule about clocks, now with the bodies moving. In Einstein's equations it is Raychaudhuri's equation. |
 | Each body's potential carried at its velocity | A moving body's potential moves with it. That adds a small flow along the body's velocity $\mathbf V$, of size $4GMV/rc^2$ at a distance $r$ from it. | Einstein's momentum constraint. |
+
+The second correction is not only for moving bodies. For bodies at rest it is model 2.3
+([The Flow Corrected](../part2/corrected-flow.md)), where it removes Part 2's one failure, a fast mass passing two
+bodies. It is also needed wherever the flow does not run along the pull, as when a seam is closed round one body,
+and with it the seam can be put anywhere ([Where a Seam Can Be](../seams/where.md#with-the-flow-corrected)).
 
 Together they take the Moon test from 98 km to 2.7 cm. The third matters to the Moon on its own: with the first two kept and the third left out, the Moon keeps only a fifth of its de Sitter turn ($k = +0.81$), and 0.62 m is left after the fit. Later pages call the third one "the moving potentials".
 Part 4 depends on it: without it, a binary of two equal masses turns a third as fast as it should.

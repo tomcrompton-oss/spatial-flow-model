@@ -69,7 +69,7 @@ rest far away, as the flow model does ([Deriving Curved Space](deriving-curved-s
 is exactly this: clocks slowed only by their speed through space, space flowing as the potential flow (very slightly
 slower, by a quarter of $u^2/c^2$), and space stretched across the flow by $u^2/c^2$. The flow's speed says how much,
 its direction which way, and nothing else goes in. (A mass moving among several bodies needs one further
-small correction to the flow.)
+small correction to the flow, which [The Flow Corrected](corrected-flow.md) adds.)
 
 "The first order beyond Newton" has a size. Newton's gravity is what general relativity gives when everything moves slowly and gravity is weak. The corrections to it come in steps, each smaller than the last by about $v^2/c^2$. For the Earth going round the Sun, that is 1 part in 10⁸. The first order beyond Newton is the first of those steps.
 
