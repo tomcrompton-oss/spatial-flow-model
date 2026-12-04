@@ -98,8 +98,6 @@ not found in that literature.
 
 ## What is still open
 
-- **The limit where a region vanishes.** A seam can be closed round a body at any size, but no run has been made
-  in the limiting flow, where one body has no region at all.
 - **A closed seam with model 3.3's corrections.** Part 2's model does worse when a body sits in the other body's
   flow, for a reason that is understood ([Where a Seam Can Be](where.md#a-body-in-the-other-bodys-flow)). Model
   3.3's corrections should remove that, and this has not been run.

@@ -32,9 +32,10 @@ How firm is each one?
   flow's time. The static time is the time that general relativity uses for bodies at rest. A white body beside a black body has exactly such a seam, and no choice of seam removes the
   disagreement ([A White Body Beside a Black Body](white-and-black.md)). With bodies that move, the times must agree.
 - **The second always matters.** Every test on this page and the last fails without it.
-- **The third is the least certain.** A seam can be closed round a body at any size, and only the limit, where the
-  region vanishes, breaks the condition ([Where a Seam Can Be](where.md#the-limit)). No run has shown what goes
-  wrong in that limit.
+- **The third is a matter of accuracy, not of principle.** A seam can be closed round a body at any size, and only
+  the limit, where the region vanishes, breaks the condition. That limit has been run
+  ([Where a Seam Can Be](where.md#the-limit)). With general relativity written exactly in the flow's time nothing
+  goes wrong in it. In Part 2's model, paths past a body with no region of its own are less accurate.
 
 ## The rule away from seams
 
