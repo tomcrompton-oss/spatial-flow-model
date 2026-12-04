@@ -39,7 +39,7 @@ The older steps are kept for comparison: `SpecialFlowCalculator(bodies, order=1)
 | 2.1 The potential flow | `SpecialFlowCalculator(bodies, 2)` | `direction`: `'eikonal-exact'` (the default for two bodies) or `'eikonal'` (tables of paths, the default for more) | [Potential Flow](../part2/potential-flow.md), [Multiple Bodies](../part2/multiple-bodies.md) |
 | The hollow sphere's four flows | `ShellFlow(option, smooth)` in `studies/hollow_sphere.py` | `option`: `'A'`–`'D'`, the flow's direction in each half; `smooth=False` for the boundary rule | [Hollow Sphere](../part2/hollow-sphere.md) |
 | 2.2 Curved space: the potential flow, space curved | `MetricCalculator(FlowSpacetime(flow, transverse='flow'))` | `transverse`: `'flow'`, stretched across the flow by $u^2/c^2$; `True`, by $2\Phi/c^2$ (the same for the potential flow) | [Curved Space](../part2/curved-space.md) |
-| 2.3 The flow corrected | `MetricCalculator(UnitLapse(flow, chis))` in `studies/seam_unit_lapse.py` | `chis`: the correction for each body's flow, from the study's `tables` (two bodies at rest) | [The Flow Corrected](../part2/corrected-flow.md) |
+| 2.3 The flow corrected | `MetricCalculator(CorrectedFlow(flow, chis))` from `engine/corrected.py` | `chis`: the correction for each body's flow, from `correction(bodies, inner, outer, cache=folder)` (two bodies at rest; `inner` and `outer` are the nearest and furthest distances needed) | [The Flow Corrected](../part2/corrected-flow.md) |
 | General relativity, first post-Newtonian | `MetricCalculator(PostNewtonian(bodies))` | the bodies (they may move on given paths) | the reference for Parts 2 and 3 |
 
 ```python
@@ -128,6 +128,7 @@ wave's flow at each place and time.
 | Potential Flow | `two_body_tests.py` (its direction on the command line: `g`, `eikonal`, `eikonal-exact`), `multi_body_clocks.py` |
 | Hollow Sphere | `hollow_sphere.py`, `hollow_sphere_curved.py` |
 | Curved Space | `lapse_two_bodies.py`, `hollow_sphere_curved.py`, `multi_body_pn.py`, `constraints.py` |
+| The Flow Corrected | `corrected_flow.py` |
 | Multiple Bodies | `three_bodies.py` |
 | Seams (the interlude) | `seam_unit_lapse.py`, `seam_sweep.py`, `seam_crossing.py`, `seam_rules.py`, `seam_smallest.py`, `seam_energy.py`, `seam_frames.py`, `seam_moving.py`, `seam_space.py`, `white_black_pair.py`, `seam_players.py` |
 | Carrying the Flow | `moving_bodies.py`, `turning_eikonal.py` |
