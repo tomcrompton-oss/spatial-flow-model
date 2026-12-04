@@ -143,6 +143,7 @@ wave's flow at each place and time.
 | Each Body Separately | `split_bodies.py` |
 | Flows With Curl | `curl_flows.py` |
 | What Is Kept for Space | `space_conservation.py` |
+| Two Flows at Once | `flow_superposition.py` |
 | One Time or Many | `light_two_rays.py` |
 | Two Checks on Every Model | `conserved_quantities.py`, `flow_gravity.py` |
 

@@ -2770,6 +2770,133 @@ def twoflows():
   return W, H, shapes
 
 
+def flowfringes():
+  """two equal bodies' flows added as waves (studies/flow_superposition.py): the bright fringes, where the two waves
+  are in step, are the curves where S_0 - S_1 is a whole number of wavelengths - the same curves as the possible
+  seams (studies/seam_smallest.py). drawn for a wavelength that puts 25 fringes on the line between the bodies; the
+  simulation's seam is the middle one"""
+  import numpy as np
+  sys.path.insert(0, ROOT)
+  sys.path.insert(0, os.path.join(ROOT, 'studies'))
+  import seam_smallest as ss
+  W, H = 760, 560
+  D = ss.D
+  S, cx, cy, halfx, halfy = 250, 380, 290, 1.4, 0.95
+  P = lambda x, y: (cx + S*x, cy - S*y)
+  inside = lambda x, y: abs(x) < halfx and abs(y) < halfy
+  field = ss.bare(1.0)
+  L = ss.bodyValue(field, 1.0)
+  shapes = [rect(cx - S*halfx, cy - S*halfy, 2*S*halfx, 2*S*halfy, colour='faint'),
+            text(W/2, 26, 'The two flows added as waves: where they are in step', 'ink', 1.0, anchor='middle')]
+  thetas = np.concatenate([np.linspace(1e-6, 0.9*math.pi, 91), math.pi - 0.1*math.pi*np.logspace(0, -3, 20)])
+  N = 13
+  for n in range(0, N):
+    a = -n*2*L/N                                   #this fringe and its mirror image
+    r = [ss.seamRadius(field, a, t) for t in thetas]
+    for mirror in ((1, -1) if n else (1,)):
+      for sign in (1, -1):
+        run = []
+        for rr, t in zip(r, thetas):
+          x, y = mirror*(-0.5 + rr*math.cos(t)/D), sign*rr*math.sin(t)/D
+          if rr < math.inf and inside(x, y):
+            run.append(P(x, y))
+          elif len(run) > 1:
+            shapes += poly(run, 'ink' if n == 0 else 'u', 2.4 if n == 0 else 1.1, dash=(n == 0))
+            run = []
+          else:
+            run = []
+        if len(run) > 1:
+          shapes += poly(run, 'ink' if n == 0 else 'u', 2.4 if n == 0 else 1.1, dash=(n == 0))
+  for bx in (-0.5, 0.5):
+    shapes += [ellipse(*P(bx, 0), 8, 8, 'sun', 0, 'sun'), ellipse(*P(bx, 0), 2, 2, 'ink')]
+  shapes += [line((150, 540), (184, 540), 'u', width=1.4), text(192, 545, 'a fringe: the two waves in step', 'ink', 0.85),
+             line((440, 540), (474, 540), 'ink', dash=True, width=2.4), text(482, 545, "the simulation's seam", 'ink', 0.85)]
+  return W, H, shapes
+
+
+def meanflow():
+  """the mean of two equal bodies' flows, each weighted by its density (studies/flow_superposition.py's grid): arrows
+  whose length is the mean flow's speed as a share of the escape speed there. it has no seam, and it is slow between
+  the bodies, where the two flows oppose each other"""
+  import json
+  sys.path.insert(0, ROOT)
+  sys.path.insert(0, os.path.join(ROOT, 'studies'))
+  cache = os.path.join(ROOT, 'notes', 'review', 'scratch', 'flow_superposition_grid.json')
+  if os.path.exists(cache):
+    with open(cache) as f:
+      data = json.load(f)
+  else:
+    import flow_superposition as fs
+    data = fs.grid()
+    os.makedirs(os.path.dirname(cache), exist_ok=True)
+    with open(cache, 'w') as f:
+      json.dump(data, f)
+  W, H = 760, 560
+  D = data['D']
+  S, cx, cy = 250, 380, 290
+  P = lambda x, y: (cx + S*x/D, cy - S*y/D)
+  shapes = [rect(cx - S*1.4, cy - S*0.95, 2*S*1.4, 2*S*0.95, colour='faint'),
+            text(W/2, 26, 'The mean of the two flows', 'ink', 1.0, anchor='middle'),
+            line(P(0, -0.95*D), P(0, 0.95*D), 'faint', dash=True, width=1.2)]
+  G_, MS_ = 6.6743e-11, 1.98847e30
+  for k, row in enumerate(data['rows']):
+    i, j = k % data['nx'], k // data['nx']
+    if row is None or i % 3 or j % 3 or j == 0:
+      continue
+    x, s, u0x, u0s, r0, _, u1x, u1s, r1, _ = row
+    mx, ms = (r0*u0x + r1*u1x)/(r0 + r1), (r0*u0s + r1*u1s)/(r0 + r1)
+    escape = math.sqrt(2*G_*MS_*sum(m/math.hypot(x - bx, s) for m, bx in zip(data['masses'], (-D/2, D/2))))
+    scale = 0.085*D/escape                               #an arrow as long as this for the full escape speed
+    for sign in (1, -1):
+      a = P(x - mx*scale/2, sign*(s - ms*scale/2))
+      b = P(x + mx*scale/2, sign*(s + ms*scale/2))
+      shapes.append(arrow(a, b, 'u', 1.2))
+  for bx in (-0.5, 0.5):
+    shapes += [ellipse(*P(bx*D, 0), 8, 8, 'sun', 0, 'sun'), ellipse(*P(bx*D, 0), 2, 2, 'ink')]
+  shapes += [arrow((120, 540), (120 + 0.085*S, 540), 'u', 1.2), text(120 + 0.085*S + 10, 545, 'an arrow this long: the escape speed', 'ink', 0.85),
+             line((450, 540), (484, 540), 'faint', dash=True, width=1.2), text(492, 545, 'where the single flow has its seam', 'ink', 0.85)]
+  return W, H, shapes
+
+
+def tailwave():
+  """the brightness of the right body's stream across its tail, behind the left body (studies/flow_superposition.py's
+  tail.json): the two sheets as rays, whose density goes as one over the distance from the line, against the wave
+  that stays finite there, for the fringe diagram's wavelength; each as a multiple of the left body's own stream's
+  density on the line"""
+  import json
+  sys.path.insert(0, ROOT)
+  sys.path.insert(0, os.path.join(ROOT, 'studies'))
+  import flow_superposition as fs
+  cache = os.path.join(ROOT, 'notes', 'review', 'scratch', 'flow_superposition_tail.json')
+  if not os.path.exists(cache):
+    os.makedirs(os.path.dirname(cache), exist_ok=True)
+    fs.tail([], os.path.dirname(cache))
+    os.rename(os.path.join(os.path.dirname(cache), 'tail.json'), cache)
+  with open(cache) as f:
+    data = json.load(f)
+  W, H = 680, 400
+  x0, x1, top, base = 90, 620, 60, 320
+  D, most = data['D'], 4.0
+  X = lambda s: x0 + (x1 - x0)*s/(0.25*D)
+  Y = lambda v: base - (base - top)*min(v, most)/most
+  shapes = [line((x0, base), (x1 + 10, base), 'ink', width=0.8), line((x0, base), (x0, top - 12), 'ink', width=0.8),
+            text(x0, top - 22, "brightness, as a multiple of the left body's own stream there", 'ink', 0.85),
+            text((x0 + x1)/2, base + 52, 'distance from the line through the bodies, in units of D', 'ink', 0.85, anchor='middle')]
+  for v in range(0, 5):
+    shapes += [line((x0 - 4, Y(v)), (x0 + 4, Y(v)), 'ink', width=0.8), text(x0 - 10, Y(v) + 5, '%d' % v, 'ink', 0.8, anchor='end')]
+  for k in range(0, 6):
+    shapes += [line((X(0.05*k*D), base - 4), (X(0.05*k*D), base + 4), 'ink', width=0.8),
+               text(X(0.05*k*D), base + 24, '%.2f' % (0.05*k), 'ink', 0.8, anchor='middle')]
+  rays = [(X(s), Y((sheet[0]**2 + sheet[1]**2)/data['near'])) for s, sheet in zip(data['s'], data['sheets'])]
+  wave = [(X(s), Y(abs(fs.tailWaves(sheet, data['kappa'])[1])**2/data['near'])) for s, sheet in zip(data['s'], data['sheets'])]
+  shapes += poly([q for q in rays if q[1] > top + 1], 'v', 1.6, dash=True) + poly(wave, 'u', 2.2)
+  shapes += [line((x0, Y(1)), (x1, Y(1)), 'faint', dash=True, width=1.0),
+             line((330, 90), (360, 90), 'v', dash=True, width=1.6), text(368, 95, 'the two sheets as rays', 'ink', 0.85),
+             line((330, 116), (360, 116), 'u', width=2.2), text(368, 121, 'the wave that stays finite', 'ink', 0.85),
+             line((330, 142), (360, 142), 'faint', dash=True, width=1.0), text(368, 147, "the left body's own stream", 'ink', 0.85)]
+  return W, H, shapes
+
+
 TESTS = os.path.join(ROOT, 'docs', 'part1', 'tests', 'images')
 PART1 = os.path.join(ROOT, 'docs', 'part1', 'images')
 PART2 = os.path.join(ROOT, 'docs', 'part2', 'images')
@@ -2792,7 +2919,8 @@ for _name, _make in (('gravitywell', gravitywell), ('gravitycurves', gravitycurv
   DIAGRAMS[_name] = _make
   FOLDER[_name] = NOTES
 
-for _name, _make in (('parcelshape', parcelshape), ('parcelvolume', parcelvolume), ('twoflows', twoflows)):
+for _name, _make in (('parcelshape', parcelshape), ('parcelvolume', parcelvolume), ('twoflows', twoflows),
+                     ('flowfringes', flowfringes), ('meanflow', meanflow), ('tailwave', tailwave)):
   DIAGRAMS[_name] = _make
   FOLDER[_name] = os.path.join(ROOT, 'docs', 'appendix-b', 'images')
 
