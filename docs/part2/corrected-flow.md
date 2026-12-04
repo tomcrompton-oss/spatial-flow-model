@@ -3,7 +3,8 @@
 !!! abstract "Key points"
     - Model 2.3 adds one small correction to the flow, so that clocks moving with space keep the time to the first order beyond Newton.
     - With it, a fast mass passing two bodies follows general relativity's path to within the run's own error, where model 2.2 was 9 km out.
-    - The correction has to be worked out along every flow line and kept on a grid, and only this one test has been run again with it.
+    - Lunar laser ranging and light past Jupiter come out as they did with model 2.2.
+    - The correction has to be worked out along every flow line beforehand, which takes from a few minutes to about twenty for each pair of bodies.
 
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
@@ -13,7 +14,7 @@
 
 [Curved Space](curved-space.md) passes every test with light and with clocks. It fails one test with a fast mass,
 which the [scorecard](conclusion.md#the-scorecard) lists last. This page finds what model 2.2 leaves out, puts it
-in, and runs that test again. The result is model 2.3.
+in, and runs that test again, with two of the tests model 2.2 passed. The result is model 2.3.
 
 !!! note "Reader's note"
     This page is mathematical in its middle section. The result is that the flow gains a correction of a few parts
@@ -103,32 +104,49 @@ general relativity written exactly in the flow's time (whose clocks are not slow
 | --- | --- | --- |
 | Model 2.2 | 9.0 km | 21 km |
 | General relativity written exactly in the flow's time | 92 m | 152 m |
-| Model 2.3 | 127 m | 544 m |
+| Model 2.3 | 94 m | 160 m |
 
-*(Furthest from general relativity's path, at a step of 0.05 seconds by the midpoint rule. Model 2.2 gives 8.7 km
-and 19 km at a step of 0.2 seconds, which are the figures quoted on other pages, and 8.9 km and 21 km at 0.1
-seconds. The second row falls four times each time the step is halved, so it is the step's own error. The
-correction is kept on a grid 0.02 of the bodies' separation apart. With the grid twice as coarse the third row is
-560 m and 969 m.)*
+*(Furthest from general relativity's path, at a step of 0.05 seconds by the midpoint rule. At steps of 0.2 and 0.1
+seconds model 2.2 gives 8.7 km and 8.9 km on one side, and 19 km and 21 km across. The second row is the same
+spacetime as general relativity's, so what it is out by is the step's error, and it falls four times each time the
+step is halved. Model 2.3 falls with it: 1,477 m, 371 m and 94 m on one side, and 2,252 m, 597 m and 160 m across.
+With the correction's grids twice as coarse it gives 109 m and 136 m.)*
 
-- **On one side of the seam the failure goes.** The mass ends 127 m from general relativity's path, where model
-  2.2 ends 9.0 km from it. Most of the 127 m is the step's error, and the rest is the grid's, which fell from about
-  470 m to about 35 m when the grid was made twice as fine.
-- **Across the seam about 400 m is left,** beyond the step's error. It halved when the grid was made twice as
-  fine, so some of it is the grid. The rest may come from the crossing, because the seam is still placed where the
-  uncorrected flows agree. That has not been checked.
+- **The failure goes.** The mass ends 94 m from general relativity's path, where model 2.2 ends 9.0 km from it.
+  The 94 m is the step's error: general relativity written exactly in the flow's time is 92 m out at the same step.
+- **Crossing the seam makes no difference.** The mass that crosses ends 160 m out, against 152 m for the exact
+  form.
 - **Light is unchanged.** Light passing the same bodies stays within 2.4 m of general relativity's path with model
   2.3, which is the step's error. With model 2.2 it stays within 21 m.
+
+## The tests model 2.2 passed
+
+Two of model 2.2's tests are run again with the correction in, from [Curved Space](curved-space.md).
+
+| Test | Model 2.2 | Model 2.3 | General relativity |
+| --- | --- | --- | --- |
+| Lunar laser ranging: the term that follows the Moon's angle from the Sun | +9.59 mm | +9.59 mm | +9.59 mm |
+| Light past Jupiter at 1 Jupiter radius: the bending with both bodies, less each alone | +0.35 µas | +0.35 µas | +0.35 µas |
+| The same at 10 Jupiter radii | −0.005 µas | −0.005 µas | −0.015 µas |
+
+*(Lunar ranging: the same to a hundredth of a millimetre with the line to the Moon cut into 400 pieces and into
+800, and with the correction's grids twice as coarse. Light past Jupiter: at half the step of
+studies/lapse_two_bodies.py. At that study's own step general relativity gives +0.33 µas at 1 Jupiter radius, and
+the two models are unchanged. Model 2.3 is the same at both grids. µas stands for microarcseconds.)*
+
+The correction changes neither. Both are tests with light, where it matters only at the order beyond the one Part
+2 works to.
 
 ## What it costs
 
 Model 2.2 needs nothing beyond the flow. Model 2.3 needs the correction worked out beforehand, by following a flow
-line from every point of a grid down to its body, and the grid's coarseness then limits how well the model does.
-That is the heaviest calculation in Part 2.
+line down to its body from every point of a grid. The grids are laid round each body, evenly spaced in angle and in
+the logarithm of distance, so that they are fine close to a body and coarse far away. For two equal bodies that
+takes a few minutes, and for very unequal ones, such as the Sun and the Earth, about twenty.
 
-For that reason the other tests on the scorecard have not been run again with model 2.3. They are tests with light
-and with clocks, which model 2.2 already passes, and the pages after this one use model 2.2 unless they say
-otherwise.
+It is built for two bodies. The other tests on the scorecard have not been run again with model 2.3: they are tests
+of Newton's gravity and of clocks, which model 2.2 already passes, and the pages after this one use model 2.2
+unless they say otherwise.
 
 ## Where it comes back
 
@@ -137,8 +155,9 @@ otherwise.
 - **[One Potential](../part3/one-potential.md#the-flows-corrections)** has the same correction for moving bodies,
   as the second of model 3.3's three.
 
-*The code: studies/seam_unit_lapse.py (the correction, the light and the masses; the correction's grid is set by
-UNIT_SPACING, and the run takes about fifty minutes).*
+*The code: engine/corrected.py (the model), studies/corrected_flow.py (the masses, lunar ranging and light past
+Jupiter; about an hour and a half), studies/seam_unit_lapse.py (the light past two equal bodies, and the correction's
+size).*
 
 !!! example "Going further"
     - [Deriving Curved Space](deriving-curved-space.md): the derivation this page finishes.

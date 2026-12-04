@@ -27,14 +27,15 @@ with all of space the left body's stream or the right body's - in three forms:
   model   Part 2's model with space curved (FlowSpacetime, transverse 'flow')
   exact   general relativity written exactly in the flow's time, W = S, its lapse not 1 (ExactTime)
   unit    the form above: lapse 1, the flow corrected by chi (UnitLapse)
-and masses are sent past the two equal bodies with the simulation's seam, in the same three forms: for a mass the
-lapse's part is of the first order beyond Newton, where for light it is of the next
+(masses, for which the lapse's part is of the first order beyond Newton where for light it is of the next, are
+sent past in studies/corrected_flow.py, with the engine's version of this form: engine/corrected.py. that version
+keeps chi on grids round each body, for the simulation's seam; the grid here covers the whole plane, for any seam)
 
 settings (environment variables, or KEY=value arguments):
   UNIT_WORKERS  processes (6)
   UNIT_FOLDER   where the logs go (logs/seamUnitLapse/seamUnitLapse_<datetime>)
   UNIT_CACHE    a folder to keep chi's tables in between runs (none)
-  UNIT_SPACING  the spacing of chi's grid, in D (0.02; at 0.04 a fast mass on one side of the seam is 560 m out, not 127 m)
+  UNIT_SPACING  the spacing of chi's grid, in D (0.02)
   UNIT_PAIRS    the left body's mass over the right's, for each pair to run (1,10)
 run: python3 studies/seam_unit_lapse.py     (about fifty minutes, most of it chi's two tables; writes summary.log)
 """
@@ -95,8 +96,19 @@ def chiAt(job):
   pos, total = np.array([x, max(s, 1e-9*D)], dtype=float), 0.0
   if min(math.hypot(x - bx, s) for bx in where) < CLOSE*D:
     return float('nan')
+  def rate(p, u):
+    #3 Phi^2 + psi, less the rate at which the lone body's part changes along this flow line, u . grad of it (which
+    #is not -3 Phi_i^2: the flow is not the lone body's)
+    d = np.array([p[0] - where[i], p[1]])
+    Up = U(p)
+    return 3*Up*Up + psi(p) + 1.5*math.sqrt(2)*GM[i]**1.5*(u @ d)/math.hypot(d[0], d[1])**2.5
   for _ in range(100000):
-    if math.hypot(pos[0] - where[i], pos[1]) < END*D:
+    r = math.hypot(pos[0] - where[i], pos[1])
+    if r < END*D:
+      #the rest of the way in: the rate goes as 1/r there, and the fall from r takes dr/sqrt(2 GM_i/r), which adds
+      #up to twice the rate times r over the speed. left out, it is a hundredth of chi and it jitters from one
+      #grid point to the next with where the last step happened to stop
+      total += 2*rate(pos, math.sqrt(2*U(pos))*source.solve(pos)[0])*r/math.sqrt(2*GM[i]/r)
       break
     near = min(math.hypot(pos[0] - bx, pos[1]) for bx in where)
     speed = math.sqrt(2*U(pos))
@@ -107,11 +119,7 @@ def chiAt(job):
     u = math.sqrt(2*Umid)*source.solve(mid)[0]
     pos = pos + u*dt
     pos[1] = abs(pos[1])
-    #the lone body's part changes along this flow line at the rate u . grad of it, which is not -3 Phi_i^2: the flow
-    #is not the lone body's
-    d = np.array([mid[0] - where[i], mid[1]])
-    alone = 1.5*math.sqrt(2)*GM[i]**1.5*(u @ d)/math.hypot(d[0], d[1])**2.5
-    total += (3*Umid*Umid + psi(mid) + alone)*dt
+    total += rate(mid, u)*dt
   return total
 
 
@@ -265,46 +273,6 @@ def lightJob(job):
   return job[:5], np.array(pts)
 
 
-MASSES = [('a mass at 3,000 km/s that stays on one side of the seam', (-0.25, -1.5), (0.0, 1.0), 3e6),
-          ('a mass at 3,000 km/s across the middle', (-1.0, 0.25), (1.0, 0.0), 3e6)]
-
-
-def massJob(job):
-  """for a worker: one mass past two equal bodies, the simulation's seam. job is (which mass, the form, how much the
-  step is cut, chi's cache). it starts with the same velocity in general relativity's own time in every form"""
-  which, form, halve, cache = job
-  calc = calculator(1.0, 'seam', form, tables(1.0, cache) if form == 'unit' else None)
-  _, start, direction, speed = MASSES[which]
-  p = Particle()
-  p.pos = np.array(start)*D
-  v = speed*np.array(direction)
-  if form != 'GR':
-    S = calc.spacetime
-    region = S.region(p.pos, 0.0)
-    slope = S.gradW(p.pos, 0.0, region) if form == 'unit' else -S.calc.flow(p.pos, region, 0.0)
-    v = v/(1 + (slope @ v)/C**2)
-  calc.initPV(p, v)
-  pts = [p.pos.copy()]
-  while np.linalg.norm(p.pos) < 3.0*D and len(pts) < 400000:
-    calc.move(p, 0.2/halve)
-    pts.append(p.pos.copy())
-  return job[:3], np.array(pts)
-
-
-def masses(lines, cache):
-  jobs = [(which, form, halve, cache) for which in range(len(MASSES)) for form in ('GR', 'model', 'exact', 'unit') for halve in (1, 2, 4)]
-  with Pool(WORKERS) as pool:
-    out = dict(pool.map(massJob, jobs, chunksize=1))
-  lines.append('masses past two equal bodies, the simulation\'s seam: furthest from general relativity\'s path (m), at steps'
-               ' of 0.2, 0.1 and 0.05 s')
-  for which, (label, _, _, _) in enumerate(MASSES):
-    lines.append('    %s' % label)
-    for form, words in (('model', "Part 2's model"), ('exact', "general relativity in the flow's time, lapse not 1"),
-                        ('unit', 'clocks slowed only by their speed, the flow corrected')):
-      lines.append('      %-52s %s' % (words, ',  '.join('%10.2f' % ss.furthest(out[(which, form, h)], out[(which, 'GR', h)]) for h in (1, 2, 4))))
-  lines.append('')
-
-
 def main():
   folder = os.environ.get('UNIT_FOLDER') or os.path.join(LOG_DIR, 'seamUnitLapse', 'seamUnitLapse_' + datetime.now().strftime('%Y-%m-%d_%H-%M-%S'))
   os.makedirs(folder, exist_ok=True)
@@ -347,10 +315,6 @@ def main():
           cells.append('%s: %9.2f (%9.2f)' % (name, d[0], d[1]))
         lines.append('      %-52s %s' % (words, ';  '.join(cells)))
     lines.append('')
-    print('\n'.join(lines[start:]), flush=True)
-  if 1.0 in PAIRS:
-    start = len(lines)
-    masses(lines, cache)
     print('\n'.join(lines[start:]), flush=True)
   with open(os.path.join(folder, 'summary.log'), 'w') as f:
     f.write('\n'.join(lines) + '\n')

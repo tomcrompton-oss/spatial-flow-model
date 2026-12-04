@@ -110,7 +110,8 @@ doing. All of these agree with general relativity on the tests they were run on.
 | --- | --- | --- |
 | One body, of any mass, with light or particles near it | 1.2, the flow model. It is exact general relativity | `SpecialFlowCalculator([Body(M)])` |
 | One spinning black hole | 1.3, the twisting flow | `KerrFlowCalculator([Body(M, spin=a)])` |
-| Several bodies held still | 2.2, the potential flow with space curved | `MetricCalculator(FlowSpacetime(flow, transverse='flow'))` |
+| Several bodies held still, with light or clocks | 2.2, the potential flow with space curved | `MetricCalculator(FlowSpacetime(flow, transverse='flow'))` |
+| Two bodies held still, with a fast mass moving among them | 2.3, the flow corrected. Its correction takes from a few minutes to about twenty to work out for each pair of bodies | `MetricCalculator(CorrectedFlow(flow, correction(bodies)))` from `engine/corrected.py` |
 | Two bodies going round each other on circles, with light or a light body moving among them | 3.2 and 3.3, one potential | see [Models](models.md#part-3-bodies-on-given-paths) |
 | Two bodies moving each other | 4.1. The model's bodies follow general relativity's two-body equations, and it is those that are stepped | `EIHBinary` in `engine/radiation.py` |
 
