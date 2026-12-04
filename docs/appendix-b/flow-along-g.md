@@ -1,5 +1,8 @@
 # 2.B Flow Along g
 
+!!! wrong-turn "Wrong turn"
+    The flow's speed is taken from the potential and pointed along Newton's pull. The speed is right, and the model that was kept keeps it. The direction is wrong: space falls at the wrong rate, by 0.54 m/s² at the Earth.
+
 *A model that was not kept. It is introduced in [The Two Body Problem](../part2/two-body-problem.md).*
 
 ## The idea

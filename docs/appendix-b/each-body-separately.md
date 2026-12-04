@@ -1,5 +1,8 @@
 # Each Body Separately
 
+!!! wrong-turn "Wrong turn"
+    Each body is given its own exact one-body flow, and their effects are applied one after another. It passes most tests where one body is much heavier, and fails for two bodies of comparable mass.
+
 **The idea.** One body's flow is general relativity exactly, and to first order in $G$, general relativity's effects of
 several bodies simply add. So instead of looking for one flow that serves every body, give each body its own exact
 one-body flow, work out what each alone would do to a particle in a step, and apply the changes one after the other.

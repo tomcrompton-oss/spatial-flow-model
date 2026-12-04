@@ -1,5 +1,8 @@
 # 3.B Turning Flow
 
+!!! wrong-turn "Wrong turn"
+    Part 2's flow, built in the frame that turns with two bodies on circles. It carries each body's space with the body and passes Newton's tests, but light grazing the Sun is bent 9.6 milliarcseconds too little.
+
 *A model that was not kept. It is introduced in [Carrying the Flow](../part3/carrying-the-flow.md).*
 
 ## The idea

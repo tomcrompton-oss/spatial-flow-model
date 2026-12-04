@@ -8,6 +8,26 @@ A rabbit hole here is a path that was followed far enough to learn something fro
 appendix is needed to follow the main text. It is for the reader who asks "why not do it the obvious way?", and for
 anyone who wants to check that the obvious ways were tried.
 
+## How the pages are rated
+
+Think of the work as finding a way through a maze. Each page here opens with a box that says, in a sentence or two,
+what was tried, and gives it one of five ratings.
+
+!!! dead-end "Dead end"
+    Clearly wrong, but worth noting so that nobody goes that way again.
+
+!!! wrong-turn "Wrong turn"
+    It goes some way, and may get part of the answer right, but it does not lead to the model.
+
+!!! detour "Detour"
+    A different road, perhaps a longer one, that comes out at the same place.
+
+!!! open-passage "Open passage"
+    Interesting, and not followed to its end. It may be worth coming back to.
+
+!!! lookout "Lookout"
+    Not a path at all, but a place to see the maze from: a check or a test that applies to every path.
+
 There are two kinds of page.
 
 ## Models that were not kept
@@ -27,19 +47,19 @@ in it always means a model that failed.
 
 These pages answer questions that the main text does not need to ask.
 
-- **[How Much Gravity Can Go in the Clocks?](clocks.md)** The flow model puts all of gravity into the flow. A whole
+- **[How Much Gravity Can Go in the Clocks?](clocks.md)** *Detour.* The flow model puts all of gravity into the flow. A whole
   family of models moves part of it into the clocks instead, and every member is general relativity.
-- **[Each Body Separately](each-body-separately.md)** Give each body its own exact one-body flow and add their effects.
+- **[Each Body Separately](each-body-separately.md)** *Wrong turn.* Give each body its own exact one-body flow and add their effects.
   It passes most tests with one body much heavier, and fails binaries of comparable masses.
-- **[Two Checks on Every Model](two-checks.md)** Does a model keep the energy its symmetries require, and does its
+- **[Two Checks on Every Model](two-checks.md)** *Lookout.* Does a model keep the energy its symmetries require, and does its
   space fall at Newton's $g$? The two checks pull opposite ways.
-- **[Flows With Curl](flows-with-curl.md)** The other way out of Part 3's problem of one constant for every body, and
+- **[Flows With Curl](flows-with-curl.md)** *Dead end.* The other way out of Part 3's problem of one constant for every body, and
   why Einstein's equations close it.
-- **[What Is Kept for Space](space-conservation.md)** The flow treated as a fluid: what is kept and what is not for a
+- **[What Is Kept for Space](space-conservation.md)** *Open passage.* The flow treated as a fluid: what is kept and what is not for a
   box fixed in place and for a volume of space followed as it falls, round one body and two.
-- **[Two Flows at Once](superposition.md)** Whether space could be both bodies' flows at once, as waves are. It can,
+- **[Two Flows at Once](superposition.md)** *Detour.* Whether space could be both bodies' flows at once, as waves are. It can,
   and nothing measurable changes: light follows general relativity's path in either stream, and with both kept no
   space is made at the seam.
-- **[One Time or Many](one-time-or-many.md)** What goes wrong at a moving seam when the two sides' times don't agree.
-- **[The Step and the Geodesic](step-and-geodesic.md)** Where the flow has curl, Part 1's procedure and the true path
+- **[One Time or Many](one-time-or-many.md)** *Dead end.* What goes wrong at a moving seam when the two sides' times don't agree.
+- **[The Step and the Geodesic](step-and-geodesic.md)** *Lookout.* Where the flow has curl, Part 1's procedure and the true path
   through flowing space part company.

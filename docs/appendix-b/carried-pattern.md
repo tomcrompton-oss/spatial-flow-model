@@ -1,5 +1,8 @@
 # 3.A Carried Pattern
 
+!!! dead-end "Dead end"
+    A moving body takes the pattern of its flow along, but not the space. A ball let go beside the moving Earth then drifts 575 km sideways, which breaks the oldest rule in mechanics.
+
 *A model that was not kept. It is introduced in [Carrying the Flow](../part3/carrying-the-flow.md).*
 
 ## The idea
