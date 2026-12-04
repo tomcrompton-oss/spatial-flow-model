@@ -318,6 +318,44 @@ repairs it.
 The adhesion model's solution written as a weighted Voronoi diagram, the same geometry as a seam moved by a
 constant.
 
+**L. M. Widrow and N. Kaiser, "Using the Schrödinger equation to simulate collisionless matter", *The Astrophysical Journal* 416, L71–L74 (1993).** [doi:10.1086/187073](https://doi.org/10.1086/187073)
+**G. Davies and L. M. Widrow, "Test-bed simulations of collisionless, self-gravitating systems using the Schrödinger method" (1996).** [arXiv:astro-ph/9607133](https://arxiv.org/abs/astro-ph/9607133)
+Dust that moves with a flow that has a potential, replaced by a wave. Several streams at one place are a sum of
+waves, one for each. The 1993 letter could not be obtained and is known here through the 1996 paper.
+[Two Flows at Once](../appendix-b/superposition.md#where-this-has-been-seen-before) does the same for the flow of space.
+
+**C. Uhlemann, M. Kopp and T. Haugg, "Schrödinger method as N-body double and UV completion of dust" (2014).** [arXiv:1403.5567](https://arxiv.org/abs/1403.5567)
+The wave reproduces the dust before streams cross and keeps the density finite after. Its constant is a free
+parameter that sets the finest detail it can describe.
+
+**P. Coles and K. Spencer, "A wave-mechanical approach to cosmic structure formation" (2003).** [arXiv:astro-ph/0212433](https://arxiv.org/abs/astro-ph/0212433)
+**C. J. Short and P. Coles, "Wave mechanics and the adhesion approximation" (2006).** [arXiv:astro-ph/0605013](https://arxiv.org/abs/astro-ph/0605013)
+How a flow with a potential and a density becomes a wave, and the term left over, the quantum pressure. The second
+paper uses a single wave as an alternative to the adhesion model, which keeps one stream at each place as the flow
+model's seam does.
+
+**O. Runborg, "Some new results in multiphase geometrical optics", *Mathematical Modelling and Numerical Analysis* 34, 1203–1231 (2000).**
+The equation for a wave's travel time has no superposition principle, and its standard solution keeps only the
+first arrival at each place. This paper sets out equations that keep several arrivals, for which a sum of solutions
+is a solution.
+
+**M. V. Berry, "Uniform approximations for glory scattering and diffraction peaks", *Journal of Physics B* 2, 381–392 (1969).** [doi:10.1088/0022-3700/2/3/308](https://doi.org/10.1088/0022-3700/2/3/308)
+The wave that stays finite where rays meet on a line, built from Bessel functions of the difference of the two
+paths' actions. It is the form used for the tail of a stream in
+[Two Flows at Once](../appendix-b/superposition.md#the-wave-at-the-tail).
+
+**R. Takahashi and T. Nakamura, "Wave effects in gravitational lensing of gravitational waves from chirping binaries" (2003).** [arXiv:astro-ph/0305055](https://arxiv.org/abs/astro-ph/0305055)
+**T. T. Nakamura and S. Deguchi, "Wave optics in gravitational lensing", *Progress of Theoretical Physics Supplement* 133, 137–153 (1999).**
+A point mass focusing waves onto the line behind it: two images away from the line, and on it a brightness limited
+to about the mass divided by the wavelength. The first was read. Only the abstract of the second could be obtained.
+
+**J. Christian, "Why the quantum must yield to gravity" (1998).** [arXiv:gr-qc/9810078](https://arxiv.org/abs/gr-qc/9810078)
+**R. Penrose, "On gravity's role in quantum state reduction", *General Relativity and Gravitation* 28, 581–600 (1996).** [doi:10.1007/BF02105068](https://doi.org/10.1007/BF02105068)
+**F. Giacomini and Č. Brukner, "Einstein's equivalence principle for superpositions of gravitational fields and quantum reference frames" (2020).** [arXiv:2012.13754](https://arxiv.org/abs/2012.13754)
+Views of a mass in two places at once, and so of two spacetimes at once. Christian gives Penrose's argument that
+such a state cannot last, and notes that it does not apply where the two differ only by a change of coordinates.
+Penrose's own paper was not obtained.
+
 **C.-Y. Lin and C. Soo, "Generalized Painlevé–Gullstrand metrics" (2008).** [arXiv:0810.2161](https://arxiv.org/abs/0810.2161)
 Flowing-space coordinates for one round body when flat space cannot be kept. Like the rest of the river-model
 literature it treats a single body, so it has no seam.

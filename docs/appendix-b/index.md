@@ -38,6 +38,9 @@ These pages answer questions that the main text does not need to ask.
 - **[What Is Kept for Space](space-conservation.md)** The flow treated as a fluid: what is kept and what is not for a
   box fixed in place and for a volume of space followed as it falls, round one body and two. Its place in the site is
   still to be decided.
+- **[Two Flows at Once](superposition.md)** Whether space could be both bodies' flows at once, as waves are. A first
+  look: the fringes of the two flows are the curves a seam can be put on, and with two streams no space is made at
+  the seam.
 - **[One Time or Many](one-time-or-many.md)** What goes wrong at a moving seam when the two sides' times don't agree.
 - **[The Step and the Geodesic](step-and-geodesic.md)** Where the flow has curl, Part 1's procedure and the true path
   through flowing space part company.
