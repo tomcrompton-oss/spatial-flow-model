@@ -36,8 +36,7 @@ These pages answer questions that the main text does not need to ask.
 - **[Flows With Curl](flows-with-curl.md)** The other way out of Part 3's problem of one constant for every body, and
   why Einstein's equations close it.
 - **[What Is Kept for Space](space-conservation.md)** The flow treated as a fluid: what is kept and what is not for a
-  box fixed in place and for a volume of space followed as it falls, round one body and two. Its place in the site is
-  still to be decided.
+  box fixed in place and for a volume of space followed as it falls, round one body and two.
 - **[Two Flows at Once](superposition.md)** Whether space could be both bodies' flows at once, as waves are. A first
   look: the fringes of the two flows are the curves a seam can be put on, and with two streams no space is made at
   the seam.

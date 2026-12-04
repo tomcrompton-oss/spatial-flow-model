@@ -36,6 +36,14 @@ But the amount isn't a property of anything measurable. Three things show it.
 
 Nothing that light or matter does can tell how much space a seam makes, or whether it makes any.
 
+[What Is Kept for Space](../appendix-b/space-conservation.md) takes this further, treating the flow as a fluid and
+asking what is kept. Two of its results belong here. Away from a seam, space is lost through every cubic metre, at a
+rate that Einstein's equations tie to the curvature of space. And a density can be given to space that makes every
+balance close, but for unequal bodies it cannot be made to agree on the two sides of the seam. Both say the same
+thing as this page: the flow's account of how much space there is belongs to the description, not to the world.
+[Two Flows at Once](../appendix-b/superposition.md) then asks what happens if both bodies' flows are kept
+everywhere, and finds that no space is made at the seam at all.
+
 ## No conservation law broken
 
 What crosses the seam keeps its energy, to the arithmetic's precision, and follows general relativity's path. Nothing

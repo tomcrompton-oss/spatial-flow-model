@@ -1,8 +1,5 @@
 # What Is Kept for Space
 
-!!! note "Location to be confirmed"
-    This page sits in the Rabbit Holes for the time being. Where it belongs in the site has not been decided.
-
 !!! abstract "Key points"
     - The volume of space is not kept. More flows into any fixed region than flows out, except at a seam, where space appears.
     - Each piece of space keeps a total energy of exactly zero: its energy of motion always equals the depth of the potential it is in.
