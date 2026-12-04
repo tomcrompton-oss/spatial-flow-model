@@ -64,7 +64,7 @@ Each kind of term has to match the flowing-space form above.
   needs $|\nabla S|^2 = 2\Phi$: the flow's speed is the escape speed from all the bodies together. That is the
   potential flow's equation, the eikonal equation. At the next order, the $\Phi^2$ term makes the flow very slightly
   slower: $u^2 = 2\Phi(1 - \Phi/c^2)$. (A mass moving among several bodies needs one further small
-  correction to the flow.)
+  correction to the flow, which [The Flow Corrected](corrected-flow.md) adds.)
 - **The $dx\,dx$ term** gives the metric of space:
 
 $$

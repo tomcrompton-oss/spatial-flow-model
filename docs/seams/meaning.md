@@ -98,9 +98,13 @@ not found in that literature.
 
 ## What is still open
 
-- **A closed seam with model 3.3's corrections.** Part 2's model does worse when a body sits in the other body's
-  flow, for a reason that is understood ([Where a Seam Can Be](where.md#a-body-in-the-other-bodys-flow)). Model
-  3.3's corrections should remove that, and this has not been run.
+- **The corrected flow with moving bodies and a moved seam.** For bodies at rest, the correction that keeps clocks
+  slowed only by their speed lets the seam be put anywhere ([Where a Seam Can Be](where.md#with-the-flow-corrected)).
+  Model 3.3 has the same correction for moving bodies, but only with the simulation's own seam.
+- **A fast mass across the seam with the corrected flow.** The correction takes a mass at 3,000 km/s to within about
+  130 m of general relativity's path on one side of the seam, but about 400 m is left when it crosses
+  ([The Flow Corrected](../part2/corrected-flow.md#the-test)). The seam there is still placed where the uncorrected flows agree,
+  and whether that is the cause has not been checked.
 - **The tail for more than two bodies, and for a white body.** The tail is in the simulation's exact flow for two
   bodies. It is not in the flow built from tables, and it has been tested with two black bodies only.
 - **A white body and a black body in motion.** Their seam's clocks disagree, which is harmless at rest and should

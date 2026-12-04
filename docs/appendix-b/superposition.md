@@ -274,7 +274,9 @@ standard way is to keep them all, and then there is no crease. The seam belongs 
 
 **It tells us something about Part 2's model.** That model's paths depend a little on which stream carries them,
 which general relativity's do not. The dependence is the shortcut in how Part 2 slows its flow, and it is large
-only where a body sits in the other body's stream.
+only where a body sits in the other body's stream. With the flow's correction for bodies at rest put in, it goes
+away: light then follows general relativity's path in either stream, with clocks still slowed only by their speed
+([Where a Seam Can Be](../seams/where.md#with-the-flow-corrected)).
 
 ## Where this has been seen before
 
@@ -330,8 +332,6 @@ own 1996 paper, known through Christian.
   for equal bodies only, and the tail at one distance behind the body.
 - **Both sheets of a stream behind the other body.** Each stream meets itself on its tail, so beyond it the stream
   is itself two streams. Only one has been followed in the figures for the combined current.
-- **Part 2's model with later corrections.** Model 3.3's corrections should remove the dependence on the choice of
-  stream. That has not been run.
 - **Curved space, moving bodies, and a white body beside a black one.**
 
 *The code: studies/flow_superposition.py. The densities come from a volume followed down each flow by a

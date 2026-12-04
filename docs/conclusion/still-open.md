@@ -16,9 +16,10 @@ The pages of Parts 1 to 6 each say where their own model stops. This page gather
 - **A binary stepped through the flow.** The motion of two bodies was worked out by computer algebra, and an
   eccentric binary was then followed with the equations that came out. No binary has been moved, step by step,
   through the flow itself.
-- **A mass among several bodies.** Part 2's model puts a mass passing two Suns 8.7 km from general relativity's
-  path, because a mass moving among several bodies needs one further small correction to the flow. The test has not
-  been run with a later model. ([Crossing a Seam](../seams/crossing.md#paths-crossing))
+- **A fast mass across a seam.** With the flow corrected, a mass passing two Suns on one side of the seam follows
+  general relativity's path to within the run's own error. One that crosses the seam ends about 400 m further off.
+  The seam is still placed where the uncorrected flows agree, and whether that is the cause has not been checked.
+  ([The Flow Corrected](../part2/corrected-flow.md#the-test))
 - **Spin out of the plane.** A spinning body tilts orbits that are not in its equator, and turns a gyroscope. The
   simulation works in a plane, so only orbits in the equator were run.
   ([Spinning Bodies](../part4/spinning-bodies.md))
