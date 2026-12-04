@@ -37,6 +37,12 @@ parts:
            where their densities are equal; and each stream far out, in every direction, to see what the relative
            strength of the two streams could be set by: each stream's density times r^(3/2), and the weight of the
            heavy body's stream that makes the two together most nearly the same in every direction
+  light    light sent past both bodies with the whole of space taken as one body's stream (the seam's constant put past
+           its limit, so that the other body has no region at all), against the simulation's seam and against general
+           relativity's first post-Newtonian metric, from the same start. each in Part 2's model with space curved
+           (engine/metric.py FlowSpacetime, transverse 'flow') and with general relativity written exactly in the
+           flow's time (studies/seam_smallest.py Resliced). a stream's only seam is then its tail, behind the other
+           body, where the engine's crossing rule is applied. the midpoint rule, steps of 2 ms and 1 ms
   grid     S_0, S_1, rho_0 and rho_1 on a grid over the upper half plane, for the diagram (grid.json)
 
 the densities come from a volume followed down each flow to near its body (space_conservation.follow: fourth-order
@@ -67,7 +73,7 @@ import space_conservation as sc
 for _arg in sys.argv[1:]:
   if '=' in _arg:
     os.environ[_arg.split('=', 1)[0]] = _arg.split('=', 1)[1]
-ONLY = [s for s in os.environ.get('SUPER_ONLY', 'one,streams,mean,residual,tail,unequal,grid').split(',') if s]
+ONLY = [s for s in os.environ.get('SUPER_ONLY', 'one,streams,mean,residual,tail,unequal,light,grid').split(',') if s]
 WORKERS = int(os.environ.get('SUPER_WORKERS', '6'))
 
 D = sc.D
@@ -318,6 +324,20 @@ def densityJob(job):
   return density(pair(masses), x, s, region, share, stop)
 
 
+def lineRatio(m0, m1, x):
+  """body 0's stream's density over body 1's at x on the line between them (bodies at -D/2 and +D/2), with each
+  body taking space in at a rate in proportion to its mass: sinh^2(k I_1)/sinh^2(k I_0), where
+  I_0 and I_1 are the integrals of d eta/(2 sqrt((c + g eta)(1 - eta^2))) from body 0 to x and from x to body 1,
+  eta = 2x/D, c = m0 + m1, g = m1 - m0 and k = sqrt(2c). it comes from the two-centre problem's separation in
+  elliptic coordinates, for the paths close to the line (docs/appendix-b/superposition.md)"""
+  import mpmath
+  eta = 2*x/D
+  c, g = m0 + m1, m1 - m0
+  f = lambda e: 1/(2*mpmath.sqrt((c + g*e)*(1 - e*e)))
+  k = mpmath.sqrt(2*c)
+  return float((mpmath.sinh(k*mpmath.quad(f, [eta, 1]))/mpmath.sinh(k*mpmath.quad(f, [-1, eta])))**2)
+
+
 def unequal(lines):
   masses = (10.0, 1.0)
   flow = pair(masses)
@@ -403,6 +423,14 @@ def unequal(lines):
     r = [out[index[('cancel', q, off, share)]]/out[index[('cancel', q, off, share)] + 1]
          for off, share in ((1e-3, FINE[1]), (3e-3, FINE[1]), (1e-3, FINE[0]))]
     lines.append('    %6.1f  %+.5f  %.6f  %.6f  (%.6f)  %.5f' % (q, cancel(q)/D, r[0], r[1], r[2], 1 - math.log(r[0])/math.log(q)))
+  lines.append('    on the line between the bodies, 0.001 D off it: x (D); the heavy stream\'s density over the light stream\'s'
+               ' as followed; by the formula on the line itself (lineRatio)')
+  for px, ps in places:
+    if ps == 1e-3:
+      r0, r1 = both(('current', px, ps))
+      lines.append('    %+.2f  %.6f  %.6f' % (px, r0/r1, lineRatio(masses[0], masses[1], px*D)))
+  lines.append('    the formula where the pulls cancel, heavy body over light 2, 10, 100: %s'
+               % ', '.join('%.12f' % lineRatio(q, 1.0, cancel(q)) for q in (2.0, 10.0, 100.0)))
   c = D**1.5*math.sqrt(2/(G*MS))                  #one body alone: its density x its flow is c x its pull, in these units
   lines.append('    the two streams\' current, rho_0 u_0 + rho_1 u_1, against Newton\'s pull g times %.4f s (what one body alone'
                ' gives): place (D); the current\'s size over c g\'s; the angle between them (degrees)' % c)
@@ -414,6 +442,74 @@ def unequal(lines):
     cos = (j @ g)/(np.linalg.norm(j)*np.linalg.norm(g))
     lines.append('    (%+.2f, %.3f)  %.5f  %.3f' % (px, ps, np.linalg.norm(j)/np.linalg.norm(g),
                                                 math.degrees(math.acos(max(-1.0, min(1.0, cos))))))
+
+
+LIGHT = [('along the line\'s direction, 0.2 D from it', (-3.0, 0.2), (1.0, 0.0)),
+         ('along the line\'s direction, 0.5 D from it', (-3.0, 0.5), (1.0, 0.0)),
+         ('across the line between the bodies, 0.1 D right of the middle', (0.1, -3.0), (0.0, 1.0)),
+         ('across the line 0.3 D behind the left body', (-0.8, -3.0), (0.0, 1.0))]
+
+
+def lightJob(job):
+  """for a worker: one light path. job is (heavy body's mass over the light one's, which path, whose stream fills
+  space ('seam': the simulation's own seam; 'left'; 'right'), the form ('model', 'exact', 'GR'), how much the step is
+  cut). returns the job, the path, and how many times the light changed region"""
+  from engine.flow import Body, Particle, SpecialFlowCalculator
+  from engine.metric import MetricCalculator, FlowSpacetime, PostNewtonian
+  import seam_smallest as ss
+  q, which, stream, form, halve = job
+  bodies = [Body(MS*q, -D/2, 0.0), Body(MS, D/2, 0.0)]
+  if form == 'GR':
+    calc = MetricCalculator(PostNewtonian(bodies))
+  else:
+    flow = SpecialFlowCalculator(bodies, 2)
+    f = flow.rayField()
+    r = 1e-7*D
+    if stream == 'right':            #the right body's S at the left body: put the seam's constant past it
+      f.offsets = [0.0, -1.01*(f.sources[1].solve(np.array([-D/2, r]))[1] + 2*math.sqrt(f.GM[0]*r))]
+    elif stream == 'left':
+      f.offsets = [0.0, 1.01*(f.sources[0].solve(np.array([D/2, r]))[1] + 2*math.sqrt(f.GM[1]*r))]
+    calc = MetricCalculator((ss.Resliced if form == 'exact' else FlowSpacetime)(flow, transverse='flow'))
+  _, start, direction = LIGHT[which]
+  p = Particle()
+  p.pos = np.array(start)*D
+  calc.initLight(p, np.array(direction))
+  pts, changes = [p.pos.copy()], 0
+  before = calc.sideOf(p) if form != 'GR' else None
+  while np.linalg.norm(p.pos) < 4.0*D:
+    calc.move(p, 2e-3/halve)
+    pts.append(p.pos.copy())
+    if form != 'GR' and getattr(p, 'region', None) is not None and p.region != before:
+      changes += 1
+      before = p.region
+  return job, np.array(pts), changes
+
+
+def lightPaths(lines):
+  import seam_smallest as ss
+  jobs = []
+  for q in (1.0, 10.0):
+    for which in range(len(LIGHT)):
+      for halve in (1, 2):
+        jobs.append((q, which, None, 'GR', halve))
+        jobs += [(q, which, stream, form, halve) for stream in ('seam', 'left', 'right') for form in ('model', 'exact')]
+  with Pool(WORKERS) as pool:
+    out = {job: (pts, changes) for job, pts, changes in pool.map(lightJob, jobs, chunksize=1)}
+  lines += ['LIGHT WITH THE WHOLE OF SPACE IN ONE STREAM: furthest from general relativity\'s path (m), over about %.1f'
+            ' million km; at half the step in brackets; then how many times the light changed region'
+            % (7*D/1e9)]
+  for q in (1.0, 10.0):
+    lines.append('  %s' % ('two equal bodies' if q == 1 else 'the left body ten times the right'))
+    for which, (label, _, _) in enumerate(LIGHT):
+      lines.append('    %s' % label)
+      for form, words in (('model', 'Part 2\'s model'), ('exact', 'general relativity in the flow\'s time')):
+        cells = []
+        for stream in ('seam', 'left', 'right'):
+          d = [ss.furthest(out[(q, which, stream, form, h)][0], out[(q, which, None, 'GR', h)][0]) for h in (1, 2)]
+          cells.append('%s: %10.2f (%10.2f) [%d]' % ({'seam': 'the simulation\'s seam', 'left': 'all the left body\'s stream',
+                                                    'right': 'all the right body\'s stream'}[stream], d[0], d[1],
+                                                   out[(q, which, stream, form, 2)][1]))
+        lines.append('      %-40s %s' % (words, ';  '.join(cells)))
 
 
 def oneBody(lines):
@@ -499,7 +595,7 @@ def main():
            ' Runge-Kutta, each step %.3g (coarser) or %.3g of (distance to the nearer body)/(flow\'s speed), to %.3g D from'
            ' its body; figures are at the finer step. The grid: one share, %.3g, to %.3g D.'
            % (D/1e3, FINE[0], FINE[1], FINE[2], COARSE[0], COARSE[1]), '']
-  for name, part in (('one', oneBody), ('streams', streamBox), ('mean', meanFlow), ('residual', residual), ('unequal', unequal)):
+  for name, part in (('one', oneBody), ('streams', streamBox), ('mean', meanFlow), ('residual', residual), ('unequal', unequal), ('light', lightPaths)):
     if name in ONLY:
       start = len(lines)
       part(lines)
