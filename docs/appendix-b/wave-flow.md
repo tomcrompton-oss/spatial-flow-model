@@ -1,5 +1,8 @@
 # 5.A Wave Flow in Flat Space
 
+!!! wrong-turn "Wrong turn"
+    A gravitational wave written as a flow of flat space. It is exactly right for a wave travelling straight through the plane, and out by up to half the wave's effect for light crossing at an angle. Curving space, as model 2.2 does, puts it right.
+
 *A model that was not kept, for one kind of wave. It is introduced in [Part 5](../part5/index.md).*
 
 ## The idea

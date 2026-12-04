@@ -1,5 +1,8 @@
 # Two Flows at Once
 
+!!! detour "Detour"
+    Both bodies' flows kept everywhere, as two streams or as two waves. It reaches the same physics by a longer road: light follows general relativity's path in either stream, and nothing that could be measured changes.
+
 !!! abstract "Key points"
     - Round two bodies every place lies in two flows, one bound for each body. They cannot be added as flows, but each can be kept everywhere as a *stream*, and the two can be added as waves.
     - With both streams kept, no space is made at the seam. Each stream's amount is kept straight through it.

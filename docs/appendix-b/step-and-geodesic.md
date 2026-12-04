@@ -1,5 +1,8 @@
 # The Step and the Geodesic
 
+!!! lookout "Lookout"
+    Not a path, but a check on the one taken. Part 1's step-by-step procedure is the true path through flowing space only when the flow has no swirl. This page shows the two parting company in a flow that has.
+
 Part 1's [procedure](../part1/mechanics/newtonian.md#the-procedure) moves a particle with its space, then through it,
 then changes its velocity through space by the difference in the flow between the two places. For every flow in the
 main text that is exactly the path a particle takes through flowing space, the geodesic of

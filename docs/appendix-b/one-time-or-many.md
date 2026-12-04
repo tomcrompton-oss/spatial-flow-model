@@ -1,5 +1,8 @@
 # One Time or Many
 
+!!! dead-end "Dead end"
+    An earlier model let each body's region keep its own time, with nothing to make the times agree where regions meet. Light past a moving Jupiter was then turned a fifth of a second of arc too far. It is kept for its lesson: regions must share one time, or meet only where their times agree.
+
 [What Makes a Seam](../seams/conditions.md#the-rule-away-from-seams) found that a boundary between two ways of setting clocks works only where the two times
 agree, once bodies move. An earlier model, the *carried flow*, ran into exactly this before that was understood.
 

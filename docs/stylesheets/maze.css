@@ -1,0 +1,43 @@
+/* the Rabbit Holes ratings (docs/appendix-b/index.md): boxes with road signs for icons */
+:root {
+  --maze-icon--dead-end: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2211%22 fill=%22%23d32f2f%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210.2%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%220.6%22/%3E%3Crect x=%225%22 y=%229.8%22 width=%2214%22 height=%224.4%22 rx=%220.4%22 fill=%22%23fff%22/%3E%3C/svg%3E');
+  --maze-icon--wrong-turn: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%224.4%22 y=%224.4%22 width=%2215.2%22 height=%2215.2%22 rx=%221.6%22 transform=%22rotate%2845 12 12%29%22 fill=%22%23fdd835%22 stroke=%22%23222%22 stroke-width=%221%22/%3E%3Cpath d=%22M9.2 16.5V10.6a2.8 2.8 0 0 1 5.6 0v2.2%22 fill=%22none%22 stroke=%22%23222%22 stroke-width=%221.7%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M12.4 12.3h4.8l-2.4 3.4z%22 fill=%22%23222%22/%3E%3C/svg%3E');
+  --maze-icon--detour: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%221%22 y=%224%22 width=%2222%22 height=%2216%22 rx=%222.2%22 fill=%22%232e7d32%22/%3E%3Crect x=%222.2%22 y=%225.2%22 width=%2219.6%22 height=%2213.6%22 rx=%221.4%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%220.7%22/%3E%3Cpath d=%22M6.5 16V11.2H15%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.4 8.2l4.6 3-4.6 3z%22 fill=%22%23fff%22/%3E%3C/svg%3E');
+  --maze-icon--open-passage: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2211%22 fill=%22%231565c0%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210.2%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%220.6%22/%3E%3Cpath d=%22M12 18.5V9.5%22 stroke=%22%23fff%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M7 10.6l5-6.1 5 6.1z%22 fill=%22%23fff%22/%3E%3C/svg%3E');
+  --maze-icon--lookout: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%221%22 y=%223%22 width=%2222%22 height=%2218%22 rx=%222.2%22 fill=%22%23795548%22/%3E%3Crect x=%222.2%22 y=%224.2%22 width=%2219.6%22 height=%2215.6%22 rx=%221.4%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%220.7%22/%3E%3Crect x=%226.2%22 y=%227%22 width=%223.6%22 height=%225%22 rx=%220.8%22 fill=%22%23fff%22/%3E%3Crect x=%2214.2%22 y=%227%22 width=%223.6%22 height=%225%22 rx=%220.8%22 fill=%22%23fff%22/%3E%3Ccircle cx=%228%22 cy=%2214.2%22 r=%223.3%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2216%22 cy=%2214.2%22 r=%223.3%22 fill=%22%23fff%22/%3E%3Ccircle cx=%228%22 cy=%2214.2%22 r=%221.7%22 fill=%22%23795548%22/%3E%3Ccircle cx=%2216%22 cy=%2214.2%22 r=%221.7%22 fill=%22%23795548%22/%3E%3Crect x=%2210.6%22 y=%2211.4%22 width=%222.8%22 height=%221.8%22 fill=%22%23fff%22/%3E%3C/svg%3E');
+}
+.md-typeset .admonition.dead-end { border-color: #d32f2f; }
+.md-typeset .dead-end > .admonition-title { background-color: rgba(211, 47, 47, 0.1); padding-left: 2.5rem; }
+.md-typeset .dead-end > .admonition-title::before {
+  top: 0.42em; left: 0.6rem; width: 1.5rem; height: 1.5rem; background-color: transparent;
+  background-image: var(--maze-icon--dead-end); background-repeat: no-repeat; background-position: center;
+  background-size: contain; -webkit-mask-image: none; mask-image: none;
+}
+.md-typeset .admonition.wrong-turn { border-color: #f9a825; }
+.md-typeset .wrong-turn > .admonition-title { background-color: rgba(249, 168, 37, 0.1); padding-left: 2.5rem; }
+.md-typeset .wrong-turn > .admonition-title::before {
+  top: 0.42em; left: 0.6rem; width: 1.5rem; height: 1.5rem; background-color: transparent;
+  background-image: var(--maze-icon--wrong-turn); background-repeat: no-repeat; background-position: center;
+  background-size: contain; -webkit-mask-image: none; mask-image: none;
+}
+.md-typeset .admonition.detour { border-color: #2e7d32; }
+.md-typeset .detour > .admonition-title { background-color: rgba(46, 125, 50, 0.1); padding-left: 2.5rem; }
+.md-typeset .detour > .admonition-title::before {
+  top: 0.42em; left: 0.6rem; width: 1.5rem; height: 1.5rem; background-color: transparent;
+  background-image: var(--maze-icon--detour); background-repeat: no-repeat; background-position: center;
+  background-size: contain; -webkit-mask-image: none; mask-image: none;
+}
+.md-typeset .admonition.open-passage { border-color: #1565c0; }
+.md-typeset .open-passage > .admonition-title { background-color: rgba(21, 101, 192, 0.1); padding-left: 2.5rem; }
+.md-typeset .open-passage > .admonition-title::before {
+  top: 0.42em; left: 0.6rem; width: 1.5rem; height: 1.5rem; background-color: transparent;
+  background-image: var(--maze-icon--open-passage); background-repeat: no-repeat; background-position: center;
+  background-size: contain; -webkit-mask-image: none; mask-image: none;
+}
+.md-typeset .admonition.lookout { border-color: #795548; }
+.md-typeset .lookout > .admonition-title { background-color: rgba(121, 85, 72, 0.1); padding-left: 2.5rem; }
+.md-typeset .lookout > .admonition-title::before {
+  top: 0.42em; left: 0.6rem; width: 1.5rem; height: 1.5rem; background-color: transparent;
+  background-image: var(--maze-icon--lookout); background-repeat: no-repeat; background-position: center;
+  background-size: contain; -webkit-mask-image: none; mask-image: none;
+}

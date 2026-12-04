@@ -1,5 +1,8 @@
 # Two Checks on Every Model
 
+!!! lookout "Lookout"
+    Not a path, but a place to see the others from. Two quick checks, on what a model keeps and on whether its space falls at Newton's pull, sort the candidate models before any measurement is simulated.
+
 Two quick checks tell a lot about a candidate model before any measurement is simulated.
 
 1. **Conserved quantities.** A particle in a field that doesn't change with time keeps its energy; in a field the same

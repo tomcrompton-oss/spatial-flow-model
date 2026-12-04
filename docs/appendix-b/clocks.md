@@ -1,5 +1,8 @@
 # How Much Gravity Can Go in the Clocks?
 
+!!! detour "Detour"
+    Part of gravity can be moved out of the flow and into the clocks, with space curved to match. Every member of that family is general relativity, so these are other roads to the same place. The flow model is the one that puts none of it in the clocks.
+
 The flow model puts all of gravity into the motion of space: clocks are slowed only by their speed through it, and
 space is flat. Conventional post-Newtonian general relativity does the opposite: nothing flows, clocks held still run
 slow by the potential, and space is curved. Are there models in between?

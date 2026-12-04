@@ -1,5 +1,8 @@
 # 4.B Bodies in Each Other's Flow, Curved
 
+!!! dead-end "Dead end"
+    Model 4.A with space stretched across the flow. It makes every one of 4.A's errors bigger: the same binary turns 33% too fast.
+
 *A model that was not kept. It is introduced in [Each Body in the Others' Flow](../part4/each-body-in-the-others-flow.md).*
 
 ## The idea

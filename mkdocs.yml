@@ -152,6 +152,7 @@ hooks:
 
 extra_css:
   - stylesheets/symbols.css
+  - stylesheets/maze.css
 
 extra_javascript:
   - javascripts/mathjax.js

@@ -1,5 +1,8 @@
 # 2.A Added Flows
 
+!!! dead-end "Dead end"
+    Each body's own flow is added to the others' as arrows. Space then falls at the wrong rate, and clocks on the Earth run wrong by 69 microseconds a day. There is no way on from here.
+
 *A model that was not kept. It is introduced in [The Two Body Problem](../part2/two-body-problem.md).*
 
 ## The idea
