@@ -161,7 +161,7 @@ exactly such observers.
 In the limit all of space falls towards the other body, and the enclosed body has no region of its own. That breaks
 the third of [the conditions for a seam](conditions.md).
 
-The limiting flow has since been run ([Two Flows at Once](../appendix-b/superposition.md#light-carried-by-one-stream-alone)).
+The limiting flow has since been run ([Two Flows at Once](../appendix-b/waves-streams.md#light-carried-by-one-stream-alone)).
 With general relativity written exactly in the flow's time, light follows general relativity's path to within a
 metre or two whichever body all of space falls towards. So the third condition is not needed for the physics. In
 Part 2's model the limit costs what a closed seam costs: light passing a body that sits in the other body's flow is

@@ -2906,6 +2906,155 @@ PART4 = os.path.join(ROOT, 'docs', 'part4', 'images')
 PART5 = os.path.join(ROOT, 'docs', 'part5', 'images')
 SIMS = os.path.join(ROOT, 'docs', 'appendix-a', 'images')
 NOTES = os.path.join(ROOT, 'docs', 'appendix-d', 'images')
+def onewave():
+  """one body's stream as a wave. left: the flow, straight in, and the wavefronts, spheres on which S = 2 sqrt(2GMr)
+  takes evenly spaced values, so their radii go as the squares of whole numbers and they crowd together towards the
+  body, where the flow is fast and the wavelength short. right: the stream's density, as distance^(-3/2)"""
+  W, H = 780, 430
+  cx, cy = 215, 225
+  shapes = [text(cx, 28, "One body's stream, and its wavefronts", 'ink', 1.0, anchor='middle')]
+  for n in range(2, 7):
+    r = 5*n*n
+    shapes += poly(circle_points(cx, cy, r, 0, 2*math.pi, 90), 'u', 1.1)
+  for k in range(12):
+    a = (k + 0.5)*math.pi/6
+    c, s_ = math.cos(a), math.sin(a)
+    shapes.append(arrow((cx + 172*c, cy + 172*s_), (cx + 96*c, cy + 96*s_), 'faint', 1.3))
+    shapes.append(arrow((cx + 78*c, cy + 78*s_), (cx + 30*c, cy + 30*s_), 'faint', 1.3))
+  shapes += [ellipse(cx, cy, 8, 8, 'sun', 0, 'sun'), ellipse(cx, cy, 2, 2, 'ink'),
+             line((40, 410), (74, 410), 'u', width=1.4), text(82, 415, 'a wavefront', 'ink', 0.85),
+             arrow((190, 410), (224, 410), 'faint', 1.3), text(232, 415, 'the flow of space', 'ink', 0.85)]
+  x0, x1, base, top = 480, 730, 350, 90
+  shapes += [text((x0 + x1)/2, 28, "The stream's density", 'ink', 1.0, anchor='middle'),
+             line((x0, base), (x1 + 10, base), 'ink', width=0.8), line((x0, base), (x0, top - 12), 'ink', width=0.8),
+             text((x0 + x1)/2, base + 40, 'distance from the body', 'ink', 0.85, anchor='middle'),
+             text(x0 - 10, top - 20, 'density of space', 'ink', 0.85)]
+  for k, words in ((1, '1'), (2, '2'), (3, '3'), (4, '4')):
+    x = x0 + (x1 - x0)*k/4
+    shapes += [line((x, base), (x, base + 5), 'ink', width=0.8), text(x, base + 20, words, 'ink', 0.8, anchor='middle')]
+  for value, words in ((1.0, '1'), (0.5, '½'), (0.125, '⅛')):
+    y = base - (base - top)*value
+    shapes += [line((x0 - 5, y), (x0, y), 'ink', width=0.8), text(x0 - 9, y + 4, words, 'ink', 0.8, anchor='end')]
+  pts = []
+  for k in range(0, 121):
+    r = 1 + 3*k/120
+    pts.append((x0 + (x1 - x0)*r/4, base - (base - top)*r**-1.5))
+  shapes += poly(pts, 'u', 2.0)
+  shapes += [line((x0 + (x1 - x0)/4, base), (x0 + (x1 - x0)/4, top), 'faint', dash=True, width=1.0),
+             line((x0 + (x1 - x0), base), (x0 + (x1 - x0), base - (base - top)/8), 'faint', dash=True, width=1.0),
+             text(x0 + (x1 - x0)*0.42, top + 60, 'at four times the distance', 'ink', 0.8),
+             text(x0 + (x1 - x0)*0.42, top + 78, 'it is one eighth', 'ink', 0.8)]
+  return W, H, shapes
+
+
+def _streamPaths(count=24, share=0.02):
+  """paths of the left body's stream round two equal bodies half a D either side of the middle, in the plane through
+  both, as lists of (x, y) in D (studies/three_waves.py); the right body's stream is their mirror image"""
+  import numpy as np
+  sys.path.insert(0, ROOT)
+  sys.path.insert(0, os.path.join(ROOT, 'studies'))
+  import three_waves as tw
+  P = np.array([[-0.5, 0.0, 0.0], [0.5, 0.0, 0.0]])
+  M = np.array([1.0, 1.0])
+  ang = (np.arange(count) + 0.5)*2*math.pi/count
+  n = np.stack([np.cos(ang), np.sin(ang), np.zeros(count)], axis=1)
+  st = tw.trace(P, M, 0, n, rmax=2.6, share=share, hist=True)
+  X = np.array([h[0] for h in st['hist']])
+  return [[(-0.5 + tw.R0*math.cos(a), tw.R0*math.sin(a))] + [(X[i, k, 0], X[i, k, 1]) for i in range(len(X))]
+          for k, a in enumerate(ang)]
+
+
+def seamorstreams():
+  """two equal bodies, drawn twice. left: the single flow, each body's paths kept only on its own side of the seam.
+  right: the two streams, each body's paths carried over the whole of space, so that every place has two, and each
+  stream's paths cross behind the other body (its tail). paths from studies/three_waves.py"""
+  W, H = 900, 440
+  S, halfx, halfy = 150, 1.32, 0.95
+  paths = _streamPaths()
+  shapes = []
+
+  def panel(cx, title, whole):
+    cy = 205
+    Pt = lambda x, y: (cx + S*x, cy - S*y)
+    out = [rect(cx - S*halfx, cy - S*halfy, 2*S*halfx, 2*S*halfy, colour='faint'),
+           text(cx, 28, title, 'ink', 1.0, anchor='middle')]
+    for mirror, colour in ((1, 'u'), (-1, 'v')):
+      for path in paths:
+        run, arrowed = [], False
+        for x, y in path:
+          x = mirror*x
+          keep = abs(x) < halfx and abs(y) < halfy and (whole or mirror*x < 0)
+          if keep:
+            run.append((x, y))
+          else:
+            if len(run) > 1:
+              out.extend(poly([Pt(*q) for q in run], colour, 1.1))
+            run = []
+        if len(run) > 1:
+          out.extend(poly([Pt(*q) for q in run], colour, 1.1))
+        for a, b in zip(path[1:], path):                         #an arrowhead, pointing in towards the stream's body
+          if math.hypot(a[0] + 0.5, a[1]) > 0.3 >= math.hypot(b[0] + 0.5, b[1]):
+            out.append(arrow(Pt(mirror*a[0], a[1]), Pt(mirror*b[0], b[1]), colour, 1.1))
+            break
+    if not whole:
+      out.append(line(Pt(0, -halfy), Pt(0, halfy), 'ink', dash=True, width=2.0))
+    for bx in (-0.5, 0.5):
+      out += [ellipse(*Pt(bx, 0), 8, 8, 'sun', 0, 'sun'), ellipse(*Pt(bx, 0), 2, 2, 'ink')]
+    return out
+
+  shapes += panel(225, 'One flow, with a seam', False)
+  shapes += panel(675, 'Two streams, each filling all of space', True)
+  shapes += [line((60, 395), (94, 395), 'u', width=1.4), text(102, 400, "the left body's flow", 'ink', 0.85),
+             line((300, 395), (334, 395), 'v', width=1.4), text(342, 400, "the right body's flow", 'ink', 0.85),
+             line((560, 395), (594, 395), 'ink', dash=True, width=2.0), text(602, 400, 'the seam', 'ink', 0.85),
+             text(W/2, 425, "on the right, each stream's paths cross behind the other body: that line is its tail", 'ink', 0.8, anchor='middle')]
+  return W, H, shapes
+
+
+def tailtube():
+  """three bodies (studies/three_waves.py): where the heaviest body's stream is folded behind the middle body. with
+  two bodies the fold is the line through them; with the third it is a tube, drawn here by its two edges in the
+  bodies' plane (where a path's out-of-plane neighbour comes back to the plane), to scale"""
+  import numpy as np
+  sys.path.insert(0, ROOT)
+  sys.path.insert(0, os.path.join(ROOT, 'studies'))
+  import three_waves as tw
+  W, H = 800, 430
+  S = 205
+  Pt = lambda x, y: (175 + S*x, 300 - S*y)
+  P, M = tw.TRIANGLE, tw.MASSES
+  N = 1201
+  ang = np.linspace(-0.6, 0.6, N)
+  n = np.stack([np.cos(ang), np.sin(ang), np.zeros(N)], axis=1)
+  st = tw.trace(P, M, 0, n, rmax=3.2, share=0.02, hist=True)
+  X = np.array([h[0] for h in st['hist']])
+  w = np.array([h[2][:, 2, 1] for h in st['hist']])
+  edges = {1: [], -1: []}
+  for k in range(N):
+    a = w[:, k]
+    idx = np.nonzero(a[:-1]*a[1:] < 0)[0]
+    if len(idx) and ang[k] != 0:
+      i0 = idx[0]
+      fr = a[i0]/(a[i0] - a[i0 + 1])
+      p = X[i0, k] + fr*(X[i0 + 1, k] - X[i0, k])
+      if 0.5 < p[0] < 2.62:
+        edges[1 if ang[k] > 0 else -1].append((p[0], p[1]))
+  shapes = [text(W/2, 28, "The heaviest body's stream, folded behind the middle body", 'ink', 1.0, anchor='middle'),
+            line(Pt(0.5, 0), Pt(2.62, 0), 'ink', dash=True, width=1.2)]
+  for side in (1, -1):
+    pts = sorted(edges[side])
+    shapes += poly([Pt(*q) for q in pts], 'v', 2.0)
+  for k, (words, dy) in enumerate((('heaviest body', 26), ('middle body', 26), ('lightest body', -16))):
+    shapes += [ellipse(*Pt(P[k][0], P[k][1]), 8 - 1.5*k, 8 - 1.5*k, 'sun', 0, 'sun'), ellipse(*Pt(P[k][0], P[k][1]), 2, 2, 'ink'),
+               text(Pt(P[k][0], P[k][1])[0], Pt(P[k][0], P[k][1])[1] + dy, words, 'ink', 0.85, anchor='middle')]
+  shapes += [text(Pt(2.33, 0.2)[0], Pt(2.33, 0.2)[1], 'inside: four paths', 'ink', 0.85, anchor='middle'),
+             text(Pt(1.55, 0.62)[0], Pt(1.55, 0.62)[1], 'outside: two paths', 'ink', 0.85, anchor='middle'),
+             text(Pt(1.9, -0.12)[0], Pt(1.9, -0.12)[1], 'outside: two paths', 'ink', 0.85, anchor='middle'),
+             line((150, 400), (184, 400), 'v', width=2.0), text(192, 405, "the tube's edges, with three bodies", 'ink', 0.85),
+             line((470, 400), (504, 400), 'ink', dash=True, width=1.2), text(512, 405, 'the fold with two bodies: a line', 'ink', 0.85)]
+  return W, H, shapes
+
+
 DIAGRAMS = {'seamkinds': seamkinds, 'seamclosed': seamclosed, 'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'fourclocks': fourclocks,
             'redshift': redshift, 'bending': bending, 'precession': precession, 'shapiro': shapiro,
             'funnel': funnel, 'falling': falling, 'spacetime': spacetime,
@@ -2920,7 +3069,8 @@ for _name, _make in (('gravitywell', gravitywell), ('gravitycurves', gravitycurv
   FOLDER[_name] = NOTES
 
 for _name, _make in (('parcelshape', parcelshape), ('parcelvolume', parcelvolume), ('twoflows', twoflows),
-                     ('flowfringes', flowfringes), ('meanflow', meanflow), ('tailwave', tailwave)):
+                     ('flowfringes', flowfringes), ('meanflow', meanflow), ('tailwave', tailwave),
+                     ('onewave', onewave), ('seamorstreams', seamorstreams), ('tailtube', tailtube)):
   DIAGRAMS[_name] = _make
   FOLDER[_name] = os.path.join(ROOT, 'docs', 'appendix-b', 'images')
 
