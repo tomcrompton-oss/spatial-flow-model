@@ -322,7 +322,7 @@ constant.
 **G. Davies and L. M. Widrow, "Test-bed simulations of collisionless, self-gravitating systems using the Schrödinger method" (1996).** [arXiv:astro-ph/9607133](https://arxiv.org/abs/astro-ph/9607133)
 Dust that moves with a flow that has a potential, replaced by a wave. Several streams at one place are a sum of
 waves, one for each. The 1993 letter could not be obtained and is known here through the 1996 paper.
-[Two Flows at Once](../appendix-b/superposition.md#where-this-has-been-seen-before) does the same for the flow of space.
+[Where This Has Been Seen Before](../appendix-b/waves-seen-before.md) does the same for the flow of space.
 
 **C. Uhlemann, M. Kopp and T. Haugg, "Schrödinger method as N-body double and UV completion of dust" (2014).** [arXiv:1403.5567](https://arxiv.org/abs/1403.5567)
 The wave reproduces the dust before streams cross and keeps the density finite after. Its constant is a free
@@ -342,12 +342,23 @@ is a solution.
 **M. V. Berry, "Uniform approximations for glory scattering and diffraction peaks", *Journal of Physics B* 2, 381–392 (1969).** [doi:10.1088/0022-3700/2/3/308](https://doi.org/10.1088/0022-3700/2/3/308)
 The wave that stays finite where rays meet on a line, built from Bessel functions of the difference of the two
 paths' actions. It is the form used for the tail of a stream in
-[Two Flows at Once](../appendix-b/superposition.md#the-wave-at-the-tail).
+[The Streams as Waves](../appendix-b/waves-equation.md#the-wave-at-the-tail).
 
 **R. Takahashi and T. Nakamura, "Wave effects in gravitational lensing of gravitational waves from chirping binaries" (2003).** [arXiv:astro-ph/0305055](https://arxiv.org/abs/astro-ph/0305055)
 **T. T. Nakamura and S. Deguchi, "Wave optics in gravitational lensing", *Progress of Theoretical Physics Supplement* 133, 137–153 (1999).**
 A point mass focusing waves onto the line behind it: two images away from the line, and on it a brightness limited
 to about the mass divided by the wavelength. The first was read. Only the abstract of the second could be obtained.
+
+**K. Chang and S. Refsdal, "Star disturbances in gravitational lens galaxies", *Astronomy and Astrophysics* 132, 168–178 (1984).**
+A point mass with a second, steady pull across the line behind it: the focus on the line opens into a tube whose
+section is a star with four points, with four images inside it and two outside. It is the lensing counterpart of
+the tail with three bodies in [Three Bodies](../appendix-b/waves-three-bodies.md#the-tail-opens-into-a-tube). Not
+read: it is cited from general knowledge of lensing.
+
+**N. P. Pitjev and E. V. Pitjeva, "Constraints on dark matter in the Solar system", *Astronomy Letters* 39, 141–149 (2013).** [arXiv:1306.5534](https://arxiv.org/abs/1306.5534)
+The planets' measured motions limit unseen matter inside Saturn's orbit to less than 1.7 × 10⁻¹⁰ of the Sun's mass.
+It is the limit used in [What the Waves Mean](../appendix-b/waves-meaning.md#dark-matter). Only the abstract was
+read.
 
 **J. Christian, "Why the quantum must yield to gravity" (1998).** [arXiv:gr-qc/9810078](https://arxiv.org/abs/gr-qc/9810078)
 **R. Penrose, "On gravity's role in quantum state reduction", *General Relativity and Gravitation* 28, 581–600 (1996).** [doi:10.1007/BF02105068](https://doi.org/10.1007/BF02105068)

@@ -59,7 +59,8 @@ These pages answer questions that the main text does not need to ask.
   box fixed in place and for a volume of space followed as it falls, round one body and two.
 - **[Two Flows at Once](superposition.md)** *Detour.* Whether space could be both bodies' flows at once, as waves are. It can,
   and nothing measurable changes: light follows general relativity's path in either stream, and with both kept no
-  space is made at the seam.
+  space is made at the seam. It is a group of eight pages, which also cover the wave's length, three bodies, how
+  the waves compare with seams, and what they might mean.
 - **[One Time or Many](one-time-or-many.md)** *Dead end.* What goes wrong at a moving seam when the two sides' times don't agree.
 - **[The Step and the Geodesic](step-and-geodesic.md)** *Lookout.* Where the flow has curl, Part 1's procedure and the true path
   through flowing space part company.

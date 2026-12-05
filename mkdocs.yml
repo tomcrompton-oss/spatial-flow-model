@@ -118,7 +118,15 @@ nav:
       - Two Checks on Every Model: appendix-b/two-checks.md
       - Flows With Curl: appendix-b/flows-with-curl.md
       - What Is Kept for Space: appendix-b/space-conservation.md
-      - Two Flows at Once: appendix-b/superposition.md
+      - Two Flows at Once:
+          - appendix-b/superposition.md
+          - Two Streams: appendix-b/waves-streams.md
+          - The Streams as Waves: appendix-b/waves-equation.md
+          - How Long Is the Wave?: appendix-b/waves-wavelength.md
+          - Three Bodies: appendix-b/waves-three-bodies.md
+          - Waves or Seams?: appendix-b/waves-or-seams.md
+          - What the Waves Mean: appendix-b/waves-meaning.md
+          - Where This Has Been Seen Before: appendix-b/waves-seen-before.md
       - One Time or Many: appendix-b/one-time-or-many.md
       - The Step and the Geodesic: appendix-b/step-and-geodesic.md
   - Appendix C – References:
