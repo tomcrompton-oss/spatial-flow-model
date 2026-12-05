@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Waves</title>
+<style>
+  :root {
+    --page: #f4f3ef; --surface: #fbfbf9; --ink: #1f1f1d; --ink2: #5c5b56; --muted: #8a8983; --grid: #e2e1dc;
+    --axis: #b9b8b0; --accent: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #1b1b1a; --surface: #232321; --ink: #ecebe6; --ink2: #b5b3ab; --muted: #8f8d86; --grid: #333330;
+      --axis: #55534d; --accent: #5b9ce8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 13px/1.45 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  #app { max-width: 1000px; margin: 0 auto; padding: 10px 12px 16px; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  #plot { display: block; width: 100%; height: auto; border: 1px solid var(--grid); border-radius: 4px; background: #111; }
+  #controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 10px 0 6px; }
+  #controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); }
+  #controls select, #controls input[type=range] { accent-color: var(--accent); }
+  #controls input[type=range] { width: 170px; }
+  #controls output { color: var(--ink); min-width: 3.2em; font-variant-numeric: tabular-nums; }
+  #caption { color: var(--ink); margin: 6px 0; min-height: 2.9em; }
+  #notes { color: var(--ink2); margin: 8px 0 0; }
+  #notes p { margin: 0 0 6px; }
+  body.player h1, body.player #notes { display: none; }
+  body.player #app { padding: 4px 6px 6px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>Two Waves: the streams of two bodies, drawn as waves</h1>
+  <canvas id="plot" width="800" height="500"></canvas>
+  <div id="controls">
+    <label>Show
+      <select id="show">
+        <option value="sum">the two waves added</option>
+        <option value="bright">the brightness of the two waves added</option>
+        <option value="w0">the left body's wave alone</option>
+        <option value="w1">the right body's wave alone</option>
+        <option value="plain">the two densities added, with no waves</option>
+      </select>
+    </label>
+    <label>Wavelength <input id="wavelength" type="range" min="0.03" max="0.5" step="0.005" value="0.14"><output id="wavelengthOut"></output></label>
+    <label>Right body's mass <input id="ratio" type="range" min="0.1" max="1" step="0.05" value="1"><output id="ratioOut"></output></label>
+    <label><input id="paths" type="checkbox"> Draw the paths</label>
+    <label><input id="seams" type="checkbox"> Draw the seams</label>
+    <label><input id="moving" type="checkbox" checked> Move the crests</label>
+  </div>
+  <div id="caption"></div>
+  <div id="notes">
+    <p>The picture is a slice through the two bodies. Each body has its own stream of space falling into it, and each
+       stream is drawn as a wave whose crests are carried along with the stream. The wavelength shown is the one
+       halfway between the bodies, as a share of the distance between them. It gets shorter towards each body,
+       because the stream runs faster there.</p>
+    <p>The wavelength here is chosen very long so that the crests can be seen. A real wavelength would be far too
+       short to draw. With a wavelength this long the waves drawn are only rough, because each one is the short-wave
+       form of the wave, which is accurate only when the wavelength is small beside the distance to the bodies.</p>
+    <p>The crests do not really move. The wave of a stream that is steady stays the same from one moment to the next,
+       and the movement is there only to show which way each stream runs. The brightness is steady whether the crests
+       are moved or not.</p>
+    <p>A seam is a curve on which the two bodies' phases differ by a fixed amount, and the simulation puts its seam
+       through the place between the bodies where their pulls cancel. Drawing the seams shows that seam as a thick
+       line. The thin lines are other curves on which a seam could be put, and they are the ones that run along the
+       middle of each bright fringe. The two waves are set in step with each other on the simulation's seam. That is
+       a choice, because nothing fixes how far one wave is ahead of the other, and another choice would slide the
+       fringes sideways onto other seams.</p>
+    <p>Behind each body the other body's stream is bent round and crosses itself. That is the tail, and the bright
+       line along it is where the short-wave form gives a brightness that is too high. Each body is drawn as a small
+       disc, and a path that would run into the disc is left out.</p>
+  </div>
+</div>
+<script>
+'use strict';
+/* two bodies at rest, at (-0.5, 0) and (0.5, 0) in units of the distance between them, with GM = 1 for the left body
+   and GM = ratio for the right. each body's stream is the set of zero-energy paths into it through the pull of both
+   bodies. the paths are traced outwards from the body, in the variable S (the stream's phase function, with
+   |grad S|^2 = 2U and dS = 2U dt along a path), so that every row of the mesh is a surface of constant S. the density
+   comes from the linearised equations carried along each path: rho = GM/|det[v, dx/dtheta, dx/dphi]|, and round the
+   line through the bodies the determinant is |v x dx/dtheta| |y/sin(theta)|. what is kept at each point of a path is
+   GM sin(theta)/|v x dx/dtheta|, which stays smooth across the line, and it is divided by |y| pixel by pixel. the wave is sqrt(rho) exp(-i S/kappa), with a quarter
+   turn added each time the path passes a place where neighbouring paths cross (the line through the bodies, or a fold).
+   the mesh of paths is drawn into the picture triangle by triangle, so that where a stream covers a place more than
+   once every sheet is added in */
+const W = 800, H = 500, XMIN = -2.4, YMAX = 1.5, PIX = 4.8 / W;
+const BODY_X = [-0.5, 0.5], R0 = 0.01, DISC = 0.02, DS = 0.01, RAYS = 420, MAXROWS = 1400, AMAX = 7, CMAX = 4;
+const canvas = document.getElementById('plot'), ctx = canvas.getContext('2d');
+const image = ctx.createImageData(W, H);
+const el = id => document.getElementById(id);
+let mass = [1, 1], streams = [], kappa = 0.05, tau = 0, last = 0;
+const sums = [0, 1].map(() => ({ re: new Float32Array(W * H), im: new Float32Array(W * H), rho: new Float32Array(W * H), first: new Float32Array(W * H) }));
+let offset = 0, seamThin = null, seamThick = null;
+
+function field(x, y, out) {
+  let U = 0, gx = 0, gy = 0, txx = 0, txy = 0, tyy = 0;
+  for (let b = 0; b < 2; b++) {
+    const dx = x - BODY_X[b], r2 = dx * dx + y * y, r = Math.sqrt(r2), m = mass[b], r3 = r2 * r, r5 = r3 * r2;
+    U += m / r; gx -= m * dx / r3; gy -= m * y / r3;
+    txx += m * (3 * dx * dx / r5 - 1 / r3); txy += m * 3 * dx * y / r5; tyy += m * (3 * y * y / r5 - 1 / r3);
+  }
+  out[0] = U; out[1] = gx; out[2] = gy; out[3] = txx; out[4] = txy; out[5] = tyy;
+}
+const F = new Float64Array(6);
+function slope(s, k) {      // d/dS of (x, y, vx, vy, dx, dy, dvx, dvy)
+  field(s[0], s[1], F);
+  const f = 0.5 / F[0];
+  k[0] = s[2] * f; k[1] = s[3] * f; k[2] = F[1] * f; k[3] = F[2] * f;
+  k[4] = s[6] * f; k[5] = s[7] * f; k[6] = (F[3] * s[4] + F[4] * s[5]) * f; k[7] = (F[4] * s[4] + F[5] * s[5]) * f;
+}
+const K1 = new Float64Array(8), K2 = new Float64Array(8), K3 = new Float64Array(8), K4 = new Float64Array(8), TMP = new Float64Array(8);
+function step(s) {          // fourth-order Runge-Kutta, one step of DS
+  slope(s, K1);
+  for (let i = 0; i < 8; i++) TMP[i] = s[i] + 0.5 * DS * K1[i];
+  slope(TMP, K2);
+  for (let i = 0; i < 8; i++) TMP[i] = s[i] + 0.5 * DS * K2[i];
+  slope(TMP, K3);
+  for (let i = 0; i < 8; i++) TMP[i] = s[i] + DS * K3[i];
+  slope(TMP, K4);
+  for (let i = 0; i < 8; i++) s[i] += DS * (K1[i] + 2 * K2[i] + 2 * K3[i] + K4[i]) / 6;
+}
+
+/* the paths of one body's stream: for each launch angle (measured from the direction of the other body) the places,
+   densities times |y|, and quarter turns at S = S0 + j DS */
+function trace(body) {
+  const other = 1 - body, m = mass[body], sign = body === 0 ? 1 : -1;
+  const S0 = 2 * Math.sqrt(2 * m * R0);
+  const X = [], Y = [], A = [], Q = [], len = new Int32Array(RAYS + 1);
+  const s = new Float64Array(8);
+  for (let k = 0; k <= RAYS; k++) {
+    const theta = Math.PI * Math.pow(k / RAYS, 1.8), c = Math.cos(theta) * sign, sn = Math.sin(theta);
+    const xs = new Float32Array(MAXROWS), ys = new Float32Array(MAXROWS), as = new Float32Array(MAXROWS), qs = new Int8Array(MAXROWS);
+    s[0] = BODY_X[body] + R0 * c; s[1] = R0 * sn;
+    field(s[0], s[1], F);
+    const v = Math.sqrt(2 * F[0]);
+    s[2] = v * c; s[3] = v * sn;
+    s[4] = -R0 * sn * sign; s[5] = R0 * c * sign; s[6] = -v * sn * sign; s[7] = v * c * sign;   // d/dtheta of the start
+    let turns = 0, lastCross = 0, lastRound = 0, j = 0;
+    for (; j < MAXROWS; j++) {
+      const cross = s[2] * s[5] - s[3] * s[4], round = sn > 1e-9 ? s[1] / sn : s[5];
+      if (j > 0 && cross * lastCross < 0) turns++;
+      if (j > 0 && round * lastRound < 0) turns++;
+      lastCross = cross; lastRound = round;
+      xs[j] = s[0]; ys[j] = s[1]; qs[j] = turns;
+      as[j] = Math.min(CMAX, m * sn / Math.max(1e-12, Math.abs(cross)));
+      const ox = s[0] - BODY_X[other], hx = s[0] - BODY_X[body];
+      if (ox * ox + s[1] * s[1] < DISC * DISC) break;                        // runs into the other body
+      if (j > 3 && hx * hx + s[1] * s[1] < R0 * R0) break;                   // comes back to its own
+      if (Math.abs(s[0]) > 3.0 || Math.abs(s[1]) > 2.1) { j++; break; }      // has left the picture
+      step(s);
+    }
+    X.push(xs); Y.push(ys); A.push(as); Q.push(qs); len[k] = j;
+  }
+  return { body, S0, X, Y, A, Q, len, frag: null, path: null };
+}
+
+/* draw a stream's mesh into a list of fragments: for each pixel a sheet covers, its amplitude, S and quarter turns */
+function rasterise(st) {
+  let cap = 1 << 21, n = 0;
+  let fp = new Int32Array(cap), fa = new Float32Array(cap), fs = new Float32Array(cap), fq = new Int8Array(cap);
+  const maxSpan = 0.3 / PIX;
+  function tri(ua, va, ub, vb, uc, vc, aa, ab, ac, sa, sb, sc, q) {
+    const umin = Math.min(ua, ub, uc), umax = Math.max(ua, ub, uc), vmin = Math.min(va, vb, vc), vmax = Math.max(va, vb, vc);
+    if (umax - umin > maxSpan || vmax - vmin > maxSpan) return;
+    const i0 = Math.max(0, Math.ceil(umin - 0.5)), i1 = Math.min(W - 1, Math.floor(umax - 0.5));
+    const j0 = Math.max(0, Math.ceil(vmin - 0.5)), j1 = Math.min(H - 1, Math.floor(vmax - 0.5));
+    if (i0 > i1 || j0 > j1) return;
+    const area = (ub - ua) * (vc - va) - (uc - ua) * (vb - va);
+    if (Math.abs(area) < 1e-12) return;
+    for (let j = j0; j <= j1; j++) {
+      const pv = j + 0.5, dist = Math.abs(YMAX - pv * PIX);
+      for (let i = i0; i <= i1; i++) {
+        const pu = i + 0.5;
+        const wa = ((ub - pu) * (vc - pv) - (uc - pu) * (vb - pv)) / area;
+        const wb = ((uc - pu) * (va - pv) - (ua - pu) * (vc - pv)) / area;
+        const wc = 1 - wa - wb;
+        if (wa < 0 || wb < 0 || wc < 0) continue;
+        if (n === cap) {
+          cap *= 2;
+          const p2 = new Int32Array(cap), a2 = new Float32Array(cap), s2 = new Float32Array(cap), q2 = new Int8Array(cap);
+          p2.set(fp); a2.set(fa); s2.set(fs); q2.set(fq); fp = p2; fa = a2; fs = s2; fq = q2;
+        }
+        fp[n] = j * W + i; fa[n] = Math.min(AMAX, Math.sqrt(Math.max(0, wa * aa + wb * ab + wc * ac) / dist)); fs[n] = wa * sa + wb * sb + wc * sc; fq[n] = q; n++;
+      }
+    }
+  }
+  for (let k = 0; k < RAYS; k++) {
+    const rows = Math.min(st.len[k], st.len[k + 1]) - 1;
+    const xa = st.X[k], ya = st.Y[k], xb = st.X[k + 1], yb = st.Y[k + 1], aa = st.A[k], ab = st.A[k + 1], qa = st.Q[k];
+    for (let j = 0; j < rows; j++) {
+      const s0 = st.S0 + j * DS, s1 = s0 + DS, q = qa[j];
+      const u00 = (xa[j] - XMIN) / PIX, u01 = (xa[j + 1] - XMIN) / PIX, u10 = (xb[j] - XMIN) / PIX, u11 = (xb[j + 1] - XMIN) / PIX;
+      for (let mirror = 1; mirror >= -1; mirror -= 2) {
+        const v00 = (YMAX - mirror * ya[j]) / PIX, v01 = (YMAX - mirror * ya[j + 1]) / PIX;
+        const v10 = (YMAX - mirror * yb[j]) / PIX, v11 = (YMAX - mirror * yb[j + 1]) / PIX;
+        tri(u00, v00, u10, v10, u01, v01, aa[j], ab[j], aa[j + 1], s0, s0, s1, q);
+        tri(u10, v10, u11, v11, u01, v01, ab[j], ab[j + 1], aa[j + 1], s0, s1, s1, q);
+      }
+    }
+  }
+  st.frag = { n, fp, fa, fs, fq };
+  const sum = sums[st.body];
+  sum.rho.fill(0); sum.first.fill(Infinity);      // first: the smallest S of the sheets at each pixel, the body's own S
+  for (let i = 0; i < n; i++) { sum.rho[fp[i]] += fa[i] * fa[i]; if (fs[i] < sum.first[fp[i]]) sum.first[fp[i]] = fs[i]; }
+  const path = new Path2D();
+  for (let k = 6; k < RAYS; k += 12) for (let mirror = 1; mirror >= -1; mirror -= 2) {
+    for (let j = 0; j < st.len[k]; j += 2) {
+      const u = (st.X[k][j] - XMIN) / PIX, v = (YMAX - mirror * st.Y[k][j]) / PIX;
+      if (j === 0) path.moveTo(u, v); else path.lineTo(u, v);
+    }
+  }
+  st.path = path;
+}
+
+function compose() {       // each stream's wave at every pixel, for the present kappa
+  for (const st of streams) {
+    const { n, fp, fa, fs, fq } = st.frag, sum = sums[st.body], add = st.body === 1 ? offset : 0;
+    sum.re.fill(0); sum.im.fill(0);
+    for (let i = 0; i < n; i++) {
+      const ph = -(fs[i] + add) / kappa + fq[i] * Math.PI / 2;
+      sum.re[fp[i]] += fa[i] * Math.cos(ph); sum.im[fp[i]] += fa[i] * Math.sin(ph);
+    }
+  }
+}
+
+/* the constant the right body's S carries in the simulation: the difference of the two bodies' S at the place on the
+   line between them where the pulls cancel. the right body's wave is given this constant too, so that the two waves
+   are in step on the simulation's seam */
+function seamConstant() {
+  const xg = -0.5 + 1 / (1 + Math.sqrt(mass[1] / mass[0])), u = (xg - XMIN) / PIX - 0.5, i = Math.floor(u), w = u - i;
+  const at = f => { let t = 0; for (const j of [H / 2 - 1, H / 2]) t += 0.5 * ((1 - w) * f[j * W + i] + w * f[j * W + i + 1]); return t; };
+  return at(sums[0].first) - at(sums[1].first);
+}
+/* the seams: the curves S_0 = S_1 + constant. the thick one is the simulation's, and the thin ones are those a whole
+   number of wavelengths of phase from it, which are the middles of the bright fringes. found square by square
+   between the pixels' centres */
+function buildSeams() {
+  seamThin = new Path2D(); seamThick = new Path2D();
+  const a = sums[0].first, b = sums[1].first, scale = 1 / (2 * Math.PI * kappa);
+  const f = new Float32Array(W * H);
+  for (let p = 0; p < W * H; p++) f[p] = (a[p] - b[p] - offset) * scale;
+  const xs = [0, 0, 0, 0], ys = [0, 0, 0, 0];
+  for (let j = 0; j < H - 1; j++) for (let i = 0; i < W - 1; i++) {
+    const p = j * W + i, f00 = f[p], f10 = f[p + 1], f01 = f[p + W], f11 = f[p + W + 1];
+    const lo = Math.min(f00, f10, f01, f11), hi = Math.max(f00, f10, f01, f11);
+    if (!(hi - lo < 1.2)) continue;                       // a gap in a stream, or a jump
+    for (let n = Math.ceil(lo); n <= hi; n++) {
+      let c = 0;
+      const edge = (fa, fb, xa, ya, xb, yb) => {
+        if ((fa < n) === (fb < n)) return;
+        const t = (n - fa) / (fb - fa);
+        xs[c] = xa + t * (xb - xa) + 0.5; ys[c] = ya + t * (yb - ya) + 0.5; c++;
+      };
+      edge(f00, f10, i, j, i + 1, j); edge(f10, f11, i + 1, j, i + 1, j + 1); edge(f01, f11, i, j + 1, i + 1, j + 1); edge(f00, f01, i, j, i, j + 1);
+      const path = n === 0 ? seamThick : seamThin;
+      for (let k = 0; k + 1 < c; k += 2) { path.moveTo(xs[k], ys[k]); path.lineTo(xs[k + 1], ys[k + 1]); }
+    }
+  }
+}
+
+function wave(t, d, o) {    // blue for a trough, white for nothing, red for a crest
+  const a = Math.pow(Math.min(1, Math.abs(t)), 0.75);
+  if (t >= 0) { d[o] = 247 - a * 69; d[o + 1] = 247 - a * 223; d[o + 2] = 247 - a * 204; }
+  else { d[o] = 247 - a * 214; d[o + 1] = 247 - a * 145; d[o + 2] = 247 - a * 75; }
+}
+function glow(t, d, o) {    // dark for nothing through to pale yellow
+  const a = Math.pow(Math.min(1, Math.max(0, t)), 0.45);
+  d[o] = 12 + a * 243; d[o + 1] = 14 + a * (a * 226); d[o + 2] = 40 + a * (60 - 40 * a + a * a * 110);
+}
+function draw() {
+  const show = el('show').value, d = image.data, c = Math.cos(tau), s = Math.sin(tau);
+  const a = sums[0], b = sums[1];
+  for (let p = 0, o = 0; p < W * H; p++, o += 4) {
+    if (show === 'sum') wave(((a.re[p] + b.re[p]) * c + (a.im[p] + b.im[p]) * s) / 4.2, d, o);
+    else if (show === 'w0') wave((a.re[p] * c + a.im[p] * s) / 3, d, o);
+    else if (show === 'w1') wave((b.re[p] * c + b.im[p] * s) / 3, d, o);
+    else if (show === 'bright') { const re = a.re[p] + b.re[p], im = a.im[p] + b.im[p]; glow((re * re + im * im) / 22, d, o); }
+    else glow((a.rho[p] + b.rho[p]) / 22, d, o);
+    d[o + 3] = 255;
+  }
+  ctx.putImageData(image, 0, 0);
+  if (el('paths').checked) {
+    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = show === 'bright' || show === 'plain' ? 'rgba(120, 200, 255, 0.55)' : 'rgba(20, 60, 110, 0.5)';
+    ctx.stroke(streams[0].path);
+    ctx.strokeStyle = show === 'bright' || show === 'plain' ? 'rgba(255, 170, 110, 0.55)' : 'rgba(120, 50, 10, 0.5)';
+    ctx.stroke(streams[1].path);
+  }
+  if (el('seams').checked) {
+    if (!seamThin) buildSeams();
+    ctx.strokeStyle = show === 'bright' || show === 'plain' ? 'rgba(255, 255, 255, 0.8)' : 'rgba(20, 20, 20, 0.75)';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 0.9; ctx.stroke(seamThin);
+    ctx.lineWidth = 2.6; ctx.stroke(seamThick);
+  }
+  for (let bdy = 0; bdy < 2; bdy++) {
+    ctx.beginPath();
+    ctx.arc((BODY_X[bdy] - XMIN) / PIX, YMAX / PIX, 3 + 3 * Math.cbrt(mass[bdy]), 0, 2 * Math.PI);
+    ctx.fillStyle = '#3a3a38'; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = '#f4f3ef'; ctx.stroke();
+  }
+}
+
+const CAPTIONS = {
+  sum: 'The two waves added together. Red is a crest and blue is a trough. Where the two waves are in step they make a stronger wave, and where they are out of step they cancel.',
+  bright: 'The brightness of the two waves added together, which is the density of space in the wave picture. The bands between the bodies are fringes: places where the two waves are in step, with places between them where they cancel.',
+  w0: 'The wave of the left body’s stream alone. Its crests are rings round the left body, bent where the stream passes the right body.',
+  w1: 'The wave of the right body’s stream alone. Its crests are rings round the right body, bent where the stream passes the left body.',
+  plain: 'The densities of the two streams simply added, with nothing of the wave about them. This is the brightness with the fringes taken out.',
+};
+function settle(retrace) {
+  const ratio = +el('ratio').value, wl = +el('wavelength').value;
+  el('ratioOut').value = ratio.toFixed(2); el('wavelengthOut').value = wl.toFixed(3);
+  if (retrace || !streams.length) {
+    mass = [1, ratio];
+    streams = [trace(0), trace(1)];
+    streams.forEach(rasterise);
+  }
+  kappa = wl * 2 * Math.sqrt(mass[0] + mass[1]) / (2 * Math.PI);   // wavelength = 2 pi kappa/u, and u halfway is 2 sqrt(m0 + m1)
+  offset = seamConstant(); seamThin = seamThick = null;
+  compose();
+  el('caption').textContent = CAPTIONS[el('show').value];
+  draw();
+}
+function frame(now) {
+  const show = el('show').value, moving = el('moving').checked && show !== 'bright' && show !== 'plain';
+  if (moving && last) { tau += Math.min(0.1, (now - last) / 1000) * 2.2; draw(); }
+  last = now;
+  requestAnimationFrame(frame);
+}
+
+const query = new URLSearchParams(location.search);
+if (query.has('player')) document.body.classList.add('player');
+for (const id of ['wavelength', 'ratio', 'show']) if (query.has(id)) el(id).value = query.get(id);
+if (query.has('paths')) el('paths').checked = true;
+if (query.has('seams')) el('seams').checked = true;
+if (query.has('still')) el('moving').checked = false;
+let waiting = 0;
+function later(retrace) {   // one redraw a frame at most while a slider is dragged
+  waiting |= retrace ? 2 : 1;
+  if (waiting > 2 || (waiting && !later.set)) { later.set = true; requestAnimationFrame(() => { const r = waiting >= 2; waiting = 0; later.set = false; settle(r); }); }
+}
+el('wavelength').addEventListener('input', () => later(false));
+el('ratio').addEventListener('input', () => later(true));
+el('show').addEventListener('change', () => settle(false));
+el('paths').addEventListener('change', draw);
+el('seams').addEventListener('change', draw);
+settle(true);
+requestAnimationFrame(frame);
+
+/* for checking against the studies: the sheets of each stream at a place, as [amplitude^2, S, quarter turns] */
+window.waves = {
+  sheets(x, y) {
+    const p = Math.floor((YMAX - y) / PIX) * W + Math.floor((x - XMIN) / PIX);
+    return streams.map(st => { const out = []; for (let i = 0; i < st.frag.n; i++) if (st.frag.fp[i] === p) out.push([st.frag.fa[i] ** 2, st.frag.fs[i], st.frag.fq[i]]); return out; });
+  },
+  timing() { const t0 = performance.now(); streams = [trace(0), trace(1)]; const t1 = performance.now(); streams.forEach(rasterise); const t2 = performance.now(); compose(); const t3 = performance.now(); draw(); return [t1 - t0, t2 - t1, t3 - t2, performance.now() - t3, streams.map(s => s.frag.n)]; },
+};
+</script>
+</body>
+</html>
