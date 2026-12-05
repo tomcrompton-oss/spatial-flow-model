@@ -99,6 +99,20 @@ and where they are out of step they cancel, which makes a pattern of bright and 
 The fringes between the two streams' waves turn out to be the curves on which a seam can be put. So the pair of
 waves contains every possible seam at once, with none of them special.
 
+The picture below shows the two waves round two bodies, in a slice through both of them. It can be changed with the
+controls under it. Red is a crest and blue is a trough, and the crests are moved along each stream to show which
+way the stream runs. Choosing the brightness in the Show list brings out the fringes as bright and dark bands.
+Ticking Draw the seams lays the seams over the picture. The thick line is the seam the simulation uses, and each
+thin line is another curve on which a seam could be put. Every one of them runs along the middle of a bright fringe.
+
+<iframe src="../../viewer/waves.html?player" width="100%" height="620" loading="lazy" title="The waves of two bodies' streams, added together"></iframe>
+
+The wavelength in the picture is chosen very long so that the crests can be seen. A real wavelength would be far
+too short to draw, as [How Long Is the Wave?](waves-wavelength.md) sets out. With a wavelength this long the waves
+drawn are only rough close to the bodies. The two waves are set in step with each other on the simulation's seam,
+which is a choice, because nothing fixes how far one wave is ahead of the other. The bright line behind each body is the other body's stream crossing
+itself, which [Two Streams](waves-streams.md) describes, and the picture makes that line brighter than it should be.
+
 ## What was found
 
 - **[Two Streams](waves-streams.md).** No space is made at the seam when both streams are kept. If each body takes
@@ -131,4 +145,6 @@ waves contains every possible seam at once, with none of them special.
 come from a volume followed down each flow by a fourth-order Runge–Kutta step, each step 0.01 and 0.005 of the
 distance to the nearer body divided by the flow's speed. The exact wave round one body uses mpmath's Hankel
 functions, and the wave at the tail its Bessel functions. Light is stepped by the midpoint rule. The second follows
-each path with its neighbours by the same kind of step.*
+each path with its neighbours by the same kind of step. The picture of the two waves is web/waves.html, which follows
+420 paths of each stream by a fourth-order Runge–Kutta step of 0.01 in the stream's phase; its densities agree with
+the second study's to three or four figures at the four places compared.*
