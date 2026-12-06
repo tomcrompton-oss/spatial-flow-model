@@ -64,10 +64,12 @@ def poly(points, colour='ink', width=1.0, dash=False):
 def circle_points(cx, cy, r, a0, a1, n=60):
   return [(cx + r*math.cos(a0 + (a1 - a0)*k/n), cy + r*math.sin(a0 + (a1 - a0)*k/n)) for k in range(n + 1)]
 
-def clock(x, y, r=13):
-  """a clock face: a ring and two hands"""
+def clock(x, y, r=13, hour=None):
+  """a clock face: a ring and two hands; with hour, the short hand points at that hour (the long one at twelve)"""
+  a = None if hour is None else 2*math.pi*(hour % 12)/12
+  hand = (x + r*0.5, y + r*0.2) if a is None else (x + r*0.54*math.sin(a), y - r*0.54*math.cos(a))
   return [ellipse(x, y, r, r, 'ink', 0, 'ink'), ellipse(x, y, r - 1.6, r - 1.6, 'bg', 0, 'bg'),
-          line((x, y), (x, y - r*0.7), 'ink', width=1.0), line((x, y), (x + r*0.5, y + r*0.2), 'ink', width=1.0)]
+          line((x, y), (x, y - r*0.7), 'ink', width=1.0), line((x, y), hand, 'ink', width=1.0)]
 
 def near(points, gap):
   """a test for inflow's skip: is (x, y) within gap of any of the points?"""
@@ -470,6 +472,39 @@ def fourclocks():
     y = 360 + 24*k
     shapes += [text(40, y, who, 'ink', 0.95, bold=True), text(64, y, what, 'ink', 0.85),
                text(720, y, rate, 'ink', 0.85, anchor='end')]
+  return W, H, shapes
+
+
+def groundclock():
+  """a clock held still on the ground runs slow, seen two ways: in general relativity's usual picture it is lower in the
+  gravitational potential; in the flow picture space falls past it, so it is moving up through its space at the escape
+  speed, and special relativity slows it by the same amount. the clock on the ground shows an earlier hour than the
+  clock at rest far away"""
+  W, H = 760, 440
+  shapes = [line((380, 20), (380, 398), 'faint', dash=True, width=0.8)]
+  for x0, cx, title in ((40, 190, 'General relativity'), (420, 545, 'Spatial flow')):
+    shapes += [text(x0 + 150, 36, title, 'ink', 1.1, anchor='middle', bold=True),
+               rect(x0, 290, 300, 34, 'fill', colour='faint'), text(x0 + 150, 312, 'the ground', 'ink', 0.85, anchor='middle')]
+    shapes += clock(cx, 100, 15) + clock(cx, 273, 15, hour=3)
+    shapes.append(text(cx + 24, 105, 'at rest, far away', 'ink', 0.85))
+  #the usual picture: nothing moves, and the clock on the ground is lower in the potential
+  shapes += [arrow((190, 126), (190, 250), 'v', 2.0), arrow((190, 250), (190, 126), 'v', 2.0),
+             text(204, 184, 'lower in the', 'v', 0.9), text(204, 203, 'gravitational potential, Φ', 'v', 0.9),
+             text(168, 278, 'at rest', 'ink', 0.85, anchor='end'),
+             text(190, 355, 'Deep in the gravitational potential, so it runs slow:', 'ink', 0.85, anchor='middle'),
+             text(190, 387, 'rate = √(1 + 2Φ/c²)', 'v', 1.0, anchor='middle', math_=True)]
+  #the flow picture: space at rest far away, and falling past the clock lower down, faster closer to the ground, so
+  #the clock moves up through its space. the arrows are spread evenly, with the clocks between two columns
+  for x in (440, 510, 580, 650):
+    for y, n in ((150, 16), (188, 24), (230, 32)):
+      shapes.append(arrow((x, y), (x, y + n), 'u', 1.4))
+  shapes += [text(424, 105, 'space at rest', 'u', 0.85),
+             text(672, 204, 'space', 'u', 0.85), text(672, 221, 'falling in,', 'u', 0.85), text(672, 240, 'u', 'u', 1.0, math_=True),
+             arrow((545, 254), (545, 196), 'w', 2.2), text(545, 184, 'w = u', 'w', 1.0, anchor='middle', math_=True),
+             text(570, 346, 'Stationary relative to the ground, but moving upwards', 'ink', 0.85, anchor='middle'),
+             text(570, 363, 'through falling space, so it runs slow:', 'ink', 0.85, anchor='middle'),
+             text(570, 387, 'rate = √(1 − u²/c²)', 'w', 1.0, anchor='middle', math_=True),
+             text(W/2, 424, 'The escape speed gives u² = −2Φ, so the two rates are exactly the same.', 'ink', 0.9, anchor='middle')]
   return W, H, shapes
 
 
@@ -3143,6 +3178,9 @@ DIAGRAMS = {'seamkinds': seamkinds, 'seamclosed': seamclosed, 'wavering': waveri
 FOLDER = {'seamkinds': PART2, 'seamclosed': PART2, 'wavering': PART5, 'wavedirections': PART5, 'spinswirl': PART4, 'seamwhy': PART2, 'seamprofile': PART2, 'seamlevels': PART2, 'seamrule': PART2, 'seamframes': PART2, 'seamfold': PART2, 'redshift': TESTS, 'bending': TESTS, 'precession': TESTS, 'shapiro': TESTS,
           'funnel': PART1, 'falling': PART1, 'spacetime': PART1,
           'spacefall': PART1, 'twister': PART1, 'twobodies': PART2, 'movingbodies': PART3, 'pipeline': SIMS, 'classes': SIMS, 'midpoint': SIMS, 'onepotential': PART3, 'squeeze': PART3, 'selfmoving': PART4, 'othersflow': PART4, 'ownspace': PART4, 'grazing': PART3, 'desitter': PART3, 'jupiterrays': PART3, 'carrying': PART3, 'peeling': PART6, 'pairs': PART6, 'dumbhole': PART6, 'hollowsphere': PART2, 'shelloptions': PART2, 'potentialflow': PART2, 'threebodies': PART2, 'watershed': PART2, 'stretched': PART2, 'lunarranging': PART2, 'jupiterlight': PART2, 'bounce': PART1, 'reverse': PART1, 'outflow': PART1, 'whitetime': PART1}     #the rest go in OUT
+
+DIAGRAMS['groundclock'] = groundclock
+FOLDER['groundclock'] = PART1
 
 for _name, _make in (('gravitywell', gravitywell), ('gravitycurves', gravitycurves), ('lightclock', lightclock), ('orderscale', orderscale),
                      ('moments', moments), ('flowreading', flowreading), ('convergence', convergence)):

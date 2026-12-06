@@ -10,7 +10,7 @@ json ([File Formats](formats.md)), and can be downloaded from the
 
 | Run | Page | Study | Open |
 | --- | --- | --- | --- |
-| A stone falling to the Earth | [Synopsis](../index.md) | a sim, run by `run_study.py` | [explorer](../../viewer/index.html?run=../runs/spacefall/spacefall_stone.full.json){ target=_blank } |
+| A stone falling to the Earth | [Synopsis](../index.md) and [Hypothesis](../part1/hypothesis.md) | a sim, run by `run_study.py` | [explorer](../../viewer/index.html?run=../runs/spacefall/spacefall_stone.full.json){ target=_blank } |
 | Newton's apple | [Newtonian](../part1/mechanics/newtonian.md) | `newtonian_flow.py` | [explorer](../../viewer/index.html?run=../runs/newtonianFlow/newtonian_apple.full.json){ target=_blank } |
 | An orbit of the Earth | [Newtonian](../part1/mechanics/newtonian.md) | `newtonian_flow.py` | [explorer](../../viewer/index.html?run=../runs/newtonianFlow/newtonian_orbit.full.json){ target=_blank } |
 | Light pulses climbing from a neutron star | [The Gravitational Redshift of Light](../part1/tests/redshift.md) | `redshift_pulses.py` | [explorer](../../viewer/index.html?run=../runs/redshift/redshift_star.full.json){ target=_blank } |

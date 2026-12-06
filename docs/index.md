@@ -24,6 +24,12 @@ Then a clock held still on the ground is not really still. Space is streaming do
 through its space at the escape speed. Special relativity says a moving clock runs slow. The amount it predicts for
 that speed is exactly the amount by which general relativity says a clock on the ground runs slow.
 
+![Two pictures of a clock on the ground and a clock at rest far away. In both, the clock on the ground shows an earlier hour. On the left, general relativity: nothing moves, and the clock on the ground is lower in the gravitational potential, so it runs slow. On the right, spatial flow: space is at rest far away and falls in lower down, past the clock on the ground, so that clock is moving up through its space at the escape speed, and it runs slow by the same amount.](part1/images/groundclock.svg)
+
+*Two pictures of the same slow clock. In general relativity's usual picture, the clock on the ground runs slow because
+it sits deep in the Earth's gravity. In the flow picture, it runs slow because it is moving through the space that
+falls past it.*
+
 This site takes that seriously. It asks: if space really flows, and things in it obey nothing more than Newton's
 mechanics and special relativity, how much of gravity comes out right?
 
