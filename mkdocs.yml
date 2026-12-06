@@ -175,6 +175,7 @@ extra:
 extra_css:
   - stylesheets/symbols.css
   - stylesheets/maze.css
+  - stylesheets/page-turn.css
 
 extra_javascript:
   - javascripts/mathjax.js

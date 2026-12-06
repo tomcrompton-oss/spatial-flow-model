@@ -1,5 +1,23 @@
-{#- the comments at the foot of each page: giscus, which keeps them as GitHub Discussions in the site's repository.
+{#- the foot of each page: the links to the previous and next pages, and then the comments.
+    the comments: giscus, which keeps them as GitHub Discussions in the site's repository.
     the settings are extra.giscus in mkdocs.yml. a page with `comments: false` in its front matter has none -#}
+{#- the way on: the pages before and after this one in the navigation, ahead of the comments -#}
+{% if page.previous_page or page.next_page %}
+  <nav class="page-turn" aria-label="Previous and next page">
+    {% if page.previous_page %}
+      <a class="page-turn__link page-turn__link--previous" href="{{ page.previous_page.url | url }}">
+        <span class="page-turn__direction">Previous</span>
+        <span class="page-turn__title">{{ page.previous_page.title }}</span>
+      </a>
+    {% endif %}
+    {% if page.next_page %}
+      <a class="page-turn__link page-turn__link--next" href="{{ page.next_page.url | url }}">
+        <span class="page-turn__direction">Next</span>
+        <span class="page-turn__title">{{ page.next_page.title }}</span>
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}
 {% set giscus = config.extra.giscus %}
 {% if giscus and giscus.category_id and page.meta.comments != false %}
   <h2 id="__comments">{{ lang.t("meta.comments") }}</h2>
