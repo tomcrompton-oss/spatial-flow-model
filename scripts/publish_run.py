@@ -4,7 +4,7 @@ copy a run folder into the website (docs/runs/<name>/) so its pages can embed it
 the viewer configs a study writes name each csv by its absolute path as well as its relative one; the browser viewer
 uses the relative one, so the absolute paths (which show where the project lives on this computer) are left out of
 the copy, along with the selected result's. a run with a backgrounds file (engine/backgrounds.py) is drawn from it
-in the browser, so the older background frames its logs also name (kept for the desktop viewer) are left out, and
+in the browser, so the older background frames its logs also name are left out, and
 their log lines with them
 
 run: python3 scripts/publish_run.py logs/<study>/<run> [name]      (name defaults to the study's name, e.g. gravWave)

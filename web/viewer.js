@@ -1,5 +1,5 @@
 /*
-the browser viewer: a cut-down version of viewer/ (the desktop viewer) that runs in a browser with no server. it reads
+the viewer: it runs in a browser with no server. it reads
 a run's files as docs/appendix-a/formats.md describes them - full.json, its prefs and config, the result csvs and their logs, and
 background frames - and draws them; the physics stays in engine/, so nothing here works anything out beyond drawing
 (the one formula is a horizon's radius, 2GM/c^2)
@@ -26,14 +26,14 @@ const PLAYER = new URLSearchParams(location.search).has('player');   //the cut-d
 const STUDIO = !PLAYER && new URLSearchParams(location.search).has('studio');
 const REPLAY_SECONDS = 20;  //a whole run at 1x
 const ALL = 'All environments', SELECTED = "Selected result's environment";
-//the display options, by the desktop viewer's names (a run's prefs.json sets them); the ones the desktop viewer has on
-//by default (markers, time markers) start off here, so a page's player shows only what its run's prefs ask for
+//the display options (a run's prefs.json sets them); markers and time markers start off, so a page's player shows
+//only what its run's prefs ask for
 const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showGravity: false, showScalar: true, showTwist: true, showSeam: true,
                showBodies: true, showSchwarzschild: true, showSpin: false, showPathLegend: true, graduateOrbits: false, showFieldKey: true, replaySpeed: '1', replayLoop: false,
                mode: 'xy', logX: false, logY: false, ctTime: false, reverseX: true, showMarkers: false, showTimeMarks: false, timeColumn: 't',
                showContours: false, showFlowLines: false, showCones: false, showSpecialOrbits: false, showMarkNote: true, showMarkLabels: true,
                showBodyLabels: false, showPeri: false, showApo: false, apsisEvery: 1, showInfallArrows: false, showInfallRings: false};
-//the columns each time option matches, by name, any case (the desktop's TIME_COLUMNS)
+//the columns each time option matches, by name, any case
 const TIME_OPTIONS = {t: ['t', 'time', 'coord_time'], pt: ['pt', 'tau', 'proper_time', 'proper_t']};
 const TIME_LABELS = {t: 'global time (t)', pt: 'proper time (pt)'};
 const MAX_TIME_MARKS = 5000;
@@ -338,7 +338,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
                       color: SERIES[(first + i) % SERIES.length], source, ends: !!settings.ends,
                       tangent: {on: !!(settings.tangent ? settings.tangent.on : settings.straight), t: settings.tangent ? settings.tangent.t : null,
                                 color: settings.tangent ? settings.tangent.color : null, style: settings.tangent ? settings.tangent.style : 'dashed'}};
-      //the desktop's apsides are each result's; here they are the markers', on for all if a config asks for them
+      //a config's apsides are each result's; here they are the markers', on for all if a config asks for them
       if (!keep && settings.periapsis) state.prefs.showPeri = true;
       if (!keep && settings.apoapsis) state.prefs.showApo = true;
       result.paths = buildPaths(result, settings);
@@ -385,7 +385,7 @@ async function reload() {
   if (pane === active) syncControls();
 }
 
-/* the selected result taken out (the desktop's Close) */
+/* the selected result taken out */
 function closeSelected() {
   const r = state.selected;
   if (!r) return;
@@ -398,7 +398,7 @@ function closeSelected() {
 function pickPrefs(prefs) {
   const out = {};
   for (const key of Object.keys(PREFS)) if (key in prefs && prefs[key] !== undefined) out[key] = prefs[key];
-  if (typeof prefs.unit === 'number') out.unit = Math.max(0, Math.min(UNITS.length - 1, prefs.unit - 1));   //the desktop's list starts with raw values
+  if (typeof prefs.unit === 'number') out.unit = Math.max(0, Math.min(UNITS.length - 1, prefs.unit - 1));   //a prefs file's list starts with raw values
   if (typeof prefs.timeColumn === 'string') out.timeColumn = /proper|pt/i.test(prefs.timeColumn) ? 'pt' : 't';   //'Global time (t)'
   if (typeof prefs.replaySpeed === 'string') out.replaySpeed = prefs.replaySpeed.replace('×', '').replace('0.25', '0.2');
   return out;
@@ -418,7 +418,7 @@ function buildPaths(result, entry) {
   }
   const tName = timeColumnOf(result, 't'), time = tName ? columns[tName] : null;
   result.selection = selection;
-  //one path per value of a column (the desktop's group): each path the rows with that value, the rest left empty
+  //one path per value of a column: each path the rows with that value, the rest left empty
   result.group = entry.group && names.includes(entry.group) ? entry.group : null;
   const values = result.group ? [...new Set(result.data.text(result.group))] : [null];
   const out = [];
@@ -451,7 +451,7 @@ function timeColumnOf(result, option) {
   return null;
 }
 
-/* a pair is a position unless its label looks like a velocity, acceleration or force (the desktop's isPositionLabel) */
+/* a pair is a position unless its label looks like a velocity, acceleration or force */
 const isPositionLabel = label => !/^(v|u|w|a|vel|velocity|acc|accel|f|force)\d*$/i.test(label);
 
 /* the pairs drawn as arrows at the path ends (v, u, a ...): [label, x, y], four at most */
@@ -1198,7 +1198,7 @@ function pathKeys() {
 }
 
 //---------------------------------------------------------------- time markers
-/* dots along each path at every interval of a time column (the desktop's time markers): the column chosen under Time
+/* dots along each path at every interval of a time column: the column chosen under Time
    markers, or in distance / time mode the other one (the chosen one is on the axis). the interval is a round one giving
    about ten, unless one is typed in. a note says the interval, or why there are none */
 const labelCells = new Set();   //screen cells already holding a marker's time, so labels don't overlap
@@ -1710,8 +1710,8 @@ function drawField(env) {
 }
 
 //---------------------------------------------------------------- overlays: equal-u lines, flow lines, special orbits, light cones
-/* drawn from the background's u where it has one (else an older run's frames), and otherwise, as the desktop viewer
-   does, from the bodies: |u| = sqrt(sum 2GM/d), the escape speed from them all (d from a spinning hole's ring), in
+/* drawn from the background's u where it has one (else an older run's frames), and otherwise
+   from the bodies: |u| = sqrt(sum 2GM/d), the escape speed from them all (d from a spinning hole's ring), in
    towards a black body and out of a white one, along g where there are several. the photon orbits and innermost
    stable orbits are Kerr's (Bardeen, Press & Teukolsky) */
 
@@ -2498,7 +2498,7 @@ function hoverText(sx, sy) {
           const d = Math.hypot(sx - qx - f * dx, sy - qy - f * dy);
           if (d < bestD) {
             bestD = d;
-            //the nearer row's values, column by column (the first twelve), as the desktop shows them
+            //the nearer row's values, column by column (the first twelve)
             const row = f < 0.5 ? i - 1 : i, names = result.data.names;
             best = [result.name + (result.paths.length > 1 ? ' ' + p.name : '') + (result.orbits.length && result.rowOrbit[row] >= 0
                     ? '  (' + result.orbits[result.rowOrbit[row]].name.split('  ')[0] + ')' : '')];
@@ -3674,7 +3674,7 @@ async function saveConfig(path) {
   const results = state.results.filter(r => !r.derived && r.source.url).map(r => ({relative: relativeTo(folder, new URL(r.file, r.source.url).href), ...resultSettings(r)}));
   const config = {kind: 'config', version: 1, results, selected: null, background: state.background || null, timeInterval: state.timeInterval || '',
                   view: {mode: state.prefs.mode, logX: state.prefs.logX, logY: state.prefs.logY, unit: state.prefs.unit + 1}, studio: linked};
-  const prefs = {kind: 'preferences', version: 1, preferences: {...state.prefs, unit: state.prefs.unit + 1}};   //the desktop's units start with raw values
+  const prefs = {kind: 'preferences', version: 1, preferences: {...state.prefs, unit: state.prefs.unit + 1}};   //a prefs file's units start with raw values
   const full = {kind: 'full', version: 1, preferences: name + '.prefs.json', config: name + '.config.json'};
   try {
     await api('save', {path: base + '.prefs.json', text: JSON.stringify(prefs, null, 2)});
@@ -3872,7 +3872,7 @@ function simBodyRow(b) {
   $('simBodies').tBodies[0].append(row);
 }
 
-/* the units that suit a config's sizes, as the desktop's Sim tab chooses them */
+/* the units that suit a config's sizes */
 function openSimDialog(cfg) {
   const ends = Array.isArray(cfg.end) ? cfg.end : [cfg.end];
   const scale = Math.max(...cfg.position.map(Math.abs), ...cfg.bodies.flatMap(b => [Math.abs(b.x || 0), Math.abs(b.y || 0)]),
@@ -4432,7 +4432,7 @@ function rebuildPaths(r, selection, group) {
   showResults(); showDetails(); fit();
 }
 
-/* facts about a result, from its data and log (the desktop's summary) */
+/* facts about a result, from its data and log */
 function summaryRows(r) {
   const rows = [['Environment', r.env.name]], log = r.log.text || '';
   const whole = r.orbits.filter(o => o.full);

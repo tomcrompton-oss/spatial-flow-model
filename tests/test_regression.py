@@ -730,11 +730,6 @@ class Engine(unittest.TestCase):
       self.assertEqual((one.times.size, one.xs.size, one.ys.size), (1, 9, 9))
       self.assertTrue(np.isnan(one.u[0, 4, 2]).all())   #(-AU, 0) is on a hole: no value
       self.assertTrue(np.isfinite(one.u[0, 0, 0]).all())
-      sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'viewer'))
-      from viewer.data import Environment
-      env = Environment([], [], None, path)
-      self.assertTrue(env.hasField())
-      self.assertFalse(Environment([], [], None, None).hasField())
     finally:
       shutil.rmtree(folder)
 
@@ -742,7 +737,6 @@ class Engine(unittest.TestCase):
     """the rotating river's acceleration is u du/dR (GM/R^2 at spin 0), its twist gradient matches the twist's
     change, and a rotating hole's circles sit where r+, 2M, 0 and the special orbits are"""
     from engine.kerr import KerrFlowCalculator
-    from viewer.data import Environment
     still = KerrFlowCalculator([Body(4e6*MS)])
     pos = np.array([3e10, 4e10])
     self.assertLess(length(still.gravity(pos) - Calculator([Body(4e6*MS)]).gravity(pos))/length(still.gravity(pos)), 1e-14)
@@ -754,15 +748,6 @@ class Engine(unittest.TestCase):
       self.assertAlmostEqual(-length(calc.gravity(x))/(speed(R)*(speed(R + h) - speed(R - h))/(2*h)), 1, delta=1e-8)
       change = (calc.twistAt(x + [h, 0]) - calc.twistAt(x - [h, 0]))/(2*h)
       self.assertAlmostEqual(calc.twistGradient(x)/change, 1, delta=1e-8)
-    env = Environment([(4e6*MS, 0.0, 0.0, True)], [0.9])
-    self.assertAlmostEqual(env.ergosphere()/(math.sqrt(4 + 0.81)*M), 1, delta=1e-12)
-    self.assertAlmostEqual(env.ring()/(0.9*M), 1, delta=1e-12)
-    radii = {(kind, sense): R/M for kind, sense, R in env.specialOrbits()}
-    self.assertAlmostEqual(radii['isco', 'with'], math.sqrt(2.32088**2 + 0.81), delta=1e-4)   #r = 2.32088 M (Bardeen et al.)
-    self.assertLess(env.horizon(0), radii['photon', 'with']*M)
-    flat = {kind: R/M for kind, sense, R in Environment([(4e6*MS, 0.0, 0.0, True)]).specialOrbits()}
-    self.assertAlmostEqual(flat['photon'], 3, delta=1e-12)
-    self.assertAlmostEqual(flat['isco'], 6, delta=1e-12)
 
   def testSplitBodies(self):
     #the bodies one at a time (engine/split.py): the flow model for one body (its velocity step, which each body's
@@ -844,7 +829,7 @@ class Engine(unittest.TestCase):
 class Studies(unittest.TestCase):
 
   def testRunStudyFromConfig(self):
-    """a study from a config (as the viewer's Sim tab runs them): estimate, run, files, and the end condition"""
+    """a study from a config (as the studio's New sim runs them): estimate, run, files, and the end condition"""
     import studies.run_study as run_study
     folder = scratch(self)
     cfg = {'name': 'regressionStudy', 'calculator': 'SpecialFlowCalculator, second order',
@@ -929,23 +914,6 @@ class FieldEquations(unittest.TestCase):
     self.assertEqual(d00, 0)
     self.assertEqual(dxx, 0)
     self.assertEqual(cross, -6)
-
-
-class Viewer(unittest.TestCase):
-
-  def testViewerReadsAStudy(self):
-    """the viewer imports, and reads a study's csv"""
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'viewer'))
-    import csv_viewer
-    folder = scratch(self)
-    path = os.path.join(folder, 'regressionViewer_2026-01-01_00-00-00.csv')
-    with open(path, 'w') as f:
-      f.write('t,pt,d,pos_x,pos_y,v_x,v_y\n0,0,1,0,1,1,0\n1,1,1,1,0,0,-1\n')
-    data = csv_viewer.Dataset(path)
-    self.assertEqual(data.nrows, 2)
-    self.assertEqual(csv_viewer.studyName(path), 'regressionViewer')
-    self.assertIsNotNone(csv_viewer.flow)
-    self.assertIsNotNone(csv_viewer.simrun)
 
 
 if __name__ == '__main__':

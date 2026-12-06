@@ -11,7 +11,7 @@ writes logs/twoBodyFalls/twoBodyFalls_<datetime>/: a csv (the 30 paths, an empty
 bodies, and where and when each path ended), and twoBodyFalls.full.json (with its .prefs.json and .config.json) to
 open it in the viewer
 
-run: python3 studies/two_body_falls.py      (then: python3 viewer/csv_viewer.py logs/twoBodyFalls/twoBodyFalls_<datetime>/twoBodyFalls.full.json)
+run: python3 studies/two_body_falls.py      (then open the run in the studio: python3 scripts/studio.py)
 """
 import csv
 import math

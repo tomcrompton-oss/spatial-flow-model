@@ -12,9 +12,9 @@ the interval is a round number giving RAYS rays before a fall all the way to the
 each run writes to logs/lightEcho/lightEcho_<datetime>/:
   object_<datetime>.csv / .log   the object, down and back up in one path
   ray<n>_<datetime>.csv / .log   each light ray, with t carrying on from its emission time
-the .log files list the body, so csv_viewer.py draws it for any of them
+the .log files list the body, so the viewer draws it for any of them
 
-run: python3 studies/light_echo.py      (then: python3 viewer/csv_viewer.py logs/lightEcho/lightEcho_<datetime>/*.csv)
+run: python3 studies/light_echo.py      (then open the run in the studio: python3 scripts/studio.py)
 """
 import math
 import os
