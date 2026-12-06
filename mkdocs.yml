@@ -31,6 +31,7 @@ nav:
   - Synopsis: index.md
   - Preface:
       - About This Work: preface/about.md
+      - Why: preface/why.md
       - Reading This Document: preface/reading.md
       - Using the Players and the Simulator: preface/players.md
   - Part 1 – Flow around a Single Body:

@@ -1,18 +1,12 @@
 # About This Work
 
-!!! note "Still to be written"
-    This page is for the author to complete. The first two sections below are placeholders that say what belongs in
-    them. The rest describes how the work was done, and is written.
-
 ## Who made this
 
-*To be written by the author: who you are, your background, and what you do and do not claim to be. A reader
-deciding how far to trust the site wants to know whether its author is a working physicist, and it is better to say
-so plainly.*
+I wrote the simulator and this site as a side project, to satisfy my own curiosity. [Why](why.md), the next page,
+says more about that.
 
-## Why
-
-*To be written by the author: the question that started the work, and what you hoped to find.*
+I have a background in physics: a Master of Physics degree from the University of Manchester. For the last 30 years,
+though, I have worked in IT, and I am not a working physicist. That is why the site leans so heavily on simulations.
 
 ## How it was done
 
@@ -25,8 +19,18 @@ The work was done by simulation first and argument second.
   Solar System measurements and binary pulsars are compared with.
 - **Failures are kept.** The models that were tried and dropped are written up in
   [the Rabbit Holes](../appendix-b/index.md), each with the test that ruled it out.
-- **The work was reviewed.** An independent review checked each page's claims against the runs behind them. Numbers
-  that had no run, or a run that had not settled, were rerun and corrected.
+- **The work was reviewed.** A review by AI, kept separate from the sessions that wrote the pages, checked each
+  page's claims against the runs behind them. Numbers that had no run, or a run that had not settled, were rerun and
+  corrected.
+
+## Use of AI
+
+This project started several years ago, before AI was in everyday use as it is today. Most of the findings in
+Parts 1 and 2 date from before I used AI, and progress then was slow and intermittent.
+
+The more recent work used AI extensively, in the form of Claude Code. It helped to build, run, test and fix the
+simulations. It wrote the whole of the viewer and much of the first draft of these pages, and it searched for
+earlier work and for references.
 
 ## What it is and is not
 
@@ -38,6 +42,10 @@ parts are already in the published literature, which is most of them.
 
 ## Corrections
 
+If you find a mistake, please say so in the Comments section at the foot of the page it is on. Writing a comment
+needs a GitHub account, and [Reading This Document](reading.md#leaving-a-comment) says more about how the comments
+work.
+
 The code, the runs and these pages are in a public
-[repository](https://github.com/tomcrompton-oss/spatial-flow-model). If you find a mistake, an issue raised there is
-the best way to report it.
+[repository](https://github.com/tomcrompton-oss/spatial-flow-model). For anything longer than a comment, such as a
+problem with the code, an issue raised there is the best way to report it.

@@ -61,4 +61,4 @@ There are two ways to read this site.
 - **To follow how the model was built**, start with [Reading This Document](preface/reading.md), which maps the six
   Parts, and then read from [Part 1](part1/hypothesis.md).
 
-[About This Work](preface/about.md) says who made the site and why.
+[About This Work](preface/about.md) says who made the site and how, and [Why](preface/why.md) says why.
