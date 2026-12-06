@@ -9,7 +9,7 @@ by clocks falling from rest far away, gives it. This page shows the steps, for b
 beyond Newton.
 
 !!! note "Reader's note"
-    This page is mathematical, and nothing later depends on following it. The result is the one on the Curved Space
+    This page is mathematical, and nothing later depends on following it, so it can be skipped. The result is the one on the Curved Space
     page: clocks slowed only by their speed through space, space flowing as the potential flow, and space stretched
     across the flow by $u^2/c^2$.
 

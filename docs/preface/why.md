@@ -60,9 +60,9 @@ through a merger.
 ### It is hard to picture
 
 Beyond the simplest cases, general relativity is hard to visualise. The first explanation of curved spacetime is a
-wonderful one. Everything that is not acted on by a force moves in a straight line: through time (an object at
-rest), through space (light), or through a mixture of the two (the rest of us). Because spacetime is curved, those
-straight lines appear to us as everything from a falling apple to a pair of colliding black holes.
+wonderful one. Everything that is not acted on by a force moves in a straight line through spacetime. Even an object at
+rest is moving in a straight line, through time. Because spacetime is curved, those straight lines appear to us as
+everything from a falling apple to a pair of colliding black holes.
 
 As you learn more, though, the picture becomes less clean. The straight lines are really geodesics, the straightest
 paths that a curved spacetime allows. And the usual diagrams and demonstrations, such as a ball circling a dip in a
@@ -78,9 +78,28 @@ lenses and prisms. But light does not know where it is going, and it does not co
 a wave spreads out from every point, and the pieces add up only along that path. The rule is correct and elegant,
 and it is still a summary of something more direct.
 
+General relativity raises the same question. It says that a falling body follows a geodesic, and that near the
+Earth the path bends mostly because time is curved: clocks lower down run slower than clocks higher up. That rule
+is correct and elegant too. But how does a falling body know what a geodesic is? It knows no more about geodesics
+than light knows about the quickest route. So is there something more direct happening underneath?
+
 ### Could another view help?
 
 Could looking at general relativity in a different way give us better ways to visualise and understand phenomena
-that are unexplained at present, or not fully understood?
+that are unexplained at present, or not fully understood? There are several of them.
+
+- **Dark matter.** Galaxies spin as if they held far more matter than can be seen.
+- **Dark energy.** The expansion of the universe is speeding up, and nobody knows what drives it.
+- **The centre of a black hole.** General relativity's own equations break down there.
+- **Quantum mechanics.** Nobody has yet joined it to general relativity.
+
+If the flow model described something physical, and was not only another way of writing the same equations, it
+might affect how we view these problems.
 
 [Against the Objectives](../conclusion/objectives.md), in the Conclusion, says how far the work met these four.
+
+## Finally
+
+Even if this work turns out to have discovered nothing new, I have found it a fascinating and rewarding process. It
+has given me a greater understanding and appreciation of what a monumental piece of work Einstein's theory of
+general relativity was, and still is.

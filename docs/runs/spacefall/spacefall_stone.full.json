@@ -1,0 +1,6 @@
+{
+ "kind": "full",
+ "version": 1,
+ "preferences": "spacefall_stone.prefs.json",
+ "config": "spacefall_stone.config.json"
+}
