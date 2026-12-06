@@ -4,9 +4,15 @@ The main text tells the story of the model in a straight line: each Part adds on
 real work did not go in a straight line. Many ideas were tried, and most of them failed. This appendix is where they
 are kept.
 
-A rabbit hole here is a path that was followed far enough to learn something from it, and then left. Nothing in this
-appendix is needed to follow the main text. It is for the reader who asks "why not do it the obvious way?", and for
-anyone who wants to check that the obvious ways were tried.
+As well as black holes, white holes and wormholes, science has a great many rabbit holes. A rabbit hole here is a
+path that was followed far enough to learn something from it, and then left. Nothing in this appendix is needed to
+follow the main text. It is for the reader who asks "why not do it the obvious way?", and for anyone who wants to
+check that the obvious ways were tried.
+
+Unlike Alice, you should take care before disappearing down a rabbit hole. In the main document, care has been
+taken to keep the reading light and to make only claims that are backed up. The rabbit holes offer no such
+guarantee. Some of them are harder to read, some rest on an argument that no simulation has tested, and a few are
+speculation. The rating at the top of each page says which kind it is.
 
 ## How the pages are rated
 
