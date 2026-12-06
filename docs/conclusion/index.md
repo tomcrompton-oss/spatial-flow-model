@@ -75,4 +75,4 @@ the energy loss, so it tests the simulation more than the model.
 !!! example "Going further"
     - [The Discarded Models](../appendix-b/discarded-models.md): the eight models that were tried and not kept.
     - [Prior Work](../appendix-c/prior-work.md): which parts of this are already in the published literature.
-    - [Results](../appendix-a/results.md): every run behind the scorecard, each opening in the viewer.
+    - [Results](../appendix-a/results.md): every run behind the scorecard, each opening in the explorer.

@@ -338,7 +338,7 @@
         <button id="simFromSelected" role="menuitem" data-tip="Set up a simulation starting from the selected result: its bodies, calculator and start">Sim from selected result…</button>
         <button id="runStudy" role="menuitem" data-tip="Run one of the study files in studies/, the ones the pages' runs come from">Run study…</button>
         <hr>
-        <button id="showSims" role="menuitem" data-tip="The simulations started from the studio (or the desktop viewer): their progress, and the finished ones to open">Sims…</button>
+        <button id="showSims" role="menuitem" data-tip="The simulations started from the studio: their progress, and the finished ones to open">Sims…</button>
         <hr>
         <button role="menuitem" data-help="sims/" data-tip="Open the manual's page on sims and studies, in a new tab">Help</button>
       </div>
@@ -348,7 +348,7 @@
     <span id="simStrip" hidden><span id="simStripText"></span> <progress id="simStripBar" max="1" value="0"></progress></span>
     <span id="message"></span>
     <span id="status"></span>
-    <button type="button" class="help" id="helpMain" data-help="" aria-label="Help: the viewers" data-tip="Open the manual's page on the viewers, in a new tab">?</button>
+    <button type="button" class="help" id="helpMain" data-help="" aria-label="Help: the viewer" data-tip="Open the manual's page on the viewer, in a new tab">?</button>
   </header>
   <div id="plotWrap">
     <div id="panes"></div>
@@ -601,8 +601,7 @@
   <dialog id="simsDialog" class="box wide" aria-labelledby="simsTitle">
     <button type="button" class="help helpCorner" data-help="sims/#sims" aria-label="Help: the list of sims" data-tip="Open the manual's page on the list of sims, in a new tab">?</button>
     <h2 id="simsTitle">Sims and studies</h2>
-    <p class="note">The simulations and studies started from the studio, and the simulations started from the desktop
-      viewer, newest first. Their status files and output are in logs/.sims/.</p>
+    <p class="note">The simulations and studies started from the studio, newest first. Their status files and output are in logs/.sims/.</p>
     <div id="simsList" class="pickList"></div>
     <div class="buttons"><button id="simsClose" type="button">Close</button></div>
   </dialog>

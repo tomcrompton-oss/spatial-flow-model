@@ -51,11 +51,11 @@ Geodesics in the Kerr metric: the equations of motion for light and particles in
 extraction, and scalar synchrotron radiation", *The Astrophysical Journal* 178, 347–369 (1972).**
 [doi:10.1086/151796](https://doi.org/10.1086/151796)
 Formulae for orbits round a Kerr hole, including the innermost stable circular orbit and the circular photon orbit
-that the viewers draw, and that a regression test checks.
+that the viewer draws, and that a regression test checks.
 
 **R. P. Kerr, "Gravitational field of a spinning mass as an example of algebraically special metrics", *Physical Review Letters* 11, 237–238 (1963).** [doi:10.1103/PhysRevLett.11.237](https://doi.org/10.1103/PhysRevLett.11.237)
 **The Kerr metric.** [Overview](https://en.wikipedia.org/wiki/Kerr_metric)
-Background on the rotating-hole solution: horizons, the ergosphere and the ring singularity that the viewers mark.
+Background on the rotating-hole solution: horizons, the ergosphere and the ring singularity that the viewer marks.
 
 **J. Lense and H. Thirring, "Über den Einfluss der Eigenrotation der Zentralkörper auf die Bewegung der Planeten und Monde nach der Einsteinschen Gravitationstheorie", *Physikalische Zeitschrift* 19, 156–163 (1918).** 
 The turning of an orbit round a slowly spinning body, to the first order in the spin. [Spinning Bodies](../part4/spinning-bodies.md).

@@ -18,16 +18,16 @@ Here is one: a traveller falling into a black hole.
 - **Play** replays the run from the start. A run takes 20 seconds at normal speed.
 - **The speed menu** slows the replay down to a tenth of that speed or speeds it up to ten times.
 - **The slider** can be dragged to any moment of the run.
-- **The full-screen button** opens the same run in the viewer, where everything about it can be changed.
+- **The full-screen button** opens the same run in the explorer, where everything about it can be changed.
 
 A player stays fitted to its run. It does not pan or zoom. Some players show two views side by side, for example an
 orbit on the left and a graph of something measured from it on the right.
 
-## The viewer
+## The explorer
 
-**Open full screen**, under each player, opens the run in the viewer. Nothing needs to be installed.
+**Open full screen**, under each player, opens the run in the explorer. Nothing needs to be installed.
 
-In the viewer you can:
+In the explorer you can:
 
 - **Move around.** Drag to pan, scroll to zoom, and double-click to fit the run to the window again.
 - **Choose what is drawn.** A panel beside the plot has three tabs. *Results* shows or hides each path. *View* sets
@@ -38,10 +38,10 @@ In the viewer you can:
 - **Plot something else.** *Add…* makes a new graph from the results that are open, such as the distance between two
   paths, or how far an orbit's closest point moves each time round.
 - **Compare two views.** *Split view*, in the *Layout* menu, puts two views side by side, played on one clock.
-- **Share what you see.** *Copy link*, in the *Share* menu, copies a link that reopens the viewer exactly as you left
+- **Share what you see.** *Copy link*, in the *Share* menu, copies a link that reopens the explorer exactly as you left
   it.
 
-Every control has help that appears when the pointer rests on it. [Viewers](../appendix-a/viewers/index.md) describes all of
+Every control has help that appears when the pointer rests on it. [The Viewer](../appendix-a/viewers/index.md) describes all of
 them.
 
 ## The simulator
@@ -54,7 +54,7 @@ You can run the simulator yourself. It is written in Python, and the code can be
 
 - **Rerun a study.** A study is a script that sets up an experiment, runs one or more models, and compares them
   with general relativity. There are about eighty, and most finish in seconds or minutes.
-- **Use the studio.** The studio is the viewer running on your own computer. It can rerun a study, or set up and
+- **Use the studio.** The studio is the explorer running on your own computer. It can rerun a study, or set up and
   run a new simulation of a single particle, without any code being written.
 - **Write your own.** Anything more than a single particle means editing a short script.
 
@@ -84,4 +84,4 @@ failures are part of the story. The caption under each player says which model i
 ## Every run in one place
 
 [Results](../appendix-a/results.md) lists every run published with the site, with a link that opens each one in the
-viewer.
+explorer.

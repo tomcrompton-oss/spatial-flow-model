@@ -20,7 +20,7 @@ With [two views](layout.md), everything in the Open menu acts on the selected vi
 
 ## Opening a run from its address
 
-`viewer/index.html?run=<path to a .full.json>` opens a run full screen. Each "Open full screen" link under a player
+`viewer/index.html?run=<path to a .full.json>` opens a run full screen, in the explorer. Each "Open full screen" link under a player
 in these pages is one of these.
 
 To open runs straight from `logs/` without the studio, serve the project folder and give the run's path:

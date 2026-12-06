@@ -1805,23 +1805,39 @@ def box(x, y, w, h, title, lines=(), colour='ink', fill='fill', dash=False, code
 
 
 def pipeline():
-  """how a simulation runs: a study sets up bodies and a calculator, the run loop steps a particle, the log folder
-  holds the results, the viewer files and the backgrounds; the desktop viewer reads the folder, and publish_run copies
-  it to docs/runs for the browser viewer in these pages"""
-  W, H = 860, 480
-  shapes = []
-  shapes += box(20, 40, 180, 110, 'a study', ('studies/*.py', 'bodies, starts, models', 'what to compare'))
-  shapes += box(240, 40, 180, 110, 'a calculator', ('engine/', 'the flow, or a spacetime', 'and its step'))
-  shapes += box(460, 40, 180, 110, 'the run loop', ('step after step, until', 'an end condition', '(engine/run.py)'))
-  shapes += box(680, 40, 160, 110, 'a log folder', ('logs/<study>/<run>/', '.log  .csv  summary.log', '.backgrounds.json'))
-  shapes += box(680, 200, 160, 110, 'viewer files', ('<view>.full.json', '.prefs.json', '.config.json'))
-  shapes += box(460, 200, 180, 110, 'publish_run.py', ('copies the folder to', 'docs/runs/<name>/,', 'paths made relative'))
-  shapes += box(240, 200, 180, 110, 'browser viewer', ('web/ (docs/viewer/)', 'pan, zoom, replay,', 'backgrounds'), colour='w')
-  shapes += box(20, 200, 180, 110, 'a page', ('an embedded player:', 'viewer/index.html', '?player&run=...'), colour='faint')
-  shapes += box(680, 350, 160, 110, 'desktop viewer', ('viewer/csv_viewer.py', 'any run in logs/,', 'and a Sim tab'), colour='u')
-  for a, b in (((200, 95), (236, 95)), ((420, 95), (456, 95)), ((640, 95), (676, 95)), ((760, 150), (760, 196)),
-               ((680, 255), (644, 255)), ((460, 255), (424, 255)), ((240, 255), (204, 255)), ((760, 310), (760, 346))):
+  """how a simulation runs: inside a dashed box, the Python: a study (or a single sim) sets up bodies and a calculator,
+  the run loop steps a particle, publish_run.py copies a run into the website, and studio.py serves the studio and
+  starts studies and sims for it. inside a second dashed box, the viewer's three forms: the studio, the explorer and
+  the player. between the two, outside both, the files: a run folder in logs/ and a published run in docs/runs/"""
+  W, H = 1010, 560
+  shapes = [rect(15, 20, 980, 160, dash=True, colour='faint', radius=10),
+            text(28, 40, 'Python', 'ink', 0.85, bold=True),
+            rect(15, 395, 710, 150, dash=True, colour='faint', radius=10),
+            text(490, 415, 'the viewer (web/)', 'ink', 0.85, anchor='middle', bold=True)]
+  shapes += box(30, 52, 160, 110, 'studio.py', ('scripts/', 'serves the studio, and', 'starts studies and sims'))
+  shapes += box(210, 52, 160, 110, 'a study, or a sim', ('studies/*.py', 'bodies, starts, models', 'what to compare'))
+  shapes += box(390, 52, 170, 110, 'a calculator', ('engine/', 'the flow, or a spacetime', 'and its step'))
+  shapes += box(580, 52, 170, 110, 'the run loop', ('step after step, until', 'an end condition', '(engine/run.py)'))
+  shapes += box(815, 52, 170, 110, 'publish_run.py', ('scripts/', 'copies a run into', 'the website'))
+  shapes += box(520, 235, 230, 110, 'a run folder', ('logs/<study>/<run>/', '.csv  .log  summary.log', '.backgrounds.json  <view>.full.json'))
+  shapes += box(815, 235, 170, 110, 'a published run', ('docs/runs/<name>/', 'the same files,', 'paths made relative'))
+  shapes += box(30, 430, 200, 100, 'the studio', ('opens any run in logs/,', 'runs studies and sims'), colour='w')
+  shapes += box(270, 430, 200, 100, 'the explorer', ('pan, zoom, replay,', 'backgrounds'), colour='w')
+  shapes += box(510, 430, 200, 100, 'the player', ('replays one run,', 'fitted to it'), colour='w')
+  shapes += box(815, 430, 170, 100, 'a page', ('embeds a player:', '?player&run=...'), colour='faint')
+  for a, b in (((190, 107), (206, 107)), ((370, 107), (386, 107)), ((560, 107), (576, 107)),     #along the Python
+               ((665, 162), (665, 231)), ((900, 162), (900, 231)),                              #down to the files
+               ((110, 430), (110, 166)),                                                         #the studio starts a run
+               ((710, 480), (811, 480))):                                                        #the player into a page
     shapes.append(arrow(a, b, 'ink', 1.6))
+  shapes += [line((750, 262), (782, 262), 'ink', width=1.6), line((782, 262), (782, 107), 'ink', width=1.6),
+             arrow((782, 107), (811, 107), 'ink', 1.6)]                                          #a run folder to publish_run.py
+  shapes += [line((560, 345), (560, 366), 'ink', width=1.6), line((560, 366), (170, 366), 'ink', width=1.6),
+             arrow((170, 366), (170, 426), 'ink', 1.6)]                                          #a run folder to the studio
+  shapes += [line((900, 345), (900, 381), 'ink', width=1.6), line((900, 381), (370, 381), 'ink', width=1.6),
+             arrow((610, 381), (610, 426), 'ink', 1.6), arrow((370, 381), (370, 426), 'ink', 1.6)]   #a published run to the explorer and the player
+  shapes += [text(120, 290, 'Run study…', 'ink', 0.75), text(120, 307, 'New sim…', 'ink', 0.75),
+             text(300, 358, 'opens any run', 'ink', 0.75), text(700, 373, 'open published runs', 'ink', 0.75, anchor='end')]
   return W, H, shapes
 
 

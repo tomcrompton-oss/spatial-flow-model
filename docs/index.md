@@ -71,7 +71,7 @@ After that, there are three ways to read the document.
   models that failed and the side questions, and none of them is needed to follow the main document.
 
 The pages of the main document contain players, which show what is being discussed as a simulation that you can
-replay. Each player can be opened full screen in the viewer, where you can change what you see.
+replay. Each player can be opened full screen in the explorer, where you can change what you see.
 [Using the Players and the Simulator](preface/players.md) is a short guide to both. If you want to go further, you
 can download the simulator's code from the [repository](https://github.com/tomcrompton-oss/spatial-flow-model) and
 run simulations of your own, as [Running Your Own Simulations](appendix-a/running-your-own.md) explains.

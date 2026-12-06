@@ -1,7 +1,7 @@
 # File Formats
 
-What a study writes and a viewer reads. Both viewers follow this: the desktop viewer (`viewer/`) and the browser
-viewer (`web/`). The physics lives only in `engine/`; a viewer draws what these files hold. Change a format here
+What a study writes and the viewer (`web/`) reads. The physics lives only in `engine/`; the viewer draws what these
+files hold. Change a format here
 first, and raise its `version` when a reader would misread the old one.
 
 A run is a folder, usually `logs/<study>/<study>_<YYYY-MM-DD_HH-MM-SS>/`, holding:
@@ -10,9 +10,9 @@ A run is a folder, usually `logs/<study>/<study>_<YYYY-MM-DD_HH-MM-SS>/`, holdin
 | --- | --- |
 | `<name>.csv` | One result: the rows of one or more paths. |
 | `<name>.log` | The same result's log: its bodies, flow and notes (the same base name as the csv). |
-| `summary.log` | The study's findings, in words and numbers. Read by people, not by the viewers. |
+| `summary.log` | The study's findings, in words and numbers. Read by people, not by the viewer. |
 | `<view>.full.json` | Names a preferences file and a config file, to open the run as the study set it up. |
-| `<view>.prefs.json` | How a viewer looks. |
+| `<view>.prefs.json` | How the viewer looks. |
 | `<view>.config.json` | Which csvs to open, and how to draw each. |
 | `<name>.backgrounds.json` | What is drawn behind the results, named in their logs. |
 | `background_<name>.csv` | Older runs: frames of the flow on a grid, named in a log. |
@@ -50,7 +50,7 @@ keyed by it. A study can also write other columns against time (a clock's rate, 
 
 ## Log
 
-Plain text, one statement per line. A viewer reads these lines and ignores the rest.
+Plain text, one statement per line. The viewer reads these lines and ignores the rest.
 
 | Line | Meaning |
 | --- | --- |
@@ -65,7 +65,7 @@ Plain text, one statement per line. A viewer reads these lines and ignores the r
 ## Backgrounds file
 
 Written by `engine/backgrounds.py`: one file a run, tens or hundreds of kilobytes, that covers the screen at any zoom.
-It holds one or more backgrounds, each listed in the browser viewer's Background menu with its description.
+It holds one or more backgrounds, each listed in the viewer's Background menu with its description.
 
 ```json
 {"kind": "backgrounds", "version": 1,
@@ -118,8 +118,7 @@ frame: frames in time order, and within a frame `y` then `x` ascending. `u` is t
 acceleration, $\partial\mathbf u/\partial t + (\mathbf u\cdot\nabla)\mathbf u$. The grid is regular and the same in
 every frame. Between frames, interpolate in time; within one, bilinearly; outside the grid there is no value.
 
-A steady flow is one frame at `t = 0`. The desktop viewer ignores a steady frame when the log lists bodies, and works
-the flow out exactly instead. Each study moves to a backgrounds file when it is next changed or rerun, and
+A steady flow is one frame at `t = 0`. Each study moves to a backgrounds file when it is next changed or rerun, and
 `publish_run.py` leaves these frames out of a run that has one.
 
 ## full.json
@@ -147,7 +146,7 @@ File names are relative to the full.json.
   style `solid`, `dashed` or `dotted`.
 - `background`: the environment the older backgrounds are drawn for, by name; `"All environments"` for all; `null`
   for the selected result's.
-- A viewer may ignore keys it does not support.
+- The viewer may ignore keys it does not support.
 
 ## prefs.json
 
@@ -155,12 +154,12 @@ File names are relative to the full.json.
 {"kind": "preferences", "version": 1, "preferences": {"mode": "xy", "equalAspect": true, "showFlow": true}}
 ```
 
-Keys a viewer does not know are ignored; missing keys keep the viewer's default.
+Keys the viewer does not know are ignored; missing keys keep the viewer's default.
 
 | Key | Sets |
 | --- | --- |
 | `mode` | `xy`, or `time` (columns against time). |
-| `unit` | The distance unit, by the desktop viewer's list: 0 raw values, 1 metres, 2 kilometres, 3 astronomical units, 4 light-seconds (the browser viewer shows raw values as metres). |
+| `unit` | The distance unit: 0 raw values, 1 metres, 2 kilometres, 3 astronomical units, 4 light-seconds (the viewer shows raw values as metres). |
 | `equalAspect`, `showGrid` | Equal scales on both axes; a grid. |
 | `showFlow`, `showGravity` | The background's $\mathbf u$ and $\mathbf g$ arrows. |
 | `showScalar`, `showTwist`, `showSeam` | The background's colour map, twist arcs and lines. |
@@ -168,9 +167,9 @@ Keys a viewer does not know are ignored; missing keys keep the viewer's default.
 | `showPathLegend`, `showFieldKey` | The paths' legend; the background's key. |
 | `graduateOrbits` | Each earlier orbit drawn fainter than the current one. |
 | `replaySpeed`, `replayLoop` | The replay's speed (`"0.1"` to `"10"`) and whether it loops. |
-| `showMarkers`, `showTimeMarks`, `showContours`, `showFlowLines` | The desktop viewer's markers, time marks, lines of equal $|u|$ and flow lines. |
+| `showMarkers`, `showTimeMarks`, `showContours`, `showFlowLines` | Markers, time marks, lines of equal $|u|$ and flow lines. |
 
 ## Environments
 
-Results share an environment when they have the same bodies, flow direction and background file. A viewer draws
+Results share an environment when they have the same bodies, flow direction and background file. The viewer draws
 backgrounds (bodies, horizons, arrows) for one environment or for all of them.
