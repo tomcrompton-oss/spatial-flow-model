@@ -44,7 +44,9 @@ and colours.
 
 The triangle beside a layer opens its settings: its colour (a colour map's two colours), and sliders for its density
 (arrows, arcs and cones closer together, more flow lines, more levels of $|u|$, finer colour-map cells), its size and
-its line width. Falling space also has a speed. **Reset** puts a layer back as it was. These settings are kept in your
+its line width. Falling space also has a speed, and a box, **keep time with the replay**. With the box ticked, falling
+space moves only while a replay plays, and at the replay's own speed, so something falling with space keeps pace
+with it. While the replay is paused or stopped it stands still. **Reset** puts a layer back as it was. These settings are kept in your
 browser, not in the run's files, and are the same in both views.
 
 ## Bodies

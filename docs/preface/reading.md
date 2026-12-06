@@ -5,8 +5,8 @@ This page is for the reader who wants to follow how the model was built. If you 
 
 ## How the document is built
 
-The model was built one step at a time, and the document follows the same order. Each page does the same three
-things.
+The model was built one step at a time, and the document follows the same order. Most pages follow the same
+pattern.
 
 1. It starts with **a test the last model fails**: a measurement, or a prediction of general relativity.
 2. It makes **one change** to the model.
@@ -16,12 +16,13 @@ Each Part ends with a scorecard: every model in that Part against every test. So
 depths. The Key points box at the top of each page gives its result. The scorecards give a Part's result. The pages
 give the reasons.
 
-## The six Parts
+## The six Parts (and an Interlude)
 
 | Part | The question | What it ends with |
 | --- | --- | --- |
 | [1. One body](../part1/hypothesis.md) | Does flowing space give gravity round a single body? | Yes, exactly: the four classic tests, black holes and spinning holes |
 | [2. Several bodies at rest](../part2/two-body-problem.md) | How do two bodies' flows combine? | A flow with no swirl, with space stretched across it |
+| *[Interlude. Seams](../seams/index.md)* | *What is the seam where two bodies' flows meet?* | *A feature of how the clocks are set, which no measurement could find* |
 | [3. Moving bodies on given paths](../part3/dynamic-models.md) | What flow does a moving body carry? | One potential for all the bodies, with small corrections |
 | [4. Bodies moving each other](../part4/bodies-moved-by-the-flow.md) | How does a body move in a flow that includes its own? | Each body moves with the space round it; spin comes for free |
 | [5. Gravitational waves](../part5/index.md) | Can flowing space carry waves, and lose energy to them? | Yes, with the energy loss taken from general relativity |
@@ -30,15 +31,35 @@ give the reasons.
 The [Conclusion](../conclusion/index.md) gathers the results into one scorecard, lists the model step by step, and says
 what is still open.
 
+## What can be skipped
+
+You can stop at any point. There are four natural places to stop.
+
+- **After Part 1.** This gives you the best conceptual model, which works perfectly in the simplest case, a single
+  body.
+- **After the Interlude.** This takes you to the point where the model is no longer quite so intuitive, or so
+  representative of physical processes.
+- **After Part 4.** This gives you a functioning model of most astronomical situations.
+- **After the Conclusion.** This is the end of the main document. If you make it that far, several of the
+  [Rabbit Holes](../appendix-b/index.md) are worth reading, especially
+  [Two Flows at Once](../appendix-b/superposition.md).
+
+Pages that do not contribute directly to the main journey, such as [White Holes](../part1/white-holes.md), are
+clearly marked and can be skipped.
+
 ## What you need to know
 
 School physics is enough for most pages: speed, acceleration, Newton's law of gravity, and the idea from special
 relativity that a moving clock runs slow. A few pages use vector calculus. Each of those opens with a Reader's note
-that says what can be skipped.
+that says what can be skipped. Some knowledge of the concepts of general relativity is also useful.
 
 !!! question "Explanatory notes"
     If any of that is rusty, [Appendix D, the Explanatory Notes](../appendix-d/index.md) goes over it for a reader who
     is new to it: Newton's gravity, special and general relativity, what "to the first order" means, and more.
+
+Some of the Rabbit Holes in [Appendix B](../appendix-b/index.md) are more advanced than the main document. More
+advanced readers may find the pace of the main document a little slow, but I hope that they will still appreciate
+it.
 
 Symbols and terms are explained where they first appear, and hovering over one on any page shows its meaning.
 [Symbols and Terms](../appendix-a/symbols.md) lists them all.
@@ -51,7 +72,7 @@ Four kinds of box appear throughout.
     How to read the page: what it needs, and whether it can be skipped.
 
 !!! abstract "Key points"
-    The page's result, in at most three sentences. Reading only these boxes gives the whole story.
+    The page's result, in a few sentences or bullet points. Reading only these boxes gives the whole story.
 
 !!! question "Explanatory notes"
     Background for a reader new to the physics a page uses, in [Appendix D](../appendix-d/index.md).
@@ -69,18 +90,23 @@ Four kinds of box appear throughout.
 
 ## How models are numbered
 
-A model that was kept has a number, such as 2.1: the Part that introduced it, then its place in that Part. A model
-that was tried and dropped has a letter, such as 2.A. [The Model, Step by Step](../conclusion/step-by-step.md) lists the
-kept ones, and [The Discarded Models](../appendix-b/discarded-models.md) lists the rest.
+Each model has a number and a name. Two examples show how the numbers work.
+
+- **Model 2.1, Potential flow**, was kept. It gives several bodies one flow with no swirl
+  ([Potential Flow](../part2/potential-flow.md)).
+- **Model 2.A, Added flows**, was tried and dropped. It added each body's own flow to the others'
+  ([Added Flows](../appendix-b/added-flows.md)).
+
+The first number is the Part of the document that introduced the model, which is Part 2 for both of these. What
+comes after the point says whether the model was kept. A number means that it was kept, and the numbers run in
+order, so 2.1 is the first model that Part 2 kept. A letter means that it was tried and dropped, and the letters
+run in order too, so 2.A is the first model that Part 2 dropped.
+
+[The Model, Step by Step](../conclusion/step-by-step.md) lists the kept ones, and
+[The Discarded Models](../appendix-b/discarded-models.md) lists the rest.
 
 ## Leaving a comment
 
 Every page ends with a Comments section, where you can ask a question or point out a mistake. The comments are kept
 as discussions in the site's [GitHub repository](https://github.com/tomcrompton-oss/spatial-flow-model/discussions),
 so writing one needs a GitHub account. Reading them does not.
-
-## What can be skipped
-
-- [White Holes](../part1/white-holes.md), which is an aside.
-- [Deriving Curved Space](../part2/deriving-curved-space.md), which is the mathematics behind a result stated elsewhere.
-- Everything in [Appendix B, the Rabbit Holes](../appendix-b/index.md): the models that failed and the side questions.

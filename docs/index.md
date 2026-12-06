@@ -13,9 +13,12 @@ Drop a stone from far away and let it fall towards the Earth. At each height it 
 escape speed for that height. Now suppose that space itself falls towards the Earth in the same way, everywhere and
 all the time, and that the stone was simply being carried along.
 
-![Space falling into a body from every direction, faster closer in, at the escape speed; a particle that has fallen from rest far away moves just as the space around it does](part1/images/spacefall.svg)
+<iframe src="viewer/index.html?player&state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM" width="100%" height="480" loading="lazy" title="A stone falling to the Earth, with space falling in beside it"></iframe>
 
-*Space falls into a body from every side, faster closer in. Something that has fallen from rest far away moves exactly as the space round it does.*
+*A stone dropped from far away, seen as it passes the Moon's distance and falls to the Earth. On the left is the
+classical Newtonian picture, in which the stone falls through space that stands still. On the right the rings are
+space itself, falling in, and the stone is carried along with them. Press play to watch.*
+[Open full screen](viewer/index.html?state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM){ target=_blank }
 
 Then a clock held still on the ground is not really still. Space is streaming down past it, so it is moving up
 through its space at the escape speed. Special relativity says a moving clock runs slow. The amount it predicts for
@@ -36,18 +39,17 @@ own equation, so the result is general relativity itself, in a different picture
   each failure. What does work is a flow with no swirl, with space gently stretched across it, and a few small
   corrections when the bodies move.
 - **With those in place** the model matches general relativity to the first order beyond Newton, which is as far as
-  the Solar System and the binary pulsars test it. It gives the Moon's orbit, light past the Sun and a moving
-  Jupiter, the orbits of two stars round each other, a spinning body's drag on orbits near it, and the slow shrinking
-  of a binary pulsar's orbit as it loses energy to gravitational waves.
+  the Solar System tests it. It gives the Moon's orbit, light past the Sun and a moving Jupiter, the orbits of two
+  stars round each other, and a spinning body's drag on orbits near it.
 
 The site calls the finished thing **the full model**. Where a page offers a choice of models, that is the one to
 trust.
 
 ## What it is not
 
-It is not a rival to general relativity, and it predicts nothing that general relativity does not. Three things have
-to be put in from outside: special relativity, the masses of the bodies, and Einstein's equation, in the form of one
-law about falling space. [What Comes From Outside](conclusion/from-outside.md) sets that out.
+It is not a rival to general relativity, and it predicts nothing that general relativity does not. Some things have
+to be put in from outside, such as special relativity, the masses of the bodies, and Einstein's equation, in the form
+of one law about falling space. [What Comes From Outside](conclusion/from-outside.md) sets that out.
 
 What it offers is a picture. Space moves, and things move with it or through it. Black holes, the bending of light
 and gravitational waves can all be watched happening in that picture, and the simulations let you watch.

@@ -8,17 +8,28 @@ and to the simulator that made them.
 A player is a simulation that has already been run, shown in the page. It draws the paths of particles and light,
 the bodies, and usually the flow of space behind them.
 
-Here is one: a traveller falling into a black hole.
+Here is one: a particle in orbit close to a black hole. Its orbit (solid) turns a little further each time round,
+while the orbit that Newton's gravity gives (dashed) stays where it is.
 
-<iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_fall.full.json" width="100%" height="480" loading="lazy" title="Falling into a black hole"></iframe>
+<iframe src="../../viewer/index.html?player&run=../runs/strongOrbit/orbit.full.json" width="100%" height="520" loading="lazy" title="A precessing orbit"></iframe>
 
 *A player. Press play to replay the run.*
-[Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_fall.full.json){ target=_blank }
+[Open full screen](../../viewer/index.html?run=../runs/strongOrbit/orbit.full.json){ target=_blank }
 
-- **Play** replays the run from the start. A run takes 20 seconds at normal speed.
-- **The speed menu** slows the replay down to a tenth of that speed or speeds it up to ten times.
-- **The slider** can be dragged to any moment of the run.
-- **The full-screen button** opens the same run in the explorer, where everything about it can be changed.
+The controls under the plot are these, from left to right.
+
+| Control | What it does |
+| :---: | --- |
+| <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle fill="currentColor" stroke="none" cx="5" cy="6" r="1.6"/><circle fill="currentColor" stroke="none" cx="5" cy="12" r="1.6"/><circle fill="currentColor" stroke="none" cx="5" cy="18" r="1.6"/><path d="M10 6h10M10 12h10M10 18h10"/></svg> | **Together or in turn** switches between playing all the paths together and playing them one after another. It appears only when a run has more than one path. |
+| <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14"/><path d="M19 6.5v11L10.5 12z"/></svg> | **Restart** stops the replay and goes back to the start, with nothing drawn yet. |
+| <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8.5 5.5c0-.8.9-1.3 1.6-.9l9 6.1c.6.4.6 1.3 0 1.7l-9 6.1c-.7.4-1.6-.1-1.6-.9z"/></svg> | **Play** replays the run, and the same button pauses it. A run takes 20 seconds at normal speed. |
+| <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5v11L13.5 12z"/><path d="M19 5v14"/></svg> | **End** stops the replay and shows the whole run. |
+| <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg> | **Loop** makes the replay start again each time it reaches the end. |
+| <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg> | **Full screen** opens the same run in the explorer, where everything about it can be changed. |
+| ×1 | **The speed menu** slows the replay down to a tenth of normal speed, or speeds it up to ten times. |
+| <svg viewBox="0 0 48 24" width="44" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h42"/><circle fill="currentColor" stroke="none" cx="30" cy="12" r="4.5"/></svg> | **The slider** can be dragged to any moment of the run. The time beside it is the time in the run. |
+
+[Replay](../appendix-a/viewers/replay.md) says more about each of them.
 
 A player stays fitted to its run. It does not pan or zoom. Some players show two views side by side, for example an
 orbit on the left and a graph of something measured from it on the right.
@@ -73,9 +84,8 @@ failures are part of the story. The caption under each player says which model i
 
 ## Three things to try
 
-- **Fall into a black hole.** Replay the player above slowly. The traveller (blue) sends a signal at regular
-  intervals by its own clock, and each signal (orange) takes longer to climb out than the last.
-  [Black Holes](../part1/black-holes.md) explains why.
+- **Fall into a black hole.** [Black Holes](../part1/black-holes.md) has a player of a traveller who falls in and
+  sends signals back. Replay it slowly, and watch each signal take longer to climb out than the last.
 - **Bend light past the Sun.** [The Bending of Light](../part1/tests/bending.md) has a player of light passing the Sun.
   Open it full screen and zoom in on the Sun to see the bend, which is far too small to see at full scale.
 - **Watch two stars spiral together.** [Part 5](../part5/index.md) has a binary losing energy to gravitational waves, beside

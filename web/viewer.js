@@ -57,8 +57,8 @@ const LAYERS = {
   contours: {box: 'showContours', name: 'lines of equal |u|', defaults: {colour: '--axis', density: 1, width: 1.5}},
   flowLines: {box: 'showFlowLines', name: 'flow lines', defaults: {colour: '#c4a46e', density: 1, width: 1}},
   cones: {box: 'showCones', name: 'light cones', defaults: {colour: '#8a7fd0', density: 1, size: 1, width: 1}},
-  infallArrows: {box: 'showInfallArrows', name: 'falling space (arrows)', defaults: {colour: '#2a78d6', density: 1, size: 1, width: 1.2, speed: 1}},
-  infallRings: {box: 'showInfallRings', name: 'falling space (rings)', defaults: {colour: '#2a78d6', density: 1, width: 1.2, speed: 1}},
+  infallArrows: {box: 'showInfallArrows', name: 'falling space (arrows)', defaults: {colour: '#2a78d6', density: 1, size: 1, width: 1.2, speed: 1, timed: false}},
+  infallRings: {box: 'showInfallRings', name: 'falling space (rings)', defaults: {colour: '#2a78d6', density: 1, width: 1.2, speed: 1, timed: false}},
 };
 const layerColour = c => c && c.startsWith('--') ? css(c) : c;
 /* a layer's settings: its defaults, with what has been changed */
@@ -1496,7 +1496,9 @@ function paintOverlay(pane, now, dt) {
    each a loop of points carried by u, falling into the black bodies (or out of white ones). the motion is a picture:
    the view's typical |u| moves INFALL_SPEED pixels a second (times the layer's speed), and faster or slower where u is,
    so where space falls faster the points do too. a point is gone where it reaches a horizon, leaves the view or the
-   flow has no value; arrows come back somewhere else, and rings start again outside */
+   flow has no value; arrows come back somewhere else, and rings start again outside.
+   a layer set to keep time with the replay moves only while a replay plays, at the replay's own speed, so that
+   something falling with space keeps pace with it; while the replay is paused or stopped it stands still */
 const INFALL_SPEED = 30;
 const infallShown = () => planeView() && (state.prefs.showInfallArrows || state.prefs.showInfallRings) && infallHas().some(Boolean);
 /* whether the view has a flow for the arrows, and bodies for the rings */
@@ -1554,6 +1556,11 @@ function drawInfall(pane, c, dt) {
   const state_ = pane.infall, {l, t: top, r, b} = plotRect(), v = state.view, perPixel = scale.perPixel;
   //seconds of flow for a second of the picture, for each layer's speed
   const rate = speedSetting => INFALL_SPEED * speedSetting * perPixel / scale.typical;
+  //a layer's clock for this frame, [seconds, seconds of flow for each]: the picture's, or the replay's own time since the last frame
+  const replaying = replayTime() !== null, flowDt = replaying && dt > 0 && state_.clock != null ? Math.max(0, t - state_.clock) : 0;
+  state_.clock = replaying ? t : null;
+  const keepsTime = look => !!look.timed;
+  const clockFor = look => keepsTime(look) ? [flowDt, 1] : [dt, rate(look.speed)];
   const inView = (x, y, margin) => { const [sx, sy] = toScreen(x, y); return sx > l - margin && sx < r + margin && sy > top - margin && sy < b + margin; };
 
   if (arrowsOn) {
@@ -1569,11 +1576,11 @@ function drawInfall(pane, c, dt) {
     const list = state_.tracers;
     while (list.length < count) list.push(Object.assign(spawn({}), {age: Math.random() * 3}));
     list.length = count;
-    const k = rate(look.speed);
+    const [step, k] = clockFor(look);
     c.strokeStyle = c.fillStyle = look.colour; c.lineWidth = look.width;
     for (const p of list) {
       p.age += dt;
-      const moved = isFinite(p.x) && dt > 0 ? carry(p.x, p.y, dt, k, t, perPixel) : [p.x, p.y];
+      const moved = isFinite(p.x) && step > 0 ? carry(p.x, p.y, step, k, t, perPixel) : [p.x, p.y];
       if (!moved || p.age > p.life || !inView(moved[0], moved[1], 10)) { spawn(p); continue; }
       [p.x, p.y] = moved;
       const u = flowAt(p.x, p.y, t);
@@ -1588,7 +1595,12 @@ function drawInfall(pane, c, dt) {
   } else state_.tracers.length = 0;
 
   if (ringsOn) {
-    const look = layer('infallRings'), k = rate(look.speed), spacingPx = 55 / look.density;
+    const look = layer('infallRings'), [step, k] = clockFor(look), spacingPx = 55 / look.density;
+    //the wait for the next ring is in the clock's own seconds, so it is converted when the clock changes
+    if (keepsTime(look) !== !!state_.ringsTimed) {
+      state_.ringsTimed = keepsTime(look);
+      state_.wait *= state_.ringsTimed ? rate(look.speed) : 1 / rate(look.speed);
+    }
     const black = env.bodies.filter(b => b.black), white = env.bodies.filter(b => !b.black);
     const corners = [[v[0], v[2]], [v[0], v[3]], [v[1], v[2]], [v[1], v[3]]];
     //a ring falling in: round the black bodies' centre of mass, from outside the view; one going out: from round a white body
@@ -1612,12 +1624,12 @@ function drawInfall(pane, c, dt) {
       for (const src of sources.filter(q => q.inward))
         for (let R = src.R; R > 4 * perPixel; R -= spacingPx * perPixel) state_.rings.push(ring(src, R, RING_FADE));
     }
-    state_.wait -= dt;
+    state_.wait -= step;
     if (state_.wait <= 0) {
       for (const src of sources) state_.rings.push(ring(src, src.R));
       //the next when this one has moved a ring's spacing: at the speed of the flow where it starts
       const src = sources[0], u = src && flowAt(src.cx + src.R, src.cy, t), speedPx = u ? Math.hypot(u[0], u[1]) * k / perPixel : 0;
-      state_.wait = speedPx > 0 ? Math.min(6, spacingPx / speedPx) : 2;
+      state_.wait = state_.ringsTimed ? (speedPx > 0 ? spacingPx / speedPx : Infinity) : speedPx > 0 ? Math.min(6, spacingPx / speedPx) : 2;
     }
     c.strokeStyle = look.colour; c.lineWidth = look.width;
     const reach = Math.max(...corners.map(([x, y]) => Math.hypot(x - (v[0] + v[1]) / 2, y - (v[2] + v[3]) / 2))) * 1.6;
@@ -1626,7 +1638,7 @@ function drawInfall(pane, c, dt) {
       for (let i = 0; i < points.length; i++) {
         const p = points[i];
         if (!p) continue;
-        const moved = dt > 0 ? carry(p[0], p[1], dt, k, t, perPixel) : p;
+        const moved = step > 0 ? carry(p[0], p[1], step, k, t, perPixel) : p;
         if (!moved || Math.hypot(moved[0] - (v[0] + v[1]) / 2, moved[1] - (v[2] + v[3]) / 2) > reach) { points[i] = null; continue; }
         points[i] = moved; alive++;
       }
@@ -1657,7 +1669,7 @@ function drawInfall(pane, c, dt) {
       return true;
     });
     c.globalAlpha = 1;
-  } else { state_.rings.length = 0; state_.started = false; }
+  } else { state_.rings.length = 0; state_.started = false; state_.ringsTimed = false; }
 }
 
 const RING_FADE = 0.8, RING_FADE_PX = 40;   //falling-space rings: seconds to fade in, pixels to fade out before the hole
@@ -1793,8 +1805,9 @@ function drawOverlaysUnder() {
   }
   if (infallShown()) {
     const [arrows, rings] = infallHas();
-    if (arrows) keys.push([layer('infallArrows').colour, 'falling space: points carried by u, moving at a picture speed (faster where u is)', null, null, 'arrow']);
-    if (rings) keys.push([layer('infallRings').colour, 'falling space: rings of space carried by u, at a picture speed']);
+    const pace = name => layer(name).timed ? 'in time with the replay (still when it is not playing)' : null;
+    if (arrows) keys.push([layer('infallArrows').colour, 'falling space: points carried by u, moving ' + (pace('infallArrows') || 'at a picture speed (faster where u is)'), null, null, 'arrow']);
+    if (rings) keys.push([layer('infallRings').colour, 'falling space: rings of space carried by u, ' + (pace('infallRings') || 'at a picture speed')]);
   }
   if (planeView() && state.prefs.showFlowLines && drawFlowLines(t)) {
     const one = env && env.bodies.length === 1;
@@ -2736,7 +2749,7 @@ function showPlayer() {
     pPlay: playing ? 'Pause' : 'Play',
     pEnd: 'End: stop, and show the whole run',
     pLoop: loop ? 'Looping: starts again at the end. Click to play once' : 'Playing once. Click to loop, starting again at the end',
-    pFull: PLAYER ? 'Full screen: open the full viewer, with every option' : 'Close the full viewer'};
+    pFull: PLAYER ? 'Full screen: open the explorer, with every option' : 'Close the explorer'};
   for (const [id, tip] of Object.entries(tips)) { $(id).dataset.tip = tip; $(id).setAttribute('aria-label', tip); }
   $('pMode').style.visibility = canPlayInTurn() ? '' : 'hidden';
   $('pMode').setAttribute('aria-pressed', String(sequence));
@@ -4777,6 +4790,8 @@ const SETTING_SLIDERS = {
   speed: {label: 'speed', min: 0.1, max: 4, step: 0.05, unit: '\u00d7', tip: {
     infallArrows: 'How fast the points move: the picture\'s speed, not the real one', infallRings: 'How fast the rings fall: the picture\'s speed, not the real one'}},
 };
+const SETTING_CHECKS = {
+  timed: {label: 'keep time with the replay', tip: 'Falling space moves only while a replay plays, at the replay\'s own speed, so something falling with space keeps pace with it'}};
 const COLOUR_NAMES = {colour: 'colour', plus: 'positive', minus: 'negative'};
 function setupLayerSettings() {
   try { Object.assign(sharedLayers, JSON.parse(recall('layers') || '{}') || {}); } catch (e) { /* none kept */ }
@@ -4814,6 +4829,13 @@ function setupLayerSettings() {
         input.oninput = () => { own[key] = +input.value; show(); save(); draw(); };
         show();
         line.append(Object.assign(document.createElement('span'), {textContent: s.label}), input, value);
+        panel.append(line);
+      }
+      for (const key of Object.keys(SETTING_CHECKS).filter(k => k in spec.defaults)) {
+        const line = document.createElement('label'), input = Object.assign(document.createElement('input'), {type: 'checkbox', checked: !!now[key]});
+        line.className = 'check'; line.dataset.tip = SETTING_CHECKS[key].tip;
+        input.oninput = () => { own[key] = input.checked; save(); draw(); };
+        line.append(input, ' ' + SETTING_CHECKS[key].label);
         panel.append(line);
       }
       const reset = Object.assign(document.createElement('button'), {textContent: 'Reset'});

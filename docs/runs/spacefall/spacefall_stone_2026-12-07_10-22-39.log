@@ -1,0 +1,28 @@
+sim from the viewer: {"name": "spacefall_stone", "calculator": "SpecialFlowCalculator, second order", "bodies": [{"mass": 5.9722e+24, "x": 0, "y": 0, "black": true, "spin": 0}], "position": [0, 384400000.0], "velocity": [0, -1440.102292513704], "dt": 5, "every": 600, "end": {"kind": "min", "value": 6371000.0}}
+initial pos [0.000e+00 3.844e+08]
+initial v [    0.         -1440.10229251]
+calc:  <flow.SpecialFlowCalculator object, order 2>
+dt:  5
+bodies: 1
+body 1: mass 5.972200e+24 kg (3.00351e-06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+
+stopped: reached 6.371e+06 m from a body after 35515 steps
+
+Simulation complete:  1.1132681369781494 seconds ( 0.00030924114916059704  hours)
+sim time: 177575.0
+closest distance: 6322010.308854784   4.226002042043895e-05 AU
+conserved quantities (per unit mass, the calculator's own forms; E less the rest energy):
+  E: start 0.000000000000e+00  end 0.000000000000e+00  change +0.000e+00 (+nan of start)  largest +0.000e+00 (+nan)
+  L: start 0.000000000000e+00  end 0.000000000000e+00  change +0.000e+00 (+nan of start)  largest +0.000e+00 (+nan)
+
+No orbits completed
+Angle: 2.8061019955701073e-09
+[     0.         -11229.42273802]
+0.0
+11229.422738018086
+Calc angle: 1.5707963267948966
+Calc angle: none (w = 0)
+
+final pos [      0.         6322010.30885478]
+final v [     0.         -11229.42273802]
+final pt 177575.0

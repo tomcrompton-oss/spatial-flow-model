@@ -1,0 +1,27 @@
+{
+  "name": "spacefall_stone",
+  "calculator": "SpecialFlowCalculator, second order",
+  "bodies": [
+    {
+      "mass": 5.9722e+24,
+      "x": 0,
+      "y": 0,
+      "black": true,
+      "spin": 0
+    }
+  ],
+  "position": [
+    0,
+    384400000.0
+  ],
+  "velocity": [
+    0,
+    -1440.102292513704
+  ],
+  "dt": 5,
+  "every": 600,
+  "end": {
+    "kind": "min",
+    "value": 6371000.0
+  }
+}

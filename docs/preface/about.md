@@ -6,7 +6,7 @@ I wrote the simulator and this site as a side project, to satisfy my own curiosi
 says more about that.
 
 I have a background in physics: a Master of Physics degree from the University of Manchester. For the last 30 years,
-though, I have worked in IT, and I am not a working physicist. That is why the site leans so heavily on simulations.
+though, I have worked in IT, and I am not a working physicist. That is why the site leans so heavily on computer simulations.
 
 ## How it was done
 
