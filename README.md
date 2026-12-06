@@ -20,3 +20,12 @@ Python 3.9 or later with numpy (`requirements.txt`; sympy for four studies); tki
 python3 studies/grav_wave.py
 ./run_regression.sh
 ```
+
+## Licence and citing
+
+The code is free to use, change and pass on under the [MIT licence](LICENSE). The pages, diagrams and published runs
+in `docs/` are under [Creative Commons Attribution 4.0](LICENSE-docs.md). Both ask that the author's name and the
+licence stay with any copy.
+
+If you use this work, please cite it. [CITATION.cff](CITATION.cff) has the details, and GitHub's "Cite this
+repository" button gives them ready to paste.
