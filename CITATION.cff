@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software or the material on its website, please cite it as below."
+type: software
+title: "Spatial Flow Model"
+abstract: "Gravity as a flow of space, a view of general relativity: a simulator, studies against general relativity, and a browser viewer."
+authors:
+  - family-names: Crompton
+    given-names: Tom
+repository-code: "https://github.com/tomcrompton-oss/spatial-flow-model"
+url: "https://tomcrompton-oss.github.io/spatial-flow-model/"
+license: MIT
+keywords:
+  - gravity
+  - general relativity
+  - simulation
