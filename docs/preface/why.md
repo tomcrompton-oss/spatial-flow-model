@@ -16,6 +16,12 @@ in Part 1 starts from there.
 As I went further into flowing space, I began to wonder how it would look beyond simple Newtonian gravity. The
 simulations started to show effects that appeared to meet the classic tests of general relativity.
 
+At this point I was very excited, because I thought I might have found something new, something that none of the
+books on general relativity seemed to mention. Eventually I discovered that Gullstrand, Painlevé, Hamilton, Lisle
+and others had all been here before me, as [Prior Work](../appendix-c/prior-work.md) sets out. But I could find no
+simple account of what it all meant, and I had a tantalising wish to follow the path as far as it would lead. Those
+two things kept me going.
+
 I will not go over the whole journey here, because the rest of the document does that. But I find it fitting that
 the last Part of the main document comes back to [Hawking radiation](../part6/index.md), if not in the way I had
 first hoped.
@@ -60,7 +66,8 @@ straight lines appear to us as everything from a falling apple to a pair of coll
 
 As you learn more, though, the picture becomes less clean. The straight lines are really geodesics, the straightest
 paths that a curved spacetime allows. And the usual diagrams and demonstrations, such as a ball circling a dip in a
-rubber sheet, are often misleading.
+rubber sheet, are
+[often misleading](https://scixplorer.org/abs/2018Sc&Ed..27..593K/abstract?fromADS=true&ads_compat=1).
 
 ### Is curved spacetime a description, or a model?
 
