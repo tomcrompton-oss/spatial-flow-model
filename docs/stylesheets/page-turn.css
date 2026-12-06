@@ -1,0 +1,18 @@
+/* the links to the previous and next pages, at the end of each page's text (overrides/partials/comments.html) */
+.page-turn { display: flex; gap: 0.8rem; margin: 2.4rem 0 1.2rem; }
+.md-typeset .page-turn__link {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; padding: 0.6rem 0.8rem;
+  border: 0.05rem solid var(--md-default-fg-color--lightest); border-radius: 0.2rem; color: var(--md-default-fg-color);
+  transition: border-color 125ms, background-color 125ms;
+}
+.md-typeset .page-turn__link:hover, .md-typeset .page-turn__link:focus-visible {
+  border-color: var(--md-accent-fg-color); background-color: var(--md-accent-fg-color--transparent);
+}
+.page-turn__link--next { text-align: right; margin-left: auto; }
+.page-turn__link--previous:only-child { flex: 0 1 calc(50% - 0.4rem); }
+.page-turn__link--next:only-child { flex: 0 1 calc(50% - 0.4rem); }
+.page-turn__direction { font-size: 0.64rem; color: var(--md-default-fg-color--light); }
+.page-turn__link--previous .page-turn__direction::before { content: "\2190\00a0"; }
+.page-turn__link--next .page-turn__direction::after { content: "\00a0\2192"; }
+.page-turn__title { font-weight: 700; color: var(--md-typeset-a-color); }
+@media print { .page-turn { display: none; } }
