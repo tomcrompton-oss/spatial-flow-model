@@ -75,14 +75,23 @@ Suppose space is not a fixed stage. Suppose it moves, and that it falls into a b
 speed for each distance. Then something that has fallen from rest far away is not moving through space at all. It is
 being carried along by its space.
 
-![Space falling into a body from every direction, faster closer in, at the escape speed u = √(2GM/r); a particle that has fallen from rest far away moves just as the space around it does](images/spacefall.svg)
+<iframe src="../../viewer/index.html?player&state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM" width="100%" height="480" loading="lazy" title="A stone falling to the Earth, with space falling in beside it"></iframe>
 
-*Space falls into a body from every side, faster closer in. Something that has fallen from rest far away moves exactly as the space round it does.*
+*A stone dropped from far away, seen as it passes the Moon's distance and falls to the Earth. On the left is the
+classical Newtonian picture, in which the stone falls through space that stands still. On the right the rings are
+space itself, falling in, and the stone is carried along with them. Press play to watch.*
+[Open full screen](../../viewer/index.html?state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM){ target=_blank }
 
 A clock held still near the body is then not really still. Space is streaming inward past it, so the clock is moving
 outward through its space at the escape speed, like a swimmer who has to swim against the tide just to stay in one
 place. Special relativity slows a moving clock, and for this speed it slows the clock by exactly the amount that
 general relativity requires.
+
+![Two pictures of a clock on the ground and a clock at rest far away. In both, the clock on the ground shows an earlier hour. On the left, general relativity: nothing moves, and the clock on the ground is lower in the gravitational potential, so it runs slow. On the right, spatial flow: space is at rest far away and falls in lower down, past the clock on the ground, so that clock is moving up through its space at the escape speed, and it runs slow by the same amount.](images/groundclock.svg)
+
+*Two pictures of the same slow clock. In general relativity's usual picture, the clock on the ground runs slow because
+it sits deep in the Earth's gravity. In the flow picture, it runs slow because it is moving through the space that
+falls past it.*
 
 That gives the two ideas this view of gravity rests on:
 
