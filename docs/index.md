@@ -54,11 +54,24 @@ and gravitational waves can all be watched happening in that picture, and the si
 
 ## Where to go next
 
-There are two ways to read this site.
+Start with the Preface, which gives the context for the document. [About This Work](preface/about.md) says who made
+it and how, [Why](preface/why.md) says what it set out to do, and [Reading This Document](preface/reading.md)
+explains how the pages are laid out.
 
-- **To use the tools**, start with [Using the Players and the Simulator](preface/players.md). It is a short page
-  on the simulations embedded in every page, and how to open and explore them.
-- **To follow how the model was built**, start with [Reading This Document](preface/reading.md), which maps the six
-  Parts, and then read from [Part 1](part1/hypothesis.md).
+After that, there are three ways to read the document.
 
-[About This Work](preface/about.md) says who made the site and how, and [Why](preface/why.md) says why.
+- **Short and simple.** Read [Part 1](part1/hypothesis.md), [Part 2](part2/two-body-problem.md) and the
+  [Interlude](seams/index.md). This is the easiest version of the document. It gives a different and simple way to
+  picture general relativity in the simplest cases, and it also explains why things start to get harder.
+- **The full journey.** Carry on through [Part 3](part3/dynamic-models.md),
+  [Part 4](part4/bodies-moved-by-the-flow.md), [Part 5](part5/index.md) and [Part 6](part6/index.md) to the
+  [Conclusion](conclusion/index.md). This takes you to the most complete version of the model, which is also the
+  most complicated.
+- **With detours.** Follow some of the links into the [Rabbit Holes](appendix-b/index.md) as you go. They are the
+  models that failed and the side questions, and none of them is needed to follow the main document.
+
+The pages of the main document contain players, which show what is being discussed as a simulation that you can
+replay. Each player can be opened full screen in the viewer, where you can change what you see.
+[Using the Players and the Simulator](preface/players.md) is a short guide to both. If you want to go further, you
+can download the simulator's code from the [repository](https://github.com/tomcrompton-oss/spatial-flow-model) and
+run simulations of your own, as [Running Your Own Simulations](appendix-a/running-your-own.md) explains.
