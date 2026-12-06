@@ -1,0 +1,44 @@
+{#- the comments at the foot of each page: giscus, which keeps them as GitHub Discussions in the site's repository.
+    the settings are extra.giscus in mkdocs.yml. a page with `comments: false` in its front matter has none -#}
+{% set giscus = config.extra.giscus %}
+{% if giscus and giscus.category_id and page.meta.comments != false %}
+  <h2 id="__comments">{{ lang.t("meta.comments") }}</h2>
+  <p>Comments are kept as discussions in the site's GitHub repository, and writing one needs a GitHub account.</p>
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ giscus.repo }}"
+    data-repo-id="{{ giscus.repo_id }}"
+    data-category="{{ giscus.category }}"
+    data-category-id="{{ giscus.category_id }}"
+    data-mapping="pathname"
+    data-strict="1"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="light"
+    data-lang="en"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async>
+  </script>
+  <script>
+    /* keep the comments in the site's light or dark colours */
+    (function () {
+      function theme() {
+        var palette = __md_get("__palette")
+        var scheme = palette && typeof palette.color === "object" ? palette.color.scheme
+          : (matchMedia("(prefers-color-scheme: dark)").matches ? "slate" : "default")
+        return scheme === "slate" ? "transparent_dark" : "light"
+      }
+      document.querySelector("script[src*=giscus]").setAttribute("data-theme", theme())
+      function send() {
+        var frame = document.querySelector(".giscus-frame")
+        if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, "https://giscus.app")
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        var ref = document.querySelector("[data-md-component=palette]")
+        if (ref) ref.addEventListener("change", send)
+      })
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", send)
+    })()
+  </script>
+{% endif %}

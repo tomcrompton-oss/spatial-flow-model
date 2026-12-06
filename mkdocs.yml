@@ -8,6 +8,7 @@ docs_dir: docs
 
 theme:
   name: material
+  custom_dir: overrides
   features:
     - navigation.top
     - navigation.indexes
@@ -158,6 +159,14 @@ markdown_extensions:
 
 hooks:
   - scripts/mkdocs_hooks.py
+
+# the comments at the foot of each page (overrides/partials/comments.html)
+extra:
+  giscus:
+    repo: tomcrompton-oss/spatial-flow-model
+    repo_id: R_kgDOVsikZw
+    category: Announcements
+    category_id: DIC_kwDOVsikZ84DMxcD
 
 extra_css:
   - stylesheets/symbols.css
