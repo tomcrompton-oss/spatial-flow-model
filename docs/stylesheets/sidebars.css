@@ -1,0 +1,10 @@
+/* which sidebar goes first as the window narrows. the theme drops the navigation on the left first; the site keeps it
+   and drops the page's contents list on the right first. scripts/mkdocs_hooks.py (on_post_build) moves the width at
+   which the navigation becomes a drawer from 76.25em down to 60em. between those two widths the contents list on
+   the right is hidden here, and shown under the page's own entry in the navigation instead */
+@media screen and (min-width: 60em) and (max-width: 76.234375em) {
+  .md-sidebar.md-sidebar--secondary:not([hidden]) { display: none; }
+  .md-nav--primary .md-nav__link[for=__toc] ~ .md-nav { display: block; opacity: 1; visibility: visible; }
+  .md-nav--primary .md-nav__link[for=__toc] ~ .md-nav .md-nav__title { display: none; }
+  .md-nav--primary .md-nav__link[for=__toc] ~ .md-nav .md-nav__list { padding-left: 0.6rem; border-left: 0.05rem solid var(--md-default-fg-color--lightest); margin-left: 0.6rem; }
+}
