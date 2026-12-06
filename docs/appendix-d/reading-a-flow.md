@@ -108,4 +108,4 @@ reason the model insists on having none.
   [Spinning Bodies](../part4/spinning-bodies.md) are the cases where the flow does swirl.
 - **[Flows With Curl](../appendix-b/flows-with-curl.md)** looks at what happens if swirl is allowed more widely.
 - **The players** draw the flow as arrows, and can draw the pull as a second set
-  ([Using the Players](../using-the-players.md)).
+  ([Using the Players and the Simulator](../preface/players.md)).

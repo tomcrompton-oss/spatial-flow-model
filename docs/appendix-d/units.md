@@ -105,7 +105,7 @@ width of a proton ([Part 5](../part5/index.md)).
 ## Where the site uses this
 
 - **The players** let you choose the unit for their axes: metres, kilometres, astronomical units or light-seconds
-  ([Using the Players](../using-the-players.md)).
+  ([Using the Players and the Simulator](../preface/players.md)).
 - **Tables** give differences from general relativity in metres or kilometres over a stated path length, or as
   angles.
 - **[Orders of Approximation](orders.md)** explains why those differences have the sizes they do.

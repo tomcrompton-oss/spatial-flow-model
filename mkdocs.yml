@@ -24,9 +24,10 @@ theme:
 
 nav:
   - Synopsis: index.md
-  - About This Work: about.md
-  - Using the Players: using-the-players.md
-  - Preface: preface.md
+  - Preface:
+      - About This Work: preface/about.md
+      - Reading This Document: preface/reading.md
+      - Using the Players and the Simulator: preface/players.md
   - Part 1 – Flow around a Single Body:
       - Hypothesis: part1/hypothesis.md
       - Mechanics of Spatial Flow:

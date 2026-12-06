@@ -1,6 +1,6 @@
 # Running Your Own Simulations
 
-[Using the Players](../using-the-players.md) covers the simulations built into the pages. This page is for the reader
+[Using the Players and the Simulator](../preface/players.md) covers the simulations built into the pages. This page is for the reader
 who wants to download the code and run simulations of their own: a different orbit, a different body, or a model of
 their own.
 

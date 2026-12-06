@@ -24,7 +24,7 @@ The work was done by simulation first and argument second.
   several bodies it is general relativity worked out to the first order beyond Newton, which is the standard that
   Solar System measurements and binary pulsars are compared with.
 - **Failures are kept.** The models that were tried and dropped are written up in
-  [the Rabbit Holes](appendix-b/index.md), each with the test that ruled it out.
+  [the Rabbit Holes](../appendix-b/index.md), each with the test that ruled it out.
 - **The work was reviewed.** An independent review checked each page's claims against the runs behind them. Numbers
   that had no run, or a run that had not settled, were rerun and corrected.
 
@@ -33,7 +33,7 @@ The work was done by simulation first and argument second.
 It is a way of picturing general relativity, with working simulations. It is not peer-reviewed physics, and it does
 not claim a new theory or a new prediction. Where the site says the model "is" general relativity to some order, that
 is because general relativity's own equations were used to choose the flow, as
-[What Comes From Outside](conclusion/from-outside.md) explains. [Prior Work](appendix-c/prior-work.md) says which
+[What Comes From Outside](../conclusion/from-outside.md) explains. [Prior Work](../appendix-c/prior-work.md) says which
 parts are already in the published literature, which is most of them.
 
 ## Corrections
