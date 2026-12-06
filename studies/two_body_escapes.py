@@ -11,7 +11,7 @@ writes logs/twoBodyEscapes/twoBodyEscapes_<datetime>/: for each hole a csv (its 
 and a log (the bodies, and where and when each path ended), and twoBodyEscapes.full.json (with its .prefs.json and
 .config.json) to open both in the viewer, coloured by the hole they leave
 
-run: python3 studies/two_body_escapes.py      (then: python3 viewer/csv_viewer.py logs/twoBodyEscapes/twoBodyEscapes_<datetime>/twoBodyEscapes.full.json)
+run: python3 studies/two_body_escapes.py      (then open the run in the studio: python3 scripts/studio.py)
 """
 import csv
 import json
@@ -109,7 +109,7 @@ def writeViewerFiles(folder, name, made, selection=(('pos_x', 'pos_y'),), styles
   for ext, doc in (('.config.json', config), ('.prefs.json', prefs), ('.full.json', full)):
     with open(os.path.join(folder, name + ext), 'w') as f:
       json.dump(doc, f, indent=2)
-  print('open with: python3 viewer/csv_viewer.py', os.path.relpath(os.path.join(folder, name + '.full.json'), os.path.dirname(LOG_DIR)))
+  print('open in the studio (python3 scripts/studio.py):', os.path.relpath(os.path.join(folder, name + '.full.json'), os.path.dirname(LOG_DIR)))
 
 
 def main():

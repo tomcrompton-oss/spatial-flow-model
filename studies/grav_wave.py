@@ -19,14 +19,14 @@ each error is given as a fraction of the wave's effect (h X0, or h L/c)
 
 DYNAMIC_BACKGROUNDS (on; --static turns it off): each ring's flow - and the acceleration of space - on a grid at 32
 moments a period (background_<name>, engine/background_frames.py), named in its log, so the viewer's backgrounds (u
-and g arrows, lines of equal |u|) follow the wave during a replay - for the desktop viewer; the browser viewer's
+and g arrows, lines of equal |u|) follow the wave during a replay; the viewer's
 background is gravWave.backgrounds.json (engine/backgrounds.py), each ring's wave a flow straight in space about it
 
 writes logs/gravWave/gravWave_<datetime>/: per ring a csv of its particles' paths (ring_<name>: an empty row ending
 each, drawn dotted), a csv of its shape at 8 moments (shapes_<name>) through the last period (solid) and a log; gravWave.full.json to open them
 in the viewer, and checks.log
 
-run: python3 studies/grav_wave.py [--static]      (then: python3 viewer/csv_viewer.py logs/gravWave/gravWave_<datetime>/gravWave.full.json)
+run: python3 studies/grav_wave.py [--static]      (then open the run in the studio: python3 scripts/studio.py)
 """
 import copy
 import csv

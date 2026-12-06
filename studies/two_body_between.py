@@ -21,7 +21,7 @@ writes logs/twoBodyBetween/twoBodyBetween_<datetime>/: a csv and log for each, a
 twoBodyBetween.full.json to open them in the viewer (whose flow background is always along g), and
 twoBodyBetweenTimes.full.json: x against coordinate and proper time for the three that stay on the line between
 
-run: python3 studies/two_body_between.py      (then: python3 viewer/csv_viewer.py logs/twoBodyBetween/twoBodyBetween_<datetime>/twoBodyBetween.full.json)
+run: python3 studies/two_body_between.py      (then open the run in the studio: python3 scripts/studio.py)
 """
 import csv
 import os

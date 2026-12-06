@@ -51,7 +51,7 @@ from urllib.parse import urlparse, parse_qs
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOGS = os.path.join(ROOT, 'logs')
 CONFIGS = os.path.join(ROOT, 'configs')
-SIMS = os.path.join(LOGS, '.sims')   #the desktop viewer's Sim tab keeps its runs' status files here too
+SIMS = os.path.join(LOGS, '.sims')   #the status files of the sims and studies the studio starts
 STUDIES = os.path.join(ROOT, 'studies')
 READABLE = (LOGS, os.path.join(ROOT, 'docs', 'runs'))   #where the runs a background is worked out for may be
 BACKGROUNDS = os.path.join(LOGS, '.studio', 'backgrounds')

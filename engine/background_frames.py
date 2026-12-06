@@ -16,12 +16,11 @@ flow with no curl it is g, and in a wave it is the tidal acceleration of space
                                                      and shrink from frame to frame instead of each filling its own
 
 a study writes its frames with writeFrames and names the file in its log (LOG_LINE + the file name, next to the log),
-which is how the viewer finds it. (the browser viewer draws a run's backgrounds from a backgrounds file instead,
-engine/backgrounds.py, when it has one; these frames are for the desktop viewer.)
+which is how the viewer finds it. (the viewer draws a run's backgrounds from a backgrounds file instead,
+engine/backgrounds.py, when it has one; these frames are for older runs.)
 
 a steady flow (round fixed bodies) is one frame, at t = 0: staticFrame writes it on a grid over its results' paths
-(boxAround), for a viewer that cannot work the flow out itself (the browser viewer, web/); the desktop viewer works a
-steady flow out exactly instead
+(boxAround), for the viewer (web/), which cannot work the flow out itself
 """
 import csv
 import numpy as np
@@ -278,7 +277,7 @@ def isSteady(path):
 def readFrames(path):
   """the Frames in the csv at path (written by writeFrames)"""
   data = np.loadtxt(path, delimiter=',', skiprows=1, ndmin=2)
-  if data.shape[1] == 4:          #a scalar field's frames: no flow here (the desktop viewer draws no colour maps)
+  if data.shape[1] == 4:          #a scalar field's frames: no flow here
     data = np.hstack([data[:, :3], np.zeros((data.shape[0], 4))])
   times = np.unique(data[:, 0])
   xs, ys = np.unique(data[:, 1]), np.unique(data[:, 2])

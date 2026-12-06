@@ -12,7 +12,7 @@ kerrPaths_orbits.full.json and kerrPaths_light.full.json (each with its .prefs.j
 at: colours, apsides, the horizon, the hole turning, twist arcs; and kerrPaths.backgrounds.json, the spinning hole's
 river (u and g), its twist as a colour map and the twist's turning rate as twist arcs, named in each csv's log
 
-run: python3 studies/kerr_paths.py      (then: python3 viewer/csv_viewer.py logs/kerrPaths/kerrPaths_<datetime>/kerrPaths_orbits.full.json)
+run: python3 studies/kerr_paths.py      (then open the run in the studio: python3 scripts/studio.py)
 """
 import json
 import math
@@ -116,7 +116,7 @@ def main():
     for ext, doc in (('.config.json', config), ('.prefs.json', prefs), ('.full.json', full)):
       with open(os.path.join(folder, view + ext), 'w') as f:
         json.dump(doc, f, indent=2)
-    print('open with: python3 viewer/csv_viewer.py', os.path.relpath(os.path.join(folder, view + '.full.json'), os.path.dirname(LOG_DIR)))
+    print('open in the studio (python3 scripts/studio.py):', os.path.relpath(os.path.join(folder, view + '.full.json'), os.path.dirname(LOG_DIR)))
   return folder
 
 
