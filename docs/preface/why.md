@@ -82,3 +82,5 @@ and it is still a summary of something more direct.
 
 Could looking at general relativity in a different way give us better ways to visualise and understand phenomena
 that are unexplained at present, or not fully understood?
+
+[Against the Objectives](../conclusion/objectives.md), in the Conclusion, says how far the work met these four.
