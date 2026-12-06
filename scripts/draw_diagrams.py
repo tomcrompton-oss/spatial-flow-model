@@ -1795,49 +1795,114 @@ def onepotential():
   return W, H, shapes
 
 
-def box(x, y, w, h, title, lines=(), colour='ink', fill='fill', dash=False, code=True):
-  """a labelled box: a title (code-like names in monospace are not available, so plain) and smaller lines under it"""
+def box(x, y, w, h, title, lines=(), colour='ink', fill='fill', dash=False, code=True, big=1.0):
+  """a labelled box: a title (code-like names in monospace are not available, so plain) and smaller lines under it;
+  big scales the words and the gaps between them"""
   out = [rect(x, y, w, h, fill=fill, dash=dash, colour=colour, radius=6),
-         text(x + w/2, y + 22, title, colour if colour != 'faint' else 'ink', 0.9, anchor='middle', bold=True)]
+         text(x + w/2, y + 22*big, title, colour if colour != 'faint' else 'ink', 0.9*big, anchor='middle', bold=True)]
   for k, line_ in enumerate(lines):
-    out.append(text(x + w/2, y + 42 + 17*k, line_, 'ink', 0.78, anchor='middle'))
+    out.append(text(x + w/2, y + (42 + 17*k)*big, line_, 'ink', 0.78*big, anchor='middle'))
   return out
 
 
+def icon(kind, cx, cy, c='ink', k=1.0):
+  """a small line drawing, about 14 across, centred on (cx, cy): for the corner of a box in pipeline, and its users
+  (a person and an AI, which k makes larger)"""
+  ring = lambda x, y, r, w=1.0: poly(circle_points(x, y, r, 0, 2*math.pi, 28), c, w)
+  if kind == 'person':     #a head and shoulders
+    return ring(cx, cy - 9*k, 7*k, 1.3) + poly(circle_points(cx, cy + 16*k, 14*k, math.pi, 2*math.pi, 24), c, 1.3) + [
+      line((cx - 14*k, cy + 16*k), (cx + 14*k, cy + 16*k), c, width=1.3)]
+  if kind == 'ai':         #a robot's head
+    return [rect(cx - 13*k, cy - 8*k, 26*k, 20*k, colour=c, radius=5*k), ellipse(cx - 5.5*k, cy, 2.2*k, 2.2*k, c, 0, c),
+            ellipse(cx + 5.5*k, cy, 2.2*k, 2.2*k, c, 0, c), line((cx - 4*k, cy + 6.5*k), (cx + 4*k, cy + 6.5*k), c, width=1.2),
+            line((cx, cy - 8*k), (cx, cy - 14*k), c, width=1.2), ellipse(cx, cy - 15.5*k, 2*k, 2*k, c, 0, c)]
+  if kind == 'script':     #a sheet with lines
+    return [rect(cx - 5.5, cy - 7, 11, 14, colour=c, radius=1)] + [line((cx - 3, cy + dy), (cx + 3, cy + dy), c, width=0.8) for dy in (-3.5, 0, 3.5)]
+  if kind == 'gear':
+    return ring(cx, cy, 4.2, 1.1) + [line((cx + 5.2*math.cos(t), cy + 5.2*math.sin(t)), (cx + 7.4*math.cos(t), cy + 7.4*math.sin(t)), c, width=1.9)
+                                     for t in (k*math.pi/4 for k in range(8))]
+  if kind == 'loop':       #most of a circle, with an arrow head where it ends
+    t0, t1 = math.radians(50), math.radians(340)
+    end = (cx + 6.2*math.cos(t1), cy + 6.2*math.sin(t1))
+    head = math.atan2(math.cos(t1), -math.sin(t1))
+    return poly(circle_points(cx, cy, 6.2, t0, t1, 28), c, 1.2) + [
+      line(end, (end[0] + 5*math.cos(head + turn), end[1] + 5*math.sin(head + turn)), c, width=1.2) for turn in (math.radians(150), math.radians(-150))]
+  if kind == 'server':     #two units, one on the other
+    return [rect(cx - 7, cy - 7, 14, 6, colour=c, radius=1.5), rect(cx - 7, cy + 1, 14, 6, colour=c, radius=1.5),
+            ellipse(cx - 4, cy - 4, 1.1, 1.1, c, 0, c), ellipse(cx - 4, cy + 4, 1.1, 1.1, c, 0, c)]
+  if kind == 'upload':     #an arrow up out of a tray
+    return poly([(cx - 6.5, cy + 2), (cx - 6.5, cy + 7), (cx + 6.5, cy + 7), (cx + 6.5, cy + 2)], c, 1.2) + poly([(cx - 3.5, cy - 3.5), (cx, cy - 7), (cx + 3.5, cy - 3.5)], c, 1.2) + [
+      line((cx, cy + 3), (cx, cy - 7), c, width=1.2)]
+  if kind == 'folder':
+    return poly([(cx - 7, cy - 6), (cx - 2, cy - 6), (cx, cy - 3.5), (cx + 7, cy - 3.5), (cx + 7, cy + 6), (cx - 7, cy + 6), (cx - 7, cy - 6)], c, 1.2)
+  if kind == 'globe':
+    return ring(cx, cy, 6.8, 1.1) + poly([(cx + 3*math.cos(t), cy + 6.8*math.sin(t)) for t in (k*math.pi/12 for k in range(25))], c, 0.8) + [
+      line((cx - 6.8, cy), (cx + 6.8, cy), c, width=0.8)]
+  if kind == 'page':       #a sheet with its corner folded
+    return poly([(cx - 5.5, cy - 7), (cx + 2, cy - 7), (cx + 5.5, cy - 3.5), (cx + 5.5, cy + 7), (cx - 5.5, cy + 7), (cx - 5.5, cy - 7)], c, 1.2) + poly(
+      [(cx + 2, cy - 7), (cx + 2, cy - 3.5), (cx + 5.5, cy - 3.5)], c, 0.8) + [line((cx - 3, cy + dy), (cx + 3, cy + dy), c, width=0.8) for dy in (0, 3.5)]
+  if kind == 'sliders':    #three sliders, each with its knob
+    return [line((cx - 7, cy + dy), (cx + 7, cy + dy), c, width=1.0) for dy in (-5, 0, 5)] + [
+      ellipse(cx + dx, cy + dy, 2.1, 2.1, c, 0, c) for dx, dy in ((-3, -5), (3.5, 0), (-1, 5))]
+  if kind == 'lens':       #a magnifying glass
+    return ring(cx - 1.5, cy - 1.5, 4.8, 1.2) + [line((cx + 2, cy + 2), (cx + 7, cy + 7), c, width=1.9)]
+  if kind == 'play':       #a play button
+    return ring(cx, cy, 6.8, 1.1) + poly([(cx - 2.2, cy - 3.5), (cx + 3.8, cy), (cx - 2.2, cy + 3.5), (cx - 2.2, cy - 3.5)], c, 1.2)
+  raise ValueError(kind)
+
+
 def pipeline():
-  """how a simulation runs: inside a dashed box, the Python: a study (or a single sim) sets up bodies and a calculator,
-  the run loop steps a particle, publish_run.py copies a run into the website, and studio.py serves the studio and
-  starts studies and sims for it. inside a second dashed box, the viewer's three forms: the studio, the explorer and
-  the player. between the two, outside both, the files: a run folder in logs/ and a published run in docs/runs/"""
-  W, H = 1010, 560
-  shapes = [rect(15, 20, 980, 160, dash=True, colour='faint', radius=10),
-            text(28, 40, 'Python', 'ink', 0.85, bold=True),
-            rect(15, 395, 710, 150, dash=True, colour='faint', radius=10),
-            text(490, 415, 'the viewer (web/)', 'ink', 0.85, anchor='middle', bold=True)]
-  shapes += box(30, 52, 160, 110, 'studio.py', ('scripts/', 'serves the studio, and', 'starts studies and sims'))
-  shapes += box(210, 52, 160, 110, 'a study, or a sim', ('studies/*.py', 'bodies, starts, models', 'what to compare'))
-  shapes += box(390, 52, 170, 110, 'a calculator', ('engine/', 'the flow, or a spacetime', 'and its step'))
-  shapes += box(580, 52, 170, 110, 'the run loop', ('step after step, until', 'an end condition', '(engine/run.py)'))
-  shapes += box(815, 52, 170, 110, 'publish_run.py', ('scripts/', 'copies a run into', 'the website'))
-  shapes += box(520, 235, 230, 110, 'a run folder', ('logs/<study>/<run>/', '.csv  .log  summary.log', '.backgrounds.json  <view>.full.json'))
-  shapes += box(815, 235, 170, 110, 'a published run', ('docs/runs/<name>/', 'the same files,', 'paths made relative'))
-  shapes += box(30, 430, 200, 100, 'the studio', ('opens any run in logs/,', 'runs studies and sims'), colour='w')
-  shapes += box(270, 430, 200, 100, 'the explorer', ('pan, zoom, replay,', 'backgrounds'), colour='w')
-  shapes += box(510, 430, 200, 100, 'the player', ('replays one run,', 'fitted to it'), colour='w')
-  shapes += box(815, 430, 170, 100, 'a page', ('embeds a player:', '?player&run=...'), colour='faint')
-  for a, b in (((190, 107), (206, 107)), ((370, 107), (386, 107)), ((560, 107), (576, 107)),     #along the Python
-               ((665, 162), (665, 231)), ((900, 162), (900, 231)),                              #down to the files
-               ((110, 430), (110, 166)),                                                         #the studio starts a run
-               ((710, 480), (811, 480))):                                                        #the player into a page
+  """how a simulation runs, in three bands, each in its own colour. at the top two users, a person and an AI, each
+  writing a study or a sim. inside a dashed box, the Python (blue): a study (or a single sim) sets up bodies and a
+  calculator and the run loop steps a particle; on a second line, studio.py serves the studio and starts studies and
+  sims for it, and publish_run.py copies a run into the website. in the middle, two dashed boxes in one line (amber):
+  the files (a run folder in logs/) and the website (a published run in docs/runs/, and a page). inside a third dashed
+  box, the viewer's three forms (green), the studio, the explorer and the player, with two-way lines between them,
+  and under it a user of all three. each box has a small picture in its top left corner"""
+  W, H = 1100, 950
+  PY, PYFILL, FILE, FILEFILL, VIEW, VIEWFILL = '#1f63c4', '#eaf1fb', '#a8690f', '#fbf2df', '#1b8a4f', '#e8f4ec'
+  shapes = [rect(15, 130, 1070, 315, dash=True, colour=PY, radius=10), text(28, 150, 'Python', PY, 1.0, bold=True),
+            rect(425, 475, 290, 150, dash=True, colour=FILE, radius=10), text(438, 495, 'files', FILE, 1.0, bold=True),
+            rect(735, 475, 350, 150, dash=True, colour=FILE, radius=10), text(748, 495, 'website', FILE, 1.0, bold=True),
+            rect(15, 685, 1070, 140, dash=True, colour=VIEW, radius=10),
+            text(250, 705, 'the viewer (web/)', VIEW, 1.0, bold=True)]
+  boxes = ((30, 162, 190, 110, 'a study, or a sim', ('studies/*.py', 'bodies, starts, models', 'what to compare'), PY, PYFILL, 'script'),
+           (260, 162, 190, 110, 'a calculator', ('engine/', 'the flow, or a spacetime', 'and its step'), PY, PYFILL, 'gear'),
+           (490, 162, 190, 110, 'the run loop', ('step after step, until', 'an end condition', '(engine/run.py)'), PY, PYFILL, 'loop'),
+           (30, 320, 190, 110, 'studio.py', ('scripts/', 'serves the studio, and', 'starts studies and sims'), PY, PYFILL, 'server'),
+           (720, 320, 190, 110, 'publish_run.py', ('scripts/', 'copies a run into', 'the website'), PY, PYFILL, 'upload'),
+           (440, 505, 260, 105, 'a run folder', ('logs/<study>/<run>/', '.csv  .log  summary.log', '.backgrounds.json  <view>.full.json'), FILE, FILEFILL, 'folder'),
+           (748, 505, 180, 105, 'a published run', ('docs/runs/<name>/', 'the same files,', 'paths made relative'), FILE, FILEFILL, 'globe'),
+           (940, 505, 135, 105, 'a page', ('embeds a player:', '?player&run=...'), FILE, FILEFILL, 'page'),
+           (30, 715, 200, 95, 'the studio', ('opens any run in logs/,', 'runs studies and sims'), VIEW, VIEWFILL, 'sliders'),
+           (440, 715, 200, 95, 'the explorer', ('pan, zoom, replay,', 'backgrounds'), VIEW, VIEWFILL, 'lens'),
+           (880, 715, 190, 95, 'the player', ('replays one run,', 'fitted to it'), VIEW, VIEWFILL, 'play'))
+  for x, y, w, h, title, lines, colour, fill, picture in boxes:
+    shapes += box(x, y, w, h, title, lines, colour=colour, fill=fill, big=1.2) + icon(picture, x + 16, y + 17, colour)
+  shapes += icon('person', 85, 44, k=1.7) + icon('ai', 170, 47, k=1.7) + icon('person', 540, 897, k=1.7)   #the users
+  shapes += [text(85, 94, 'a person', 'ink', 1.0, anchor='middle'), text(170, 94, 'an AI', 'ink', 1.0, anchor='middle'),
+             text(578, 903, 'a user', 'ink', 1.0),
+             text(215, 53, 'either one writes a study or a sim', 'ink', 0.92)]
+  for a, b in (((85, 102), (85, 158)), ((170, 102), (170, 158)),                                   #a person and an AI each write a study
+               ((220, 217), (256, 217)), ((450, 217), (486, 217)),                               #along the Python
+               ((125, 320), (125, 276)),                                                         #studio.py starts a study or a sim
+               ((545, 272), (545, 501)),                                                         #the run loop writes a run folder
+               ((815, 430), (815, 501)),                                                         #publish_run.py writes a published run
+               ((100, 715), (100, 434)),                                                         #the studio asks studio.py for a run
+               ((1000, 715), (1000, 614)),                                                       #the player into a page
+               ((234, 762), (436, 762)), ((436, 762), (234, 762)),                               #the studio and the explorer, both ways
+               ((644, 762), (876, 762)), ((876, 762), (644, 762)),                               #the explorer and the player, both ways
+               ((130, 850), (130, 814)), ((540, 866), (540, 814)), ((975, 850), (975, 814))):    #a user into each form of the viewer
     shapes.append(arrow(a, b, 'ink', 1.6))
-  shapes += [line((750, 262), (782, 262), 'ink', width=1.6), line((782, 262), (782, 107), 'ink', width=1.6),
-             arrow((782, 107), (811, 107), 'ink', 1.6)]                                          #a run folder to publish_run.py
-  shapes += [line((560, 345), (560, 366), 'ink', width=1.6), line((560, 366), (170, 366), 'ink', width=1.6),
-             arrow((170, 366), (170, 426), 'ink', 1.6)]                                          #a run folder to the studio
-  shapes += [line((900, 345), (900, 381), 'ink', width=1.6), line((900, 381), (370, 381), 'ink', width=1.6),
-             arrow((610, 381), (610, 426), 'ink', 1.6), arrow((370, 381), (370, 426), 'ink', 1.6)]   #a published run to the explorer and the player
-  shapes += [text(120, 290, 'Run study…', 'ink', 0.75), text(120, 307, 'New sim…', 'ink', 0.75),
-             text(300, 358, 'opens any run', 'ink', 0.75), text(700, 373, 'open published runs', 'ink', 0.75, anchor='end')]
+  shapes += [line((130, 850), (975, 850), 'ink', width=1.6)]                                      #the user's line along to each form
+  shapes += [line((640, 505), (640, 375), 'ink', width=1.6), arrow((640, 375), (716, 375), 'ink', 1.6)]   #a run folder to publish_run.py
+  shapes += [line((520, 610), (520, 645), 'ink', width=1.6), line((520, 645), (170, 645), 'ink', width=1.6),
+             arrow((170, 645), (170, 711), 'ink', 1.6)]                                          #a run folder to the studio
+  shapes += [line((830, 610), (830, 660), 'ink', width=1.6), line((540, 660), (940, 660), 'ink', width=1.6),
+             arrow((540, 660), (540, 711), 'ink', 1.6), arrow((940, 660), (940, 711), 'ink', 1.6)]   #a published run to the explorer and the player
+  shapes += [text(110, 550, 'Run study…', 'ink', 0.92), text(110, 570, 'New sim…', 'ink', 0.92),
+             text(330, 637, 'opens any run', 'ink', 0.92, anchor='middle'),
+             text(685, 652, 'open published runs', 'ink', 0.92, anchor='middle')]
   return W, H, shapes
 
 
