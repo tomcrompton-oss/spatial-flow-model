@@ -27,6 +27,9 @@ theme:
       scheme: slate
       toggle: {icon: material/weather-sunny, name: Light mode}
 
+# the navigation has four main entries, shown in bold: Synopsis, Preface, The Model and Appendices. The Model and
+# Appendices are pages that list what follows them; the Parts and the appendices stay at the top level of the tree.
+# docs/stylesheets/navigation.css picks the four out by their place in this list
 nav:
   - Synopsis: index.md
   - Preface:
@@ -34,6 +37,7 @@ nav:
       - Why: preface/why.md
       - Reading This Document: preface/reading.md
       - Using the Players and the Simulator: preface/players.md
+  - The Model: model.md
   - Part 1 – Flow around a Single Body:
       - Hypothesis: part1/hypothesis.md
       - Mechanics of Spatial Flow:
@@ -88,6 +92,7 @@ nav:
       - What Comes From Outside: conclusion/from-outside.md
       - Against the Objectives: conclusion/objectives.md
       - What Is Still Open: conclusion/still-open.md
+  - Appendices: appendices.md
   - Appendix A – Simulations:
       - appendix-a/index.md
       - Running Your Own Simulations: appendix-a/running-your-own.md
@@ -179,6 +184,7 @@ extra_css:
   - stylesheets/maze.css
   - stylesheets/page-turn.css
   - stylesheets/sidebars.css
+  - stylesheets/navigation.css
 
 extra_javascript:
   - javascripts/mathjax.js
