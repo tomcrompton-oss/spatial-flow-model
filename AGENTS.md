@@ -12,7 +12,6 @@ flowing space, and its studies compare each model with general relativity or wit
 ## Setting up
 
 - Python 3.9 or later with numpy (`pip install -r requirements.txt`). Four studies also need sympy.
-- The desktop viewer needs tkinter, which comes with most copies of Python.
 - Building the website needs `pip install mkdocs-material==9.5.39`.
 
 Everything is run from the project folder.
@@ -24,7 +23,7 @@ Everything is run from the project folder.
 | Run a study | `python3 studies/four_tests.py` |
 | Run the quick regression tests (about a minute) | `./run_regression.sh` |
 | Run the slower tests against the published runs (about 14 minutes) | `./run_regression.sh --published` |
-| Start the studio, the browser viewer with your own runs | `python3 scripts/studio.py` |
+| Start the studio, the viewer with your own runs | `python3 scripts/studio.py` |
 | Copy a run into the website | `python3 scripts/publish_run.py logs/<study>/<run> [name]` |
 | Redraw the diagrams, or only those named | `python3 scripts/draw_diagrams.py [names]` |
 | Build the website | `cp -r web docs/viewer && mkdocs build` |
@@ -40,8 +39,7 @@ before running it, because a few studies take an hour or more.
 | `engine/` | The physics, and only the physics: bodies, the flow of space, spacetimes, and the steps that move particles and light. |
 | `studies/` | Experiments. Each sets up a case, runs one or more models, compares them with general relativity, and writes a run folder under `logs/`. |
 | `tests/` | The regression tests. |
-| `web/` | The browser viewer: static HTML and JavaScript, with no build step. It comes in three forms, the player (embedded in pages), the viewer and the studio. `web/waves.html` is a separate page. |
-| `viewer/` | The older desktop viewer. It is being replaced by the browser viewer, so it gets no new features. |
+| `web/` | The viewer: static HTML and JavaScript, with no build step. It comes in three forms, the player (embedded in pages), the explorer (the player full screen, with every display option) and the studio. `web/waves.html` is a separate page. |
 | `scripts/` | The studio's server, the diagram drawer, and the tools that publish and check runs. |
 | `docs/` | The website's pages, its diagrams, and the published runs in `docs/runs/`. |
 | `notes/` | Old drafts and review notes. They are not part of the website. |
@@ -73,7 +71,7 @@ from its `summary.log`. [File Formats](docs/appendix-a/formats.md) describes eve
 - A page that quotes a figure names the study that produced it, in the footnote at its end.
 - Diagrams are drawn by `scripts/draw_diagrams.py`, in its formal style, and are not edited by hand.
 - A model that was kept has a number, such as 2.1. A model that was tried and dropped has a letter, such as 2.A.
-- New viewer features go in `web/`. Display options belong in the viewer, and saving, loading and running studies
+- New viewer features go in `web/`. Display options belong in the explorer, and saving, loading and running studies
   belong in the studio.
 
 ## Checking your work

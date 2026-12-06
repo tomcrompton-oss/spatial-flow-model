@@ -15,7 +15,7 @@ for runs in the site's runs folder.
 
 ## The player
 
-Adding `&player` to a viewer's address gives the cut-down player embedded in these pages: the plot, the
+Adding `&player` to the explorer's address gives the cut-down player embedded in these pages: the plot, the
 [replay](replay.md) controls, and a button to open the run full screen. It stays fitted to the run, and doesn't pan or
 zoom.
 

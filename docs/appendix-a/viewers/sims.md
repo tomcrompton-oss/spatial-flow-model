@@ -54,7 +54,7 @@ belong together.
 
 ## Sims…
 
-**Sims…** lists the sims and studies started from the studio, and the sims started from the desktop viewer, newest
+**Sims…** lists the sims and studies started from the studio, newest
 first, with each one's state and progress. A running sim can be watched (**Watch**) or stopped (**Cancel**), and a
 finished one opened (**Open**) or added to what is open (**Add**). For a running study it shows the last line of its
 output. **Cancel** stops a study and any worker processes it started.
@@ -63,4 +63,4 @@ output. **Cancel** stops a study and any worker processes it started.
 
 A sim's files go to `logs/<name up to its first _>/<name>_<date and time>`: its `.csv` and `.log`, its setup as
 `.json`, and a view (`.full.json`, `.config.json` and `.prefs.json`) so that it opens like any other run. Its status
-file is in `logs/.sims/`, with the desktop viewer's sims.
+file is in `logs/.sims/`.

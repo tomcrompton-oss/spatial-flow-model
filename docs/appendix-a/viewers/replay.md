@@ -15,5 +15,5 @@ When it is stopped, the replay shows the whole run.
 
 With [two views](layout.md), **Play** plays both views on one clock, so both are always at the same time.
 
-In a [player](sharing.md) embedded in a page, the button on the right opens the run full screen. In the full viewer
+In a [player](sharing.md) embedded in a page, the button on the right opens the run full screen. In the explorer
 opened from a player, the same button closes it.

@@ -14,14 +14,13 @@ their own.
 - **Python 3.9 or later**, with **numpy**. Four of the studies also need **sympy**, for computer algebra.
 - The **code**, from the [repository](https://github.com/tomcrompton-oss/spatial-flow-model). Download it as a zip
   from that page, or clone it with git.
-- A **web browser**, to look at the results. The desktop viewer needs tkinter, which comes with most copies of
-  Python.
+- A **web browser**, to look at the results.
 
 Everything below is run from the project folder.
 
 ## The studio
 
-The studio is the browser viewer with the parts that need your own computer: it opens any run in `logs/`, runs the
+The studio is the explorer with the parts that need your own computer: it opens any run in `logs/`, runs the
 studies, and sets up and runs simulations of its own. Start it from the project folder:
 
 ```bash
@@ -29,7 +28,7 @@ python3 scripts/studio.py
 ```
 
 It opens in your browser, at `http://localhost:8770/web/index.html?studio`, and runs on your computer only. Leave the
-command running while you use it, and stop it with Ctrl+C; anything it has started carries on. [Viewers](viewers/index.md)
+command running while you use it, and stop it with Ctrl+C; anything it has started carries on. [The Viewer](viewers/index.md)
 describes it in full.
 
 ## Rerun a study
@@ -56,21 +55,15 @@ python3 studies/lapse_moon.py quick
 ## Look at what it wrote
 
 A run writes a new folder each time, in `logs/<study>/<study>_<date>_<time>/`. The numbers the pages quote are in
-its `summary.log`. To see the paths, open the run in a viewer.
+its `summary.log`. To see the paths, open the run in the studio or in the explorer.
 
 **In the studio.** **Open run…**, in the **Open** menu, lists every run in `logs/`, newest first. A run with no
 backgrounds file has its flow worked out from its bodies as it opens.
 
-**In the browser.** Open `web/index.html` in a browser, choose **Open run folder…** from the **Open** menu, and pick
+**In the explorer.** Open `web/index.html` in a browser, choose **Open run folder…** from the **Open** menu, and pick
 the run's folder. Dropping the folder onto the plot does the same.
 
-**In the desktop viewer.** It opens any run, and works the flow out live from the bodies:
-
-```bash
-python3 viewer/csv_viewer.py logs/<study>/<run>/<view>.full.json
-```
-
-[Viewers](viewers/index.md) describes both, and [File Formats](formats.md) describes every file a run writes.
+[The Viewer](viewers/index.md) describes both, and [File Formats](formats.md) describes every file a run writes.
 
 ## Set up a simulation of your own
 
@@ -78,7 +71,7 @@ There are two ways.
 
 **Without writing code.** In the studio, **New sim…** in the **Sim** menu sets up and runs a single simulation: the
 bodies, a model, where the particle starts, and when to stop. It says about how long the run will take before it
-starts, and opens the result when it finishes. The desktop viewer's *Sim* tab does the same.
+starts, and opens the result when it finishes.
 
 **With a short script.** A simulation has four parts: bodies, a calculator (the model), a particle or a ray of
 light, and steps. This sends light past the Sun at one solar radius, in the flow model:
