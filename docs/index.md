@@ -56,9 +56,9 @@ and gravitational waves can all be watched happening in that picture, and the si
 
 There are two ways to read this site.
 
-- **To use the tools**, start with [Using the Players](using-the-players.md). It is a short page on the simulations
-  embedded in every page, and how to open and explore them.
-- **To follow how the model was built**, start with the [Preface](preface.md), which maps the six Parts, and then
-  read from [Part 1](part1/hypothesis.md).
+- **To use the tools**, start with [Using the Players and the Simulator](preface/players.md). It is a short page
+  on the simulations embedded in every page, and how to open and explore them.
+- **To follow how the model was built**, start with [Reading This Document](preface/reading.md), which maps the six
+  Parts, and then read from [Part 1](part1/hypothesis.md).
 
-[About This Work](about.md) says who made the site and why.
+[About This Work](preface/about.md) says who made the site and why.

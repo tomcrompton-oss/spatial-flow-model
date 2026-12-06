@@ -1,8 +1,7 @@
-# Using the Players
+# Using the Players and the Simulator
 
-Most pages on this site have simulations built into them. This page is a short guide to using them as you read. To
-download the code and run simulations of your own, see
-[Running Your Own Simulations](appendix-a/running-your-own.md).
+Most pages on this site have simulations built into them. This page is a short guide to using them as you read,
+and to the simulator that made them.
 
 ## A player
 
@@ -11,10 +10,10 @@ the bodies, and usually the flow of space behind them.
 
 Here is one: a traveller falling into a black hole.
 
-<iframe src="../viewer/index.html?player&run=../runs/blackHoles/blackHoles_fall.full.json" width="100%" height="480" loading="lazy" title="Falling into a black hole"></iframe>
+<iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_fall.full.json" width="100%" height="480" loading="lazy" title="Falling into a black hole"></iframe>
 
 *A player. Press play to replay the run.*
-[Open full screen](../viewer/index.html?run=../runs/blackHoles/blackHoles_fall.full.json){ target=_blank }
+[Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_fall.full.json){ target=_blank }
 
 - **Play** replays the run from the start. A run takes 20 seconds at normal speed.
 - **The speed menu** slows the replay down to a tenth of that speed or speeds it up to ten times.
@@ -42,8 +41,25 @@ In the viewer you can:
 - **Share what you see.** *Copy link*, in the *Share* menu, copies a link that reopens the viewer exactly as you left
   it.
 
-Every control has help that appears when the pointer rests on it. [Viewers](appendix-a/viewers/index.md) describes all of
+Every control has help that appears when the pointer rests on it. [Viewers](../appendix-a/viewers/index.md) describes all of
 them.
+
+## The simulator
+
+The simulator is the code that made every run on this site. It moves particles and light through flowing space one
+small step at a time, and writes down where each one went. A player only replays what the simulator wrote.
+
+You can run the simulator yourself. It is written in Python, and the code can be downloaded from the
+[repository](https://github.com/tomcrompton-oss/spatial-flow-model).
+
+- **Rerun a study.** A study is a script that sets up an experiment, runs one or more models, and compares them
+  with general relativity. There are about eighty, and most finish in seconds or minutes.
+- **Use the studio.** The studio is the viewer running on your own computer. It can rerun a study, or set up and
+  run a new simulation of a single particle, without any code being written.
+- **Write your own.** Anything more than a single particle means editing a short script.
+
+[Running Your Own Simulations](../appendix-a/running-your-own.md) explains each of these, and
+[The Simulator](../appendix-a/simulator.md) describes how the code is built.
 
 ## Which model to trust
 
@@ -53,19 +69,19 @@ failures are part of the story. The caption under each player says which model i
 - A model with a **number**, such as 2.1 or 3.2, was kept.
 - A model with a **letter**, such as 2.A or 3.B, was tried and dropped.
 - **The full model** is all the kept steps together. It agrees with general relativity on every test it was run on.
-  [The Model, Step by Step](conclusion/step-by-step.md) lists what is in it.
+  [The Model, Step by Step](../conclusion/step-by-step.md) lists what is in it.
 
 ## Three things to try
 
 - **Fall into a black hole.** Replay the player above slowly. The traveller (blue) sends a signal at regular
   intervals by its own clock, and each signal (orange) takes longer to climb out than the last.
-  [Black Holes](part1/black-holes.md) explains why.
-- **Bend light past the Sun.** [The Bending of Light](part1/tests/bending.md) has a player of light passing the Sun.
+  [Black Holes](../part1/black-holes.md) explains why.
+- **Bend light past the Sun.** [The Bending of Light](../part1/tests/bending.md) has a player of light passing the Sun.
   Open it full screen and zoom in on the Sun to see the bend, which is far too small to see at full scale.
-- **Watch two stars spiral together.** [Part 5](part5/index.md) has a binary losing energy to gravitational waves, beside
+- **Watch two stars spiral together.** [Part 5](../part5/index.md) has a binary losing energy to gravitational waves, beside
   a ring of free particles stretched by the waves it sends out.
 
 ## Every run in one place
 
-[Results](appendix-a/results.md) lists every run published with the site, with a link that opens each one in the
+[Results](../appendix-a/results.md) lists every run published with the site, with a link that opens each one in the
 viewer.
