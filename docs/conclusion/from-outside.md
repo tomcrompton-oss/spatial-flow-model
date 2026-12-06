@@ -5,19 +5,39 @@
     - Two more are needed as the model stands: space at rest far from the bodies, and the radiation reaction.
     - Everything else follows from the flow and those five.
 
+The [Ship of Theseus](https://en.wikipedia.org/wiki/Ship_of_Theseus) is a well-known question in philosophy: if
+every plank of a ship is replaced, one at a time, is it still the same ship? The question also works in reverse.
+Suppose I built a ship of my own, and then replaced my mast, my rigging and my deck with the ones from Theseus's
+ship. At what point would the ship stop being mine? The same can be asked of this model. How many ideas and
+corrections can be brought in from general relativity before the original hypothesis loses what made it its own?
+
 Each step of [the model, step by step](step-by-step.md) brings something in from outside the flow: Newton's law,
 special relativity, Einstein's equations, the post-Newtonian metric, Hadamard's averaging. This page asks which of them
 can be derived from the flow of space instead.
 
-The answer: most of them, but not all. Three things have to be put in. One is special relativity, locally: the model's premise. One is the bodies'
-masses, and with them $G$. The third is a single law about the flow: Einstein's equation, in a form that is a
-statement about falling space. Two more are needed as the model stands. One is the condition that space is at rest far
-from the bodies. The other is the radiation reaction, which is taken from general relativity and is not yet derived
-from the flow. Everything else follows from the flow and those five.
+The answer: most of them, but not all. Three things have to be put in.
+
+1. **Special relativity, locally.** This is the model's premise.
+2. **The bodies' masses**, and with them $G$.
+3. **A single law about the flow.** It is Einstein's equation, in a form that is a statement about falling space.
+
+Two more are needed as the model stands.
+
+<ol start="4">
+<li><strong>Space at rest far from the bodies.</strong> This is a condition on the flow.</li>
+<li><strong>The radiation reaction.</strong> It is taken from general relativity, and is not yet derived from the flow.</li>
+</ol>
+
+Everything else follows from the flow and those five.
 
 The third item is Einstein's equation itself. So none of this derives general relativity from the flow without
 general relativity's content. In the table below, "Checked" means a study confirms the row with computer algebra,
 and "Argued" means the row rests on a short argument that no study tests.
+
+Along the way, some of the original ideas have fallen by the wayside. For example, the hypothesis began with flat
+space, but as we looked at more complicated cases, space had to be stretched across the flow. But the core of the
+idea has been kept. Space itself moves, that movement is gravity, and a clock is slowed only by its speed through
+the space it is in.
 
 !!! note "Reader's note"
     This page is background. It puts the model in context, and nothing else on the site depends on it. It is also the hardest page on the site. The opening above, the section on the ball law and "What is left" give the answer in words. The rest uses the notation of general relativity's equations, and is for readers who know them.
