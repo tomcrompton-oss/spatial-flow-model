@@ -73,6 +73,12 @@ A model that was kept has a number, such as 2.1: the Part that introduced it, th
 that was tried and dropped has a letter, such as 2.A. [The Model, Step by Step](../conclusion/step-by-step.md) lists the
 kept ones, and [The Discarded Models](../appendix-b/discarded-models.md) lists the rest.
 
+## Leaving a comment
+
+Every page ends with a Comments section, where you can ask a question or point out a mistake. The comments are kept
+as discussions in the site's [GitHub repository](https://github.com/tomcrompton-oss/spatial-flow-model/discussions),
+so writing one needs a GitHub account. Reading them does not.
+
 ## What can be skipped
 
 - [White Holes](../part1/white-holes.md), which is an aside.
