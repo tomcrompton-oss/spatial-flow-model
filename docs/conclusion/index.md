@@ -67,6 +67,8 @@ the energy loss, so it tests the simulation more than the model.
   comes from and the tests it adds.
 - **[What Comes From Outside](from-outside.md)**: which of those sources could come from the flow itself. All but
   three can: special relativity locally, the bodies' masses, and Einstein's equation, as one law about falling space.
+- **[Against the Objectives](objectives.md)**: how far the model meets the four things that [Why](../preface/why.md)
+  hoped it would.
 - **[What Is Still Open](still-open.md)**: what has not been run, what is put in and not derived, and where the model
   stops.
 
