@@ -68,12 +68,12 @@ which is only the first term of general relativity's result. Against exact gener
 *(Each step's simulated precession ÷ exact − 1.)* At 65 Schwarzschild radii the leading formula is 4.5% short, while
 the simulation matches exact general relativity to 3 parts in 10⁸.
 
-**Test — passed**
+**Test passed.**
 
 <iframe src="../../../viewer/index.html?player&run=../runs/strongOrbit/orbit.full.json" width="100%" height="520" loading="lazy" title="A precessing orbit"></iframe>
 
-*An orbit between about 20 and 60 Schwarzschild radii of a one-solar-mass hole, twelve times round. The flow model's orbit (solid) precesses about 20° an orbit – exact
-general relativity gives 19.5° for those apsides – while the Newtonian ellipse (dashed) stays closed. Press Play to
+*An orbit between about 20 and 60 Schwarzschild radii of a one-solar-mass hole, twelve times round. The flow model's orbit (solid) precesses about 20° an orbit, and exact
+general relativity gives 19.5° for those apsides, while the Newtonian ellipse (dashed) stays closed. Press Play to
 watch the orbits build up.* [Open full screen](../../../viewer/index.html?run=../runs/strongOrbit/orbit.full.json){ target=_blank }
 
 *The code: studies/four_tests.py (precession), against exact general relativity in engine/exact.py.*

@@ -14,7 +14,7 @@ same amount as a clock sitting at that place in the gravitational field. [The hy
 in Part 1 starts from there.
 
 As I went further into flowing space, I began to wonder how it would look beyond simple Newtonian gravity. The
-simulations started to show effects that appeared to meet the classic tests of general relativity.
+simulations started to show effects that appeared to meet the classical tests of general relativity.
 
 At this point I was very excited, because I thought I might have found something new, something that none of the
 books on general relativity seemed to mention. Eventually I discovered that Gullstrand, Painlevé, Hamilton, Lisle

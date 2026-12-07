@@ -489,22 +489,22 @@ def groundclock():
     shapes.append(text(cx + 24, 105, 'at rest, far away', 'ink', 0.85))
   #the usual picture: nothing moves, and the clock on the ground is lower in the potential
   shapes += [arrow((190, 126), (190, 250), 'v', 2.0), arrow((190, 250), (190, 126), 'v', 2.0),
-             text(204, 184, 'lower in the', 'v', 0.9), text(204, 203, 'gravitational potential, Φ', 'v', 0.9),
+             text(204, 184, 'lower in the', 'v', 0.9), text(204, 203, 'gravitational potential', 'v', 0.9),
              text(168, 278, 'at rest', 'ink', 0.85, anchor='end'),
              text(190, 355, 'Deep in the gravitational potential, so it runs slow:', 'ink', 0.85, anchor='middle'),
-             text(190, 387, 'rate = √(1 + 2Φ/c²)', 'v', 1.0, anchor='middle', math_=True)]
+             text(190, 387, 'rate = √(1 − 2GM/rc²)', 'v', 1.0, anchor='middle', math_=True)]
   #the flow picture: space at rest far away, and falling past the clock lower down, faster closer to the ground, so
   #the clock moves up through its space. the arrows are spread evenly, with the clocks between two columns
   for x in (440, 510, 580, 650):
     for y, n in ((150, 16), (188, 24), (230, 32)):
       shapes.append(arrow((x, y), (x, y + n), 'u', 1.4))
   shapes += [text(424, 105, 'space at rest', 'u', 0.85),
-             text(672, 204, 'space', 'u', 0.85), text(672, 221, 'falling in,', 'u', 0.85), text(672, 240, 'u', 'u', 1.0, math_=True),
-             arrow((545, 254), (545, 196), 'w', 2.2), text(545, 184, 'w = u', 'w', 1.0, anchor='middle', math_=True),
+             text(672, 204, 'space', 'u', 0.85), text(672, 221, 'falling in,', 'u', 0.85), text(672, 240, '−vₑ', 'u', 1.0, math_=True),
+             arrow((545, 254), (545, 196), 'w', 2.2), text(545, 184, 'vₑ', 'w', 1.0, anchor='middle', math_=True),
              text(570, 346, 'Stationary relative to the ground, but moving upwards', 'ink', 0.85, anchor='middle'),
              text(570, 363, 'through falling space, so it runs slow:', 'ink', 0.85, anchor='middle'),
-             text(570, 387, 'rate = √(1 − u²/c²)', 'w', 1.0, anchor='middle', math_=True),
-             text(W/2, 424, 'The escape speed gives u² = −2Φ, so the two rates are exactly the same.', 'ink', 0.9, anchor='middle')]
+             text(570, 387, 'rate = √(1 − vₑ²/c²)', 'w', 1.0, anchor='middle', math_=True),
+             text(W/2, 424, 'The escape speed gives vₑ² = 2GM/r, so the two rates are exactly the same.', 'ink', 0.9, anchor='middle')]
   return W, H, shapes
 
 

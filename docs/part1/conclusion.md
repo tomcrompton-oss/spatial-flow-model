@@ -1,7 +1,7 @@
 # Conclusion
 
 !!! abstract "Key points"
-    - Round a single body, space falling in at the escape speed is exact general relativity. It passes all four classic tests and describes black holes.
+    - Round a single body, space falling in at the escape speed is exact general relativity. It passes all four classical tests and describes black holes.
     - The picture is general relativity in coordinates that Gullstrand and Painlevé found, reached here from Newton and special relativity.
     - It is not yet a full account of gravity, because everything so far has one body.
 
@@ -17,15 +17,15 @@ at that speed, and its clock runs slow for the ordinary special relativistic rea
 
 From that one idea, and the rules of [Newton and special relativity](mechanics/index.md) applied to things moving
 through flowing space, we built a model, and a simulation of particles and light moving step by step through it. We
-then put it through [the four classic tests](tests/index.md) of general relativity:
+then put it through [the four classical tests](tests/index.md) of general relativity:
 
 - [the gravitational redshift](tests/redshift.md), which it gives exactly;
 - [the bending of light](tests/bending.md), the full deflection, not the half that Newton's gravity gives;
 - [the precession of Mercury](tests/precession.md), its 43″ a century;
 - [the Shapiro time delay](tests/shapiro.md).
 
-The model would have explained every one of them, and in each case it agrees with exact general relativity, not
-just with the approximations used at the time, to the accuracy of the simulation.
+Had the model come first, it would have predicted every one of these results. In each case it agrees with exact
+general relativity to the accuracy of the simulation, and not only with the approximations that were used at the time.
 
 It goes further. Close to a [black hole](black-holes.md), where general relativity is hardest to picture, the model
 gives the same answers: the falling observer's clock, the distant observer's view of the fall, the probe's clock on

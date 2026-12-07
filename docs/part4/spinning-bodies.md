@@ -93,5 +93,4 @@ momentum, which is the true path through the flow ([The Step and the Geodesic](.
 *The code: studies/frame_dragging.py (the orbits, the comparison with exact Kerr in engine/exact.py, and the player).*
 
 !!! example "Going further"
-    - [Rotating Black Holes](../part1/rotating-black-holes.md): one spinning hole, exactly.
     - [References: rotating holes](../appendix-c/references.md#rotating-holes): Kerr's solution and frame dragging.

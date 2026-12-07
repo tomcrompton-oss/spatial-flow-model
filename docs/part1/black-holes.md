@@ -189,7 +189,8 @@ to a black hole and subsequently escapes. The simulation takes it through three 
     w = \frac{0.8c + 0.8c}{1 + 0.8^2} = 0.976c
     $$
 
-    which leaves it moving out at only $0.176c$ as seen by the observer who stays put. At $0.976c$ through space its
+    which leaves it moving out at only $0.176c$ in the flow's time. Someone holding still there measures it leaving
+    at $0.8c$. At $0.976c$ through space its
     clock starts out running at $1/4.56$ of the flow's time, and the rate climbs back towards 1 as the probe slows
     and the flow weakens.
 
@@ -213,8 +214,9 @@ taken to the same point.)*
 
 **For the probe, the trip is symmetrical.** The climb takes as long by its clock as the fall, even though it falls
 with no time dilation and climbs with a lot. On the way up it moves through space at nearly $c$, so its clock runs
-slow, but by the same factor the distance it covers is contracted, and the two cancel. The climb is the fall run
-backwards.
+slow. But it is climbing against the flow, and that slows its progress outward by exactly the same factor, so the two
+cancel. In each second on its own clock it gains as much height as it lost in a second at the same place on the way
+down. The climb is the fall run backwards.
 
 **For the flow's time, it is not.** The fall takes 2298 s and the climb 2944 s. The flow's time treats in and out
 differently: it is the time of clocks falling *in* with the space.
@@ -244,8 +246,9 @@ ten-thousandth of a second.
 
 General relativity and the flow model agree on every result on this page: the traveller's clock at the horizon, the
 probe's clock on each leg, the time every signal arrives. They should, because the single body's flow *is* general
-relativity's Schwarzschild geometry, written in Gullstrand–Painlevé coordinates. What the flow adds is a picture
-where the coordinates came from:
+relativity's Schwarzschild geometry, written in Gullstrand–Painlevé coordinates. What we have is a simpler way of
+getting to the same destination. Rather than take a special case of general relativity, we have just used basic
+gravity and special relativity. The picture that comes with it is simple too:
 
 - a horizon that is simply where space falls at $c$;
 - light that can't escape because it can't make headway, not because time stops;
@@ -256,6 +259,4 @@ where the coordinates came from:
 Gullstrand–Painlevé time; the diagrams: scripts/draw_diagrams.py.*
 
 !!! example "Going further"
-    - [White Holes](white-holes.md): the same flow run backwards.
-    - [Part 6](../part6/index.md): what the flow at a horizon has to do with Hawking radiation.
     - [References: space as a flowing river](../appendix-c/references.md#the-model-space-as-a-flowing-river): Gullstrand, Painlevé and the river model.

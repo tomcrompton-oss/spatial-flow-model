@@ -141,4 +141,3 @@ binary_waves.py, grav_wave_curved.py, wave_source.py, flow_reaction.py and binar
 
 !!! example "Going further"
     - [References: gravitational waves](../appendix-c/references.md#gravitational-waves): the quadrupole formula, Peters and Mathews, and the Burke–Thorne potential.
-    - [The Model, Step by Step](../conclusion/step-by-step.md): where step 5.1 sits among the others.

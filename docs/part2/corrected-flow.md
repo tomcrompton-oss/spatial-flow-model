@@ -160,6 +160,4 @@ Jupiter; about an hour and a half), studies/seam_unit_lapse.py (the light past t
 size).*
 
 !!! example "Going further"
-    - [Deriving Curved Space](deriving-curved-space.md): the derivation this page finishes.
-    - [Crossing a Seam](../seams/crossing.md#paths-crossing): the test this page runs again, with model 2.2.
     - [References: beyond Newton](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): the standard first post-Newtonian metric.

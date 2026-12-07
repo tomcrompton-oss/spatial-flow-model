@@ -48,7 +48,7 @@ spacetime tells matter how to move.
 
 Where gravity is weak and things move slowly, general relativity gives almost exactly Newton's answers. It has to,
 because Newton's law works superbly for the planets. The differences are small corrections, and four of them are
-the classic tests of the theory.
+the classical tests of the theory.
 
 | Test | What general relativity adds | Size |
 | --- | --- | --- |

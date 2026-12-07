@@ -20,7 +20,7 @@ give the reasons.
 
 | Part | The question | What it ends with |
 | --- | --- | --- |
-| [1. One body](../part1/hypothesis.md) | Does flowing space give gravity round a single body? | Yes, exactly: the four classic tests, black holes and spinning holes |
+| [1. One body](../part1/hypothesis.md) | Does flowing space give gravity round a single body? | Yes, exactly: the four classical tests, black holes and spinning holes |
 | [2. Several bodies at rest](../part2/two-body-problem.md) | How do two bodies' flows combine? | A flow with no swirl, with space stretched across it |
 | *[Interlude. Seams](../seams/index.md)* | *What is the seam where two bodies' flows meet?* | *A feature of how the clocks are set, which no measurement could find* |
 | [3. Moving bodies on given paths](../part3/dynamic-models.md) | What flow does a moving body carry? | One potential for all the bodies, with small corrections |

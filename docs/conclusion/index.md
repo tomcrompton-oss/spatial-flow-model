@@ -37,7 +37,7 @@ Every test the kept models were run on, in the order the Parts took them.
 | Gravitational redshift | general relativity, exactly | ✅ agrees to 12 figures | 1 |
 | Light bent by the Sun | 1.75″ at the Sun's edge | ✅ agrees with exact general relativity to better than 1 part in 10⁷ | 1 |
 | Mercury's perihelion | 43″ a century | ✅ 43.01″, within 0.01% | 1 |
-| Radar delayed past the Sun | general relativity, exactly | ✅ agrees to 5 parts in 10⁷ | 1 |
+| Radar delayed past the Sun | general relativity, exactly | ✅ agrees to 5 parts in 10⁸ | 1 |
 | Signals from a traveller falling into a black hole | general relativity, exactly | ✅ agree to the hundredth of a second shown | 1 |
 | Light and orbits round a spinning black hole | exact Kerr | ✅ light to 2 parts in 10⁵, orbits to 2 in 10⁴ | 1 |
 | Space falls at Newton's $g$ round several bodies | Newton | ✅ | 2 |

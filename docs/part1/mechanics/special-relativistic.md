@@ -19,8 +19,8 @@ through the space it is in faster than $c$, so $w \le c$, and only light reaches
 The space itself is not bound in the same way. Two separate regions of space can move relative to each other faster
 than $c$, just as two distant galaxies can move apart faster than $c$; the speed of space, $u$, is the motion of one
 region of space relative to another far away, not something measured locally. And the velocity a distant observer
-sees, $v = u + w$, adds a velocity through space to the velocity of that space – two velocities that are not measured
-in the same place – so it is a plain sum, not the relativistic one. So as long as $w \le c$, neither $u$ nor $v$ is
+sees, $v = u + w$, adds a velocity through space to the velocity of that space. These two velocities are not
+measured in the same place, so it is a plain sum, not the relativistic one. So as long as $w \le c$, neither $u$ nor $v$ is
 bound by special relativity.
 
 Take space flowing at $0.8c$, with a particle moving through it at $0.6c$ in the same direction. An observer riding

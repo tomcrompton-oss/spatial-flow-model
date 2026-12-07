@@ -1,7 +1,7 @@
 # The Shapiro Time Delay
 
 !!! abstract "Key points"
-    - Radar passing the Sun is delayed as exact general relativity says, to 5 parts in 10⁷ at the Sun's edge.
+    - Radar passing the Sun is delayed as exact general relativity says, to 5 parts in 10⁸ at the Sun's edge.
     - The outward and return legs take different times, by 0.042 s, because the light travels with the flow one way and against it the other.
 
 
@@ -48,7 +48,7 @@ exact general relativity here. That is not an error in either, but where distanc
 $R$ belongs to coordinates whose distances from the Sun are $GM/c^2$ less than the ones used here, which adds a
 constant $2r_s/c = 19.7$ µs to the delay at every closest approach. The experiment couldn't know the exact distance
 between Earth and Venus either, so it took readings before and after Venus passed behind the Sun and looked at the
-pattern – how the delay changes – where any constant cancels. Measured from the delay at 30 solar radii:
+pattern of how the delay changes, where any constant cancels. Measured from the delay at 30 solar radii:
 
 | Closest approach (solar radii) | Simulated (µs) | Exact general relativity (µs) | Shapiro's formula (µs) |
 | --- | --- | --- | --- |
@@ -61,8 +61,8 @@ pattern – how the delay changes – where any constant cancels. Measured from 
 The simulation and exact general relativity agree to a few thousandths of a microsecond; the weak-field formula is
 within 0.3 µs of both, the size of its own next-order terms.
 
-The ±0.021 s on each leg is the difference between two ways of setting clocks. Spatial flow's time – the time of a
-distant observer, and of anything falling with the space – is general relativity's Gullstrand–Painlevé time. The
+The ±0.021 s on each leg is the difference between two ways of setting clocks. Spatial flow's time, which is the time of a
+distant observer and of anything falling with the space, is general relativity's Gullstrand–Painlevé time. The
 one-way formula, and the experiment's analysis, use Schwarzschild time. The two differ by an amount that depends only
 on the distance from the Sun:
 
@@ -74,12 +74,12 @@ That is 0.14024 s at the Earth and 0.11925 s at Venus: a difference of **0.0210 
 gains and the light back outward loses. The offsets cancel over any round trip, which is the only thing that can be
 measured.
 
-**Test — passed**
+**Test passed.**
 
 <iframe src="../../../viewer/index.html?player&run=../runs/part1/part1_radar.full.json" width="100%" height="480" loading="lazy" title="A radar echo past a black hole"></iframe>
 
 *A radar echo past a one-solar-mass hole: from an "Earth" 150 Schwarzschild radii on one side, passing 15 from the
-hole, to a mirror 60 on the other side, and back — distance along the line against time. Out takes 2.032 ms, back
+hole, to a mirror 60 on the other side, and back. The plot shows distance along the line against time. Out takes 2.032 ms, back
 2.220 ms (2.069 ms each way in flat space). The legs differ by 189 µs, of which 176 µs is the clock offset between the
 two ends; the rest comes from the light taking slightly different paths out and back. The round trip is 113 µs longer
 than in flat space: the Shapiro delay, close to the weak-field estimate of about 100 µs even this near the hole.*

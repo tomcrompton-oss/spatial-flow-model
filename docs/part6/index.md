@@ -158,5 +158,4 @@ reaches the speed of the waves in it, and the temperature is set by how fast the
 *The code: studies/horizon_peeling.py (light peeling off the horizon, against exact general relativity).*
 
 !!! example "Going further"
-    - [Black Holes](../part1/black-holes.md): the flow at a horizon.
     - [References: Hawking and Unruh radiation](../appendix-c/references.md#hawking-and-unruh-radiation): the original papers.
