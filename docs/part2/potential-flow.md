@@ -73,11 +73,25 @@ so nothing carried with the space is carried into it. Only something moving thro
 passes straight through.
 
 What the seam doesn't say is where the space flowing away from it comes from. That is the same open question as
-the hollow sphere's meeting points. [Seams](../seams/index.md), the section after this Part, takes both up, along with where a seam is and what crossing it
-does. It also tries a body that space flows out of beside one that space flows into, where the flow does not reverse
-at the seam but passes through it.
+the hollow sphere's meeting points.
+
+!!! note "Reader's note"
+    At this point there are many unanswered questions about seams. Seams are so important, both to the idea and in
+    practice, that the [Interlude](../seams/index.md) after this Part is devoted entirely to them. It is best to
+    finish Part 2 first, accepting seams as a necessary device, and to read the Interlude afterwards.
 
 ## Does it work?
+
+### Falling at Newton's g
+
+The flow was chosen so that space moving with it speeds up at Newton's $g$, and the simulation checks that it does.
+It measures how fast the flow speeds up along itself, at points across two equal bodies and on rings round each, and
+compares that with Newton's $g$ at the same point. The typical difference is 6 parts in 10¹² of the bodies' combined
+pull, which is the rounding of the arithmetic.
+
+With the Sun held 1 AU from the Earth, space at the Earth's surface falls within 1 × 10⁻⁸ m/s² of Newton's $g$,
+which is 1 part in 10⁹ of it. The added flows of [model 2.A](../appendix-b/added-flows.md) are 74 m/s² out there,
+and the flow along $g$ of [model 2.B](../appendix-b/flow-along-g.md) is 0.54 m/s² out.
 
 ### Orbits round both bodies
 
@@ -119,10 +133,12 @@ zero.*
 
 | Clock | 2.A Added flows | 2.1 Potential flow |
 | --- | --- | --- |
-| On the equator | rate out by 5.2 parts in 10⁹: 69 µs a day | agrees, to the rounding of the arithmetic |
-| In GPS orbit | rate out by 2.6 parts in 10⁹: 20 µs a day | agrees, to the rounding of the arithmetic |
+| On the equator | its rate is out by up to 5.2 parts in 10⁹, and the time it keeps by up to 69 µs in a day | agrees, to the rounding of the arithmetic |
+| In GPS orbit | its rate is out by up to 2.6 parts in 10⁹, and the time it keeps by up to 20 µs in a day | agrees, to the rounding of the arithmetic |
 
-Added as vectors, the two flows' cross term puts the clocks out by microseconds a day; GPS would notice within
+Added as vectors, the two flows' cross term puts the clocks out by tens of microseconds. The error is not a steady
+gain. It depends on the angle between the two flows, so each clock runs fast and then slow as it goes round the
+Earth, and the time it keeps swings out and back. GPS would notice within
 seconds, by this site's own estimate from the timing that GPS relies on ([Ashby, 2003](../appendix-c/references.md#measurements)). The potential flow keeps them exactly.
 
 ## Where it stops
@@ -130,8 +146,9 @@ seconds, by this site's own estimate from the timing that GPS relies on ([Ashby,
 The potential flow passes every test at Newton's level, and the clocks. It fails the first test beyond them: lunar
 laser ranging, the distance to the Moon measured to millimetres. That is where [Curved Space](curved-space.md) begins.
 
-*The code: studies/two_body_tests.py (orbits round both holes), studies/multi_body_clocks.py (clocks); the flow
-itself: engine/two_centre.py.*
+*The code: studies/flow_gravity.py (falling at Newton's g round two equal bodies), studies/part2_scorecard.py (the
+same at the Earth's surface), studies/two_body_tests.py (orbits round both holes), studies/multi_body_clocks.py
+(clocks); the flow itself: engine/two_centre.py.*
 
 !!! example "Going further"
     - [Two Checks on Every Model](../appendix-b/two-checks.md): how each model does on energy and on falling at $g$.

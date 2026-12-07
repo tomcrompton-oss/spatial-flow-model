@@ -19,6 +19,10 @@ The pages of Parts 1 to 6 each say where their own model stops. This page gather
 - **The corrected flow for three or more bodies.** The correction a moving mass needs among bodies at rest is built
   for two bodies. Nothing in it is special to two, but it has not been built or run for more.
   ([The Flow Corrected](../part2/corrected-flow.md#what-it-costs))
+- **The corrected flow close to a light body.** Beside the lighter of two very unequal bodies, such as the Earth
+  with the Sun 1 AU away, the correction is read from its grids too roughly to give the fall of a slow mass to the
+  first order beyond Newton, and finer grids have not settled it.
+  ([The Flow Corrected](../part2/corrected-flow.md#one-figure-that-has-not-settled))
 - **Spin out of the plane.** A spinning body tilts orbits that are not in its equator, and turns a gyroscope. The
   simulation works in a plane, so only orbits in the equator were run.
   ([Spinning Bodies](../part4/spinning-bodies.md))

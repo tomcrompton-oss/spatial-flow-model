@@ -88,7 +88,7 @@ accelerated like that would change its observed period, which the pulsars rule o
 
 A bound pair has less energy than its two parts apart, so in general relativity it has less mass, and the pull on it
 is less by the same amount: a pair falls towards the Sun exactly as a single body of its mass does. A difference is
-measured by Nordtvedt's $\eta$: 0 in general relativity, and (4.4 ± 4.5) × 10⁻⁴ from lunar laser ranging (Williams, Turyshev and Boggs, 2004), which watches
+measured by Nordtvedt's $\eta$: 0 in general relativity, and (4.4 ± 4.5) × 10⁻⁴ from lunar laser ranging ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)), which watches
 the Earth and Moon fall together towards the Sun.
 
 The simulation lets a pair of 0.01 solar masses each, 10,000 km apart, fall from rest towards the Sun, against a single

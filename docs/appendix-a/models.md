@@ -125,11 +125,11 @@ wave's flow at each place and time.
 | The four tests | `four_tests.py`, `redshift_pulses.py`, `part1_examples.py` (the players on The Bending of Light and The Shapiro Time Delay) |
 | Black and white holes | `black_holes.py`, `white_holes.py` |
 | Rotating black holes | `kerr_paths.py`, `kerr_comparison.py` |
-| Potential Flow | `two_body_tests.py` (its direction on the command line: `g`, `eikonal`, `eikonal-exact`), `multi_body_clocks.py` |
+| Potential Flow | `two_body_tests.py` (its direction on the command line: `g`, `eikonal`, `eikonal-exact`), `multi_body_clocks.py`, `flow_gravity.py`, `part2_scorecard.py` |
 | Hollow Sphere | `hollow_sphere.py`, `hollow_sphere_curved.py` |
-| Curved Space | `lapse_two_bodies.py`, `hollow_sphere_curved.py`, `multi_body_pn.py`, `constraints.py` |
-| The Flow Corrected | `corrected_flow.py` |
-| Multiple Bodies | `three_bodies.py` |
+| Curved Space | `lapse_two_bodies.py`, `hollow_sphere_curved.py`, `multi_body_pn.py`, `constraints.py`, `part2_scorecard.py` |
+| The Flow Corrected | `corrected_flow.py`, `part2_scorecard.py` |
+| Multiple Bodies | `three_bodies.py`, `part2_scorecard.py` |
 | Seams (the interlude) | `seam_unit_lapse.py`, `seam_sweep.py`, `seam_crossing.py`, `seam_rules.py`, `seam_smallest.py`, `seam_energy.py`, `seam_frames.py`, `seam_moving.py`, `seam_space.py`, `white_black_pair.py`, `seam_players.py` |
 | Carrying the Flow | `moving_bodies.py`, `turning_eikonal.py` |
 | Turning Flow and Turning Flow, Curved (Rabbit Holes) | `lapse_moving.py`, `turning_eikonal.py` |

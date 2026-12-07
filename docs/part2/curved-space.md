@@ -1,7 +1,7 @@
 # Curved Space
 
 !!! abstract "Key points"
-    - The potential flow in flat space fails lunar laser ranging by 11 cm.
+    - The potential flow in flat space fails lunar laser ranging by 12 cm.
     - Model 2.2 stretches space across the flow by $u^2/c^2$. It then passes lunar laser ranging and light past Jupiter.
     - For bodies at rest this is general relativity to the first order beyond Newton.
 
@@ -18,7 +18,7 @@ rates. This page starts with the first test it fails, and the change that fixes 
 Lunar laser ranging measures the distance to the Moon to millimetres ([Murphy and others, 2012](../appendix-c/references.md#measurements)), by timing laser pulses to reflectors left on its
 surface. In general relativity, the Sun's relativistic effect on the measured range to the Moon comes only through its
 tide, and is about 25 micrometres. Any effect that follows the Moon's angle from the Sun as it goes round each month is tightly measured: it
-is (2.8 ± 4.1) mm (Williams, Turyshev and Boggs, 2004).
+is (2.8 ± 4.1) mm ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)).
 
 ![Lunar laser ranging: laser pulses from the Earth to the Moon and back, the Moon at angle D from the direction of the Sun, 1 AU away. A dashed seam between the Earth's region of the flow and the Sun's crosses the Moon's orbit about 60 degrees either side of the Sun's direction; on the Sun's side of it, in flat flowing space, the range comes out shorter](images/lunarranging.svg)
 
@@ -34,8 +34,8 @@ the Earth alone.
 [Open full screen](../../viewer/index.html?run=../runs/multiBodyPN/multiBody_lunar.full.json){ target=_blank }
 
 Most of the extra 3.6 m is constant, and would disappear into the Earth's measured mass. But part of it follows the
-Moon's angle from the Sun: an 11 cm term, shorter when the Moon is on the Sun's side. That is 27 times lunar laser
-ranging's uncertainty. The graph shows more than that term. On the Sun's side, the extra range falls as the Moon moves away from the Sun's direction, from 3.74 m to 3.33 m at 50°. It then jumps back to 3.73 m between 60° and 70°, where the Moon crosses the seam. Lunar laser ranging tests the part of this that goes as the cosine of the angle, and that part is the 11 cm.
+Moon's angle from the Sun: an 11 cm term, shorter when the Moon is on the Sun's side. General relativity's own term is 1 cm the other
+way, so the potential flow is 12 cm out, which is 29 times lunar laser ranging's uncertainty. The graph shows more than that term. On the Sun's side, the extra range falls as the Moon moves away from the Sun's direction, from 3.74 m to 3.33 m at 50°. It then jumps back to 3.73 m between 60° and 70°, where the Moon crosses the seam. Lunar laser ranging tests the part of this that goes as the cosine of the angle, and that part is the 11 cm.
 
 The cause is the Sun's potential. It goes into the speed of space round the Earth as well as the Earth's own: at the
 Earth's surface space falls at 43.6 km/s, not 11.2. In general relativity a uniform potential like the Sun's changes
@@ -56,12 +56,16 @@ Here $\gamma$ is the metric of space: the rule that turns small steps into lengt
 Pythagoras', the same in every direction. The last term, $\mathbf u\,\mathbf u$, picks out the direction of the flow,
 and takes the stretch away again along it.
 
+The $u^2/c^2$ is the stretch in the squares of lengths, which is what a metric holds. A length across the flow is
+longer by half of that, $u^2/2c^2$.
+
 ![Small circles of space round two bodies at rest, each stretched across the potential flow and not along it, more strongly where the flow is faster, close to the bodies. A key enlarges one: the dashed circle of flat space, and the ellipse it becomes, stretched across the flow by u squared over c squared and unchanged along it; the stretch is much exaggerated](images/stretched.svg)
 
 *Small circles of space round two bodies, each stretched across the flow and not along it, more where the flow is faster. The stretch is much exaggerated.*
 
-Compared with across the flow, space along it is shorter by $u^2/c^2$: the same amount as special relativity's
-length contraction for something moving at the flow's speed, to this order. Moving space is contracted along its
+Compared with across the flow, space along it is shorter by $u^2/c^2$ in the squares of lengths, and so by
+$u^2/2c^2$ in lengths. That is the same amount as special relativity's length contraction for something moving at
+the flow's speed, to this order. Moving space is contracted along its
 motion, compared with across it.
 
 This isn't a guess. Take general relativity's description of bodies at rest, and measure time by clocks falling from
@@ -76,7 +80,7 @@ small correction to the flow, which [The Flow Corrected](corrected-flow.md) adds
 For a single body, this curved space is flat space in other coordinates. Part 1 is unchanged: every result there
 still stands. With two bodies it isn't flat, and the stretch is where the bodies' effects on each other go.
 
-Light sees why it works. For light, the stretch across the flow and the flow itself combine so that space looks the
+Light shows why it works. For light, the stretch across the flow and the flow itself combine so that space looks the
 same in every direction: only the flow's speed counts, not which way it points. The Sun's potential then changes the
 speed of light round the Earth evenly, in every direction, which changes no distance that can be measured nearby.
 
@@ -143,6 +147,26 @@ Each model's bending with both bodies, less its bending with each alone:
 In flat space the mismatch is 40 times what radio telescopes would see. With space stretched across the flow, it
 matches general relativity to a fraction of a microarcsecond.
 
+## The potential flow's tests again
+
+Curving space should not spoil what the potential flow already had right. Its three tests from
+[Potential Flow](potential-flow.md) are run again here with model 2.2.
+
+| Test | Model 2.2 |
+| --- | --- |
+| How fast space falls at the Earth's surface, with the Sun held 1 AU away | within 2 × 10⁻⁷ m/s² of Newton's $g$ |
+| A clock on the equator and a clock in GPS orbit, over a day | each clock's rate is within 7 parts in 10¹⁸ of general relativity's, and the time it keeps swings by less than a millionth of a nanosecond |
+| Six orbits round two black holes 1 AU apart, each crossing the seam twice an orbit | each orbit's precession is within 0.0004° an orbit of Newton's |
+
+The 2 × 10⁻⁷ m/s² is 2 parts in 10⁸ of $g$. That is the size of the first correction beyond Newton, so a difference
+from Newton of that size is expected. The comparison with general relativity is made with a ball let go at rest at
+the Earth's surface. In model 2.2 it falls within 1 × 10⁻⁷ m/s² of what general relativity gives to the first order
+beyond Newton, and that last 1 part in 10⁸ of $g$ is the piece that model 2.2 leaves out and
+[The Flow Corrected](corrected-flow.md) describes.
+
+The orbits' 0.0004° is the simulation's step. At twice the step it is four times as large, and the potential flow in
+flat space, run through the same engine, is out by the same amount.
+
 ## Back to the hollow sphere
 
 The [Hollow Sphere](hollow-sphere.md) left a small complication: the faller's clock across the inside read 5.4% more
@@ -150,22 +174,27 @@ than general relativity says, whichever way space flowed. That came from flat fl
 in space flowing past them measure distances along the flow stretched, by $1/\sqrt{1 - u^2/c^2}$, so the inside of the
 shell measures longer than its true diameter.
 
-Curved space removes the first-order part of it. With space stretched across the flow, the shell's size is set by its
-circumference, $2\pi R$, measured across the flow; in the flow's own coordinates its radius is then a little less than
-$R$, $\rho = 9.51\,r_s$ for $R = 10\,r_s$. Along the flow, lengths are unchanged, so the faller, moving with the space
-inside, crosses $2\rho$ at the escape speed there, $0.324c$:
+Curved space removes the first-order part of it, and it takes both of model 2.2's changes to do so. With space
+stretched across the flow, the shell's size is set by its circumference, $2\pi R$, measured across the flow. In the
+flow's own coordinates its radius is then a little less than $R$, $\rho = 9.51\,r_s$ for $R = 10\,r_s$. Along the
+flow, lengths are unchanged, so the faller, moving with the space inside, crosses $2\rho$. The escape speed there is
+$0.324c$. Model 2.2's flow is slower than the escape speed by a quarter of $u^2/c^2$, which at this shell is 2.6%, so
+its space inside flows at $0.316c$.
 
 | Space | The faller's clock across the inside (s) | Against general relativity |
 | --- | --- | --- |
-| Flat | 0.000623031 | 5.4% longer |
-| Stretched across the flow by $u^2/c^2$ | 0.000578031 | 2.2% shorter |
+| Flat (model 2.1) | 0.000623031 | 5.41% longer |
+| Stretched across the flow, with the flow left at the escape speed | 0.000578031 | 2.20% shorter |
+| Stretched across the flow, with the flow slowed (model 2.2) | 0.000593849 | 0.47% longer |
 | General relativity | 0.000591059 | |
 
-Flat space was 5.4% out, which is the first order beyond Newton. Curved space removes that. What is left, 2.2%, is
-second order. The curved space here is general relativity's to the first order beyond Newton, and the
-inside of this shell, where space flows at about a third of the speed of light, is strong enough for the next order to show. Shaping space inside
-the shell exactly as general relativity has it, shorter along the flow by $1 - r_s/R$, takes even that away: the
-simulation's faller then crosses in 0.000591059 s, general relativity's figure to 7 parts in 10⁸.
+Flat space was 5.4% out, which is the first order beyond Newton. The stretch alone takes too much away, and leaves
+the faller's clock 2.2% short. The slowing of the flow is also of the first order, and with both changes in, what is
+left is 0.47%, which is second order. The curved space here is general relativity's to the first order beyond
+Newton, and the inside of this shell, where space flows at about a third of the speed of light, is strong enough for
+the next order to show. Shaping space inside the shell exactly as general relativity has it, shorter along the flow
+by $1 - r_s/R$, takes even that away: the simulation's faller then crosses in 0.000591059 s, general relativity's
+figure to 7 parts in 10⁸.
 
 ## Where it stops
 
@@ -175,8 +204,10 @@ order beyond Newton. Nothing in it is special to two bodies: [Multiple Bodies](m
 Every test so far has held the bodies still, though. Real bodies move, and the next tests need them to.
 
 *The code: studies/lapse_two_bodies.py (lunar ranging and light past Jupiter, flat and curved, against general
-relativity's first post-Newtonian metric), studies/hollow_sphere_curved.py (the hollow sphere); the curved-space
-engine: engine/metric.py.*
+relativity's first post-Newtonian metric), studies/multi_body_pn.py (the first graph of the lunar range),
+studies/constraints.py (Einstein's constraint), studies/part2_scorecard.py (the potential flow's tests again, and the
+hollow sphere with the flow slowed), studies/hollow_sphere_curved.py (the hollow sphere's other rows); the
+curved-space engine: engine/metric.py.*
 
 !!! example "Going further"
     - [References: measurements](../appendix-c/references.md#measurements): lunar laser ranging and light past Jupiter.

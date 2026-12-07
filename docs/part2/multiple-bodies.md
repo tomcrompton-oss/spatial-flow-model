@@ -1,8 +1,9 @@
 # Multiple Bodies
 
 !!! abstract "Key points"
-    - The potential flow and curved space work for any number of bodies, by the same rule.
+    - The potential flow and curved space are built by the same rule for any number of bodies.
     - For three or more bodies the simulation builds the flow numerically.
+    - Orbits round three bodies match Newton's gravity, with space flat and with space curved.
 
 Nothing in the potential flow, or in curved space, is special to two bodies. The flow's speed comes from all the
 bodies' potentials added together, and it has no swirl:
@@ -76,10 +77,34 @@ order.
 ## Curved space with three
 
 The curved space is built from the flow alone, so it carries over unchanged: stretched across the flow by $u^2/c^2$,
-round three bodies as round two. The tests that needed it, lunar laser ranging and light past Jupiter, were run with
-two bodies, where the third body of the solar system adds only small corrections.
+round three bodies as round two.
 
-*The code: studies/three_bodies.py; the flow for any number of bodies: engine/eikonal.py.*
+The three orbits and the path through the middle are run again with space curved, which is model 2.2, and with space
+flat through the same engine.
+
+| Path | Newton's gravity | Space flat (model 2.1) | Space curved (model 2.2) |
+| --- | --- | --- | --- |
+| The circle 2 AU from the centre | closest approach moves on 32.87814° an orbit | 32.87810° | 32.87809° |
+| The circle 4 AU from the centre | 7.30240° an orbit | 7.30259° | 7.30259° |
+| The ellipse | 33.61607° an orbit | 33.61606° | 33.61605° |
+| The path through the middle, at its end | | 6,100 km from Newton's path | 5,800 km from Newton's path |
+
+Curving space changes no orbit by more than 0.00001° an orbit, and every orbit is within 0.0002° an orbit of
+Newton's. That is as closely as this test can tell. At twice the step the orbits are within 0.0003° of Newton's, and
+the circle at 4 AU does not come steadily closer as the step is halved.
+
+The path through the middle does come steadily closer. Its distance from Newton's path at the end falls four times
+each time the step is halved, from 91,000 km to 24,000 km to 6,000 km, after a journey of more than 12 AU. So that
+distance is the step's error. The flat figures differ slightly from the table further up, because this engine takes
+its steps differently from the run behind that table.
+
+The tests that needed curved space, lunar laser ranging and light past Jupiter, were each run with two bodies: the
+Sun and the Earth for the first, and the Sun and Jupiter for the second. The rest of the solar system would add only
+small corrections to either. Model 2.3 of [The Flow Corrected](corrected-flow.md) is built for two bodies, and has
+not been taken to three.
+
+*The code: studies/three_bodies.py (the paths among three bodies), studies/part2_scorecard.py (the same paths with
+space curved); the flow for any number of bodies: engine/eikonal.py.*
 
 !!! example "Going further"
     - [Models](../appendix-a/models.md): how the flow is built in code for two bodies and for more.

@@ -63,7 +63,7 @@ For several bodies the flow is the slope of one potential, $\mathbf u = -\nabla 
 crossing a seam between regions keeps its energy and the part of its momentum at right angles to the flow's jump,
 which between two bodies of the same kind is its momentum along the seam. Only a flow with no swirl falls at
 $g$; the flows added as vectors, or pointed along $g$, don't. Newton's gravity and the clocks hold, but with flat
-space lunar ranging fails by 11 cm.
+space lunar ranging fails by 12 cm.
 
 **2.2 Curved space** ([Curved Space](../part2/curved-space.md), [Deriving Curved
 Space](../part2/deriving-curved-space.md)). Space is stretched across the flow by $u^2/c^2$:
@@ -75,7 +75,7 @@ holds to 10⁻¹⁰. Lunar ranging and light past Jupiter, with the bodies at re
 **2.3 The flow corrected** ([The Flow Corrected](../part2/corrected-flow.md)). The flow is $-\nabla W/(1 + 2\Phi/c^2)$
 with $W = S + \chi/c^2$, where $\chi$ is built up along each flow line from its body:
 $\mathbf u\cdot\nabla\chi = -(3\Phi^2 + \psi)$. It is what keeps clocks moving with space on time to the first order
-beyond Newton, and a mass moving among several bodies needs it. A mass at 3,000 km/s passing two Suns then follows
+beyond Newton, and a mass moving among several bodies needs it. A mass at 3,000 km/s passing two bodies of the Sun's mass then follows
 general relativity's path to within the run's own error, where step 2.2 leaves it 9 km off. Step 3.3 has the same
 correction for moving bodies.
 

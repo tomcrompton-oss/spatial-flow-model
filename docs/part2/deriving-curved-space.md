@@ -44,6 +44,11 @@ $$
 Its clocks are held still, and slowed by the potential; there is no flow; and space is curved, stretched equally in
 every direction by $2\Phi/c^2$.
 
+For two or more bodies, general relativity's metric at this order has one more small term in its clocks, which
+depends on each body's potential at the others. It is zero for one body, and light is not affected by it at this
+order. This page leaves it out. [The Flow Corrected](corrected-flow.md) puts it back, for a mass moving among several
+bodies.
+
 ## Changing the clocks
 
 Now measure time by clocks falling from rest far away instead, as the flow model does. Their time is the old time plus
@@ -75,7 +80,8 @@ $$
 using $u^2 = 2\Phi$. Across the flow, the second term is $u^2/c^2$: space is stretched by that. Along the flow,
 $u^2 - u^2 = 0$: lengths are as in flat space.
 
-So general relativity for bodies at rest, with time kept by clocks falling from rest far away, is exactly the
+So, with that one term left out, general relativity for bodies at rest, with time kept by clocks falling from rest
+far away, is exactly the
 potential flow with clocks slowed only by their speed through space, and space stretched across the flow by
 $u^2/c^2$. Nothing is chosen: the flow fixes everything.
 

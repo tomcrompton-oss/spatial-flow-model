@@ -35,7 +35,7 @@ It *is* general relativity.
 
 ## The scorecard
 
-Each test, with what Newton's gravity gives on it and what the flow model gives. For Newton's gravity, light is
+The table lists each test, with what Newton's gravity gives on it and what the flow model gives. For Newton's gravity, light is
 treated as a particle that sets out at $c$, as on [The Bending of Light](tests/bending.md).
 
 | Test | Measured, or general relativity | Newton's gravity | The flow model |
