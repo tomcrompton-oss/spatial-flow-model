@@ -29,8 +29,8 @@ $$
 $$
 
 We know the gravitational velocity everywhere, so given the apparent velocity we can work out the local one, and the
-other way round. Over a small time $dt$ the particle moves by $\mathbf v\,dt$ — or by two separate steps,
-$\mathbf u\,dt$ and then $\mathbf w\,dt$:
+other way round. Over a small time $dt$ the particle moves by $\mathbf v\,dt$, which is the same as two separate
+steps, $\mathbf u\,dt$ and then $\mathbf w\,dt$:
 
 ![Left: the decomposition of a particle's velocity v into the velocity of its space u and its velocity through that space w. Right: one step, from location 1 to 2 with the space (u dt), then 2 to 3 through it (w dt), the same as v dt](images/steps.svg)
 
@@ -65,8 +65,8 @@ $$
 \frac{d\mathbf u}{dt} = (\mathbf v\cdot\nabla)\,\mathbf u = (\mathbf u\cdot\nabla)\,\mathbf u + (\mathbf w\cdot\nabla)\,\mathbf u
 $$
 
-The first part is the particle being carried along with its space; the second is the particle crossing into other
-regions of space. Step 6 takes the second part back off $\mathbf w$, so it cancels — which is postulate 3 — and what
+The first part is the particle being carried along with its space, and the second is the particle crossing into
+other regions of space. Step 6 takes the second part back off $\mathbf w$, so it cancels, which is postulate 3. What
 is left is
 
 $$
@@ -83,7 +83,7 @@ $$
 
 That is Newton's law of gravity, exactly. And $\mathbf w$ has dropped out: every particle, whatever its velocity
 through space, falls with the same acceleration as the space around it. Nor does its mass appear anywhere. This is
-the equivalence principle — all bodies fall alike — and here it isn't assumed: it comes from the particle simply
+the equivalence principle, that all bodies fall alike. Here it isn't assumed. It comes from the particle simply
 being carried by its space.
 
 ## Particles in still space
@@ -94,16 +94,16 @@ at a constant velocity, exactly as Newton's first law says.
 ## Stationary particles in accelerating space
 
 A particle at rest in a region of accelerating space has $\mathbf w = 0$. The space carries it to location 2, where
-space is moving faster; its local velocity does not change — it stays "stationary" — but a distant observer sees it
-carried along, and since the space moves as Newton's law of gravity says, so does the particle. The one difference
+space is moving faster. Its local velocity does not change, so it stays "stationary", but a distant observer sees it
+carried along. Since the space moves as Newton's law of gravity says, so does the particle. The one difference
 from Newtonian gravity is that the particle's mass appears nowhere: even a massless particle at rest would be moved.
 Massless particles shouldn't be at rest, though; we need special relativity for those.
 
 ## Particles moving between regions of space
 
 Put gravity aside: imagine two regions of space flowing at different speeds. A particle passing from one to the
-other should not change its path as a distant observer sees it — space has no friction to speed it up or slow it
-down. If $\mathbf v$ stays constant while $\mathbf u$ changes, $\mathbf w$ must change: it gains a component that
+other should not change its path as a distant observer sees it, because space has no friction to speed it up or
+slow it down. If $\mathbf v$ stays constant while $\mathbf u$ changes, $\mathbf w$ must change: it gains a component that
 cancels the change in the flow. That is step 6.
 
 ## An example: Newton's apple
@@ -111,7 +111,7 @@ cancels the change in the flow. That is step 6.
 An apple hangs 11 m up a tree. It falls 10 m and lands on the head of an unsuspecting Newton. With Newton's equations
 this is easy; with flowing space it is a little more involved. At the apple's height space is falling towards the
 ground at about 11 km/s, so for the apple to look stationary it must be moving *upwards* through space at the same
-speed — the branch is pushing it against the flow.
+speed. The branch is pushing it against the flow.
 
 ![Newton's apple, to scale. Left, Newtonian gravity: at rest 11 m up the tree, it falls 10 m in 1.427 s onto the head of Newton, sitting with his back to the trunk; faint apples mark where it is every 0.25 s. Right, flowing space: space falls at u, 11.19 km/s, and the apple, held still, moves up through it at w = −u, so v = 0](images/apple.svg)
 
@@ -119,9 +119,9 @@ speed — the branch is pushing it against the flow.
 
 Once it lets go, the apple falls:
 
-- $v = 0$ — the apple starts at rest, as a distant observer sees it
-- $u = -11185.97$ m/s — space falling at about 11 km/s
-- $w = +11185.97$ m/s — the apple moving up through space, so as to stay still relative to the Earth
+- $v = 0$: the apple starts at rest, as a distant observer sees it.
+- $u = -11185.97$ m/s: space is falling at about 11 km/s.
+- $w = +11185.97$ m/s: the apple is moving up through space, so as to stay still relative to the Earth.
 
 The procedure at different time steps, with the moment the apple has fallen 10 m placed between the last two steps:
 
@@ -147,7 +147,7 @@ on top of each other. The procedure has it fall 10 m in 1.4272 s, arriving at 14
 The apple falls straight down, so $\mathbf w$ and $\mathbf u$ point along the same line. The argument above says the
 procedure is Newton's gravity whatever $\mathbf w$ is, so here is a case where they point different ways: an orbit of
 the Earth between 7,000 km and 20,000 km from its centre. At the far end the satellite moves sideways at 3,215 m/s,
-in space falling straight in at 6,313 m/s — so relative to its space it moves at 7,085 m/s, mostly outwards.
+in space falling straight in at 6,313 m/s. Relative to its space it therefore moves at 7,085 m/s, mostly outwards.
 
 <iframe src="../../../viewer/index.html?player&state=zzVPBitswEP2VMr3KXktWHNu3HlpYKBTaYwhBsce2WkUKkmw3G_zvRXKSZaGFHnroSaMZzXszb0ZXmKCmBCaJs4N6dwU76mDsIE2fgv2kcfZGS6E_KTO_3g7GHqVPu1Gp9LszGgj8ObbfEzhb7BzUV3CDmQMW1J1QDkl0fGuGWdgX1wxStW8iz7oTSn2w1oQKvR1xIWDRjcpHuMh16JSZDyxjRUJpwvID5QllCaNp46bwapJOHhWuAASct0L2g38weaF71D4C6lcv1HpUikBjlLH3i_OXgAStcAO2sBBA3bpHUizo44T2EqWNr2OlZxOUhfdMbMu2AALOKNkCuaFK3SuE_ULAocLGy1DIbhfSDj-BxPMSpeytGc_3agbZtqi_BNIAH_JXSdZx_EYU_j-KgseizDmQO8C_VmVZlxzqXUI3VcGzTZZWOaO0zCpGWFkVnHGe8oLzPLoSmm_ZJi-ytCi3PKdVVZHVlfM0K1mesz2Bo2h-BGLdQg1-wHdhEYGAlyd81h7tJBTUAAQ6o-LS3_qKzWDI-osFJtDKrkOLusG1nT0B0Xg5IdQZASUuaKOcPdTXoFUjlLCr7Wfp_M2N4rRajdHejDFnIRDIP0uN7hG8m-N6yDef8BpHP1qoIUlOY2iDQIvaSR_GmxZhbi8YJz3L1g_ByQi4M4aO6QPwq9R9JFqWXw" width="100%" height="560" loading="lazy" title="An orbit of the Earth"></iframe>
 
@@ -158,8 +158,8 @@ through it.*
 [Open full screen](../../../viewer/index.html?state=zzVPBitswEP2VMr3KXktWHNu3HlpYKBTaYwhBsce2WkUKkmw3G_zvRXKSZaGFHnroSaMZzXszb0ZXmKCmBCaJs4N6dwU76mDsIE2fgv2kcfZGS6E_KTO_3g7GHqVPu1Gp9LszGgj8ObbfEzhb7BzUV3CDmQMW1J1QDkl0fGuGWdgX1wxStW8iz7oTSn2w1oQKvR1xIWDRjcpHuMh16JSZDyxjRUJpwvID5QllCaNp46bwapJOHhWuAASct0L2g38weaF71D4C6lcv1HpUikBjlLH3i_OXgAStcAO2sBBA3bpHUizo44T2EqWNr2OlZxOUhfdMbMu2AALOKNkCuaFK3SuE_ULAocLGy1DIbhfSDj-BxPMSpeytGc_3agbZtqi_BNIAH_JXSdZx_EYU_j-KgseizDmQO8C_VmVZlxzqXUI3VcGzTZZWOaO0zCpGWFkVnHGe8oLzPLoSmm_ZJi-ytCi3PKdVVZHVlfM0K1mesz2Bo2h-BGLdQg1-wHdhEYGAlyd81h7tJBTUAAQ6o-LS3_qKzWDI-osFJtDKrkOLusG1nT0B0Xg5IdQZASUuaKOcPdTXoFUjlLCr7Wfp_M2N4rRajdHejDFnIRDIP0uN7hG8m-N6yDef8BpHP1qoIUlOY2iDQIvaSR_GmxZhbi8YJz3L1g_ByQi4M4aO6QPwq9R9JFqWXw){ target=_blank }
 
 The procedure as the steps above have it is first order, and its error shows in an orbit: with steps of 0.1 s the
-closest approach creeps out by 4 km an orbit, and with steps of 0.05 s by 2 km — half as much at half the step, so it
-is the step, not the mechanics. Its second-order form (each step taken half way first, then the whole step at the
+closest approach creeps out by 4 km an orbit, and with steps of 0.05 s by 2 km. That is half as much at half the
+step, so the error comes from the step and not from the mechanics. Its second-order form (each step taken half way first, then the whole step at the
 middle's rates) is the one used for the orbit here. (`studies/newtonian_flow.py`)
 
 !!! example "Going further"

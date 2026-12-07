@@ -179,6 +179,5 @@ relativity's first post-Newtonian metric), studies/hollow_sphere_curved.py (the 
 engine: engine/metric.py.*
 
 !!! example "Going further"
-    - [Deriving Curved Space](deriving-curved-space.md): the steps from general relativity to this curved space.
     - [References: measurements](../appendix-c/references.md#measurements): lunar laser ranging and light past Jupiter.
     - [How Much Gravity Can Go in the Clocks?](../appendix-b/clocks.md): the other ways general relativity can be divided.

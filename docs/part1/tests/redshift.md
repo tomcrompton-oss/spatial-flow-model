@@ -63,7 +63,7 @@ In each case the pulses arrive exactly as far apart as they were sent,
 to the precision of the arithmetic, and each pulse's climb agrees with general relativity's light travel time. The last two columns are the same formula: each clock's rate is set from the flow's speed, and that is general relativity's rate. What the simulation checks is that the pulses arrive as far apart as they were sent. For the neutron star, the light arrives with
 82% of the frequency it left with; for the Sun, the shift is two parts in a million.
 
-**Test — passed**
+**Test passed.**
 
 *The code: studies/redshift_pulses.py.*
 

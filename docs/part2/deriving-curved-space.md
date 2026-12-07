@@ -97,4 +97,3 @@ Experiment in Gravitational Physics (2nd edition, 2018).*
 
 !!! example "Going further"
     - [References: beyond Newton](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): the standard first post-Newtonian metric.
-    - [What Comes From Outside](../conclusion/from-outside.md): which of these ingredients the flow could supply itself.

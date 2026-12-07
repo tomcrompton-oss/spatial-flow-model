@@ -58,6 +58,10 @@ The map is a good picture. If the potential is the height of the land, the pull 
 steep the pull is strong, and it points downhill. Where the land is level the pull is zero, however high or low
 that land is.
 
+The main pages of this site count the potential the other way, as a positive number that is larger nearer a body,
+so on those pages $\Phi = GM/r$ ([Mechanics of Spatial Flow](../part1/mechanics/index.md)). It is the same
+quantity with its sign changed.
+
 ![A curve rising from the Earth's surface towards a dashed line far above, which is potential zero. A ball sits on the curve at two Earth radii. A short blue line touches the curve at the ball: the slope there is the pull. A red arrow from the ball up to the dashed line is the depth there, the potential. A green arrow runs up along the curve away from the ball: the speed needed to climb out from there is the escape speed](images/gravitywell.svg)
 
 *Newton's gravity round the Earth, drawn as a well. At any place, the slope of the well is the pull, the depth of the well is the potential, and the speed needed to climb out is the escape speed.*

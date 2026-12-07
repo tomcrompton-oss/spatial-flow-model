@@ -172,4 +172,3 @@ python3 studies/constraints.py
 
 !!! example "Going further"
     - [References: where the model's rules come from](../appendix-c/references.md#where-the-models-rules-come-from): the sources for each rule.
-    - [What Is Still Open](still-open.md): the rows here that are argued and not checked.

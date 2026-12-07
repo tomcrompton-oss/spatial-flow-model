@@ -22,9 +22,9 @@ space is not like the tablecloth in the party trick, where a hard enough pull le
 
 Conventions:
 
-- $v$ — a particle's velocity, as seen by a distant observer
-- $u$ — the velocity of the space the particle is in
-- $w$ — the particle's velocity relative to that space
+- $v$ is a particle's velocity, as seen by a distant observer.
+- $u$ is the velocity of the space the particle is in.
+- $w$ is the particle's velocity relative to that space.
 
 ![A particle in a patch of flowing space: the space's velocity u, the particle's velocity w relative to it, and their sum v = u + w, the velocity a distant observer sees](images/vectors.svg)
 
@@ -43,8 +43,8 @@ The [Hypothesis](../hypothesis.md) says *that* space flows. The postulates below
    in plus its own velocity relative to that space: $v = u + w$.
 2. Objects within a region of space move and accelerate with the space, without any change in their relative
    position or velocity, and without feeling any force.
-3. Moving between regions of space flowing at different rates does not change a particle's velocity $v$ – in the
-   [Newtonian](newtonian.md) version of the mechanics. In the [relativistic](special-relativistic.md) one the change
+3. In the [Newtonian](newtonian.md) version of the mechanics, moving between regions of space flowing at different
+   rates does not change a particle's velocity $v$. In the [relativistic](special-relativistic.md) one the change
    in $w$ is added relativistically, and crossing between regions does turn $v$ a little.
 
 Postulates 2 and 3 don't contradict each other. A falling particle's $v$ does change, but only because the space it is
@@ -56,8 +56,10 @@ another adds nothing to that (postulate 3).
 Part 1 starts with the simplest case: a single non-rotating, spherically symmetric body, with test particles of
 negligible mass moving under no other force (though a particle may be held still, like an object on the surface of a
 planet). The mechanics are described first in [Newtonian](newtonian.md) terms, then with
-[special relativity](special-relativistic.md), and each is run as a simulation. [The Four Clocks](four-clocks.md)
-then shows what the special relativistic version means for time.
+[special relativity](special-relativistic.md). The Newtonian version is run as a simulation on its own page. The
+version with special relativity is the flow model itself, and it is run in [The Four Tests](../tests/index.md) and on
+the black hole pages that follow them. [The Four Clocks](four-clocks.md) then shows what the special relativistic
+version means for time.
 
 ## The velocity of space
 
@@ -66,10 +68,10 @@ classical escape speed, and it points towards the body (along the unit vector $\
 gravitational velocity:
 
 $$
-\mathbf u_g = v_e\,\hat n = \sqrt{\frac{2GM}{r}}\;\hat n
+\mathbf u = v_e\,\hat n = \sqrt{\frac{2GM}{r}}\;\hat n
 $$
 
-The [Hypothesis](../hypothesis.md) wrote its size as $v_e$; from here on we write the velocity of space simply as
+The [Hypothesis](../hypothesis.md) wrote its size as $v_e$. From here on we write the velocity of space as
 $\mathbf u$, as in $\mathbf v = \mathbf u + \mathbf w$.
 
 - It is a true velocity, with a direction. The classical escape speed is only a speed.

@@ -1,8 +1,9 @@
 # The Four Tests
 
-In 1915 Einstein proposed three tests of general relativity: the gravitational redshift, the bending of light in a
-gravitational field, and the "anomalous" precession of Mercury's perihelion. A fourth, the Shapiro time delay, was
-added later. General relativity has passed all of them, and many more.
+As Einstein completed general relativity in 1915 and 1916, he gave three ways to test it: the gravitational redshift,
+the bending of light in a gravitational field, and the "anomalous" precession of Mercury's perihelion. These are now
+called the classical tests. A fourth, the Shapiro time delay, was added in 1964. General relativity has passed all of
+them, and many more.
 
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.

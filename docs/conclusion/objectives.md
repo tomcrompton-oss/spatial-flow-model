@@ -21,7 +21,7 @@ how far the model, as it stands at the end, has met each. The verdicts are a jud
 
 **What the model gives.** Round one body, it gives all of it. Space falls in at the escape speed, a thing moving
 through that space obeys special relativity, and nothing else is needed. That is Newton's mechanics and special
-relativity, and it is exact general relativity: the four classic tests, the inside of a black hole, and a spinning
+relativity, and it is exact general relativity: the four classical tests, the inside of a black hole, and a spinning
 hole, as [Part 1](../part1/conclusion.md) shows. The ten equations are replaced by one flow and one rule for moving
 through it.
 
@@ -117,7 +117,3 @@ The work set out to make general relativity easier to enter and easier to see, a
 began, round a single body. It did not find a simpler theory hiding under general relativity. What it found is that
 general relativity can be drawn as moving space, exactly for one body and to the accuracy of every Solar System test
 for several, and that the drawing can be run and watched.
-
-!!! example "Going further"
-    - [Why](../preface/why.md): the objectives in full.
-    - [What Is Still Open](still-open.md): what has not been run, and where the model stops.

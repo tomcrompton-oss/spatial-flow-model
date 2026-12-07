@@ -151,6 +151,8 @@ play on one clock, so pressing Play shows the signals reaching the observer toge
 The two holes differ only in their own time, which is a choice of how to set clocks that are far apart. The black
 hole's is the time kept by clocks falling in with its space; the white hole's, by clocks carried out with its space.
 What the traveller's clock reads, and when each signal arrives, doesn't depend on that choice, and is the same.
+The white hole's time never reaches the moment when the traveller's clock reads 2323.3 s, although the traveller's own
+clock does reach it, so the white hole's time cannot show what happens to the traveller after that.
 
 A white hole beside a black hole is tried in [A White Body Beside a Black Body](../seams/white-and-black.md). There
 the two bodies' times cannot be made to agree where their regions meet, and paths still come out the same.

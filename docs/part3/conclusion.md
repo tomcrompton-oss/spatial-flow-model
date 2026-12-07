@@ -61,4 +61,3 @@ their orbits, and the pair as a whole, come out as general relativity says.
 
 !!! example "Going further"
     - [The Discarded Models](../appendix-b/discarded-models.md): models 3.A, 3.B and 3.C in full.
-    - [What Comes From Outside](../conclusion/from-outside.md): where the small corrections come from.

@@ -213,7 +213,5 @@ centre.*
 [The Equations Behind the Waves](equations.md) gives the detail behind the first two of these.
 
 !!! example "Going further"
-    - [The Equations Behind the Waves](equations.md): the next page, with the mathematics of each section here.
     - [5.A Wave Flow in Flat Space](../appendix-b/wave-flow.md): why a wave across the plane needs curved space.
     - [References: gravitational waves](../appendix-c/references.md#gravitational-waves): the quadrupole formula, Peters and Mathews, and the Hulse–Taylor pulsar.
-    - [What Is Still Open](../conclusion/still-open.md): what is put in and not derived.

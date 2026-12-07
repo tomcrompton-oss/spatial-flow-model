@@ -56,4 +56,3 @@ pulsar's by 3.5 metres a year, which follows from the measured change in its per
 
 !!! example "Going further"
     - [The Discarded Models](../appendix-b/discarded-models.md): models 4.A and 4.B in full.
-    - [What Is Still Open](../conclusion/still-open.md): the tests Part 4 has not run.

@@ -102,14 +102,12 @@ That gives the two ideas this view of gravity rests on:
 This is a way of describing general relativity, not a replacement for it. General relativity is used throughout the
 site to test the model, and to make sure that it stays on track.
 
-!!! note "Reader's note"
+!!! example "Going further"
     This approach is not new. Space flowing in at the escape speed through flat space, with clocks slowed only by
     their speed through it, is the standard solution for a single body (the Schwarzschild solution) written in
     Gullstrand–Painlevé coordinates (1921–22). Hamilton and Lisle's
     ["river model of black holes"](https://arxiv.org/abs/gr-qc/0411060) (2008) develops the picture, including a
     spinning hole (see [Rotating Black Holes](rotating-black-holes.md)).
 
-!!! example "Going further"
-    - [Mechanics of Spatial Flow](mechanics/index.md): the next page, which turns the idea into rules.
-    - [The Four Tests](tests/index.md): Mercury's orbit, the bending of light and two more, tried on the flow.
+    - [Gullstrand–Painlevé Coordinates](../appendix-d/gullstrand-painleve.md): an explanatory note on these coordinates, and how they turn curved spacetime into flat space that flows.
     - [References: space as a flowing river](../appendix-c/references.md#the-model-space-as-a-flowing-river): where the picture has appeared before.
