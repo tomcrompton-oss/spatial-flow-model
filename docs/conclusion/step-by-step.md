@@ -70,7 +70,7 @@ Space](../part2/deriving-curved-space.md)). Space is stretched across the flow b
 $\gamma = \delta + (u^2\delta - \mathbf u\mathbf u)/c^2$. It is what general relativity gives for bodies at rest,
 with time kept by clocks falling with space, and it is what Einstein's Hamiltonian constraint asks of a flow with no
 swirl: with flat space that constraint fails by 13% typically and up to 82% between two bodies; with this space it
-holds to 10⁻¹⁰. Lunar ranging and light past Jupiter, with the bodies at rest, then pass.
+holds to within 9 parts in 10¹⁰. Lunar ranging and light past Jupiter, with the bodies at rest, then pass.
 
 **2.3 The flow corrected** ([The Flow Corrected](../part2/corrected-flow.md)). The flow is $-\nabla W/(1 + 2\Phi/c^2)$
 with $W = S + \chi/c^2$, where $\chi$ is built up along each flow line from its body:

@@ -89,14 +89,22 @@ first two terms are already right, so only $w^iw^jR_{ij}$ can be wrong. For one 
 Gullstrand–Painlevé is exact Schwarzschild. For two bodies it is: the Hamiltonian constraint fails for the potential
 flow with flat space by 13% typically and up to 82% (`studies/constraints.py`).
 
-This explains the pattern of Part 2's scorecard. The potential flow with flat space passes every Newtonian test and fails at the next order:
+This explains the pattern of [Part 2's scorecard](../part2/conclusion.md#the-scorecard). The potential flow with
+flat space, model 2.1, passes every Newtonian test and fails at the next order:
 
 - the error a moving ball sees is of order $w^2/c^2$, which is the first order beyond Newton for bodies;
 - light is the fastest ball, $w = c$, so it sees the error at full strength. That is why light past Jupiter failed by
   410 microarcseconds while every Newtonian test passed.
 
 Curving space (step 2.2) is what the ball law needs for balls moving through the flow. With it the constraint holds
-to 10⁻¹⁰. It isn't a fix brought in from elsewhere.
+to within 9 parts in 10¹⁰. It isn't a fix brought in from elsewhere.
+
+The scorecard has one failure left after that. With space curved, a fast mass passing two bodies still ends 9 km
+from general relativity's path. [The Flow Corrected](../part2/corrected-flow.md) finds the cause: round two bodies,
+model 2.2's clocks moving with space do not quite keep the time at the first order beyond Newton. Step 2.3 adds a
+correction of a few parts in 100,000 to the flow, which puts that right, and the fast mass then passes. In the ball
+law's terms, the correction belongs to the balls that fall with the flow, at the first order beyond Newton. That
+last statement is argued and not checked, as the table below says.
 
 ## Step by step
 
@@ -106,7 +114,9 @@ to 10⁻¹⁰. It isn't a fix brought in from elsewhere.
 | 1.2: motion through the flow is special relativity | special relativity | **No.** This is the premise: the equivalence principle, the local physics the flow picture assumes. |
 | 1.2: clocks slowed only by their speed through space | the picture | **Yes. Argued.** If space's own observers fall freely, their acceleration, the slope of the clocks' rate, is zero, so the rate is the same everywhere and can be set to 1. It is the premise "moving with the flow is free fall". |
 | 2.1: no swirl | Newton's $g$ | **Yes, at Newton's order. Argued.** Free fall keeps swirl at zero if it starts at zero (Kelvin's theorem), so space at rest far away stays free of it. Beyond Newton's order that is no longer true: moving and spinning matter give the flow a small swirl (steps 3.3 and 4.2). Einstein's momentum constraint then limits it. In empty flat space the swirl must have no curl of its own. |
+| 2.1: the seams between the bodies' regions, and the rule for crossing them | a choice | **Nothing to derive.** A seam is where the model hands over from the clocks falling towards one body to the clocks falling towards another. That is a choice of how time is kept, and it leaves the spacetime as it is. The crossing rule is what the change of clocks does to a moving thing's momentum ([What a Seam Means](../seams/meaning.md)). |
 | 2.2: curved space | Einstein's Hamiltonian constraint | **Partly checked.** Curved space is what the ball law needs for balls moving through the flow: the $w^iw^jR_{ij}$ that flat space gets wrong. The model's curved space was taken from general relativity's metric. It was not solved for from the ball law. One part of the law, the Hamiltonian constraint, is checked (`studies/constraints.py`). The other parts are not. |
+| 2.3: the flow's correction, which keeps clocks moving with space on time | general relativity's first post-Newtonian metric for bodies at rest | **Partly checked.** Given that metric, the correction follows from the premise alone: it is what makes a clock moving with space keep the time ([The Flow Corrected](../part2/corrected-flow.md#the-correction)). The metric was taken from general relativity. It has two terms at this order in its clocks' rate, the square of the potential and the term $\psi$. A study checks that the first is what the ball law asks for between the bodies, and that the second comes from each body's own field (`studies/field_from_bodies.py`, below). No study solves the ball law for the correction itself. It is the second of step 3.3's corrections, for bodies at rest. |
 | 3.1: a moving body carries its space | a change of frame | **Yes. Argued.** A body moving steadily is a body at rest seen from a moving frame. |
 | 3.2: Bernoulli's equation with no constant | Hamilton–Jacobi | **Yes. Checked** (`studies/ball_law.py`). It is the first integral of free fall for a flow with no swirl, and no constant is space at rest far away. $\Phi$ isn't an input: it is the flow's head, and its Poisson equation is the ball law. |
 | 3.3: the corrections that keep clocks slowed only by their speed | general relativity's first post-Newtonian metric | **Argued, not derived.** They are the ball law for balls falling with the flow, at the first order beyond Newton (Raychaudhuri's equation). In the code they were taken from general relativity's first post-Newtonian metric. No study solves the ball law for them. |
@@ -115,7 +125,6 @@ to 10⁻¹⁰. It isn't a fix brought in from elsewhere.
 | 4.1: Hadamard's averaging | post-Newtonian theory | **Argued.** The finite part is the field averaged over a small sphere round the body, so the rule is step 1.1's for a body with size: it moves with the space it is in, averaged over the space round it. That a spherical body's structure drops out at this order is a result of post-Newtonian theory. It is brought in, not derived here. |
 | 1.3 and 4.2: spin | the river model (Kerr) | **Yes. Argued, and run for one body.** At the first order beyond Newton it is the momentum constraint with the bodies' spin as the source: the same part of the ball law as the moving potentials. Run: the swirl alone, with no twist, gives exact Kerr's frame dragging in the equatorial plane, to the first order in the spin (step 4.2). |
 | 5.1: the radiation reaction | the Burke–Thorne potential | **Partly.** The waves themselves come from Einstein's evolution equation for space, the part of the ball law the earlier steps didn't need. The reaction's potential is taken from general relativity here, not derived from the flow. |
-| the seam rule | a choice | **Nothing to derive.** It chooses how time is sliced where regions meet, and leaves the spacetime as it is. |
 
 ## What is left
 
@@ -155,6 +164,9 @@ So:
   speed through the others' flowing space, Part 1's clock rule, and its rulers stretched by step 2.2's space.
 - **The ball law supplies the rest:** what makes the fields more than their sum, the $-2U^2$ in $g_{00}$. For bodies
   at rest, their clock rates multiply.
+- **For bodies at rest, these are the terms behind step 2.3.** Its correction is worked out from two terms in the
+  clocks' rate, which [The Flow Corrected](../part2/corrected-flow.md#the-correction) writes as $2\Phi^2$ and
+  $\psi$. The first is the $-2U^2$ here, and the second is the binding part of $\psi$.
 
 ## Run it
 
@@ -169,6 +181,10 @@ python3 studies/field_from_bodies.py
 ```bash
 python3 studies/constraints.py
 ```
+
+*The code: studies/ball_law.py (the ball law with flat space), studies/constraints.py (Einstein's constraint, with
+flat space and with curved space), studies/field_from_bodies.py (a body's own field, moving and among others),
+studies/lapse_two_bodies.py (light past Jupiter), studies/corrected_flow.py (the fast mass passing two bodies).*
 
 !!! example "Going further"
     - [References: where the model's rules come from](../appendix-c/references.md#where-the-models-rules-come-from): the sources for each rule.
