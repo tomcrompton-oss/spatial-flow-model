@@ -33,6 +33,27 @@ each leg. With a twist added to the flow, it matches a [rotating black hole](rot
 backwards it gives [white holes](white-holes.md). For a single, non-rotating body, the model doesn't approximate general relativity.
 It *is* general relativity.
 
+## The scorecard
+
+Each test, with what Newton's gravity gives on it and what the flow model gives. For Newton's gravity, light is
+treated as a particle that sets out at $c$, as on [The Bending of Light](tests/bending.md).
+
+| Test | Measured, or general relativity | Newton's gravity | The flow model |
+| --- | --- | --- | --- |
+| [Gravitational redshift](tests/redshift.md) | general relativity, exactly | ❌ none: every clock keeps the same time | ✅ agrees to 12 figures |
+| [Light bent by the Sun](tests/bending.md) | 1.75″ at the Sun's edge | ❌ 0.87″, which is half | ✅ agrees with exact general relativity to better than 1 part in 10⁷ |
+| [Mercury's perihelion](tests/precession.md) | 43″ a century | ❌ none: the orbit is a fixed ellipse | ✅ 43.01″, within 0.01% |
+| [Radar delayed past the Sun](tests/shapiro.md) | general relativity, exactly | ❌ no delay: the light speeds up near the Sun and arrives early | ✅ agrees to 5 parts in 10⁸ |
+| [Signals from a traveller falling into a black hole](black-holes.md) | general relativity, exactly | ❌ no horizon: with enough thrust the traveller can always climb back out | ✅ agree to the hundredth of a second shown |
+| [Light and orbits round a spinning black hole](rotating-black-holes.md) | exact Kerr | ❌ no effect: a round body's spin does not change its gravity | ✅ light to 2 parts in 10⁵, orbits to 2 in 10⁴ |
+
+*(Of the entries for Newton's gravity, only the bending of light was run in the simulation. The others follow from
+Newton's theory itself, which has one time for every clock, a fixed ellipse for an orbit round a single body, and no
+limit on speed.)*
+
+Newton's gravity fails every row, and the flow model passes every row. The flow model starts from Newton's escape
+speed, so the difference between the two columns is what flowing space and special relativity add.
+
 ## What we found
 
 The reason is that we have rediscovered Gullstrand–Painlevé coordinates. In the early 1920s Allvar Gullstrand and Paul
