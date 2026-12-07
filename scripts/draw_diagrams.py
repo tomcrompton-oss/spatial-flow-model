@@ -1064,9 +1064,9 @@ def hollowsphere():
   shapes += poly(pts, 'v', 1.8)
   for sgn in (-1, 1):
     shapes.append(line((mid + sgn*sx, top), (mid + sgn*sx, base + 14), 'sun', width=3.0))
-  shapes += [text(mid, top - 22, 'the potential along a line through the centre', 'ink', 0.85, anchor='middle'),
-             text(mid, base + 20, '−GM/R, the same everywhere inside', 'ink', 0.8, anchor='middle'),
-             text(x1 - 4, top + 52, '−GM/r outside', 'ink', 0.8, anchor='end'),
+  shapes += [text(mid, top - 22, 'how deep the potential is, along a line through the centre', 'ink', 0.85, anchor='middle'),
+             text(mid, base + 20, 'GM/R, the same everywhere inside', 'ink', 0.8, anchor='middle'),
+             text(x1 - 4, top + 52, 'GM/r outside', 'ink', 0.8, anchor='end'),
              text(mid - sx, base + 46, '−R', 'ink', 0.8, anchor='middle'), text(mid + sx, base + 46, 'R', 'ink', 0.8, anchor='middle'),
              text(W/2, 380, 'Outside, the shell is like a single body of the same mass. Inside, nothing pulls, but the potential is the surface\'s.',
                   'ink', 0.85, anchor='middle')]
@@ -1076,8 +1076,17 @@ def hollowsphere():
 def shelloptions():
   """four ways space could flow through a hollow sphere along the line an object falls through it, each at the
   surface's escape speed inside: the same way as it came in, the way it flows on the far side, towards the centre,
-  and out from the centre - and where each meets the flow outside head on, or splits from it"""
+  and out from the centre - and where each meets the flow outside head on, or splits from it. the faller is the
+  red dot and red arrows; a meeting and a split each have a mark of their own, in ink: two chevrons either side of a
+  short bar, pointing in at it where space meets head on and out from it where space splits apart"""
   W, H = 760, 590
+  def mark(x, y, split):
+    out = [line((x, y - 7), (x, y + 7), 'ink', width=1.4)]
+    for side in (-1, 1):
+      near, far = x + side*4, x + side*11
+      tip, back = (far, near) if split else (near, far)
+      out += poly([(back, y - 5), (tip, y), (back, y + 5)], 'ink', 1.6)
+    return out
   left, right, mid = 60, 700, 380
   sx = 56                                   #pixels per R
   shapes = []
@@ -1105,19 +1114,17 @@ def shelloptions():
     for x, d in ((-0.55, inside[0]), (0.55, inside[1])):           #inside: the surface's speed, each half its way
       px = mid + sx*x
       shapes.append(arrow((px - d*17, y), (px + d*17, y), 'u', 1.4))
-    #where flows meet head on (or split apart): at each surface, and at the centre
-    meets = []
+    #where flows meet head on, at a surface or at the centre, and where they split apart, at the centre
     if inside[0] != 1:
-      meets.append(-1)
+      shapes += mark(mid - sx, y + 30, False)
     if inside[1] != -1:
-      meets.append(1)
+      shapes += mark(mid + sx, y + 30, False)
     if inside[0] != inside[1]:
-      meets.append(0)
-    for m in meets:
-      shapes += [ellipse(mid + sx*m, y + 30, 4, 4, 'v')]
-  shapes += [ellipse(left + 6, H - 26, 4, 4, 'v'), text(left + 18, H - 21, 'where the flow meets itself head on, or splits apart', 'ink', 0.85),
-             arrow((470, H - 26), (504, H - 26), 'u', 1.4), text(514, H - 21, 'space', 'ink', 0.85),
-             arrow((590, H - 26), (624, H - 26), 'v', 1.6), text(634, H - 21, 'the faller', 'ink', 0.85)]
+      shapes += mark(mid, y + 30, inside[0] == -1)   #out from the centre both ways is a split
+  shapes += mark(left + 12, H - 26, False) + [text(left + 30, H - 21, 'space meets itself head on', 'ink', 0.85)]
+  shapes += mark(left + 222, H - 26, True) + [text(left + 240, H - 21, 'space splits apart', 'ink', 0.85)]
+  shapes += [arrow((470, H - 26), (504, H - 26), 'u', 1.4), text(514, H - 21, 'space', 'ink', 0.85),
+             ellipse(586, H - 26, 5, 5, 'v'), arrow((596, H - 26), (630, H - 26), 'v', 1.6), text(640, H - 21, 'the faller', 'ink', 0.85)]
   return W, H, shapes
 
 

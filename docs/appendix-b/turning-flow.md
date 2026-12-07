@@ -36,7 +36,7 @@ with $J$ a little below zero.
 | Lunar laser ranging: the term following the Moon's angle from the Sun | (2.8 ± 4.1) mm | 1.8 × 10⁻⁸ m |
 
 The second line is worth noticing. Part 2's potential flow, with the bodies held still, failed lunar laser ranging by
-11 cm, because the Sun's potential got into the speed of the Earth's flow. The turning flow passes it without curving
+12 cm, because the Sun's potential got into the speed of the Earth's flow. The turning flow passes it without curving
 space, because the Earth's flow is now the Earth's own.
 
 ## Why it fails: light grazing the Sun

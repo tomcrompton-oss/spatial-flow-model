@@ -10,7 +10,7 @@ thin shell of matter with nothing inside it. It has a place where nothing pulls 
 the point midway between two bodies, and it is simple enough to work through. So we will use it as a way into the two
 body problem.
 
-![A hollow shell of mass M and radius R. Outside, space falls in towards it, as round a single body. Inside, there is no pull (g = 0), and the escape speed is the surface's, but which way space should flow is a question mark. On the right, the potential along a line through the centre: −GM/r outside, and flat at −GM/R everywhere inside](images/hollowsphere.svg)
+![A hollow shell of mass M and radius R. Outside, space falls in towards it, as round a single body. Inside, there is no pull (g = 0), and the escape speed is the surface's, but which way space should flow is a question mark. On the right, how deep the potential is along a line through the centre: GM/r outside, and the same GM/R everywhere inside](images/hollowsphere.svg)
 
 *A hollow shell. Outside, space falls in as round a single body. Inside there is no pull, but the potential is as deep as at the surface, so space must still move, and nothing says which way.*
 
@@ -20,7 +20,7 @@ Outside the shell, gravity is exactly as if all its mass were at the centre. Ins
 all, anywhere: the pulls of the near side and the far side of the shell cancel exactly, wherever you are. Newton proved
 both in the *Principia* (1687, Book I, Propositions 70 and 71).
 
-So the potential inside is the same everywhere, $-GM/R$, the value at the surface. Something let go at rest anywhere
+So the potential inside is the same everywhere, $GM/R$, the value at the surface. Something let go at rest anywhere
 inside stays where it is.
 
 ## So, no flow?
@@ -106,11 +106,12 @@ being carried up to it, and once past it, the space on the other side carries it
 ### Changing reference frame
 
 The boundaries where space meets itself are a special case. Crossing one isn't the ordinary step of moving between
-regions of space: the faller changes reference frame. It passes through the boundary keeping its velocity relative to
-the boundary, which is at rest, and carries on in the space on the other side. This isn't arbitrary. Nothing about
-the shell changes with time, so the faller's energy, as measured far away, should be the same on both sides; and
-nothing along the boundary changes either, so its momentum along the boundary should be too. Keeping both is what its
-velocity relative to a boundary at rest comes to. At the far wall in option A, it has been
+regions of space: the faller changes reference frame. It passes through the boundary keeping the velocity that
+someone standing at the boundary would measure for it, and carries on in the space on the other side. The boundary
+is at rest, so that observer is at rest too, and the same observer serves for both sides. This isn't arbitrary.
+Nothing about the shell changes with time, so the faller's energy, as measured far away, should be the same on both
+sides; and nothing along the boundary changes either, so its momentum along the boundary should be too. Keeping both
+comes to keeping the velocity that the observer at the boundary measures. At the far wall in option A, it has been
 moving with the space inside; beyond it, the space flows back in towards the sphere, so the faller is now moving
 outward *against* the flow, just like [clock 4](../part1/mechanics/four-clocks.md#clock-4-escaping), and it climbs away
 and slows.
@@ -119,9 +120,12 @@ Its reference clock changes too. Falling in from far away on the left, its time 
 on the left. Heading out to the right, it is measured against a clock far away on the right. Both are at rest in still
 space, and nothing about the shell changes with time, so both keep the same time: the flow's time.
 
-(Strictly, it keeps its velocity relative to the boundary, added relativistically to the space on each side. At the
-far wall in A that makes its speed through the space outside $2u_R/(1 + u_R^2/c^2)$, the same as an escaping clock
-thrown up from the surface.)
+The observer at the boundary is moving through the space on each side, at the flow's speed. So the faller's speed
+through each space is found by adding velocities as special relativity adds them. At the far wall in A that makes its
+speed through the space outside $2u_R/(1 + u_R^2/c^2)$, the same as an escaping clock thrown up from the surface.
+
+Its speed in the flow's coordinates is not kept. At the far wall in A it drops from $0.316c$ to $0.259c$. In B it
+does the same at the near wall, which is why the flow's time across the inside is longer in B in the table below.
 
 <iframe src="../../viewer/index.html?player&state=z7ZZNj5swEIb_SjQ99EKIDQRIbrv9kCqt1Kp7jKLIgAluHZzaQJpG-e8ds8muol36cciKNiskZMbjmdfPIM3soIEpdaARfGNgOtuBrku7mIHrjux6VCgp1eZ2XXDNTz4WZqVUVbh5LaX7xagSHPj1_nzuwFrzHBPsgH-rmbwya55WMM2ZNNwBU6jNewxwYrhWmeDmxHSbFhumf5i0EDI72fnEquKGL3l5NO8d0NzUsmqTokleHYQtPOKFQ0qHXrTwvCGuSeSmprF-jTAikRymla5t5EozsSwehFasxByVdcV73VthWuJlHUiVVPr4YaqtjQQZMwXPAAWhuof7KJ2I6l3D9batROvdal0rs_g-GA0w6gxeeSyKsxARGyVFBs4htiiXGHyOQQ2XiFJYOVi99jBYSRb6Uqt6fdRTiCzj5Ueb1lbanrVYrjuxUNJfLNwPJkF8RixvurGE_cVCE5ZH7IxY3nZjmfT4b8kYJeRMWDaI5aYDS4Tr_mJJYvucEcvnFyynWPZ3LRfXQ4-Mx0HoejQOQ98LCPGdJ0xD4hJCxj6lNJxQLwoca4hohK_Y9-hkgjkTln61eW3zg9tWHM8Gd-3vtRnwshFalStLEWWKFf9QVlw3TKI7WvK2ed8zPJzHvT_qmg5kIs-x75cpP9T-r6aJxOpmets9Tzzh0ZeJ4ijtMR3fu-iZohtMML7oqaIbzDi-6LmiC0y_e8UzTBb_JphnmC1ewPwH08VvO-jj-QI1MQTUYC2IA5Jtubac9_uf" width="100%" height="480" loading="lazy" title="Falling through a hollow sphere: carried with the space, and changing reference frame"></iframe>
 
@@ -138,7 +142,7 @@ meets itself, and all four now pass straight through and climb away on the far s
 | D | 0.002844538 | 0.000623031 | 0.000692256 | 0.002844538 | 0.006312107 |
 | General relativity | 0.002844538 | 0.000591059 | | 0.002844538 | 0.006280136 |
 
-*(From 6 shell radii out on one side to 6 on the other. The legs in and out agree with general relativity to a few
+*(The trip runs from 6 shell radii out on one side to 6 on the other. The legs in and out agree with general relativity to a few
 parts in 10⁹.)*
 
 As seen from outside, the faller takes longer to cross the inside where space flows against it: it moves more slowly

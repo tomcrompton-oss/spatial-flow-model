@@ -31,15 +31,16 @@ $$
 u = \sqrt{\frac{2GM}{r_1} + \frac{2GM}{r_2}}
 $$
 
-and fall towards where the pull is, along Newton's $g$:
+That is a speed, and the hypothesis gives no direction to go with it. The natural first guess is that space falls
+towards where the pull is, along Newton's $g$. The diagram draws that guess.
 
 ![Two equal bodies at rest. Grey lines join points of equal potential: rings round each body close in, a figure eight through the point midway between them, and rings round both further out. Blue arrows show space falling at the speed the potential sets, along g: straight in towards the pair far away, straight in towards each body close to it, and near the centre coming in from above and below and leaving towards each body along the line between them. At the centre itself there is a question mark](images/twobodies.svg)
 
-*Space falling at the speed the potential sets, along g, round two equal bodies. At the point midway between them it has a speed but no direction.*
+*A first guess: space falling at the speed the potential sets, along g, round two equal bodies. At the point midway between them it has a speed but no direction.*
 
 ## Far away, or close to either body
 
-From far away the pair looks like a single body of twice the mass. The potential is close to $-2GM/r$, and space
+From far away the pair looks like a single body of twice the mass. The potential is close to $2GM/r$, and space
 flows straight in towards the pair at close to $\sqrt{4GM/r}$, just as it would round one body. Everything in Part 1
 carries over.
 
@@ -75,11 +76,11 @@ It fails because speeds do not add the way pulls do. At the centre the two flows
 cancel, and space doesn't move. A clock held still there would run at the rate of a clock far away, with no time
 dilation at all, which isn't what general relativity says. Away from the centre the speed of the added flows no
 longer matches the potential, so space no longer falls at Newton's $g$. With the Sun held 1 AU from the Earth, space
-at the Earth's surface falls wrongly by 74 m/s², several times $g$ itself, and a clock on the equator runs wrong by
-69 microseconds a day. [Added Flows](../appendix-b/added-flows.md) has the full account.
+at the Earth's surface falls wrongly by 74 m/s², several times $g$ itself, and a clock on the equator runs fast and
+then slow as the Earth turns, by up to 69 microseconds in a day. [Added Flows](../appendix-b/added-flows.md) has the full account.
 
 **Model 2.B: flow along g.** Keep the speed that the potential sets, and point it along Newton's $g$. That is the
-diagram above. It is worth trying because it gives the right speed everywhere, so clocks held still are right, and
+first guess, drawn in the diagram above. It is worth trying because it gives the right speed everywhere, so clocks held still are right, and
 the right direction near either body.
 
 It fails in two ways. At the centre $g$ is zero and has no direction to give. And between the bodies the lines of $g$
@@ -89,6 +90,9 @@ give the flow a little swirl, so space falls at the wrong rate: by 0.54 m/s² at
 With one body, the speed of space and its direction came from the same place: the body. With two, they come apart.
 The potential says how fast space must move, but nothing says which way. That is the two body problem, and the rest
 of Part 2 is about how to resolve it.
+
+*The code: studies/flow_gravity.py (how fast space falls at the Earth's surface, in models 2.A and 2.B),
+studies/multi_body_clocks.py (the clock on the equator, in model 2.A).*
 
 !!! example "Going further"
     - [2.A Added Flows](../appendix-b/added-flows.md): the full account of the first model that failed.

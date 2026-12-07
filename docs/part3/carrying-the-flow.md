@@ -73,7 +73,7 @@ zero, and $J = 0$ gives Part 2's rule. The turning flow takes $J$ a little below
 Earth's flow just its own, as if the Sun weren't there.
 
 It passes two tests. Space at the moving Earth's surface falls at Newton's $g$. And it passes lunar laser ranging's
-Sun term without curving space, where Part 2's flow with the bodies held still was out by 11 cm.
+Sun term without curving space, where Part 2's flow with the bodies held still was out by 12 cm.
 
 It fails the next one. The Cassini spacecraft measured how radio signals passing close to the Sun are bent, and
 confirmed general relativity to about 0.01 milliarcseconds (mas) for light grazing the Sun at 2 solar radii

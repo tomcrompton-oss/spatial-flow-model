@@ -14,7 +14,7 @@ why each was worth trying and why it failed, and these pages give the full accou
 
 | No. | Model | The idea | The test that ruled it out | Replaced by | Rating |
 | --- | --- | --- | --- | --- | --- |
-| 2.A | [Added flows](added-flows.md) | Add each body's own flow to the others', as vectors | Clocks on the Earth run wrong by 69 µs a day, and space falls at the wrong rate | 2.1 Potential flow | Dead end |
+| 2.A | [Added flows](added-flows.md) | Add each body's own flow to the others', as vectors | Clocks on the Earth are out by up to 69 µs in a day, and space falls at the wrong rate | 2.1 Potential flow | Dead end |
 | 2.B | [Flow along g](flow-along-g.md) | Take the speed from the potential and point it along Newton's $g$ | Space falls at the wrong rate by 0.54 m/s² at the Earth, and the flow has no direction where $g$ is zero | 2.1 Potential flow | Wrong turn |
 | 3.A | [Carried pattern](carried-pattern.md) | A moving body takes the pattern of its flow along, but not the space | A ball let go beside the moving Earth drifts 575 km sideways | 3.1 Carried space | Dead end |
 | 3.B | [Turning flow](turning-flow.md) | Build Part 2's flow in the frame that turns with two bodies on circles | Light grazing the Sun is bent 9.6 mas too little | 3.2 One potential | Wrong turn |

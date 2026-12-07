@@ -1,7 +1,7 @@
 # 2.A Added Flows
 
 !!! dead-end "Dead end"
-    Each body's own flow is added to the others' as arrows. Space then falls at the wrong rate, and clocks on the Earth run wrong by 69 microseconds a day. There is no way on from here.
+    Each body's own flow is added to the others' as arrows. Space then falls at the wrong rate, and clocks on the Earth are out by up to 69 microseconds in a day. There is no way on from here.
 
 *A model that was not kept. It is introduced in [The Two Body Problem](../part2/two-body-problem.md).*
 
@@ -44,8 +44,8 @@ With the Sun held 1 AU from the Earth:
 | Test | Added flows | Measured, or general relativity |
 | --- | --- | --- |
 | How fast space falls at the Earth's surface | out by 74 m/s² | Newton's 9.8 m/s² |
-| A clock on the equator | out by 5.2 parts in 10⁹, which is 69 µs a day | agrees with general relativity |
-| A clock in GPS orbit | out by 2.6 parts in 10⁹, which is 20 µs a day | agrees with general relativity |
+| A clock on the equator | its rate is out by up to 5.2 parts in 10⁹, and the time it keeps by up to 69 µs in a day | agrees with general relativity |
+| A clock in GPS orbit | its rate is out by up to 2.6 parts in 10⁹, and the time it keeps by up to 20 µs in a day | agrees with general relativity |
 | Lunar laser ranging, the term that follows the Moon's angle from the Sun | 1.07 m | (2.8 ± 4.1) mm |
 | Light past Jupiter at 1 Jupiter radius | 6,400 µas off | under 10 µas |
 

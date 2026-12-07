@@ -41,7 +41,7 @@ It fails three tests, and each gets worse as the two masses become alike.
   ([Will, 2014](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against)).
 - **A pair falling.** A bound pair falls towards the Sun exactly as a single body of its mass does. A difference is
   measured by Nordtvedt's $\eta$, which is 0 in general relativity and (4.4 ± 4.5) × 10⁻⁴ from lunar laser ranging
-  (Williams, Turyshev and Boggs, 2004).
+  ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)).
 
 | Test | General relativity | 4.A Bodies in each other's flow | 4.B The same, space curved |
 | --- | --- | --- | --- |
