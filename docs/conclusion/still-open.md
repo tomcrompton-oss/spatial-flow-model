@@ -35,7 +35,7 @@ The pages of Parts 1 to 6 each say where their own model stops. This page gather
 [What Comes From Outside](from-outside.md) goes through these one by one.
 
 - **Three things have to come from outside**: special relativity, the bodies' masses, and Einstein's equation.
-- **The small corrections of model 3.3** were taken from general relativity's metric to the first order beyond Newton. An
+- **The small corrections of models 2.3 and 3.3** were taken from general relativity's metric to the first order beyond Newton. An
   argument says they follow from the flow, and no study derives them that way.
 - **The radiation reaction of Part 5** is general relativity's. The flow carries it correctly, but does not yet
   produce it.
