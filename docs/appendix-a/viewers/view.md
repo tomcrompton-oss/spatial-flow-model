@@ -18,6 +18,9 @@ the view is, and what is written on it.
 Each axis says what it shows and in what unit. Either axis can be **logarithmic**, with powers of ten equally spaced;
 values of 0 and below are then left out. In distance / time, distance can be **reversed**, with 0 on the right.
 
+The y axis has a box, **values**, which shows or hides the numbers along it. With them hidden the plot has more room.
+On a small screen, such as a phone, they start hidden. The plot's left margin is only as wide as the numbers need.
+
 Each axis's range can be typed in, in its unit. Return, or **Apply ranges**, shows it.
 
 ## Range

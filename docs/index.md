@@ -1,5 +1,7 @@
 # Synopsis
 
+This document sets out an alternative way of looking at general relativity, Einstein's theory of gravity.
+
 !!! abstract "Key points"
     - Gravity can be pictured as space flowing into matter, with clocks slowed only by their speed through that
       space.
@@ -20,9 +22,13 @@ classical Newtonian picture, in which the stone falls through space that stands 
 space itself, falling in, and the stone is carried along with them. Press play to watch.*
 [Open full screen](viewer/index.html?state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM){ target=_blank }
 
-Then a clock held still on the ground is not really still. Space is streaming down past it, so it is moving up
-through its space at the escape speed. Special relativity says a moving clock runs slow. The amount it predicts for
-that speed is exactly the amount by which general relativity says a clock on the ground runs slow.
+This is just another way of looking at the Newtonian view of gravity.
+
+In general relativity, clocks record time differently depending on where they are in a gravitational potential. Take
+two clocks: one stationary and far away, the second on the surface of the Earth. If we take the view that space falls
+to the Earth, then the clock held still on the ground is not really still. Space is streaming down past it, so it is
+moving up through its space at the escape speed. Special relativity says a moving clock runs slow. The amount it
+predicts for that speed is exactly the amount by which general relativity says a clock on the ground runs slow.
 
 ![Two pictures of a clock on the ground and a clock at rest far away. In both, the clock on the ground shows an earlier hour. On the left, general relativity: nothing moves, and the clock on the ground is lower in the gravitational potential, so it runs slow. On the right, spatial flow: space is at rest far away and falls in lower down, past the clock on the ground, so that clock is moving up through its space at the escape speed, and it runs slow by the same amount.](part1/images/groundclock.svg)
 
@@ -35,8 +41,9 @@ mechanics and special relativity, how much of gravity comes out right?
 
 ## The answer
 
-All of it that was tested, once the flow is chosen correctly. But the flow has to be chosen by general relativity's
-own equation, so the result is general relativity itself, in a different picture.
+All of it that was tested, once the flow is chosen correctly. But as we delve deeper into more complex scenarios, the
+flow has to be chosen by general relativity's own equation, so the result is general relativity itself, in a
+different picture.
 
 - **Round one body** the picture is exact. The simple flow above gives the bending of light, Mercury's orbit, the
   delay of radar past the Sun and black holes, all as general relativity has them. This is a known result: the flow
@@ -48,8 +55,17 @@ own equation, so the result is general relativity itself, in a different picture
   the Solar System tests it. It gives the Moon's orbit, light past the Sun and a moving Jupiter, the orbits of two
   stars round each other, and a spinning body's drag on orbits near it.
 
-The site calls the finished thing **the full model**. Where a page offers a choice of models, that is the one to
-trust.
+Each step of the Spatial Flow Model, from a simple version of Newtonian gravity to one that matches general
+relativity, is explained and simulated, showing where it works and where it doesn't. The final model that is
+developed is called **the full model**.
+
+<iframe src="viewer/index.html?player&run=../runs/binaryOutgoing/binaryOutgoing.full.json" width="100%" height="560" loading="lazy" title="Two stars circling each other, and their gravitational waves travelling outward"></iframe>
+
+*Two stars circling each other, shown as the dot at the centre, and the gravitational waves that they send out across
+their plane. Red shows where a wave stretches space across the way it travels, and blue shows where it squeezes
+space. Each dotted ring is a ring of free particles, which the waves move as they pass. The stretching is scaled up several thousand times so that it can be
+seen. Press play to watch.*
+[Open full screen](viewer/index.html?run=../runs/binaryOutgoing/binaryOutgoing.full.json){ target=_blank }
 
 ## What it is not
 

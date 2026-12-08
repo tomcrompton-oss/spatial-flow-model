@@ -19,9 +19,14 @@ const SPEEDS = ['0.1', '0.2', '0.5', '1', '2', '5', '10'];
 const speedName = s => '×' + s;   //×0.1 ... ×10
 const SERIES = ['#2a78d6', '#eb6834', '#1baf7a', '#8a5cd8', '#d6a21e', '#d64c7a', '#4fb3c8', '#7a7a74'];
 const DASHES = {solid: [], dashed: [8, 5], dotted: [2, 4]};
-const MARGIN = {left: 78, right: 18, top: 16, bottom: 44};
+//the plot's margins. the left one is fitted to the y axis's values (leftMargin), so it has no fixed size here
+const MARGIN = {right: 10, top: 16, bottom: 38};
+const AXIS_FONT = '11px -apple-system, Helvetica, Arial, sans-serif';
 const ARROW_SPACING = 40;   //pixels between background arrows
 const PLAYER = new URLSearchParams(location.search).has('player');   //the cut-down player, for embedding in pages
+//a small screen (a phone, or a player in a narrow page): the y axis's values start hidden and the legend boxes start
+//half open, to leave the plot more room, and a player with two views has a button to put one above the other
+const SMALL = window.innerWidth <= 560;
 //the studio: the viewer with saving, loading and running sims, when it is served by scripts/studio.py
 const STUDIO = !PLAYER && new URLSearchParams(location.search).has('studio');
 const REPLAY_SECONDS = 20;  //a whole run at 1x
@@ -30,7 +35,7 @@ const ALL = 'All environments', SELECTED = "Selected result's environment";
 //only what its run's prefs ask for
 const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showGravity: false, showScalar: true, showTwist: true, showSeam: true,
                showBodies: true, showSchwarzschild: true, showSpin: false, showPathLegend: true, graduateOrbits: false, showFieldKey: true, replaySpeed: '1', replayLoop: false,
-               mode: 'xy', logX: false, logY: false, ctTime: false, reverseX: true, showMarkers: false, showTimeMarks: false, timeColumn: 't',
+               mode: 'xy', logX: false, logY: false, ctTime: false, reverseX: true, showYValues: !SMALL, showMarkers: false, showTimeMarks: false, timeColumn: 't',
                showContours: false, showFlowLines: false, showCones: false, showSpecialOrbits: false, showMarkNote: true, showMarkLabels: true,
                showBodyLabels: false, showPeri: false, showApo: false, apsisEvery: 1, showInfallArrows: false, showInfallRings: false};
 //the columns each time option matches, by name, any case
@@ -90,7 +95,10 @@ function makeState() {
     layers: sharedLayers,
     marks: {note: '', column: null, interval: null, key: null},   //the time markers worked out (prepareTimeMarks)
     flowLineCache: {key: null, lines: []},
-    boxes: {legend: {mode: 'max', out: false, from: null}, key: {mode: 'max', out: false, from: null}},
+    //the legend boxes: fully open, or on a small screen half open (lines only), with the button set to open them
+    boxes: {legend: {mode: SMALL ? 'min' : 'max', out: SMALL, from: null}, key: {mode: SMALL ? 'min' : 'max', out: SMALL, from: null}},
+    left: null,          //the left margin in pixels, fitted to the y axis's values (leftMargin)
+    widened: null,       //the view as it was last widened to keep the aspect: {from, to} (equalise)
     boxButtons: [],      //this frame's legend-box buttons: {x, y, w, h, box, tip}
     boxRows: [],         //this frame's legend-box rows: {x, y, w, h, tip, path}
     frontPath: null,     //a path whose legend row is under the pointer: drawn last, on top
@@ -665,7 +673,18 @@ function interpolate(xs, ys, x) {
 
 function plotRect() {
   const w = canvas.clientWidth, h = canvas.clientHeight, top = PLAYER ? MARGIN.top : MARGIN.top + 18;   //the viewer's title line
-  return {l: MARGIN.left, t: top, r: w - MARGIN.right, b: h - MARGIN.bottom};
+  return {l: state.left ?? 60, t: top, r: w - MARGIN.right, b: h - MARGIN.bottom};
+}
+
+/* the left margin the view needs: room for the y axis's label at the edge and, right beside it, the axis's values,
+   as wide as the widest of them; with the values hidden, room for the label alone */
+function leftMargin() {
+  if (!state.prefs.showYValues || !state.view) return 24;
+  const {t, b} = plotRect(), [, , y0, y1] = state.view, [, ay] = axes();
+  ctx.font = AXIS_FONT;
+  let widest = 0;
+  for (const [, label] of axisTicks(y0, y1, ay, (b - t) / 60)) widest = Math.max(widest, ctx.measureText(label).width);
+  return 28 + 4 * Math.ceil(widest / 4);
 }
 
 /* distance runs right to left in distance / time mode with Reverse on, 0 on the right */
@@ -725,12 +744,23 @@ const aspectActive = () => (timeMode() ? state.prefs.ctTime : state.prefs.equalA
 /* with the aspect on, widen whichever axis needs it so a metre is as long across as up */
 function equalise() {
   if (!aspectActive() || !state.view) return;
-  const {l, t, r, b} = plotRect();
-  let [x0, x1, y0, y1] = state.view;
-  const perX = (x1 - x0) / (r - l), perY = (y1 - y0) / (b - t);
-  if (perX > perY) { const half = perX * (b - t) / 2, mid = (y0 + y1) / 2; y0 = mid - half; y1 = mid + half; }
-  else { const half = perY * (r - l) / 2, mid = (x0 + x1) / 2; x0 = mid - half; x1 = mid + half; }
-  state.view = [x0, x1, y0, y1];
+  //the range that was asked for: the view as it was set, before it was last widened here. when only the plot's shape
+  //has changed since (the window, a split, the margin), it is widened from what was asked, not from what was widened
+  const same = state.widened && state.view.every((v, i) => v === state.widened.to[i]);
+  const asked = same ? state.widened.from : state.view.slice();
+  //widening the y axis can change its values, and so the left margin, and so the plot's width: a few rounds settle it
+  for (let round = 0; round < 4; round++) {
+    const {l, t, r, b} = plotRect();
+    let [x0, x1, y0, y1] = asked;
+    const perX = (x1 - x0) / (r - l), perY = (y1 - y0) / (b - t);
+    if (perX > perY) { const half = perX * (b - t) / 2, mid = (y0 + y1) / 2; y0 = mid - half; y1 = mid + half; }
+    else { const half = perY * (r - l) / 2, mid = (x0 + x1) / 2; x0 = mid - half; x1 = mid + half; }
+    state.view = [x0, x1, y0, y1];
+    const left = leftMargin();
+    if (left === state.left) break;
+    state.left = left;
+  }
+  state.widened = {from: asked, to: state.view.slice()};
 }
 
 /* zoom by a factor about the view's centre (or a plotted point), keeping the aspect */
@@ -871,6 +901,10 @@ function draw() {
   emptyNote.style.display = state.results.length || currentPane().loading ? 'none' : 'flex';
   if (!state.view) return;
   if (state.follow) applyFollow();
+  //the left margin follows the y axis's values: it grows as soon as they need it, and shrinks only when they need a
+  //good deal less, so it does not flicker as a view moves
+  const left = leftMargin();
+  if (state.left === null || left > state.left || state.left - left >= 12) { state.left = left; equalise(); }
   if (!PLAYER) syncRange();
   const {l, t, r, b} = plotRect();
   ctx.fillStyle = css('--surface'); ctx.fillRect(l, t, r - l, b - t);
@@ -935,7 +969,7 @@ function drawAll() { for (const p of panes) withPane(p, draw); }
 function drawAxes(grid) {
   const {l, t, r, b} = plotRect(), [x0, x1, y0, y1] = state.view, [ax, ay] = axes();
   const xt = axisTicks(x0, x1, ax, (r - l) / 100), yt = axisTicks(y0, y1, ay, (b - t) / 60);
-  ctx.font = '11px -apple-system, Helvetica, Arial, sans-serif';
+  ctx.font = AXIS_FONT;
   if (grid) {
     if (!state.prefs.showGrid) return;
     ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
@@ -944,12 +978,18 @@ function drawAxes(grid) {
     return;
   }
   ctx.fillStyle = css('--ink2'); ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  for (const [v, label] of xt) { const [sx] = toScreen(v, y0); if (sx >= l - 1 && sx <= r + 1) ctx.fillText(label, sx, b + 6); }
+  //a value at the plot's edge is moved in, so that none of it is cut off by the edge of the view
+  const width = canvas.clientWidth;
+  for (const [v, label] of xt) {
+    const [sx] = toScreen(v, y0), half = ctx.measureText(label).width / 2;
+    if (sx >= l - 1 && sx <= r + 1) ctx.fillText(label, Math.max(half + 2, Math.min(width - half - 2, sx)), b + 5);
+  }
   ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-  for (const [v, label] of yt) { const [, sy] = toScreen(x0, v); if (sy >= t - 1 && sy <= b + 1) ctx.fillText(label, l - 6, sy); }
+  if (state.prefs.showYValues) for (const [v, label] of yt) { const [, sy] = toScreen(x0, v); if (sy >= t - 1 && sy <= b + 1) ctx.fillText(label, l - 6, sy); }
   ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-  ctx.fillText(ax.label, (l + r) / 2, canvas.clientHeight - 6);
-  ctx.save(); ctx.translate(16, (t + b) / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'top';
+  ctx.fillText(ax.label, (l + r) / 2, canvas.clientHeight - 5);
+  //the y axis's label at the left edge, with the values right beside it
+  ctx.save(); ctx.translate(4, (t + b) / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'top';
   ctx.fillText(ay.label, 0, 0); ctx.restore();
   if (!PLAYER) {
     //the title: the file, or how many results are shown; and the time markers' note, if there is no key for it
@@ -960,7 +1000,7 @@ function drawAxes(grid) {
     ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
     ctx.fillText(title, l, t - 6);
     if (state.marks.note) {
-      ctx.fillStyle = css('--ink2'); ctx.font = '11px -apple-system, Helvetica, Arial, sans-serif'; ctx.textAlign = 'right';
+      ctx.fillStyle = css('--ink2'); ctx.font = AXIS_FONT; ctx.textAlign = 'right';
       ctx.fillText(state.marks.note, r, t - 6);
     }
   }
@@ -1498,7 +1538,9 @@ function paintOverlay(pane, now, dt) {
    so where space falls faster the points do too. a point is gone where it reaches a horizon, leaves the view or the
    flow has no value; arrows come back somewhere else, and rings start again outside.
    a layer set to keep time with the replay moves only while a replay plays, at the replay's own speed, so that
-   something falling with space keeps pace with it; while the replay is paused or stopped it stands still */
+   something falling with space keeps pace with it; while the replay is paused or stopped it stands still.
+   rings that keep time are laid out so that one of them passes through the first shown path's place, each time the
+   replay starts, loops or is moved: something falling with space is then seen riding a ring all the way down */
 const INFALL_SPEED = 30;
 const infallShown = () => planeView() && (state.prefs.showInfallArrows || state.prefs.showInfallRings) && infallHas().some(Boolean);
 /* whether the view has a flow for the arrows, and bodies for the rings */
@@ -1524,28 +1566,59 @@ function infallScale(pane, t) {
   return pane.infallScale;
 }
 
-/* how close to a body a point is gone: inside half its horizon (a black body's) */
-function swallowed(x, y) {
+/* how close to a body a point is gone: inside half its horizon (a black body's), or within 3 pixels of it where the
+   horizon is too small to see (the Earth's), so that a point's last step cannot carry it out the other side */
+function swallowed(x, y, perPixel = 0) {
   const env = overlayEnv();
   if (!env) return false;
-  for (const body of env.bodies) if (body.black && Math.hypot(x - body.x, y - body.y) < 0.5 * bodyCircles(body)[0][0]) return true;
+  for (const body of env.bodies) if (body.black && Math.hypot(x - body.x, y - body.y) < Math.max(0.5 * bodyCircles(body)[0][0], 3 * perPixel)) return true;
   return false;
 }
 
 /* a point carried by u for dt seconds of the picture's clock, in steps of at most a few pixels: its new place, or null
-   where it is gone */
-function carry(x, y, dt, metresPerSecond, t, perPixel) {
+   where it is gone. each step is by the midpoint rule, so a ring keeps pace with a path that falls with space. a
+   negative metresPerSecond carries the point back up the flow */
+function carry(x, y, dt, metresPerSecond, t, perPixel, steps = 24) {
   let left = dt;
-  for (let k = 0; k < 24 && left > 0; k++) {
+  for (let k = 0; k < steps && left > 0; k++) {
     const u = flowAt(x, y, t);
     if (!u || !isFinite(u[0]) || !isFinite(u[1])) return null;
     const size = Math.hypot(u[0], u[1]);
     if (!(size > 0)) return [x, y];
-    const step = Math.min(left, 4 * perPixel / (size * metresPerSecond));   //4 pixels at most
-    x += u[0] * metresPerSecond * step; y += u[1] * metresPerSecond * step; left -= step;
-    if (swallowed(x, y)) return null;
+    let step = Math.min(left, 4 * perPixel / (size * Math.abs(metresPerSecond)));   //4 pixels at most
+    const mid = flowAt(x + u[0] * metresPerSecond * step / 2, y + u[1] * metresPerSecond * step / 2, t);
+    const v = mid && isFinite(mid[0]) && isFinite(mid[1]) ? mid : u;
+    step = Math.min(step, 4 * perPixel / (Math.hypot(v[0], v[1]) * Math.abs(metresPerSecond)));   //at the flow half way too
+    x += v[0] * metresPerSecond * step; y += v[1] * metresPerSecond * step; left -= step;
+    if (swallowed(x, y, perPixel)) return null;
   }
   return [x, y];
+}
+
+/* where the first shown path is at the replay's time (stopped, where it ends), in the plane: the place that a ring of
+   falling space is laid through when the rings keep time with the replay */
+function ringAnchor() {
+  for (const result of state.results.filter(r => r.visible)) {
+    const until = drawUntil(result);
+    if (until === false) continue;
+    for (const p of result.paths) {
+      plotted(result, p);
+      let last = -1;
+      for (let i = 0; i < p.px.length; i++) {
+        if (!(isFinite(p.px[i]) && isFinite(p.py[i])) || !shownRow(result, i)) continue;
+        if (until !== null && p.t && p.t[i] > until) {
+          if (last >= 0 && p.t[i] > p.t[last]) {
+            const k = (until - p.t[last]) / (p.t[i] - p.t[last]);
+            return [p.px[last] + k * (p.px[i] - p.px[last]), p.py[last] + k * (p.py[i] - p.py[last])];
+          }
+          break;
+        }
+        last = i;
+      }
+      if (last >= 0) return [p.px[last], p.py[last]];
+    }
+  }
+  return null;
 }
 
 function drawInfall(pane, c, dt) {
@@ -1557,7 +1630,10 @@ function drawInfall(pane, c, dt) {
   //seconds of flow for a second of the picture, for each layer's speed
   const rate = speedSetting => INFALL_SPEED * speedSetting * perPixel / scale.typical;
   //a layer's clock for this frame, [seconds, seconds of flow for each]: the picture's, or the replay's own time since the last frame
-  const replaying = replayTime() !== null, flowDt = replaying && dt > 0 && state_.clock != null ? Math.max(0, t - state_.clock) : 0;
+  //a jump in the replay's time: it has just started, gone back (a loop, or back to the start), or been moved a long way on
+  const replaying = replayTime() !== null, before = state_.clock;
+  const jumped = replaying && (before == null || t < before || (t - before) * scale.typical / perPixel > 60);
+  const flowDt = replaying && !jumped ? t - before : 0;
   state_.clock = replaying ? t : null;
   const keepsTime = look => !!look.timed;
   const clockFor = look => keepsTime(look) ? [flowDt, 1] : [dt, rate(look.speed)];
@@ -1569,7 +1645,7 @@ function drawInfall(pane, c, dt) {
     const spawn = p => {
       for (let k = 0; k < 6; k++) {
         const [x, y] = toData(l + Math.random() * (r - l), top + Math.random() * (b - top));
-        if (flowAt(x, y, t) && !swallowed(x, y)) return Object.assign(p, {x, y, age: 0, life: 2 + 4 * Math.random()});
+        if (flowAt(x, y, t) && !swallowed(x, y, perPixel)) return Object.assign(p, {x, y, age: 0, life: 2 + 4 * Math.random()});
       }
       return Object.assign(p, {x: NaN, y: NaN, age: 0, life: 0.5});
     };
@@ -1618,6 +1694,44 @@ function drawInfall(pane, c, dt) {
                     end: Math.max(...black.map(q => 0.5 * bodyCircles(q)[0][0]))});
     }
     for (const q of white) sources.push({cx: q.x, cy: q.y, R: Math.max(1.5 * bodyCircles(q)[0][0], 6 * perPixel), inward: false});
+    //rings that keep time with the replay, at the start and after each jump in the replay's time: laid out again with
+    //one ring through the first shown path's place, and the others the flow's own spacing in time before and after it
+    //and when the view has changed while nothing plays, since rings that stand still would leave the new parts of it empty
+    const viewKey = [v.join(), r - l, b - top].join('|'), reframed = state_.viewKey !== undefined && state_.viewKey !== viewKey && state.replay.state !== 'playing';
+    state_.viewKey = viewKey;
+    const anchor = state_.ringsTimed && (jumped || reframed || !state_.started) ? ringAnchor() : null, inward = sources.find(q => q.inward);
+    if (anchor && inward) {
+      state_.started = true;
+      state_.rings.length = 0;
+      const far = flowAt(inward.cx + inward.R, inward.cy, t), farSpeed = far ? Math.hypot(far[0], far[1]) : 0;
+      const gap = farSpeed > 0 ? spacingPx * perPixel / farSpeed : 0;   //the flow's seconds between one ring and the next
+      const through = Math.hypot(anchor[0] - inward.cx, anchor[1] - inward.cy);
+      const size = points => { let sum = 0, count = 0; for (const p of points) if (p) { sum += Math.hypot(p[0] - inward.cx, p[1] - inward.cy); count++; } return count >= 3 ? sum / count : null; };
+      //the ring through the place, with as many points as the largest ring needs
+      const n = Math.max(48, Math.min(480, Math.round(2 * Math.PI * inward.R / perPixel / 8)));
+      const first = Array.from({length: n}, (_, i) => [inward.cx + through * Math.cos(2 * Math.PI * i / n), inward.cy + through * Math.sin(2 * Math.PI * i / n)]);
+      const lay = points => state_.rings.push(Object.assign(points, {src: inward, age: RING_FADE}));
+      if (through > 4 * perPixel && through <= inward.R) lay(first.slice());
+      let outermost = through, beyond = through;
+      if (gap > 0) {
+        //the rings ahead of it, further down the flow, and then those behind it, back up the flow to outside the view
+        for (const way of [1, -1]) {
+          let points = first;
+          for (let k = 0; k < 400; k++) {
+            points = points.map(p => p && carry(p[0], p[1], gap, way, t, perPixel, 400));
+            const R = size(points);
+            if (R === null || (way > 0 ? R <= 4 * perPixel : false)) break;
+            if (way < 0) { outermost = beyond; beyond = R; }
+            if (R > inward.R) break;
+            if (R > 4 * perPixel) lay(points.slice());
+          }
+        }
+      }
+      //the next ring starts outside the view when the pattern reaches it there
+      state_.wait = gap > 0 && beyond > outermost ? gap * Math.max(0, (beyond - inward.R) / (beyond - outermost)) : gap;
+      for (const src of sources.filter(q => !q.inward)) state_.rings.push(ring(src, src.R));
+      if (!state_.rings.length) state_.started = false;   //none could be laid (the place is at a body's centre): as below
+    }
     //at the start, rings already on their way in, so the view isn't empty while the first ones arrive
     if (!state_.rings.length && !state_.started) {
       state_.started = true;
@@ -2725,7 +2839,9 @@ const ICONS = {
   end: '<path d="M5 6.5v11L13.5 12z"/><path d="M19 5v14"/>',
   loop: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
-  close: '<path d="M6 6l12 12M18 6L6 18"/>'};
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  stack: '<rect x="4" y="4" width="16" height="7" rx="1"/><rect x="4" y="13" width="16" height="7" rx="1"/>',
+  beside: '<rect x="4" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="7" height="16" rx="1"/>'};
 
 let drawnButtons = '';
 function showPlayer() {
@@ -3417,7 +3533,7 @@ function viewLinkState() {
                 selected: st.selected && st.selected.file, differences: derivedList(st)});
   }
   if (!views.length) return {error: 'nothing open to link to'};
-  return {v: 1, views, active: Math.max(0, panes.indexOf(active)), layers: sharedLayers};
+  return {v: 1, views, active: Math.max(0, panes.indexOf(active)), layers: sharedLayers, ...(stacked && views.length > 1 ? {stacked: true} : {})};
 }
 
 async function encodeState(obj) {
@@ -3459,6 +3575,7 @@ async function copyLink(embed) {
 
 /* open the views a link holds */
 async function openLinked(linked) {
+  stacked = !!linked.stacked;
   while (panes.length < linked.views.length) addPane(makeState());
   Object.assign(sharedLayers, linked.layers || {});
   for (const [i, saved] of linked.views.entries()) {
@@ -4164,7 +4281,7 @@ function showSims(list) {
 function message(text) { $('message').textContent = text; }
 
 //the checkboxes that are just a display option, by the option's name
-const OPTION_BOXES = ['showFlow', 'showGravity', 'showScalar', 'showTwist', 'showSeam', 'showBodies', 'showSchwarzschild', 'showSpin',
+const OPTION_BOXES = ['showYValues', 'showFlow', 'showGravity', 'showScalar', 'showTwist', 'showSeam', 'showBodies', 'showSchwarzschild', 'showSpin',
                       'showGrid', 'showPathLegend', 'showPeri', 'showApo', 'showFieldKey', 'showMarkers', 'showTimeMarks', 'showContours',
                       'showFlowLines', 'showSpecialOrbits', 'showCones', 'showMarkNote', 'showMarkLabels', 'showBodyLabels', 'reverseX',
                       'showInfallArrows', 'showInfallRings'];
@@ -4537,10 +4654,12 @@ function activate(pane) {
   if (setupDone) syncControls();
 }
 let setupDone = false;
+let stacked = false;   //two views one above the other, in place of side by side
 
 function layoutPanes() {
   const split = panes.length > 1;
   $('panes').classList.toggle('split', split);
+  $('panes').classList.toggle('stacked', split && stacked);
   panes.forEach((p, i) => {
     p.el.classList.toggle('active', p === active);
     p.el.querySelector('.paneTag').textContent = 'View ' + (i + 1);
@@ -4549,7 +4668,33 @@ function layoutPanes() {
     $('splitView').textContent = split ? 'One view' : 'Split view';
     $('splitView').dataset.tip = split ? 'Back to one view: the selected view stays, the other is closed'
                                        : 'Two views side by side, each with its own results and settings: the new one starts as a copy of this one. Click a view to select it; Play plays both';
+    $('stackViews').hidden = !split;
+    $('stackViews').textContent = stacked ? 'Views side by side' : 'Stack the views';
+    $('stackViews').dataset.tip = stacked ? 'Put the two views side by side again' : 'Put the two views one above the other, which suits wide plots and narrow windows';
   }
+  //the player has the same choice as a button, on a small screen only, where two views side by side are narrow
+  const button = $('pStack');
+  if (button) {
+    button.hidden = !(split && PLAYER && (SMALL || stacked));
+    button.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[stacked ? 'beside' : 'stack'] + '</svg>';
+    button.setAttribute('aria-pressed', String(stacked));
+    button.dataset.tip = stacked ? 'The views are one above the other. Click to put them side by side' : 'The views are side by side. Click to put one above the other';
+    button.setAttribute('aria-label', button.dataset.tip);
+  }
+}
+
+/* two views one above the other, or side by side again: each view's shape has changed, so each is framed again */
+function toggleStack() {
+  stacked = !stacked;
+  layoutPanes();
+  reframe();
+  if (tipFor) showTip(tipFor);
+}
+
+/* every view framed again after its shape has changed: a player's fitted view is fitted again, and any other view
+   keeps what it showed, widened to keep a metre as long across as up */
+function reframe() {
+  for (const p of panes) withPane(p, () => { if (PLAYER && !state.keepView) fit(); else { equalise(); draw(); } });
 }
 
 /* Split view: a second view, a copy of the selected one; One view: the selected one only */
@@ -4700,6 +4845,7 @@ function setup() {
   $('exportSvg').onclick = exportSvg;
   $('exportCsv').onclick = exportCsv;
   $('splitView').onclick = toggleSplit;
+  $('stackViews').onclick = toggleStack;
   $('copyLink').onclick = () => copyLink(false);
   $('copyEmbed').onclick = () => copyLink(true);
   $('legendsAll').onclick = () => { for (const id of LEGEND_BOXES) state.prefs[id] = true; state.marks.key = null; syncControls(); draw(); };
@@ -4733,7 +4879,7 @@ function setup() {
     e.preventDefault(); $('drop').style.display = 'none';
     openFiles(await droppedFiles(e.dataTransfer), e.shiftKey);
   };
-  window.onresize = () => { for (const p of panes) withPane(p, () => { if (PLAYER && !state.keepView) fit(); else { equalise(); draw(); } }); };
+  window.onresize = reframe;
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
   if (REDUCED_MOTION.addEventListener) REDUCED_MOTION.addEventListener('change', drawAll);
   document.addEventListener('keydown', e => {
@@ -4947,6 +5093,7 @@ function setupPlayer() {
     rp.state = 'paused'; rp.t = range[0]; showReplay();
   };
   $('pEnd').onclick = () => { stopReplay(); showReplay(); };
+  $('pStack').onclick = toggleStack;
   $('pLoop').onclick = () => { state.prefs.replayLoop = !state.prefs.replayLoop; $('loop').checked = state.prefs.replayLoop; showReplay(); };
   $('pSpeed').onchange = () => { state.prefs.replaySpeed = $('pSpeed').value; $('speed').value = $('pSpeed').value; };
   const track = $('pTrack');

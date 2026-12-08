@@ -1,0 +1,12 @@
+/* the trail at the top of each page (overrides/main.html): its Part, any section inside the Part, and the page. it is
+   shown only where the navigation on the left is folded away, below 60em (scripts/mkdocs_hooks.py sets that width) */
+.page-trail { display: none; }
+@media screen and (max-width: 59.984375em) {
+  .md-typeset .page-trail {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.35rem; margin: 0 0 0.7rem;
+    font-size: 0.68rem; line-height: 1.4; color: var(--md-default-fg-color--light);
+  }
+  .md-typeset .page-trail__step--here { color: var(--md-default-fg-color); font-weight: 700; }
+  .md-typeset .page-trail__gap { color: var(--md-default-fg-color--lighter); }
+}
+@media print { .page-trail { display: none; } }

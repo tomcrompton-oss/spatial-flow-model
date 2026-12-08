@@ -34,6 +34,10 @@ The controls under the plot are these, from left to right.
 A player stays fitted to its run. It does not pan or zoom. Some players show two views side by side, for example an
 orbit on the left and a graph of something measured from it on the right.
 
+On a phone, a player leaves out the numbers along the upright axis and starts with its legends half open, to give
+the plot more room. The small arrow beside a legend opens it fully. A player with two views also has a button that
+puts one view above the other.
+
 ## The explorer
 
 **Open full screen**, under each player, opens the run in the explorer. Nothing needs to be installed.

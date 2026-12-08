@@ -29,7 +29,12 @@ y or distance / time, log axes), the markers, and so on. Its config sets each re
 apsides, hidden orbits and colours. The player shows only what these ask for.
 
 A player made with **Copy player embed** uses `state=` in place of `run=`. It opens the views as they were copied,
-two side by side if there were two, framed as they were.
+two side by side if there were two, framed as they were. If the two views were stacked, the player stacks them too.
+
+On a small screen, such as a phone, the player makes more room for the plot. The numbers along the y axis start
+hidden. The path legend and the background key start half open, showing their lines without their names, and the
+arrow beside each opens it fully. A player with two views has one more button, which puts one view above the other
+and back again.
 
 A player on a page waits until it is near the part of the page being read before it loads its run, so a page with
 several players doesn't load them all at once. While it loads, it says how many files it has read.

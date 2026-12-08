@@ -11,6 +11,9 @@ x / y and in distance / time.
 A click on a view selects it, and the panel shows that view's settings. Everything in the Open menu acts on the selected
 view, as does Export. **Play** plays both views on one clock, so both are at the same time.
 
+**Stack the views** puts the two views one above the other, which suits wide plots and narrow windows. **Views side
+by side** puts them back.
+
 **One view**, in the same place in the menu, goes back to the selected view alone.
 
 ## The panel

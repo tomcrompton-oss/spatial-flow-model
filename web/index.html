@@ -40,6 +40,9 @@
   /* the views: one, or two side by side (Split view), each a pane with its plot and an overlay for what moves */
   #panes { display: flex; gap: 6px; height: 100%; }
   .pane { position: relative; flex: 1 1 0; min-width: 0; height: 100%; }
+  /* two views one above the other (Layout: Stack the views; on a small screen, the player's button) */
+  #panes.stacked { flex-direction: column; }
+  #panes.stacked .pane { height: auto; min-height: 0; }
   .pane .overlay { position: absolute; inset: 0; pointer-events: none; }
   .paneTag { display: none; position: absolute; left: 6px; top: 2px; font-size: 11px; color: var(--ink2); padding: 0 6px;
              border-radius: 4px; cursor: default; }
@@ -261,6 +264,7 @@
   #player .buttons button[aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
   #player .buttons button.main { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; border-color: var(--accent); }
   #player .buttons .gap { flex: 0 0 10px; }
+  #player .buttons button[hidden], .menuItems button[hidden] { display: none; }
   #player svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   #player svg .solid { fill: currentColor; stroke: none; }
   #player .progress { display: flex; align-items: center; gap: 10px; }
@@ -307,6 +311,7 @@
       <button class="menuButton" aria-haspopup="true" aria-expanded="false" data-tip="How the window is laid out: one view or two, and the panel">Layout ▾</button>
       <div class="menuItems" role="menu" hidden>
         <button id="splitView" role="menuitem">Split view</button>
+        <button id="stackViews" role="menuitem" hidden>Stack the views</button>
         <button id="togglePanel" role="menuitem" data-tip="Hide the panel, to give the plot the whole width">Hide panel</button>
         <hr>
         <button role="menuitem" data-help="layout/" data-tip="Open the manual's page on the layout, in a new tab">Help</button>
@@ -409,6 +414,7 @@
       <h2>Y axis</h2>
       <p class="note axisName" id="yAxisName" data-tip="What the y axis shows, and its unit"></p>
       <label class="check" data-tip="A logarithmic y axis: powers of ten equally spaced (values of 0 and below are left out)"><input type="checkbox" id="logY"> logarithmic</label>
+      <label class="check" data-tip="The values along the y axis. With them hidden the plot has more room; on a small screen they start hidden"><input type="checkbox" id="showYValues"> values</label>
       <label class="row" data-tip="The y axis's range, in its unit: type it in and press Return, or Apply below">from <input id="rangeY0" size="9"> to <input id="rangeY1" size="9"></label>
       <h2>Range</h2>
       <label class="row zoomRow" data-tip="How far in the plot is zoomed, against the fitted view (×1). Drag to zoom about the middle of the plot"><span>Zoom</span> <input type="range" id="zoomSlider" min="-1" max="4" step="0.01" value="0"> <output id="zoomValue">×1</output></label>
@@ -488,6 +494,7 @@
       <button id="pEnd"></button>
       <button id="pLoop" class="toggle" aria-pressed="false"></button>
       <span class="gap"></span>
+      <button id="pStack" class="toggle" aria-pressed="false" hidden></button>
       <button id="pFull"></button>
       <button type="button" class="help pHelp" data-help="replay/" aria-label="Help: the replay" data-tip="Open the manual's page on the replay, in a new tab">?</button>
     </div>
