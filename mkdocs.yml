@@ -183,6 +183,7 @@ extra_css:
   - stylesheets/symbols.css
   - stylesheets/maze.css
   - stylesheets/page-turn.css
+  - stylesheets/page-trail.css
   - stylesheets/sidebars.css
   - stylesheets/navigation.css
 

@@ -1,21 +1,23 @@
 {#- the foot of each page: the links to the previous and next pages, and then the comments.
     the comments: giscus, which keeps them as GitHub Discussions in the site's repository.
     the settings are extra.giscus in mkdocs.yml. a page with `comments: false` in its front matter has none -#}
-{#- the way on: the pages before and after this one in the navigation, ahead of the comments -#}
+{#- the way on: the pages before and after this one in the navigation, ahead of the comments.
+    each link shows the page's Part over its name, as in "Part 1" over "Hypothesis", with no section in between. a
+    page outside any Part has the word Previous or Next in the Part's place -#}
+{% import "partials/nav-names.html" as names with context %}
 {% if page.previous_page or page.next_page %}
   <nav class="page-turn" aria-label="Previous and next page">
-    {% if page.previous_page %}
-      <a class="page-turn__link page-turn__link--previous" href="{{ page.previous_page.url | url }}">
-        <span class="page-turn__direction">Previous</span>
-        <span class="page-turn__title">{{ page.previous_page.title }}</span>
-      </a>
-    {% endif %}
-    {% if page.next_page %}
-      <a class="page-turn__link page-turn__link--next" href="{{ page.next_page.url | url }}">
-        <span class="page-turn__direction">Next</span>
-        <span class="page-turn__title">{{ page.next_page.title }}</span>
-      </a>
-    {% endif %}
+    {% for way, word, other in [("previous", "Previous", page.previous_page), ("next", "Next", page.next_page)] %}
+      {% if other %}
+        {% set part = names.part_of(other) | trim %}
+        {% set name = names.name_of(other) | trim %}
+        <a class="page-turn__link page-turn__link--{{ way }}" href="{{ other.url | url }}"
+           aria-label="{{ word }} page: {{ part ~ ', ' if part }}{{ name }}">
+          <span class="page-turn__direction">{{ part or word }}</span>
+          <span class="page-turn__title">{{ name }}</span>
+        </a>
+      {% endif %}
+    {% endfor %}
   </nav>
 {% endif %}
 {% set giscus = config.extra.giscus %}

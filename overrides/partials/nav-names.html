@@ -1,0 +1,22 @@
+{#- a page's Part and its name beside it, for the trail at the top of each page on a small screen (overrides/main.html)
+    and for the links to the previous and next pages (overrides/partials/comments.html).
+
+    part_of   the short name of the Part a page belongs to: what comes before the dash in the title of its top-level
+              section ("Part 1", "Interlude", "Appendix A"), or of the page itself where a Part is a single page
+              ("Part 6"). empty for a page outside any Part ("Synopsis"), and for a section's own opening page where the
+              two names would be the same ("Conclusion")
+    name_of   the page's name beside it: its title, less the Part where the title starts with it
+    first_url the address of the first page of a section, for a link to the section -#}
+{%- macro part_of(p) -%}
+  {%- set top = p.ancestors[-1] if p.ancestors else none -%}
+  {%- set first = (top.title if top else p.title).split(' – ')[0] -%}
+  {%- if top -%}{%- if first != p.title -%}{{ first }}{%- endif -%}
+  {%- elif ' – ' in p.title -%}{{ first }}{%- endif -%}
+{%- endmacro -%}
+{%- macro name_of(p) -%}
+  {%- if ' – ' in p.title and (not p.ancestors or p.title == p.ancestors[-1].title) -%}{{ p.title.split(' – ', 1)[1] }}
+  {%- else -%}{{ p.title }}{%- endif -%}
+{%- endmacro -%}
+{%- macro first_url(item) -%}
+  {%- if item.children -%}{{ first_url(item.children | first) }}{%- else -%}{{ item.url | url }}{%- endif -%}
+{%- endmacro -%}

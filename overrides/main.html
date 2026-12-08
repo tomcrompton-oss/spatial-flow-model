@@ -1,0 +1,30 @@
+{#- the theme's page, with one thing added: on a small screen, where the navigation on the left is folded away, a trail
+    at the top of each page says where the page is - its Part, any section inside the Part, and the page, as in
+    "Part 1 › The Four Tests › The Bending of Light". the Part and the sections are links to their first pages. a
+    section's own opening page does not name the section twice, and a page outside any Part has no trail.
+    docs/stylesheets/page-trail.css shows it only below the width at which the navigation folds away -#}
+{% extends "base.html" %}
+{% import "partials/nav-names.html" as names with context %}
+{% block content %}
+  {% if page %}
+    {% set part = names.part_of(page) | trim %}
+    {% set here = names.name_of(page) | trim %}
+    {% set steps = [] %}
+    {% for section in page.ancestors | reverse %}
+      {% set label = part if loop.first and part else section.title %}
+      {% if label != here %}{% set _ = steps.append((label, names.first_url(section) | trim)) %}{% endif %}
+    {% endfor %}
+    {% if not page.ancestors and part %}{% set _ = steps.append((part, "")) %}{% endif %}
+    {% if steps %}
+      <nav class="page-trail" aria-label="Where this page is">
+        {% for label, address in steps %}
+          {% if address %}<a class="page-trail__step" href="{{ address }}">{{ label }}</a>
+          {% else %}<span class="page-trail__step">{{ label }}</span>{% endif %}
+          <span class="page-trail__gap" aria-hidden="true">›</span>
+        {% endfor %}
+        <span class="page-trail__step page-trail__step--here" aria-current="page">{{ here }}</span>
+      </nav>
+    {% endif %}
+  {% endif %}
+  {{ super() }}
+{% endblock %}
