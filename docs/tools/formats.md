@@ -170,7 +170,7 @@ falling space, `speed`.
 | Key | Sets |
 | --- | --- |
 | `mode` | `xy`, or `time` (columns against time). |
-| `unit` | The distance unit: 0 raw values, 1 metres, 2 kilometres, 3 astronomical units, 4 light-seconds, 5 Schwarzschild radii of the heaviest body (the viewer shows raw values as metres). |
+| `unit` | The distance unit: 0 raw values, 1 metres, 2 kilometres, 3 astronomical units, 4 light-seconds, 5 Schwarzschild radii of the heaviest body, 6 kiloparsecs, 7 megaparsecs (the viewer shows raw values as metres). |
 | `equalAspect`, `showGrid` | Equal scales on both axes; a grid. |
 | `timeColumn` | The time on the time axis in distance / time, and the time markers' time otherwise: `t`, `pt` or `ts`. |
 | `reverseX`, `reverseY` | An axis that runs the other way: x from right to left, y from top to bottom. When `reverseX` is left out, a distance / time plot has its distance reversed and an x / y plot does not. |

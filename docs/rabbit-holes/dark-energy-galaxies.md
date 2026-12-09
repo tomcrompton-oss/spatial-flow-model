@@ -1,0 +1,304 @@
+# Dark Energy Round a Galaxy
+
+!!! open-passage "Open passage"
+    The flow round a body in dark energy, taken to the scale of galaxies. Orbits behave as general relativity says, and no orbit can be steady in the outer part of a galaxy's reach. Three further ideas were tried. The flow that starts from rest is not the flow of the galaxies round us. The space made at the seam cannot be dark matter. With two galaxies, where the outward flow should begin is not settled.
+
+!!! abstract "Key points"
+    - A circular orbit round a galaxy is possible only inside the zero-gravity radius, and is steady only inside 0.63 of it. For the Milky Way that is 770,000 parsecs, where one orbit would take 64 billion years.
+    - The simulator's orbits in this flow agree with Newton's gravity with dark energy's push added. An oval orbit turns slowly forward, by the amount a known formula gives.
+    - The galaxies near our own are moving out much faster than the flow that starts from rest. They still carry the speed that the Big Bang gave them. Shells of matter thrown out at the Big Bang and slowed by the Local Group's pull fit them well.
+    - Round two galaxies, the surface where pull and push balance is not a surface that the flow crosses squarely, which a seam in the model has to be. So the seam cannot simply be put there.
+    - If the space made at the seam piled up as it fell in, it would bring a twentieth of the inflow that the Milky Way's halo needs, and it would make every body grow without limit.
+
+!!! question "Explanatory notes"
+    If you would like a refresher on any of the ideas on this page, these notes go over them.
+
+    - [Newtonian Gravity](../explanatory-notes/newtonian-gravity.md): orbits, and the speed a circular one needs.
+    - [Reading a Flow](../explanatory-notes/reading-a-flow.md): what a flow's speed and direction say.
+
+## The question
+
+[If Space Were Dark Energy](dark-energy-space.md) found the flow round one body in a universe with dark energy,
+
+$$
+u^2 = \frac{2GM}{r} + H^2 r^2
+$$
+
+It is slowest at the zero-gravity radius $r_0 = (GM/H^2)^{1/3}$, where the body's pull and dark energy's push are
+equal. That page settled how the flow can run inward near the body and outward far away. This page asks what the
+flow does at the scale where the zero-gravity radius matters, which is the scale of galaxies. For the Milky Way,
+taken as one point of 1.3 × 10¹² solar masses, it is 1.2 million parsecs.
+
+There are four parts, and they come out differently.
+
+| | What was asked | What was found |
+| --- | --- | --- |
+| Orbits | What orbits are possible near the zero-gravity radius? | The model agrees with general relativity |
+| The galaxies round us | Is the flow from rest the flow of the nearby galaxies? | No |
+| Two galaxies | Where does the outward flow begin round two bodies? | Not settled |
+| Feeding a halo | Could the space made at the seam be dark matter? | No |
+
+## Orbits near the zero-gravity radius
+
+A thing at rest in space is pulled inward at $GM/r^2$ and pushed outward at $H^2r$. For a circular orbit the
+speed has to make up the difference:
+
+$$
+v^2 = \frac{GM}{r} - H^2 r^2
+$$
+
+Close to the galaxy the second term does nothing. Further out it slows the orbit, and at the zero-gravity
+radius the speed is zero. Beyond that radius there is no pull to orbit in.
+
+| Distance from the Milky Way | Speed of a circular orbit | With no dark energy | Time for one orbit |
+| --- | --- | --- | --- |
+| 122,000 parsecs, a tenth of $r_0$ | 214.4 km/s | 214.5 km/s | 3.5 billion years |
+| 304,000 parsecs, a quarter of $r_0$ | 134.6 km/s | 135.6 km/s | 13.9 billion years |
+| 608,000 parsecs, half of $r_0$ | 89.7 km/s | 95.9 km/s | 41.6 billion years |
+| 766,000 parsecs, 0.63 of $r_0$ | 74.0 km/s | 85.4 km/s | 63.6 billion years |
+
+The last row is a limit. A circular orbit is steady only if a small push leaves it close to where it was.
+Further out than $r_0/4^{1/3}$, which is 0.63 of the zero-gravity radius, a circular orbit still exists, but it
+is balanced like a pencil on its point: the smallest push sends the body away for good or drops it far inward.
+This is a known result for a body in a universe with dark energy
+([Boonserm and others](https://arxiv.org/abs/1909.06755) give it, after Stuchlík and Hledík). One orbit at that
+limit takes 4.6 times the age of the universe, so nothing has ever been round it.
+
+The player shows five bodies in the flow round the Milky Way, followed by the model's simulator for 150 billion
+years. The outer dashed circle is the zero-gravity radius and the inner one is the last steady orbit. The arrows
+are the flow of space.
+
+<iframe src="../../viewer/index.html?player&run=../runs/darkEnergyRuns/darkEnergyRuns_orbits.full.json" width="100%" height="560" loading="lazy" title="Orbits round a galaxy in dark energy"></iframe>
+
+*Five bodies round the Milky Way, taken as one point, in the real dark energy. Press play.*
+
+| Body | How it starts | What it does |
+| --- | --- | --- |
+| Blue | On a circle at half of $r_0$ | Stays on it, for three and a half orbits |
+| Orange | On a circle at 0.8 of $r_0$, 1% too fast | Spirals out and leaves, passing 3 $r_0$ after 81 billion years |
+| Gold | On the same circle, 1% too slow | Drops in to 0.31 of $r_0$, climbs back almost to where it started, and goes round again |
+| Green | At rest, at 0.97 of $r_0$ | Falls into the galaxy, taking 37 billion years |
+| Purple | At rest, at 1.03 of $r_0$ | Drifts away, passing 3 $r_0$ after 54 billion years |
+
+The two bodies let go at rest show what the zero-gravity radius is: a watershed. They start 6% apart and end on
+opposite sides of the universe's future.
+
+Each path was also worked out directly from Newton's gravity with the push $H^2r$ added. The simulator's paths
+end within two parts in ten thousand of $r_0$ of those, after as long as 150 billion years. Speeds here are so far
+below the speed of light that Newton's gravity with the push is all that general relativity amounts to.
+
+Dark energy also turns an oval orbit slowly round, forward, in the same sense as the turning of Mercury's orbit.
+[Kerr, Hauck and Mashhoon](https://arxiv.org/abs/gr-qc/0301057) give the angle for each orbit as
+$3\pi\,(a/r_0)^3\sqrt{1-e^2}$, where $a$ is the orbit's half-width and $e$ measures how oval it is. Their formula
+is for orbits much smaller than $r_0$. The study measured the turning for three sizes of orbit, with $e = 0.3$.
+
+| The orbit's half-width | Measured turning in one orbit | The formula |
+| --- | --- | --- |
+| 0.05 of $r_0$ | 0.064° | 0.064° |
+| 0.1 of $r_0$ | 0.519° | 0.515° |
+| 0.2 of $r_0$ | 4.41° | 4.12° |
+
+They agree for small orbits and part as the orbit grows, as they should. For the Earth round the Sun the formula
+gives 8 × 10⁻²² of a radian for each orbit, which could never be seen.
+
+## The galaxies round us
+
+The flow that starts from rest makes a bold claim. Put in one number, the mass of a group of galaxies, and it
+gives the speed of space at every distance from the group:
+
+$$
+u = H\,(r - r_0)\sqrt{\frac{r + 2r_0}{r}}
+$$
+
+It is zero at the zero-gravity radius, inward inside it and outward outside. If small galaxies near a group
+simply move with space, this would be their speed.
+
+The Local Group is the place to test it. It is our own galaxy, the Andromeda galaxy and their companions, and
+the speeds and distances of the small galaxies just outside it have been measured well.
+[Karachentsev and others](https://arxiv.org/abs/0811.4610) list 30 of them, from 0.8 to 2.9 million parsecs from
+the Group's centre. They find that the galaxies are at rest, on average, at 0.96 million parsecs, and from that
+they work out the Group's mass as 1.9 × 10¹² solar masses.
+
+The study sets four accounts against those 30 galaxies. The figure for each is the typical size of the
+difference between a galaxy's measured speed and the account's. The galaxies scatter about any smooth curve by
+about 25 km/s, so no account can do better than that.
+
+| Account | Typical miss |
+| --- | --- |
+| The flow from rest, for 1.9 × 10¹² solar masses | 72 km/s |
+| The outward flow, $u^2 = 2GM/r + H^2r^2$, for the same mass | 76 km/s |
+| Hubble's law alone, with no Local Group | 46 km/s |
+| Shells of matter thrown out at the Big Bang, for the same mass | 31 km/s |
+
+The flow from rest does worse than ignoring the Local Group altogether. This is where it goes wrong:
+
+| Distance, million parsecs | Measured, km/s | The flow from rest | Shells from the Big Bang |
+| --- | --- | --- | --- |
+| 1.0 | 4 | −41 | 1 |
+| 1.5 | 95 | 11 | 69 |
+| 2.0 | 94 | 53 | 125 |
+| 2.5 | 169 | 91 | 177 |
+| 2.8 | 207 | 112 | 206 |
+
+*The measured column is the average over the galaxies within a quarter of a million parsecs of each distance.*
+
+The flow from rest has space at rest at 1.38 million parsecs, and the galaxies are at rest at about 1.0. Beyond
+that the galaxies move out about twice as fast as the flow. No choice of mass mends it. The best the flow from
+rest can do is a miss of 44 km/s, for a mass of 8 × 10¹⁰ solar masses, which is a twentieth of the
+Group's measured mass.
+
+The reason is plain once it is said. The flow from rest is the flow of things that have always been where dark
+energy and the Group's pull would leave them. The galaxies have not. They were thrown outward at the Big Bang,
+the Group's pull has been slowing them for 13.8 billion years, and they still carry much of that first speed.
+The last account in the table is exactly that, and it is the standard one. Each shell of matter starts at the
+Big Bang with its own energy, moves under the Group's pull and dark energy's push, and is looked at today. With
+Karachentsev's mass its shells are at rest at 0.99 million parsecs, where the galaxies are at rest at 0.96, and
+its miss is close to the galaxies' own scatter.
+
+In the flow's terms those shells are neither the seamed flow nor the flow from rest. Each has its own energy,
+and a flow whose energy differs from one distance to the next needs space that is not flat. That is outside
+the model as it stands.
+
+So the zero-gravity radius and the place where the galaxies are at rest are different things. The first is where
+forces balance, 1.38 million parsecs for this mass. The second is where speeds are zero today, 0.96 million
+parsecs, and it is still moving outward.
+
+## Two galaxies
+
+The Local Group is not one body. Nearly all its mass is in two galaxies, the Milky Way and Andromeda, 780,000
+parsecs apart ([McConnachie](https://arxiv.org/abs/1204.1562)), with Andromeda the heavier by about 55 to 45.
+The study holds the two at rest where they are today, shares 1.9 × 10¹² solar masses between them, and adds dark
+energy to the model's rule for two bodies, that the squares of the flows add:
+
+$$
+u^2 = \frac{2GM_1}{d_1} + \frac{2GM_2}{d_2} + H^2 r^2
+$$
+
+Here $d_1$ and $d_2$ are the distances from the two galaxies and $r$ is the distance from their centre of mass.
+
+**The surface where pull and push balance.** Round one body this is a sphere. Round two it is the surface on
+which a thing at rest is pulled neither towards the centre of mass nor away from it. That is also where the flow
+is slowest along each line out from the centre.
+
+| Direction from the centre of mass | Distance to the surface |
+| --- | --- |
+| Straight beyond Andromeda | 1.47 million parsecs |
+| Across the line through the two galaxies | 1.32 million parsecs |
+| Straight beyond the Milky Way | 1.49 million parsecs |
+| One body of the whole mass, any direction | 1.38 million parsecs |
+
+The surface is drawn out along the line through the two galaxies, 12% longer than it is wide. It is not a
+surface of true balance. A thing at rest on it feels no pull in or out, but it is still pulled sideways, round
+towards the nearer galaxy, by up to 12% of dark energy's push there.
+
+**Where a seam can go.** Round one body the seam was put on the sphere of balance. Round two that does not work,
+and the reason is in the model's rule for a seam. The flow may jump at a seam only in its part across the seam.
+Its part along the seam has to be the same on both sides. If the flow simply turned round, as it does at the
+seam round one body, the whole flow would jump, so the flow has to meet the seam squarely.
+
+The study works out the paths of the flow round the two galaxies with dark energy included, on a grid, and
+finds the angle at which they cross the surface of balance. They cross it at up to 23 degrees away from
+square. The surfaces that the flow does cross squarely are longer and thinner than the surface of balance. The
+one that passes through the point of balance beyond Andromeda is 1.03 million parsecs from the centre across
+the line through the galaxies, where the surface of balance is at 1.32.
+
+So for two bodies the place where the outward flow begins is not fixed by this page's argument. The surface
+where the forces balance and the surfaces where a seam could lie are different, by up to a quarter of the
+distance.
+
+**The seam between the two.** Each galaxy has its own region of inward flow, and the two regions meet at a
+seam, as in [The Two Body Problem](../part2/two-body-problem.md). It passes through the point of balance between the galaxies, which is
+371,000 parsecs from the Milky Way, a little less than half way. Out at the surface of balance, the seam between
+the galaxies meets it on a ring about 94 degrees round from the direction of Andromeda. Andromeda's region takes
+53% of that surface and the Milky Way's takes 47%. Dark energy moves this seam by less than half a degree.
+
+## Could the seam feed a halo?
+
+[If Space Piled Up](dense-space.md) found that space falling steadily into a galaxy, with weight, and piling up
+as it goes, makes a halo with flat orbit speeds, as dark matter does. It needs a supply of space from outside:
+4,000 solar masses a year for the Milky Way.
+
+The seam looks like a supply. Space is made there, and half of it flows inward. Suppose the space made at the
+seam has dark energy's density, and that once it is moving inward it piles up as the other page's space does.
+Then the inflow is dark energy's density, times the area of the seam, times the speed of the flow there, which
+comes to
+
+$$
+\frac{3\sqrt3}{2}\,M H \approx 2.6\,M H
+$$
+
+where $M$ is all the mass inside the seam. It is the same share of any body's mass each year, 1.5 parts in
+10 billion.
+
+| For the Milky Way | Inflow, solar masses a year | The flat orbit speed it would hold |
+| --- | --- | --- |
+| What the halo needs | 4,038 | 229 km/s |
+| From the seam, counting the whole mass, 1.3 × 10¹² solar masses | 193 | 83 km/s |
+| From the seam, counting the stars alone, 5.4 × 10¹⁰ solar masses | 8 | 29 km/s |
+
+The seam brings a twentieth of what is needed, and that is with the dark matter it is meant to explain already
+counted in the mass. Counting only the stars it brings one part in 500. The halo it would make is also in the
+wrong place. Fed by the stars' inflow, the halo adds 0.3% to the mass inside the Sun's orbit and raises the
+orbit speed there by 0.3 km/s. It becomes as heavy as the stars only near the seam itself, half a million
+parsecs out.
+
+Two more things go wrong.
+
+**There is no steady halo.** The halo adds to the mass inside the seam, and so to the inflow, which makes more
+halo. The study looks for an inflow that makes a halo whose seam brings just that inflow. There is none. Whatever
+inflow a halo was made by, its seam brings more than one and a half times as much.
+
+**Everything grows.** What falls in adds to the body. If it stays, every body's mass doubles every 4.7 billion
+years, and is 7.7 times larger at the end of the universe's age than at the start. The Sun would take in
+1.5 × 10⁻¹⁰ of its mass each year, which is 2.4 times the most that the planets' orbits allow
+(the limit that [If Space Piled Up](dense-space.md) takes from Saturn's orbit).
+
+The idea also has a fault at its root. It asks space to be one kind of fluid at the seam, where its density
+stays the same as it is made, and another kind inside, where its amount is kept as it falls. Nothing in the
+model says where it would change over.
+
+## What to make of it
+
+**The flow gives the right orbits.** Near the zero-gravity radius the model's simulator, Newton's gravity with
+the push added, and the known results for a body in a universe with dark energy all agree.
+
+**The flow from rest is not what the galaxies are doing.** It is an exact solution, and it describes a universe
+that has had for ever to settle. Ours is 13.8 billion years old, and at the scale of the Local Group that is not
+long. One orbit at half the zero-gravity radius takes three times as long.
+
+**Two bodies ask a question that one body hides.** Round one body, the place where forces balance, the place
+where the flow is slowest and a place where a seam can lie are all the same sphere. Round two bodies they come
+apart, and the model's rules do not yet say which one the outward flow starts from.
+
+**The seam is not a source of dark matter.** The supply is too small, the halo is in the wrong place, and the
+idea needs space to be two kinds of fluid at once.
+
+## What was not done
+
+- **Galaxies that move.** The Milky Way and Andromeda were held at rest. They are falling towards each other at
+  about 110 km/s ([van der Marel and others](https://arxiv.org/abs/1205.6864)), and the flow round moving bodies
+  with dark energy was not worked out.
+- **A two-body flow in the simulator.** The paths of the flow round two galaxies with dark energy were found on
+  a grid, for this page only. The simulator's own two-body flow does not include dark energy, so nothing was run
+  in it and there is no player.
+- **The shells in the flow's own form.** Shells thrown out at the Big Bang with different energies fit the
+  galaxies. Written as a flow they need space that is not flat, and that was not done.
+- **Galaxies as more than points.** Every galaxy here is a single point. The Milky Way's dark halo reaches a
+  good part of the way to the distances in the orbit table.
+- **Each galaxy on its own.** The 30 galaxies were set against a flow that is the same in every direction. Their
+  directions on the sky, and the pull of other groups nearby, were not used.
+
+!!! example "Going further"
+    - [If Space Were Dark Energy](dark-energy-space.md): the flow this page uses, and its seam.
+    - [If Space Piled Up](dense-space.md): the halo that a steady inflow of space would make.
+    - [What a Seam Means](../seams/meaning.md): why the flow may jump only across a seam.
+    - [Karachentsev and others, The Hubble flow around the Local Group](https://arxiv.org/abs/0811.4610): the 30 galaxies, and the Group's mass from where they are at rest.
+    - [Chernin and others](https://arxiv.org/abs/0902.3871): the zero-gravity radius of the Local Group.
+
+*The code: studies/dark_energy_runs.py, part 2, for the orbits and the player. Its runs use the model's
+second-order momentum step, with each step a thousandth of a radian of the motion, and agree with the runs at
+half that step. studies/dark_energy_checks.py, parts 3, 4 and 5, for the halo, the Local Group and the two
+galaxies. The paths of the flow round two galaxies are found by the fast marching method on a grid 10,000 parsecs
+across each square. With no dark energy that method puts the seam between the galaxies about one degree from
+where the simulator's exact two-body flow puts it, and a grid twice as fine gives the same answers to within a
+degree.*

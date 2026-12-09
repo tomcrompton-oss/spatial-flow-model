@@ -7,8 +7,9 @@ the view is, and what is written on it.
 
 - **Plot**: **X / Y path** draws each path in the plane. **Distance / time** draws each path's distance from the
   origin against a time column.
-- **Units**: metres, kilometres, astronomical units, light-seconds or Schwarzschild radii. A Schwarzschild radius,
-  $r_s$, is that of the heaviest body in the background shown.
+- **Units**: metres, kilometres, astronomical units, light-seconds, Schwarzschild radii, kiloparsecs or megaparsecs.
+  A Schwarzschild radius, $r_s$, is that of the heaviest body in the background shown. A run longer than a million
+  years shows its time in millions or billions of years.
 - **equal aspect** (x / y): a metre as long across as up, so circles look round.
 - **time as ct** (distance / time): time as ct, in the distance unit, on a 1:1 scale, so light with no gravity goes at
   45°. To keep that scale the plot shows more time than was asked for where it has room, and the extra time is all

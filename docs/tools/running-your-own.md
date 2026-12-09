@@ -11,7 +11,7 @@ their own.
 
 ## What you need
 
-- **Python 3.9 or later**, with **numpy**. Four of the studies also need **sympy**, for computer algebra.
+- **Python 3.9 or later**, with **numpy**. Six of the studies also need **sympy**, for computer algebra.
 - The **code**, from the [repository](https://github.com/tomcrompton-oss/spatial-flow-model). Download it as a zip
   from that page, or clone it with git.
 - A **web browser**, to look at the results.

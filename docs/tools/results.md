@@ -86,6 +86,9 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | Run | Page | Study | Open |
 | --- | --- | --- | --- |
 | Light crossing a flow with curl: the step and the geodesic | [The Step and the Geodesic](../rabbit-holes/step-and-geodesic.md) | `part1_examples.py` | [explorer](../../viewer/index.html?run=../runs/curlRegions/part1_regions.full.json){ target=_blank } |
+| A hole in dark energy, with both horizons: the flow with a seam | [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md) | `dark_energy_runs.py` | [explorer](../../viewer/index.html?run=../runs/darkEnergyRuns/darkEnergyRuns_seam.full.json){ target=_blank } |
+| The same hole, with the flow that starts from rest | [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md) | `dark_energy_runs.py` | [explorer](../../viewer/index.html?run=../runs/darkEnergyRuns/darkEnergyRuns_rest.full.json){ target=_blank } |
+| Orbits round a galaxy in dark energy | [Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md) | `dark_energy_runs.py` | [explorer](../../viewer/index.html?run=../runs/darkEnergyRuns/darkEnergyRuns_orbits.full.json){ target=_blank } |
 
 ### Appendix D
 
