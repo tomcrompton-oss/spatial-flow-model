@@ -15,12 +15,12 @@ Drop a stone from far away and let it fall towards the Earth. At each height it 
 escape speed for that height. Now suppose that space itself falls towards the Earth in the same way, everywhere and
 all the time, and that the stone was simply being carried along.
 
-<iframe src="viewer/index.html?player&state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM" width="100%" height="480" loading="lazy" title="A stone falling to the Earth, with space falling in beside it"></iframe>
+<iframe src="../viewer/index.html?player&state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM" width="100%" height="480" loading="lazy" title="A stone falling to the Earth, with space falling in beside it"></iframe>
 
 *A stone dropped from far away, seen as it passes the Moon's distance and falls to the Earth. On the left is the
 classical Newtonian picture, in which the stone falls through space that stands still. On the right the rings are
 space itself, falling in, and the stone is carried along with them. Press play to watch.*
-[Open full screen](viewer/index.html?state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM){ target=_blank }
+[Open full screen](../viewer/index.html?state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM){ target=_blank }
 
 This is just another way of looking at the Newtonian view of gravity.
 
@@ -59,13 +59,13 @@ Each step of the Spatial Flow Model, from a simple version of Newtonian gravity 
 relativity, is explained and simulated, showing where it works and where it doesn't. The final model that is
 developed is called **the full model**.
 
-<iframe src="viewer/index.html?player&run=../runs/binaryOutgoing/binaryOutgoing.full.json" width="100%" height="560" loading="lazy" title="Two stars circling each other, and their gravitational waves travelling outward"></iframe>
+<iframe src="../viewer/index.html?player&run=../runs/binaryOutgoing/binaryOutgoing.full.json" width="100%" height="560" loading="lazy" title="Two stars circling each other, and their gravitational waves travelling outward"></iframe>
 
 *Two stars circling each other, shown as the dot at the centre, and the gravitational waves that they send out across
 their plane. Red shows where a wave stretches space across the way it travels, and blue shows where it squeezes
 space. Each dotted ring is a ring of free particles, which the waves move as they pass. The stretching is scaled up several thousand times so that it can be
 seen. Press play to watch.*
-[Open full screen](viewer/index.html?run=../runs/binaryOutgoing/binaryOutgoing.full.json){ target=_blank }
+[Open full screen](../viewer/index.html?run=../runs/binaryOutgoing/binaryOutgoing.full.json){ target=_blank }
 
 ## What it is not
 

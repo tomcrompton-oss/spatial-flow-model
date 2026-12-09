@@ -10,7 +10,7 @@ json ([File Formats](formats.md)), and can be downloaded from the
 
 | Run | Page | Study | Open |
 | --- | --- | --- | --- |
-| A stone falling to the Earth | [Synopsis](../index.md) and [Hypothesis](../part1/hypothesis.md) | a sim, run by `run_study.py` | [explorer](../../viewer/index.html?run=../runs/spacefall/spacefall_stone.full.json){ target=_blank } |
+| A stone falling to the Earth | [Synopsis](../synopsis.md) and [Hypothesis](../part1/hypothesis.md) | a sim, run by `run_study.py` | [explorer](../../viewer/index.html?run=../runs/spacefall/spacefall_stone.full.json){ target=_blank } |
 | Newton's apple | [Newtonian](../part1/mechanics/newtonian.md) | `newtonian_flow.py` | [explorer](../../viewer/index.html?run=../runs/newtonianFlow/newtonian_apple.full.json){ target=_blank } |
 | An orbit of the Earth | [Newtonian](../part1/mechanics/newtonian.md) | `newtonian_flow.py` | [explorer](../../viewer/index.html?run=../runs/newtonianFlow/newtonian_orbit.full.json){ target=_blank } |
 | Falling, held and thrown: six clocks round a planet | [The Seven Dials](../part1/mechanics/four-clocks.md) and [Clocks](viewers/clocks.md) | `falling_clocks.py` | [explorer](../../viewer/index.html?run=../runs/fallingClocks/clocks_bars.full.json){ target=_blank } |
@@ -74,7 +74,7 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | --- | --- | --- | --- |
 | Rings of free particles in a wave through the plane | [Part 5 – Gravitational Waves](../part5/index.md) | `grav_wave.py` | [explorer](../../viewer/index.html?run=../runs/gravWave/gravWave.full.json){ target=_blank } |
 | A binary's inspiral and a ring in its waves | [Part 5 – Gravitational Waves](../part5/index.md) | `binary_waves.py` | [explorer](../../viewer/index.html?run=../runs/binaryWaves/binaryWaves.full.json){ target=_blank } |
-| A binary's waves travelling outward across its plane | [Synopsis](../index.md) and [Part 5 – Gravitational Waves](../part5/index.md) | `binary_outgoing.py` | [explorer](../../viewer/index.html?run=../runs/binaryOutgoing/binaryOutgoing.full.json){ target=_blank } |
+| A binary's waves travelling outward across its plane | [Synopsis](../synopsis.md) and [Part 5 – Gravitational Waves](../part5/index.md) | `binary_outgoing.py` | [explorer](../../viewer/index.html?run=../runs/binaryOutgoing/binaryOutgoing.full.json){ target=_blank } |
 | Light peeling off a black hole's horizon | [Part 6 – Hawking and Unruh Radiation](../part6/index.md) | `horizon_peeling.py` | [explorer](../../viewer/index.html?run=../runs/horizonPeeling/horizonPeeling.full.json){ target=_blank } |
 
 ### Appendix B

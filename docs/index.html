@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Flow Model</title>
+<meta name="description" content="Gravity as a flow of space: a picture of general relativity, built up and tested one simulation at a time, with every simulation replayable in the page.">
+<style>
+  /* the site's landing page: a few words, one player to watch, and the way in to the documentation and the code. the
+     players are the site's own, served from viewer/ with the published runs in runs/ */
+  :root {
+    --page: #f4f3ef; --surface: #fbfbf9; --ink: #1f1f1d; --ink2: #5c5b56; --muted: #8a8983; --line: #e2e1dc;
+    --accent: #2a78d6; --accent-ink: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #1b1b1a; --surface: #232321; --ink: #ecebe6; --ink2: #b5b3ab; --muted: #8f8d86; --line: #333330;
+            --accent: #5b9ce8; --accent-ink: #10151c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 40px; }
+  header h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
+  header .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--ink2); max-width: 46em; margin: 0 0 26px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+  .button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-weight: 600;
+            text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+  .button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .button:hover { filter: brightness(1.05); border-color: var(--ink2); }
+  .button svg { width: 18px; height: 18px; fill: currentColor; }
+  .stage { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .stage iframe { display: block; width: 100%; height: min(70vh, 600px); min-height: 380px; border: 0; }
+  .about { padding: 14px 18px 16px; border-top: 1px solid var(--line); }
+  .about p { margin: 0; color: var(--ink2); font-size: 15px; }
+  .about a { color: var(--accent); }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .choices button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+                    background: var(--surface); color: var(--ink2); cursor: pointer; }
+  .choices button:hover { border-color: var(--ink2); color: var(--ink); }
+  .choices button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; margin: 48px 0 0; }
+  .points h2 { font-size: 18px; margin: 0 0 6px; }
+  .points p { margin: 0; color: var(--ink2); font-size: 16px; }
+  footer { max-width: 1080px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer a { color: inherit; }
+  @media (max-width: 600px) { main { padding-top: 32px; } .stage iframe { height: 420px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Spatial Flow Model</h1>
+    <p class="lead">Gravity pictured as space flowing into matter. Built up one test at a time, the picture ends as
+      general relativity written another way, and every step is a simulation you can watch.</p>
+    <div class="actions">
+      <a class="button primary" href="synopsis/">Read the documentation</a>
+      <a class="button" href="https://github.com/tomcrompton-oss/spatial-flow-model">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        The code on GitHub</a>
+    </div>
+  </header>
+
+  <section class="stage" aria-label="A simulation to watch">
+    <iframe id="player" title="" allowfullscreen></iframe>
+    <div class="about"><p id="caption"></p></div>
+  </section>
+  <ul class="choices" id="choices" aria-label="Other simulations to watch"></ul>
+
+  <section class="points">
+    <div>
+      <h2>A picture, not a new theory</h2>
+      <p>Space falls into a body at the speed something dropped from far away would reach. Clocks are slowed only by
+        their speed through that space. From that start, the model is checked against general relativity one case at a
+        time.</p>
+    </div>
+    <div>
+      <h2>Tested against general relativity</h2>
+      <p>The four classic tests, black holes, white holes, spinning holes, several bodies and gravitational waves, each
+        compared with general relativity or with a measurement, and each failure kept and explained.</p>
+    </div>
+    <div>
+      <h2>Every claim can be replayed</h2>
+      <p>Each result in the documentation comes with its simulation, embedded in the page. The code is open, and the
+        studio lets you run the studies, or simulations of your own, on your own computer.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  Spatial Flow Model, by Tom Crompton. The pages are under
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under the
+  <a href="https://github.com/tomcrompton-oss/spatial-flow-model/blob/main/LICENSE">MIT licence</a>.
+</footer>
+<script>
+'use strict';
+/* the players to choose from, each from one of the documentation's pages; ?player=N in the address picks the one
+   shown first (FIRST below when there is none) */
+const PLAYERS = [
+ {
+  "label": "Space falling in",
+  "src": "viewer/index.html?player&state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM",
+  "page": "synopsis/",
+  "pageName": "Synopsis",
+  "caption": "A stone falls to the Earth from far away. On the left it falls through still space, as Newton has it. On the right the rings are space itself, falling in, and the stone is carried along with them.",
+  "title": "A stone falling to the Earth, with space falling in beside it"
+ },
+ {
+  "label": "Into a black hole",
+  "src": "viewer/index.html?player&state=z7ds7b9swEADgvxKwq6SS1MOPrUOBBgjQomsQGLJEWWwY0RApu27g_96jnBjxOW22AIFvsSiaPB4_adANfGQbNhcR22i1dWx--8j6oQuNW5Ykn0P789KU1f03a9TL5qIxpWuVS5rBmOSXsx2L2H__vruL2LpXDQR_ZK612x-lb2_USnU1mzelcSoau687uDE_dbeCkb4f1D5ivXKD8ePMMXAYsZBcFrEQsZwspIxlHuezpHKbMGijnV4adZgPYX1f6lXrj-v4soN1fRgKmR172byDdCNWWWP75xvndyESq8OGagbZQMbuOMn2S-2_blS_Gx3H0WOiaxsY2SdZTqZ1ATrOGl2z6Ckq7A_C3kE4p4yqvA6JgDpMW_yG0eG6G9FWvR3Wz9m0uq5V9z0sGsKH-aMIX3D-UUTUspim2TuICBJBIpJEkEhKIkgkIxEkkpMIEimwSBFzftEiExJBIlMSQSIzEjkVEZxEkIggkZci4pW65uJF6B3BIpJEkEhKIkgkIxEkkpMIEqG6BotQXYNFqK7BIlTXIBGqa85E6Jv1RERSXXMuQu8IFqG6BotQXYNFqK7BIlTXYBGqa7AI1TVYhOoaLEJ1DRKhuuZMhL5ZT0TSD1TXTMu8qqfvICJIBIlIEkEiKYkgkYxEkEhOIkikIBEkMiERJPJaXSMuWmRGIqcir9Y1ly0iSGQU2R_ORkE7TidTLgqeZmkiZcY5z6Nc8FSKIivSNMllFsWiKHKe8omAQRMhp3wWnXfBosuyug8Lh8NPzLfqqjF2e6U7b6_CXWsheRDTD-q686rflAbGQU9jDQw82o1bUyHG2-eiIlbrplG96ip12BvkUYLMBvh5xEy5U_1Iu4KfAFeVpuwPbb_Vzj91q_Lh0Kos5DuMc8Y3x25vdKfc8c_n5nC46PFk15e-t9txmfAaDBCfxfHDEHYBGarOaR8edVKEh_hHjU99q2vfhk4JnWsVNiyOAZ-Oir0R7x9B9vu_",
+  "page": "part1/black-holes/",
+  "pageName": "Black Holes",
+  "caption": "A traveller falls into a black hole and sends out flashes of light. Space falls in faster and faster as it nears the hole, and close to the horizon it carries even the light inward.",
+  "title": "Flashes of light falling into a black hole"
+ },
+ {
+  "label": "Light bending",
+  "src": "viewer/index.html?player&state=z1ZdNi9swEIb_SpleZVfyd3zroYWFQqHXEIJijR21WilIst00-L8X2dmUHrb0Ylhf7NFYM6N55znINxigZgQGiaODen8D2-tg7CGOPwT7w4Vbz5bn8YRaSN3Fba9U_N0ZDQRe-3I4ELhYbB3UN3BnM35WZoS65cohmR1PuuVKfbTWhNre9jgRsOh65eegkDM7tsqMx4QmRcRYxNIjyyNKI5rFjRvCrkE6eVK4JCDgvOWyO_tHJc91h9qHrUb_8UKte6UINEYZ-7Jw_hoygeDujAImAqiFewQZe5L-04D2Oos2755PejFBM3if8LISBRBwRkkB5J5V6k4hHCYCDhU2XoaD7Pch7PgzSGjc8ToL1lnTX15Oc5ZCoP4aiob0IX6RROPojd6cKPcE66hSbAoUPBVVmq0MSrExUB6irAoKo5sihZ14W_KVSWF0Y6g8VFkVleRVVPK3KAoKzihdGZXkH6i8bVVWRSXdFioVzxtRrYxKujVUHqqshMq0XLSh3kc5KzJWxDta5ZTSiuRZkdE0prTMWVhHWVmUaRHTXVlUu7TKS8LKpEjzmO1Ykae0yssDgRNvfoSaWkAN_ozvAoRAwMtnfNIe7cAV1AAEWqPm-_e9pbkPDFH_ccsmIGTbokXd4NLJgQBvvBwQakpA8SvaWckO6luQqeGK28X2o3T-7kb-vFiN0d70c8xEIBT_IjW6x8cXs19e8q8_hds89d5CDVH03Ic2CAjUTvow2bgII_uF85BHKfw5OBMC7oKhY_ZI-E3qbi40Tb8B",
+  "page": "part1/tests/bending/",
+  "pageName": "The Bending of Light",
+  "caption": "Light passing a black hole at five distances, in the flow model and under Newton's gravity. Close in, the flow model bends light several times as much, and far out twice as much, as general relativity predicts.",
+  "title": "Light bending round a black hole"
+ },
+ {
+  "label": "A spinning hole",
+  "src": "viewer/index.html?player&state=z7VVNj9MwEP0r0XB1s7bz4SS3PXBAArGCY1VVbuK0pl47sp2Uqpv_jpJ-EMQuLIJFleDkmbE9b_zGfj5ABwVB0Emxc1DMD2BbPRhzCMObwb7ZCmvvuN9MrKWxK-ldWLdKhZ-c0YDgB5OLBYLGitpBcQC3MbuPJVfcQlFz5QQ6hhqpofC2PfnvuN0K66ahO2Hl1L9tzNHtEVjhWuVHgBF-uZN-M-RcUkzTGSEzypY0mmE6o1lYum5Y2UknV0pccnrL5XrjL3V5rtdC-zGp_hqFQrdKISiNMvbsOL8fMkHF3UZU0CMQunKXTWNRrzth9yPd4-qx2sYMbMMryllWpYDAGSUrQPCKrHjNOCDwlmsnvRyY7BE4oUQ5ekOXGuOWnwGN435kem1N25zL2siqEvr92BEo5sP-Iz98zaV2_nGKovwaKRJRnMfZlCJRcYLxS1GkzePsJOQa2UloQmIxZaeMSrpif5qd_igWUMxnlJEoymic04iElCVZgiijlGQxJpimIUkwQ7M0zUicsoSQOA0xzQhK05xEOU5TSqOQYRYtEKx4uR2AdQUF-I0IrOyEDUwd8MA1Umup18HGqOGEXt6LN9oL23EFBQCC2ihldhcqxwOKIdMzxQBBJetaWKFLcboE_6YSnuv4L4VPS-E1cHTFWngN9Px9MaQswUmIY0pIHCV5EiOCE0zSkLIoiVKSETRjeciyOCcxZRTjhCWIsDRkGOOUZTnFmEbZy0khrypRFcFRk4KH4DmNDR6C4CFohJW3ej0CfquTB9hKfdFZBwj4r4juatL89l5DAVMoJ7yXeu2--2n7QZ2fBn7Oe34p7J-8k9-AXfQLBLz0shNQYASK78df4QBrKA7DTT59JYPtd9L5U1jw-6NVGu1NO-7pEdTK7N5KLdxl8my2x0Hqmit1a63ZuWnkw6nAvu-_AA",
+  "page": "part1/rotating-black-holes/",
+  "pageName": "Rotating Black Holes",
+  "caption": "Orbits round a spinning black hole. Space flows in and is twisted round by the spin, and the green arcs show the twist at work.",
+  "title": "Orbits round a spinning black hole"
+ },
+ {
+  "label": "A precessing orbit",
+  "src": "viewer/index.html?player&run=../runs/strongOrbit/orbit.full.json",
+  "page": "part1/tests/precession/",
+  "pageName": "The Precession of Mercury",
+  "caption": "An orbit close to a black hole, twelve times round. Each time, its closest point moves on by about 20°, as general relativity predicts, while Newton's ellipse stays closed.",
+  "title": "A precessing orbit"
+ },
+ {
+  "label": "Gravitational waves",
+  "src": "viewer/index.html?player&run=../runs/binaryOutgoing/binaryOutgoing.full.json",
+  "page": "part5/",
+  "pageName": "Gravitational Waves",
+  "caption": "Two neutron stars circling each other, 100 km apart, send gravitational waves outward across their plane.",
+  "title": "A binary's waves travelling outward across its plane"
+ },
+ {
+  "label": "A passing wave",
+  "src": "viewer/index.html?player&run=../runs/gravWave/gravWave.full.json",
+  "page": "part5/",
+  "pageName": "Gravitational Waves",
+  "caption": "Rings of free particles in a gravitational wave passing through the plane, stretched one way and squeezed the other as it goes by.",
+  "title": "Rings of free particles in a wave through the plane"
+ },
+ {
+  "label": "Three bodies",
+  "src": "viewer/index.html?player&run=../runs/threeBodies/threeBodies.full.json",
+  "page": "part2/multiple-bodies/",
+  "pageName": "Multiple Bodies",
+  "caption": "Paths among three bodies, in the flow model and under Newton's gravity, drawn over the flow of space and the seams where each body's region of flow meets the others'.",
+  "title": "Paths among three bodies in the potential flow"
+ }
+];
+const FIRST = 0;
+
+const frame = document.getElementById('player'), caption = document.getElementById('caption'), list = document.getElementById('choices');
+function show(i) {
+  const p = PLAYERS[i];
+  frame.src = p.src;
+  frame.title = p.title;
+  caption.textContent = p.caption + ' ';
+  const more = document.createElement('a');
+  more.href = p.page; more.textContent = 'More in ' + p.pageName + '.';
+  caption.append(more);
+  for (const [k, b] of [...list.querySelectorAll('button')].entries()) b.setAttribute('aria-pressed', String(k === i));
+}
+PLAYERS.forEach((p, i) => {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.type = 'button'; b.textContent = p.label;
+  b.onclick = () => show(i);
+  li.append(b); list.append(li);
+});
+const asked = parseInt(new URLSearchParams(location.search).get('player'), 10);
+show(asked >= 0 && asked < PLAYERS.length ? asked : FIRST);
+</script>
+</body>
+</html>

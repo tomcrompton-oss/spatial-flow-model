@@ -31,7 +31,7 @@ theme:
 # Appendices are pages that list what follows them; the Parts and the appendices stay at the top level of the tree.
 # docs/stylesheets/navigation.css picks the four out by their place in this list
 nav:
-  - Synopsis: index.md
+  - Synopsis: synopsis.md
   - Preface:
       - About This Work: preface/about.md
       - Origins and Objectives: preface/why.md
