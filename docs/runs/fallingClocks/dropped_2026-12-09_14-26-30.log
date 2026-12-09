@@ -1,0 +1,5 @@
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+a clock let go from rest at 27.73 km, which falls to the surface, near a planet of 1.4 solar masses, 12 km in radius
+its own clock runs at 0.9591 of the global time's rate over the run
+backgrounds: clocks_bars.backgrounds.json

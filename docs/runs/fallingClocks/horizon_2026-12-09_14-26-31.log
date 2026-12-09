@@ -1,0 +1,6 @@
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+a clock held still 4.13 km from the centre, where the horizon would be if the planet's mass were all inside it, near a planet of 1.4 solar masses, 12 km in radius
+it moves up through the falling space at 1.0000 c, so it runs at 0.0000 of the global time's rate
+no clock can be held at a horizon: this is the limit of a clock held closer and closer to one
+backgrounds: clocks_bars.backgrounds.json

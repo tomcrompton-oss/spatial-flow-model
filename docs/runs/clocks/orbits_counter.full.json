@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "orbits_counter.prefs.json",
+  "config": "orbits_counter.config.json"
+}

@@ -34,10 +34,15 @@ const ALL = 'All environments', SELECTED = "Selected result's environment";
 //the display options (a run's prefs.json sets them); markers and time markers start off, so a page's player shows
 //only what its run's prefs ask for
 const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showGravity: false, showScalar: true, showTwist: true, showSeam: true,
-               showBodies: true, showSchwarzschild: true, showSpin: false, showPathLegend: true, graduateOrbits: false, showFieldKey: true, replaySpeed: '1', replayLoop: false,
+               showBodies: true, showSchwarzschild: true, showSpin: false, showPathLegend: true, graduateOrbits: false, showFieldKey: true, replaySpeed: '1', replayLoop: false, replayInTurn: false,
                mode: 'xy', logX: false, logY: false, ctTime: false, reverseX: true, showYValues: !SMALL, showMarkers: false, showTimeMarks: false, timeColumn: 't',
                showContours: false, showFlowLines: false, showCones: false, showSpecialOrbits: false, showMarkNote: true, showMarkLabels: true,
-               showBodyLabels: false, showPeri: false, showApo: false, apsisEvery: 1, showInfallArrows: false, showInfallRings: false};
+               showBodyLabels: false, showPeri: false, showApo: false, apsisEvery: 1, showInfallArrows: false, showInfallRings: false,
+               //the clock displays (the section on clocks, below): faces, a counter, bars ('' off, 'proper' or 'marks'), coloured paths
+               showClocks: false, showClockCounter: false, clockBars: '', colourByClock: false, clockTurn: '',
+               //a clock for the global time on the plot's top edge, and falling space keeping time with the replay
+               //unless that has been set in this browser (layer)
+               showGlobalClock: false, infallTimed: false};
 //the columns each time option matches, by name, any case
 const TIME_OPTIONS = {t: ['t', 'time', 'coord_time'], pt: ['pt', 'tau', 'proper_time', 'proper_t']};
 const TIME_LABELS = {t: 'global time (t)', pt: 'proper time (pt)'};
@@ -70,6 +75,7 @@ const layerColour = c => c && c.startsWith('--') ? css(c) : c;
 const layerLook = name => layer(name);
 function layer(name) {
   const out = {...LAYERS[name].defaults, ...(state.layers[name] || {})};
+  if (state.prefs.infallTimed && 'timed' in LAYERS[name].defaults && !(state.layers[name] && 'timed' in state.layers[name])) out.timed = true;
   for (const k of ['colour', 'plus', 'minus']) if (out[k]) out[k] = layerColour(out[k]);
   return out;
 }
@@ -98,6 +104,9 @@ function makeState() {
     //the legend boxes: fully open, or on a small screen half open (lines only), with the button set to open them
     boxes: {legend: {mode: SMALL ? 'min' : 'max', out: SMALL, from: null}, key: {mode: SMALL ? 'min' : 'max', out: SMALL, from: null}},
     left: null,          //the left margin in pixels, fitted to the y axis's values (leftMargin)
+    bars: 0,             //the height in pixels of the strip of clock bars under the plot (clockBarsHeight)
+    clockHandle: null,   //where the global time's bar is on the canvas, to drag it: {x0, wide, y, span} (drawClockBars)
+    clockRates: null,    //paths coloured by clock rate: the slowest and fastest rates among them (prepareClockColours)
     widened: null,       //the view as it was last widened to keep the aspect: {from, to} (equalise)
     boxButtons: [],      //this frame's legend-box buttons: {x, y, w, h, box, tip}
     boxRows: [],         //this frame's legend-box rows: {x, y, w, h, tip, path}
@@ -344,6 +353,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
       const settings = kept ? {...entry, ...kept} : entry;
       const result = {name: studyName(file), file, data: parseCsv(texts[i][0]), log, visible: settings.visible !== false,
                       color: SERIES[(first + i) % SERIES.length], source, ends: !!settings.ends,
+                      arrowV: !!settings.arrowV, arrowW: !!settings.arrowW,   //arrows at the path's head: its velocity, and its velocity through space
                       tangent: {on: !!(settings.tangent ? settings.tangent.on : settings.straight), t: settings.tangent ? settings.tangent.t : null,
                                 color: settings.tangent ? settings.tangent.color : null, style: settings.tangent ? settings.tangent.style : 'dashed'}};
       //a config's apsides are each result's; here they are the markers', on for all if a config asks for them
@@ -372,7 +382,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
 
 /* the settings a result has now, as a config entry has them (for Reload, and Choose paths) */
 function resultSettings(r) {
-  return {visible: r.visible, straight: r.tangent.on, tangent: {...r.tangent}, ends: r.ends, orbitEvery: r.orbitEvery || 1,
+  return {visible: r.visible, straight: r.tangent.on, tangent: {...r.tangent}, ends: r.ends, arrowV: !!r.arrowV, arrowW: !!r.arrowW, orbitEvery: r.orbitEvery || 1,
           styles: Object.fromEntries(r.paths.map(p => [p.name, [p.color || r.color, p.style, p.color2 || null, p.mode]])),
           selection: r.selection, group: r.group,
           hiddenOrbits: (r.orbits || []).filter(o => !o.visible).map(o => o.name.split('  ')[0])};
@@ -673,7 +683,7 @@ function interpolate(xs, ys, x) {
 
 function plotRect() {
   const w = canvas.clientWidth, h = canvas.clientHeight, top = PLAYER ? MARGIN.top : MARGIN.top + 18;   //the viewer's title line
-  return {l: state.left ?? 60, t: top, r: w - MARGIN.right, b: h - MARGIN.bottom};
+  return {l: state.left ?? 60, t: top, r: w - MARGIN.right, b: h - MARGIN.bottom - (state.bars || 0)};
 }
 
 /* the left margin the view needs: room for the y axis's label at the edge and, right beside it, the axis's values,
@@ -888,6 +898,17 @@ function fmt(v) {
   return a >= 1e5 || a < 1e-3 ? v.toExponential(2).replace(/\.?0+e/, 'e').replace('e+', 'e') : +v.toPrecision(4) + '';
 }
 
+/* a time as text, for a run that lasts span seconds: in seconds, or for a run shorter than a millisecond in µs or
+   ns, so that it is not written with an exponent */
+function timeUnit(span) {
+  const a = Math.abs(span);
+  return !(a > 0) || a >= 1e-3 ? [1, 's'] : a >= 1e-6 ? [1e-6, 'µs'] : [1e-9, 'ns'];
+}
+function timeText(v, span) {
+  const [size, unit] = timeUnit(span);
+  return fmt(v / size) + ' ' + unit;
+}
+
 //---------------------------------------------------------------- drawing
 
 function draw() {
@@ -905,6 +926,9 @@ function draw() {
   //good deal less, so it does not flicker as a view moves
   const left = leftMargin();
   if (state.left === null || left > state.left || state.left - left >= 12) { state.left = left; equalise(); }
+  //the strip of clock bars under the plot takes its room from the plot
+  const bars = clockBarsHeight();
+  if (bars !== state.bars) { state.bars = bars; equalise(); }
   if (!PLAYER) syncRange();
   const {l, t, r, b} = plotRect();
   ctx.fillStyle = css('--surface'); ctx.fillRect(l, t, r - l, b - t);
@@ -921,6 +945,8 @@ function draw() {
   }
   if (timeMode()) keys.push(...drawTimeBackground());
   const shown = state.results.filter(r => r.visible);
+  state.clockRates = prepareClockColours();
+  state.clockHandle = null;
   for (const result of shown) {
     const until = drawUntil(result);
     if (until === false) continue;
@@ -949,6 +975,8 @@ function draw() {
   state.spinning.length = 0;
   if (!state.prefs.logX && !state.prefs.logY) for (const env of fieldEnvironments()) drawBodies(env);
   drawSpinning();
+  const clocks = shownClocks();
+  drawClocks(clocks);
   if (state.boxZoom) {
     ctx.strokeStyle = css('--accent'); ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
     ctx.strokeRect(Math.min(state.boxZoom[0], state.boxZoom[2]), Math.min(state.boxZoom[1], state.boxZoom[3]), Math.abs(state.boxZoom[2] - state.boxZoom[0]), Math.abs(state.boxZoom[3] - state.boxZoom[1]));
@@ -957,7 +985,9 @@ function draw() {
   ctx.restore();
   ctx.strokeStyle = css('--axis'); ctx.lineWidth = 1; ctx.strokeRect(l, t, r - l, b - t);
   drawAxes(false);
-  keys.push(...pathKeys());
+  drawGlobalClock(clocks);
+  drawClockBars(clocks);
+  keys.push(...pathKeys(), ...headArrowKeys(), ...clockKeys());
   state.boxButtons = []; state.boxRows = [];
   if (state.prefs.showPathLegend) drawLegend();
   if (state.prefs.showFieldKey && keys.length) drawKey(keys);
@@ -987,7 +1017,7 @@ function drawAxes(grid) {
   ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   if (state.prefs.showYValues) for (const [v, label] of yt) { const [, sy] = toScreen(x0, v); if (sy >= t - 1 && sy <= b + 1) ctx.fillText(label, l - 6, sy); }
   ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-  ctx.fillText(ax.label, (l + r) / 2, canvas.clientHeight - 5);
+  ctx.fillText(ax.label, (l + r) / 2, b + MARGIN.bottom - 5);
   //the y axis's label at the left edge, with the values right beside it
   ctx.save(); ctx.translate(4, (t + b) / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'top';
   ctx.fillText(ay.label, 0, 0); ctx.restore();
@@ -1017,6 +1047,7 @@ function shownRow(result, i) {
 
 /* a row's colour: its orbit's (first to last orbit, for a path with two colours), else the path's */
 function rowColour(result, p, i) {
+  if (state.prefs.colourByClock && result.clock && result.clock.colours && result.clock.colours[i]) return result.clock.colours[i];
   if (p.mode === 'transition') {
     const orbits = pathOrbits(result, p);
     if (orbits && orbits.index[i] >= 0) return orbitColour(result, p, orbits.index[i]);
@@ -1361,6 +1392,7 @@ function syncAvailable() {
   const has = background ? key => backgroundHas(background, key) : key => envs.some(e => e.frames && e.frames.reference[key]);
   const bodies = envs.some(e => e.bodies.length);
   const which = background ? 'this background' : state.background === ALL ? 'this run' : "the selected result's background";
+  const clocked = state.results.some(r => r.visible && clockOf(r));
   for (const [id, ok, missing] of [
       ['showFlow', has('u'), 'no flow of space (u) saved for ' + which],
       ['showGravity', has('a'), 'no acceleration of space (g) saved for ' + which],
@@ -1373,7 +1405,9 @@ function syncAvailable() {
       ['showInfallArrows', planeView() && (background ? has('u') : envs.some(e => (e.frames && e.frames.layer.u) || e.bodies.length)),
        !planeView() ? 'falling space is drawn only in the x / y view' : 'no flow of space (u) for ' + which],
       ['showInfallRings', planeView() && (background ? has('u') : true) && envs.some(e => e.bodies.length),
-       !planeView() ? 'falling space is drawn only in the x / y view' : 'no bodies, or no flow of space, for ' + which]]) {
+       !planeView() ? 'falling space is drawn only in the x / y view' : 'no bodies, or no flow of space, for ' + which],
+      ...['showClocks', 'showGlobalClock', 'clockTurn', 'showClockCounter', 'clockBars', 'colourByClock'].map(id =>
+        [id, clocked, 'none of the shown results has its own time (a pt column)'])]) {
     const box = $(id), label = box.parentElement;
     if (box.disabled === !ok) continue;
     box.disabled = !ok;
@@ -2560,6 +2594,11 @@ function drawBox(lines, anchor, name) {
                                    ctx.beginPath(); ctx.ellipse(lx + 8 + swatch, cy, 2, 6, 0, 0, 2 * Math.PI); ctx.stroke(); }
       else if (shape === 'dot') { ctx.beginPath(); ctx.arc(mid, cy, 3, 0, 2 * Math.PI); ctx.fill(); }
       else if (shape === 'twist') { ctx.lineWidth = 1; twistArc(ctx, mid, cy, 6, 300 / 180 * Math.PI, true, 5); }
+      //the clocks' marks: the three rate colours, a small face, a bar's mark, and the ramp of rates from red to green
+      else if (shape === 'clocks') [CLOCK_SLOW, CLOCK_MIDDLE, CLOCK_FAST].forEach((c, j) => { ctx.fillStyle = c; ctx.fillRect(lx + 8 + j * 9, cy - 3.5, 8, 7); });
+      else if (shape === 'face') { ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(mid, cy, 6, 0, 2 * Math.PI); ctx.stroke(); line(mid, cy, mid + 3, cy - 3); }
+      else if (shape === 'tick') ctx.fillRect(mid - 0.75, cy - 6, 1.5, 12);
+      else if (shape === 'ramp') for (let j = 0; j < 13; j++) { ctx.fillStyle = CLOCK_RAMP[Math.round(j / 12 * (CLOCK_SHADES - 1))]; ctx.fillRect(lx + 8 + j * 2, cy - 3.5, 2.2, 7); }
       else line(lx + 8, cy, lx + 8 + swatch, cy);
       ctx.setLineDash([]);
       ctx.fillStyle = css('--ink2'); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -2598,6 +2637,7 @@ function hoverText(sx, sy) {
   if (button) return {lines: [button.tip], pointer: true};
   const row = state.boxRows.find(h => inside(h, sx, sy));
   if (row) return {lines: [row.tip], path: row.path};
+  if (clockBarHit(sx, sy)) return {lines: ['Drag to move the replay to any moment'], pointer: true};
   const {l, t, r, b} = plotRect();
   if (sx < l || sx > r || sy < t || sy > b || !state.view) return null;
   if (state.prefs.showBodies && planeView()) for (const env of fieldEnvironments()) for (const body of env.bodies || []) {
@@ -2665,6 +2705,422 @@ function drawLegend() {
 }
 
 function drawKey(keys) { drawBox(keys, 'bottom-left', 'key'); }
+
+//---------------------------------------------------------------- clocks
+/* each shown result with a proper time column is a clock: its own time (pt) against the global time (t), which is
+   the time of a clock at rest far away. four displays show them, each an option of its own:
+   - clock faces (showClocks): a face at the head of each path, its hand turned by the path's own time, so the
+     faces turn at different rates. the part of the face that the hand has swept is coloured by the clock's rate:
+     the slowest clock red, a clock that keeps the global time green, and any other shaded by where its rate sits
+     between those two
+   - the global time's clock (showGlobalClock): a face on the plot's top edge, half in and half out, always green
+   and each result can have arrows at its path's head, clock or not (head arrows, below): v, its velocity, and w, its
+   velocity through the flowing space
+   - a counter (showClockCounter): the path's own time, as a number that moves with the head of the path
+   - bars (clockBars), in a strip under the plot, the first for the global time and one for each clock: 'proper',
+     each bar as long as its own time, so a slow clock's bar stops short of the end; or 'marks', every bar moving
+     with the global time and marked at equal steps of its own time, so a slow clock's marks are further apart
+   - the paths' colour (colourByClock): each stretch of a path coloured by its clock's rate there, from the slowest
+     rate among the shown paths (red) through yellow to the fastest (green); left alone where the rates are too close to tell apart
+   stopped, the whole run is shown, so every clock shows its time at the end */
+const CLOCK_SLOW = '#d6452a', CLOCK_MIDDLE = '#e0a81e', CLOCK_FAST = '#1baf7a';
+const CLOCK_RADIUS = 13, CLOCK_ROW = 17, CLOCK_SHADES = 33;
+//the colours for a clock's rate, from the slowest (red) through yellow to the fastest (green)
+const CLOCK_RAMP = Array.from({length: CLOCK_SHADES}, (_, i) => {
+  const f = i / (CLOCK_SHADES - 1);
+  return f < 0.5 ? mixColour(CLOCK_SLOW, CLOCK_MIDDLE, 2 * f) : mixColour(CLOCK_MIDDLE, CLOCK_FAST, 2 * f - 1);
+});
+
+/* a result's clock: its t and pt columns, where they start and end, and the clock's rate at each row (the change in
+   pt over the change in t across the rows either side); null if it has no pt column */
+function clockOf(result) {
+  if (result.clock !== undefined) return result.clock;
+  result.clock = null;
+  const tName = timeColumnOf(result, 't'), pName = timeColumnOf(result, 'pt');
+  if (!tName || !pName) return null;
+  const t = result.data.columns[tName], pt = result.data.columns[pName];
+  let first = -1, last = -1;
+  for (let i = 0; i < t.length; i++) if (isFinite(t[i]) && isFinite(pt[i])) { if (first < 0) first = i; last = i; }
+  if (first < 0 || !(t[last] > t[first])) return null;
+  const rate = new Float64Array(t.length).fill(NaN);
+  let lo = Infinity, hi = -Infinity;
+  for (let i = first; i <= last; i++) {
+    const a = Math.max(first, i - 1), b = Math.min(last, i + 1), dt = t[b] - t[a];
+    if (!(dt > 0) || !isFinite(pt[b] - pt[a])) continue;
+    rate[i] = (pt[b] - pt[a]) / dt;
+    lo = Math.min(lo, rate[i]); hi = Math.max(hi, rate[i]);
+  }
+  //how finely the file's figures give a rate: a spread in rates smaller than this is rounding, not a change of rate
+  const noise = 1e-10 * Math.max(Math.abs(pt[first]), Math.abs(pt[last]), Math.abs(t[last])) / ((t[last] - t[first]) / Math.max(1, last - first));
+  result.clock = {t, pt, t0: t[first], t1: t[last], p0: pt[first], p1: pt[last], rate, lo, hi, noise, colours: null, key: null, ticks: null, tickStep: null};
+  return result.clock;
+}
+
+/* the shown results that are clocks, each with the global time it is read at (the replay's, or the run's end), its
+   own time then, and its colour: the slowest of them that runs red, one that keeps the global time green, the others
+   shaded by where their rates sit between the two (clockShade). a clock's rate here is its own time so far over the global
+   time so far (at the very start, over its whole run) */
+function shownClocks() {
+  const out = [];
+  for (const result of state.results) {
+    const c = result.visible ? clockOf(result) : null;
+    if (!c) continue;
+    const until = drawUntil(result);
+    const at = until === false ? c.t0 : until === null ? c.t1 : Math.max(c.t0, Math.min(c.t1, until));
+    const own = at >= c.t1 ? c.p1 : at <= c.t0 ? c.p0 : interpolate(c.t, c.pt, at);
+    out.push({result, c, at, own, rate: at > c.t0 ? (own - c.p0) / (at - c.t0) : (c.p1 - c.p0) / (c.t1 - c.t0)});
+  }
+  if (!out.length) return out;
+  //a clock that does not run at all (one held at a horizon) is red, and is left out of the scale, so that it does
+  //not leave every other clock green
+  const running = out.filter(k => k.rate > 0), slowest = running.length ? Math.min(...running.map(k => k.rate)) : 0;
+  for (const k of out) k.colour = clockShade(k.rate, slowest);
+  return out;
+}
+
+/* a clock's colour for its rate: the slowest shown clock's rate red, the global time's rate (1) green, and a rate
+   between them the colour that far along from red through yellow to green. clocks that all keep the global time
+   are green */
+function clockShade(rate, slowest) {
+  const lo = Math.min(slowest, 1);
+  if (!(1 - lo > 1e-13)) return CLOCK_FAST;
+  return CLOCK_RAMP[Math.round(Math.max(0, Math.min(1, (rate - lo) / (1 - lo))) * (CLOCK_SHADES - 1))];
+}
+
+/* the global time the clocks are read at: the replay's, or stopped the run's end */
+function globalNow(span) {
+  const at = state.replay.state === 'stopped' ? null : fieldTime();
+  return at === null || !isFinite(at) ? span[1] : Math.max(span[0], Math.min(span[1], at));
+}
+
+/* the global time the clocks are drawn against: the shown results' times together, [start, end] */
+function clockSpan() {
+  const range = replayRange('together');
+  return range && range[1] > range[0] ? range : null;
+}
+
+/* a clock's time as text, in the unit that suits the run (timeUnit) */
+function clockText(v) {
+  const span = clockSpan();
+  return timeText(v, span ? Math.max(Math.abs(span[0]), Math.abs(span[1])) : v);
+}
+
+/* the time of one turn of a clock face: what is typed in, or the whole run, so the far clock would turn once */
+function clockTurn() {
+  const typed = parseFloat(state.prefs.clockTurn), span = clockSpan();
+  return typed > 0 ? typed : span ? span[1] - span[0] : null;
+}
+
+/* where a path's head is on screen: where it is at a time, or with no time its end; null if it has not started */
+function headOf(result, p, until) {
+  plotted(result, p);
+  let last = -1;
+  for (let i = 0; i < p.px.length; i++) {
+    if (!(isFinite(p.px[i]) && isFinite(p.py[i])) || !shownRow(result, i)) continue;
+    if (until !== null && p.t && p.t[i] > until) {
+      if (last < 0 || last !== i - 1) break;
+      const f = (until - p.t[last]) / (p.t[i] - p.t[last]);
+      return toScreen(p.px[last] + f * (p.px[i] - p.px[last]), p.py[last] + f * (p.py[i] - p.py[last]));
+    }
+    last = i;
+  }
+  return last < 0 ? null : toScreen(p.px[last], p.py[last]);
+}
+
+/* head arrows: a result can have an arrow at its path's head for its velocity (arrowV: v, in the path's colour) and
+   one for its velocity through the flowing space (arrowW: w = v - u, in ink, u the flow where the head is). both are
+   to one scale: the fastest any shown result with arrows goes, by either measure, is HEAD_ARROW long. v is worked out
+   from the path's rows, so any path with a time column has it, and w needs a flow */
+const HEAD_ARROW = 44;
+
+/* a path's head for its arrows: [vx, vy, x, y, t], its velocity across the two rows it is between at a time (with no
+   time, the last two), where it is and when, in the plot's units; null where the path has no time or has not started */
+function headMotion(result, p, until) {
+  plotted(result, p);
+  if (!p.t) return null;
+  const between = (a, b, f) => {
+    const dt = p.t[b] - p.t[a];
+    return dt > 0 ? [(p.px[b] - p.px[a]) / dt, (p.py[b] - p.py[a]) / dt, p.px[a] + f * (p.px[b] - p.px[a]), p.py[a] + f * (p.py[b] - p.py[a]), p.t[a] + f * dt] : null;
+  };
+  let last = -1, before = -1;
+  for (let i = 0; i < p.px.length; i++) {
+    if (!(isFinite(p.px[i]) && isFinite(p.py[i])) || !shownRow(result, i)) continue;
+    if (until !== null && p.t[i] > until) return last >= 0 && last === i - 1 ? between(last, i, (until - p.t[last]) / (p.t[i] - p.t[last])) : null;
+    before = last === i - 1 ? last : -1; last = i;
+  }
+  return before >= 0 ? between(before, last, 1) : null;
+}
+
+/* the fastest a path goes between two of its rows, [by v, by w]: kept until its plotted points or the background change */
+function pathTopSpeeds(result, p) {
+  plotted(result, p);
+  const background = currentBackground(), key = background ? background.name : '';
+  if (p.topSpeeds && p.topSpeeds.px === p.px && p.topSpeeds.key === key) return p.topSpeeds.most;
+  const most = [0, 0];
+  if (p.t) {
+    let last = -1;
+    for (let i = 0; i < p.px.length; i++) {
+      if (!(isFinite(p.px[i]) && isFinite(p.py[i]) && isFinite(p.t[i]))) { last = -1; continue; }
+      if (last >= 0 && p.t[i] > p.t[last]) {
+        const dt = p.t[i] - p.t[last], vx = (p.px[i] - p.px[last]) / dt, vy = (p.py[i] - p.py[last]) / dt;
+        most[0] = Math.max(most[0], Math.hypot(vx, vy));
+        const u = flowAt((p.px[i] + p.px[last]) / 2, (p.py[i] + p.py[last]) / 2, (p.t[i] + p.t[last]) / 2);
+        if (u) most[1] = Math.max(most[1], Math.hypot(vx - u[0], vy - u[1]));
+      }
+      last = i;
+    }
+  }
+  p.topSpeeds = {px: p.px, key, most};
+  return most;
+}
+
+/* the speed that gets the longest head arrow: the fastest among the shown results' arrows */
+function headTopSpeed() {
+  let most = 0;
+  for (const result of state.results.filter(r => r.visible && (r.arrowV || r.arrowW)))
+    for (const p of result.paths) {
+      const [v, w] = pathTopSpeeds(result, p);
+      most = Math.max(most, result.arrowV ? v : 0, result.arrowW ? w : 0);
+    }
+  return most;
+}
+
+const headArrowsShown = () => planeView() && !state.prefs.logX && !state.prefs.logY && state.results.some(r => r.visible && (r.arrowV || r.arrowW));
+
+/* one head arrow: from `from` pixels out from the head along (vx, vy), its length the speed over top; set a little to
+   one side, so that v and w along one line can both be seen, and named at its tip */
+function headArrow(sx, sy, vx, vy, top, from, side, colour, name) {
+  const [ox, oy] = toScreen(0, 0), [ax, ay] = toScreen(vx, vy), dx = ax - ox, dy = ay - oy, size = Math.hypot(dx, dy);
+  const length = HEAD_ARROW * Math.hypot(vx, vy) / top;
+  if (!(size > 0) || !(length >= 3)) return;
+  const ux = dx / size, uy = dy / size, x0 = sx - uy * side, y0 = sy + ux * side;
+  ctx.strokeStyle = ctx.fillStyle = colour; ctx.lineWidth = 2; ctx.setLineDash([]);
+  arrow(x0 + ux * from, y0 + uy * from, x0 + ux * (from + length), y0 + uy * (from + length));
+  ctx.font = 'italic 11px -apple-system, Helvetica, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(name, x0 + ux * (from + length + 8), y0 + uy * (from + length + 8));
+}
+
+/* the heads of the shown paths that have something drawn at them: a clock (a face or a counter) or head arrows */
+function drawClocks(clocks) {
+  const turn = clockTurn(), faces = state.prefs.showClocks && !!turn, counter = state.prefs.showClockCounter && !!turn;
+  const arrows = headArrowsShown(), top = arrows ? headTopSpeed() : 0;
+  if (!(faces || counter || top > 0)) return;
+  const {l, r} = plotRect(), R = CLOCK_RADIUS, heads = [];
+  for (const result of state.results) {
+    if (!result.visible) continue;
+    const k = faces || counter ? clocks.find(c => c.result === result) : null, armed = top > 0 && (result.arrowV || result.arrowW);
+    if (!k && !armed) continue;
+    const until = drawUntil(result);
+    if (until === false) continue;
+    for (const p of result.paths) {
+      const head = headOf(result, p, until);
+      if (head) { heads.push({result, k, armed, p, until, sx: head[0], sy: head[1], rim: p.color || result.color}); break; }
+    }
+  }
+  //the arrows first, so that no face is drawn over by another path's arrow: each from its face's rim, or from the head
+  for (const h of heads.filter(h => h.armed)) {
+    const m = headMotion(h.result, h.p, h.until);
+    if (!m) continue;
+    const from = faces && h.k ? R + 2 : 4, both = h.result.arrowV && h.result.arrowW;
+    const u = h.result.arrowW ? flowAt(m[2], m[3], m[4]) : null;
+    if (u) headArrow(h.sx, h.sy, m[0] - u[0], m[1] - u[1], top, from, both ? 3 : 0, css('--ink'), 'w');
+    if (h.result.arrowV) headArrow(h.sx, h.sy, m[0], m[1], top, from, both ? -3 : 0, h.rim, 'v');
+  }
+  for (const h of heads.filter(h => h.k)) {
+    if (faces) clockFace(h.sx, h.sy, Math.max(0, (h.k.own - h.k.c.p0) / turn), h.k.colour, h.rim, !(h.k.rate > 0));
+    if (counter) {
+      //the path's own time, beside its head: on the right, or on the left where the right has no room
+      const text = clockText(h.k.own), gap = faces ? R + 5 : 8;
+      ctx.font = AXIS_FONT;
+      const w = ctx.measureText(text).width;
+      clockLabel(text, h.sx + gap + w + 4 > r && h.sx - gap - w > l ? h.sx - gap - w : h.sx + gap, h.sy);
+    }
+  }
+}
+
+/* the key's rows for the head arrows */
+function headArrowKeys() {
+  if (!headArrowsShown()) return [];
+  const top = headTopSpeed(), shown = state.results.filter(r => r.visible), keys = [];
+  if (!(top > 0)) return keys;
+  if (shown.some(r => r.arrowV)) keys.push([css('--ink2'), 'arrow v, in its path\'s colour: the velocity']);
+  if (shown.some(r => r.arrowW)) keys.push([css('--ink'), 'arrow w: the velocity through the flowing space, v − u']);
+  keys.push(['transparent', 'the longest arrow: ' + (top >= 0.01 * C ? fmt(top / C) + ' c' : speed(top))]);
+  return keys;
+}
+
+/* a clock face at (sx, sy), turned through turns: what its hand has swept in colour, its rim in rim. a stopped
+   clock, which never sweeps anything, has its whole face faintly in its colour */
+function clockFace(sx, sy, turns, colour, rim, stopped) {
+  const R = CLOCK_RADIUS, top = -Math.PI / 2;
+  const whole = Math.floor(turns + 1e-9), part = Math.max(0, turns - whole), angle = 2 * Math.PI * part;
+  ctx.setLineDash([]);
+  ctx.fillStyle = css('--surface'); ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill();
+  //what the hand has swept: the turns it has finished faintly (a turn just finished in full), this turn's part in full
+  ctx.fillStyle = colour;
+  if (stopped) { ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
+  if (whole >= 1) { ctx.globalAlpha = part < 1e-9 ? 0.85 : 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
+  if (part >= 1e-9) {
+    ctx.globalAlpha = 0.85;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - R); ctx.arc(sx, sy, R, top, top + angle); ctx.closePath(); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  //the hours' marks, the rim, and the hand
+  ctx.strokeStyle = css('--ink2'); ctx.lineWidth = 1;
+  for (let j = 0; j < 12; j++) {
+    const a = j * Math.PI / 6, inner = R - (j % 3 ? 2.5 : 4.5);
+    line(sx + inner * Math.cos(a), sy + inner * Math.sin(a), sx + (R - 1) * Math.cos(a), sy + (R - 1) * Math.sin(a));
+  }
+  ctx.strokeStyle = rim; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.stroke();
+  ctx.strokeStyle = ctx.fillStyle = css('--ink'); ctx.lineWidth = 1.8;
+  line(sx, sy, sx + (R - 3) * Math.cos(top + angle), sy + (R - 3) * Math.sin(top + angle));
+  ctx.beginPath(); ctx.arc(sx, sy, 1.8, 0, 2 * Math.PI); ctx.fill();
+}
+
+/* text beside a clock, on a patch of the plot's colour so that it reads over the paths */
+function clockLabel(text, x, y) {
+  ctx.font = AXIS_FONT;
+  const w = ctx.measureText(text).width;
+  ctx.fillStyle = css('--surface'); ctx.globalAlpha = 0.8; ctx.fillRect(x - 3, y - 8, w + 6, 16); ctx.globalAlpha = 1;
+  ctx.fillStyle = css('--ink'); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, x, y);
+}
+
+/* the global time's clock: a face on the plot's top edge, half in and half out, turned by the global time (the time
+   of a clock at rest far away) and green, the colour the other clocks are shaded towards. it is named beside it,
+   with the time when the counters are on */
+function drawGlobalClock(clocks) {
+  const span = clockSpan(), turn = clockTurn();
+  if (!state.prefs.showGlobalClock || !span || !turn || !clocks.length) return;
+  const {l, r, t} = plotRect(), sx = (l + r) / 2, now = globalNow(span);
+  clockFace(sx, t, (now - span[0]) / turn, CLOCK_FAST, css('--ink2'));
+  clockLabel('global time' + (state.prefs.showClockCounter ? '  ' + clockText(now) : ''), sx + CLOCK_RADIUS + 7, t + 10);
+}
+
+/* the height of the strip of clock bars under the plot: a row for the global time and one for each clock */
+function clockBarsHeight() {
+  if (!state.prefs.clockBars || !state.view || !clockSpan()) return 0;
+  const n = state.results.filter(r => r.visible && clockOf(r)).length;
+  return n ? (n + 1) * CLOCK_ROW + 8 : 0;
+}
+
+/* the step of own time between a bar's marks: a round one giving about ten along the run */
+function clockMarkStep() {
+  const span = clockSpan();
+  return span ? niceStep(span[1] - span[0], 10) : null;
+}
+
+/* the global times at which a clock's own time passes each whole step */
+function clockTicks(c, step) {
+  if (c.tickStep === step) return c.ticks;
+  const times = [];
+  let next = c.p0 + step, before = -1;
+  for (let i = 0; i < c.t.length && times.length < 2000; i++) {
+    if (!(isFinite(c.t[i]) && isFinite(c.pt[i]))) continue;
+    if (before >= 0 && c.pt[i] > c.pt[before])
+      for (; c.pt[i] >= next && times.length < 2000; next += step)
+        times.push(c.t[before] + (next - c.pt[before]) / (c.pt[i] - c.pt[before]) * (c.t[i] - c.t[before]));
+    before = i;
+  }
+  c.tickStep = step; c.ticks = times;
+  return times;
+}
+
+/* the clock bars, in the strip under the plot: the global time first, in green, then each clock in its rate's colour,
+   with its time at the bar's right */
+function drawClockBars(clocks) {
+  const mode = state.prefs.clockBars, span = clockSpan();
+  if (!mode || !span || !state.bars || !clocks.length) return;
+  const {l, r, b} = plotRect(), top = b + MARGIN.bottom + 2, total = span[1] - span[0], step = clockMarkStep();
+  const now = globalNow(span);
+  const rows = [{name: 'global time', swatch: null, colour: CLOCK_FAST, reached: now, length: now - span[0], shown: now,
+                 ticks: mode === 'marks' ? Array.from({length: Math.min(2000, Math.floor(total / step + 1e-9))}, (_, i) => span[0] + (i + 1) * step) : []}];
+  for (const k of clocks) {
+    const path = k.result.paths.find(p => p.color);
+    rows.push({name: k.result.name, swatch: (path && path.color) || k.result.color, colour: k.colour, reached: k.at, shown: k.own,
+               length: mode === 'marks' ? k.at - span[0] : k.own - k.c.p0, ticks: mode === 'marks' ? clockTicks(k.c, step) : []});
+  }
+  ctx.font = AXIS_FONT; ctx.textBaseline = 'middle';
+  const numberW = Math.ceil(Math.max(...rows.map(row => ctx.measureText(clockText(row.shown)).width), ctx.measureText('0000 s').width));
+  const nameW = Math.min(0.3 * (r - l), Math.max(...rows.map(row => ctx.measureText(row.name).width + (row.swatch ? 18 : 0))));
+  const x0 = l + nameW + 8, x1 = Math.max(x0 + 10, r - numberW - 8), wide = x1 - x0;
+  //the global time's bar can be dragged to any moment, like the replay's track (not in turn, where each result has its own time)
+  if (state.replay.mode !== 'sequence') state.clockHandle = {x0, wide, y: top + CLOCK_ROW / 2, span};
+  rows.forEach((row, i) => {
+    const y = top + i * CLOCK_ROW + CLOCK_ROW / 2;
+    if (row.swatch) { ctx.strokeStyle = row.swatch; ctx.lineWidth = 2; line(l, y, l + 12, y); }
+    //the name, cut short to fit
+    let name = row.name;
+    const room = nameW - (row.swatch ? 18 : 0);
+    while (name.length > 1 && ctx.measureText(name).width > room) name = name.slice(0, -2) + '…';
+    ctx.fillStyle = css('--ink2'); ctx.textAlign = 'left';
+    ctx.fillText(name, l + (row.swatch ? 18 : 0), y);
+    ctx.fillStyle = css('--grid'); ctx.fillRect(x0, y - 1, wide, 2);
+    ctx.fillStyle = row.colour;
+    ctx.fillRect(x0, y - 3.5, wide * Math.max(0, Math.min(1, row.length / total)), 7);
+    ctx.fillStyle = css('--ink');
+    for (const tick of row.ticks) {
+      if (tick > row.reached + 1e-9 * total) break;
+      ctx.fillRect(x0 + wide * (tick - span[0]) / total - 0.75, y - 6.5, 1.5, 13);
+    }
+    ctx.fillStyle = css('--ink2'); ctx.textAlign = 'right';
+    ctx.fillText(clockText(row.shown), r, y);
+    if (i === 0 && state.clockHandle) {
+      //its handle: a circle at the bar's end
+      const hx = x0 + wide * Math.max(0, Math.min(1, row.length / total));
+      ctx.fillStyle = css('--accent'); ctx.strokeStyle = css('--surface'); ctx.lineWidth = 2; ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(hx, y, 6.5, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+    }
+  });
+}
+
+/* dragging the global time's bar: whether a point is on it, and the replay moved to where a point is along it */
+function clockBarHit(sx, sy) {
+  const h = state.clockHandle;
+  return !!h && sx >= h.x0 - 9 && sx <= h.x0 + h.wide + 9 && Math.abs(sy - h.y) <= 9;
+}
+function clockBarSeek(sx) {
+  const h = state.clockHandle;
+  if (!h) return;
+  if (state.replay.state === 'stopped') state.replay.state = 'paused';
+  state.replay.t = h.span[0] + Math.max(0, Math.min(1, (sx - h.x0) / h.wide)) * (h.span[1] - h.span[0]);
+  showReplay();
+}
+
+/* each clock's rows coloured by its rate, when the paths are coloured by clock rate: the slowest rate among the
+   shown clocks red, the fastest green. returns the two rates, or null when the option is off or there are no clocks */
+function prepareClockColours() {
+  if (!state.prefs.colourByClock) return null;
+  const shown = state.results.filter(r => r.visible && clockOf(r)).map(r => r.clock);
+  if (!shown.length) return null;
+  const lo = Math.min(...shown.map(c => c.lo)), hi = Math.max(...shown.map(c => c.hi));
+  if (!isFinite(lo)) return null;
+  //rates closer together than the files' figures can tell apart: the paths keep their own colours
+  const flat = hi - lo <= 20 * Math.max(...shown.map(c => c.noise)), key = lo + ':' + hi;
+  for (const c of shown) {
+    if (c.key === key) continue;
+    c.key = key;
+    c.colours = flat ? null : Array.from(c.rate, v => !isFinite(v) ? null : CLOCK_RAMP[Math.round((v - lo) / (hi - lo) * (CLOCK_SHADES - 1))]);
+  }
+  return flat ? null : [lo, hi];
+}
+
+/* a clock's rate as text: a rate very near 1 as how far it is below it */
+function rateText(v) { return v < 1 && 1 - v < 1e-3 ? '1 − ' + fmt(1 - v) : fmt(v); }
+
+/* the key's rows for the clock displays that are on */
+function clockKeys() {
+  const keys = [], prefs = state.prefs;
+  if (!state.results.some(r => r.visible && clockOf(r)) || !clockSpan()) return keys;
+  if (prefs.showClocks || prefs.clockBars || prefs.showGlobalClock) keys.push([CLOCK_MIDDLE, 'clocks: from the slowest (red) to the global time (green)', null, null, 'clocks']);
+  if (prefs.showClocks || prefs.showGlobalClock) keys.push([css('--ink2'), 'one turn of a clock face: ' + clockText(clockTurn()) + ' of its own time', null, null, 'face']);
+  if (prefs.showClockCounter) keys.push(['transparent', 'the number at each path: its own time (pt)']);
+  if (prefs.clockBars === 'marks') keys.push([css('--ink'), 'a mark on a bar: every ' + clockText(clockMarkStep()) + ' of own time', null, null, 'tick']);
+  if (prefs.colourByClock && state.clockRates)
+    keys.push([CLOCK_MIDDLE, 'clock rate along the paths: ' + rateText(state.clockRates[0]) + ' (red) to ' + rateText(state.clockRates[1]) + ' (green)', null, null, 'ramp']);
+  return keys;
+}
 
 //---------------------------------------------------------------- replay
 /* the replay runs a clock across a timeline. played together (mode 'together') the timeline is the shown results'
@@ -2744,7 +3200,7 @@ function canPlayInTurn() { return panes.some(p => withPane(p, () => segments().l
 function play(mode = 'together') {
   const rp = state.replay;
   if (rp.state === 'playing' && rp.mode === mode) return;
-  if (rp.mode !== mode) { rp.mode = mode; rp.state = 'stopped'; }
+  if (rp.mode !== mode) { rp.mode = mode; rp.state = 'stopped'; state.prefs.replayInTurn = mode === 'sequence'; }
   const range = clockRange();
   if (!range) return;
   if (rp.state === 'stopped' || rp.t >= range[1]) rp.t = range[0];
@@ -2818,7 +3274,10 @@ function showReplay() {
   $('playInTurn').style.display = !playing && canPlayInTurn() ? '' : 'none';
   $('pause').style.display = playing ? '' : 'none';
   $('restart').style.display = rp.state === 'stopped' ? 'none' : '';
-  if (rp.mode === 'sequence' && !canPlayInTurn()) { rp.mode = 'together'; if (rp.state !== 'stopped') stopReplay(); }
+  //stopped, it plays the way the view is set to (replayInTurn, which a run's preferences or a link can set); in turn
+  //needs more than one shown result
+  if (rp.state === 'stopped') rp.mode = state.prefs.replayInTurn && canPlayInTurn() ? 'sequence' : 'together';
+  else if (rp.mode === 'sequence' && !canPlayInTurn()) { rp.mode = 'together'; stopReplay(); }
   if (rp.state === 'stopped' || !range) {
     $('seek').value = 0; $('replayLabel').textContent = STOPPED_LABEL;
   } else {
@@ -2913,10 +3372,11 @@ function showTime() {
   const rp = state.replay, range = clockRange(), el = $('pTime');
   if (!range) { el.textContent = ''; return; }
   const text = (clock, mode) => {
-    if (mode !== 'sequence') return fmt(clock) + ' / ' + fmt(range[1]) + ' s';
-    const g = currentSegment(clock);
-    if (!g) return fmt(clock) + ' s';
-    return (g.index + 1) + '/' + g.count + '  ' + fmt(g.t) + ' / ' + fmt(g.hi) + ' s';
+    const g = mode === 'sequence' ? currentSegment(clock) : null;
+    const [size, unit] = timeUnit(g ? Math.max(Math.abs(g.lo), Math.abs(g.hi)) : Math.max(Math.abs(range[0]), Math.abs(range[1])));
+    if (mode !== 'sequence') return fmt(clock / size) + ' / ' + fmt(range[1] / size) + ' ' + unit;
+    if (!g) return fmt(clock / size) + ' ' + unit;
+    return (g.index + 1) + '/' + g.count + '  ' + fmt(g.t / size) + ' / ' + fmt(g.hi / size) + ' ' + unit;
   };
   const key = rp.mode + ':' + range.join();
   if (el.dataset.fitted !== key) {
@@ -4284,7 +4744,7 @@ function message(text) { $('message').textContent = text; }
 const OPTION_BOXES = ['showYValues', 'showFlow', 'showGravity', 'showScalar', 'showTwist', 'showSeam', 'showBodies', 'showSchwarzschild', 'showSpin',
                       'showGrid', 'showPathLegend', 'showPeri', 'showApo', 'showFieldKey', 'showMarkers', 'showTimeMarks', 'showContours',
                       'showFlowLines', 'showSpecialOrbits', 'showCones', 'showMarkNote', 'showMarkLabels', 'showBodyLabels', 'reverseX',
-                      'showInfallArrows', 'showInfallRings'];
+                      'showInfallArrows', 'showInfallRings', 'showClocks', 'showClockCounter', 'colourByClock', 'showGlobalClock'];
 //those that change what is plotted (the paths' plotted values), or the aspect
 const PLOT_BOXES = ['logX', 'logY', 'ctTime', 'equalAspect'];
 const LEGEND_BOXES = ['showPathLegend', 'showFieldKey', 'showMarkNote', 'showMarkLabels', 'showBodyLabels'];
@@ -4295,6 +4755,8 @@ function syncControls() {
   $('mode').value = timeMode() ? 'time' : 'xy';
   document.body.classList.toggle('time', timeMode());
   $('loop').checked = !!state.prefs.replayLoop;
+  $('clockBars').value = ['proper', 'marks'].includes(state.prefs.clockBars) ? state.prefs.clockBars : '';
+  $('clockTurn').value = state.prefs.clockTurn || '';
   $('speed').value = SPEEDS.includes(String(state.prefs.replaySpeed)) ? String(state.prefs.replaySpeed) : '1';
   $('pSpeed').value = $('speed').value;
   //time columns: only those the open results have
@@ -4483,6 +4945,8 @@ function showDetails() {
     panel.append(slider, el('label', {className: 'row', tip: 'From ' + fmt(times.lo) + ' to ' + fmt(times.hi) + (times.rows ? ' (rows)' : ' s')}, (times.rows ? 'row ' : 't = '), entry, times.rows ? '' : ' s'));
     box.append(panel);
   }
+  box.append(check('velocity arrow (v)', !!r.arrowV, v => { r.arrowV = v; draw(); }, 'An arrow at the head of the path, pointing the way it is moving and as long as its speed (x / y only). Replaying, it moves with the path'));
+  box.append(check('through-space arrow (w)', !!r.arrowW, v => { r.arrowW = v; draw(); }, 'An arrow at the head of the path for its velocity through the flowing space, w = v - u: its velocity less the flow of space where it is (x / y only). Something falling with space has none'));
   if (endPairs(r).length) box.append(check('end arrows', r.ends, v => { r.ends = v; draw(); }, 'An arrow at the end of each stretch of the path for each velocity-like pair (x / y only)'));
   if (r.orbits.length) {
     const whole = r.orbits.filter(o => o.full).length, shown = r.orbits.filter(o => o.full && o.visible).length;
@@ -4721,7 +5185,7 @@ function cloneState(from) {
                      fitSpan: from.fitSpan, follow: from.follow && {...from.follow}});
   st.results = from.results.map(r => {
     const settings = resultSettings(r);
-    const copy = {name: r.name, file: r.file, data: r.data, log: r.log, visible: r.visible, color: r.color, source: r.source, ends: r.ends,
+    const copy = {name: r.name, file: r.file, data: r.data, log: r.log, visible: r.visible, color: r.color, source: r.source, ends: r.ends, arrowV: r.arrowV, arrowW: r.arrowW,
                   tangent: {...r.tangent}, env: r.env, orbitEvery: r.orbitEvery, derived: r.derived, dots: r.dots};
     withState(st, () => { copy.paths = buildPaths(copy, settings); copy.orbits = buildOrbits(copy, settings.hiddenOrbits); });
     return copy;
@@ -4736,8 +5200,18 @@ function withState(st, fn) { const was = state; state = st; try { return fn(); }
    click, and the measuring tool. a press selects the view */
 function wirePane(pane) {
   const canvas = pane.canvas, here = fn => e => withPane(pane, () => fn(e));
-  let hoverFrame = null, hoverEvent = null;
+  let hoverFrame = null, hoverEvent = null, scrubbing = false;
+  //a press on the global time's bar (the clock bars) drags the replay along it
+  const scrub = e => {
+    if (!withPane(pane, () => clockBarHit(e.offsetX, e.offsetY))) return false;
+    scrubbing = true;
+    try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* a synthetic pointer */ }
+    withPane(pane, () => clockBarSeek(e.offsetX));
+    return true;
+  };
+  for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, () => { scrubbing = false; });
   canvas.addEventListener('pointermove', e => {
+    if (scrubbing) { withPane(pane, () => clockBarSeek(e.offsetX)); return; }
     hoverEvent = e;
     if (hoverFrame === null) hoverFrame = requestAnimationFrame(() => { hoverFrame = null; withPane(pane, () => { hoverAt(hoverEvent); if (!PLAYER) showStatus(hoverEvent.offsetX, hoverEvent.offsetY); }); });
   });
@@ -4747,12 +5221,12 @@ function wirePane(pane) {
     if (state.frontPath) { state.frontPath = null; draw(); }
     if (!PLAYER) showStatus();
   }));
-  if (PLAYER) { canvas.onpointerdown = e => { activate(pane); boxPress(e); }; return; }
+  if (PLAYER) { canvas.onpointerdown = e => { activate(pane); if (!boxPress(e)) scrub(e); }; return; }
   let dragging = null;
   canvas.onpointerdown = e => {
     activate(pane);
     canvas.focus();
-    if (boxPress(e) || !state.view) return;
+    if (boxPress(e) || scrub(e) || !state.view) return;
     if (state.measure.on && !e.shiftKey) { dragging = {measure: [e.offsetX, e.offsetY]}; return; }
     if (e.shiftKey) state.boxZoom = [e.offsetX, e.offsetY, e.offsetX, e.offsetY];
     else dragging = [e.offsetX, e.offsetY, state.view.slice()];
@@ -4858,6 +5332,8 @@ function setup() {
   $('play').onclick = () => play('together');
   $('playInTurn').onclick = () => play('sequence');
   $('loop').onchange = () => { state.prefs.replayLoop = $('loop').checked; };
+  $('clockBars').onchange = () => { state.prefs.clockBars = $('clockBars').value; draw(); };
+  $('clockTurn').onchange = () => { const v = parseFloat($('clockTurn').value); state.prefs.clockTurn = v > 0 ? String(v) : ''; $('clockTurn').value = state.prefs.clockTurn; draw(); };
   $('pause').onclick = () => { if (state.replay.state === 'playing') state.replay.state = 'paused'; showReplay(); };
   $('restart').onclick = () => { stopReplay(); showReplay(); };
   $('seek').oninput = () => seek($('seek').value / 1000);
@@ -5083,7 +5559,7 @@ function setupPlayer() {
   };
   $('pMode').onclick = () => {
     const mode = rp.mode === 'sequence' ? 'together' : 'sequence', playing = rp.state === 'playing';
-    rp.mode = mode; stopReplay();
+    rp.mode = mode; state.prefs.replayInTurn = mode === 'sequence'; stopReplay();
     if (playing) play(mode); else showReplay();
   };
   $('pRestart').onclick = () => {

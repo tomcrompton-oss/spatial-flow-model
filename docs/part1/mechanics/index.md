@@ -58,7 +58,7 @@ negligible mass moving under no other force (though a particle may be held still
 planet). The mechanics are described first in [Newtonian](newtonian.md) terms, then with
 [special relativity](special-relativistic.md). The Newtonian version is run as a simulation on its own page. The
 version with special relativity is the flow model itself, and it is run in [The Four Tests](../tests/index.md) and on
-the black hole pages that follow them. [The Four Clocks](four-clocks.md) then shows what the special relativistic
+the black hole pages that follow them. [The Seven Dials](four-clocks.md) then shows what the special relativistic
 version means for time.
 
 ## The velocity of space

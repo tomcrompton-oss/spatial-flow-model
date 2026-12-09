@@ -36,6 +36,7 @@ its page.
 - [The Background Panel](background.md): what is drawn behind the paths, from the flow of space to falling space and
   the bodies.
 - [Replay](replay.md): playing a run, together or in turn, at a chosen speed.
+- [Clocks](clocks.md): showing each path's own time, as clock faces, a counter, bars or coloured paths.
 - [Layout](layout.md): two views side by side, and hiding the panel.
 - [Sharing and the Player](sharing.md): links to what is on screen, and players to embed in a page.
 - [The Studio](studio.md): starting the studio, opening the runs in `logs/`, and saving and loading configs.

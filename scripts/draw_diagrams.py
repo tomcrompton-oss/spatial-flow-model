@@ -437,44 +437,6 @@ def spacefall():
   return W, H, shapes
 
 
-def fourclocks():
-  """the four clocks round a body with space falling in: 1 far away at rest (the base time), 2 falling from rest far
-  away with the space (at rest in its space: no dilation), 3 held still on the surface (moving up through its space
-  at u: dilated, as general relativity has it), 4 thrown up from the surface at the escape speed (moving through its
-  space faster still: more dilated)"""
-  W, H = 760, 470
-  cx, cy, R = 140, 180, 62
-  shapes = inflow(cx, cy, R, (30, 40, 430, 320), skip=near([(cx + R + 16, cy), (cx + 70, cy - 92), (cx + 96, cy + 70)], 44), step=58,
-                  colour='u')
-  shapes += [ellipse(cx, cy, R, R, 'sun', 0, 'sun'), text(cx, cy + 5, 'body', 'ink', 0.85, anchor='middle')]
-  c3 = (cx + R + 15, cy)                                  #3 held still on the surface: moving up through space at u
-  shapes += clock(*c3) + [arrow((c3[0] + 16, cy), (c3[0] + 66, cy), 'w', 2.2),
-                          text(c3[0] + 42, cy - 10, 'w = u', 'w', 1.0, anchor='middle', math_=True),
-                          text(c3[0], cy + 34, '3', 'ink', 1.15, anchor='middle', bold=True)]
-  c2 = (cx + 70, cy - 92)                                 #2 falling with the space
-  shapes += clock(*c2) + [arrow((c2[0] - 12, c2[1] + 11), (c2[0] - 40, c2[1] + 38), 'u', 2.2),
-                          text(c2[0] + 20, c2[1] + 30, 'w = 0', 'u', 1.0, math_=True),
-                          text(c2[0], c2[1] - 22, '2', 'ink', 1.15, anchor='middle', bold=True)]
-  a = math.atan2(70, 96)
-  c4 = (cx + 96, cy + 70)                                 #4 thrown up from the surface at the escape speed
-  shapes += clock(*c4) + [arrow((c4[0] + 12*math.cos(a), c4[1] + 12*math.sin(a)), (c4[0] + 66*math.cos(a), c4[1] + 66*math.sin(a)), 'v', 2.2),
-                          text(c4[0] + 66, c4[1] + 26, 'w ≈ 2u', 'v', 1.0, math_=True),
-                          text(c4[0] - 22, c4[1] + 24, '4', 'ink', 1.15, anchor='middle', bold=True)]
-  c1 = (620, 170)
-  shapes += clock(*c1) + [text(c1[0], c1[1] + 34, '1', 'ink', 1.15, anchor='middle', bold=True),
-                          text(c1[0] + 24, c1[1] + 5, 'at rest, far away', 'ink', 0.85)]
-  shapes += [line((470, 40), (470, 320), 'faint', dash=True, width=0.8), text(500, 300, 'far away: space at rest', 'faint', 0.85)]
-  rows = (('1', 'far away, at rest in still space', 'the base time'),
-          ('2', 'falling in from rest far away, with the space: at rest in its space', 'keeps clock 1\'s time'),
-          ('3', 'held still on the surface, where space falls past at u: moving up through it at u', 'runs slow'),
-          ('4', 'thrown up from the surface at the escape speed: moving up through space faster than 3', 'runs slower still'))
-  for k, (who, what, rate) in enumerate(rows):
-    y = 360 + 24*k
-    shapes += [text(40, y, who, 'ink', 0.95, bold=True), text(64, y, what, 'ink', 0.85),
-               text(720, y, rate, 'ink', 0.85, anchor='end')]
-  return W, H, shapes
-
-
 def groundclock():
   """a clock held still on the ground runs slow, seen two ways: in general relativity's usual picture it is lower in the
   gravitational potential; in the flow picture space falls past it, so it is moving up through its space at the escape
@@ -3178,8 +3140,7 @@ def tailtube():
   return W, H, shapes
 
 
-DIAGRAMS = {'seamkinds': seamkinds, 'seamclosed': seamclosed, 'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'fourclocks': fourclocks,
-            'redshift': redshift, 'bending': bending, 'precession': precession, 'shapiro': shapiro,
+DIAGRAMS = {'seamkinds': seamkinds, 'seamclosed': seamclosed, 'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'redshift': redshift, 'bending': bending, 'precession': precession, 'shapiro': shapiro,
             'funnel': funnel, 'falling': falling, 'spacetime': spacetime,
             'spacefall': spacefall, 'twister': twister, 'twobodies': twobodies, 'movingbodies': movingbodies, 'pipeline': pipeline, 'classes': classes, 'midpoint': midpoint, 'onepotential': onepotential, 'squeeze': squeeze, 'selfmoving': selfmoving, 'othersflow': othersflow, 'ownspace': ownspace, 'grazing': grazing, 'desitter': desitter, 'jupiterrays': jupiterrays, 'carrying': carrying, 'peeling': peeling, 'pairs': pairs, 'dumbhole': dumbhole, 'hollowsphere': hollowsphere, 'shelloptions': shelloptions, 'potentialflow': potentialflow, 'threebodies': threebodies, 'watershed': watershed, 'stretched': stretched, 'lunarranging': lunarranging, 'jupiterlight': jupiterlight, 'bounce': bounce, 'reverse': reverse, 'outflow': outflow, 'whitetime': whitetime}
 FOLDER = {'seamkinds': PART2, 'seamclosed': PART2, 'wavering': PART5, 'wavedirections': PART5, 'spinswirl': PART4, 'seamwhy': PART2, 'seamprofile': PART2, 'seamlevels': PART2, 'seamrule': PART2, 'seamframes': PART2, 'seamfold': PART2, 'redshift': TESTS, 'bending': TESTS, 'precession': TESTS, 'shapiro': TESTS,

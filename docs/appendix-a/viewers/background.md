@@ -49,7 +49,8 @@ space moves only while a replay plays, and at the replay's own speed, so somethi
 with it. While the replay is paused or stopped it stands still. Rings that keep time are laid out so that one of
 them passes through the place of the first path shown, each time the replay starts, loops or is moved. Something that
 falls with space is then seen riding its ring all the way down. **Reset** puts a layer back as it was. These settings are kept in your
-browser, not in the run's files, and are the same in both views.
+browser, not in the run's files, and are the same in both views. The one exception is that a run's files can ask for
+falling space to keep time with the replay, which holds until you set the box yourself.
 
 ## Bodies
 

@@ -1,0 +1,12 @@
+six clocks round a planet of 1.4 solar masses, 12 km in radius (rs = 4134.55 m, the surface at 2.9024 rs), for 0.000336736 s of the global time: the fall from 12 rs to the surface
+a seventh clock is the global time itself, which the viewer draws: the time of a clock at rest infinitely far away
+integrator: the relativistic flow's second-order step (SpecialFlowCalculator, order 2); each step 0.0005 r / max(|v|, |u|), and again at half that
+the rising clock: thrown up from the surface at the escape speed; Schwarzschild's rise gets to 9.8480 rs (40.72 km) in the run
+the dropped clock: let go at 6.7067 rs (27.73 km), so that Schwarzschild's fall from rest there to the surface takes the run
+clock      global time (s)     own time (s)       rate  half step      exact  ends (rs) should end (rs)
+falling       3.367361e-04     3.367361e-04   1.000000   1.000000   1.000000     2.9024         2.9024
+dropped       3.367361e-04     3.229635e-04   0.959100   0.959100   0.959100     2.9024         2.9024
+orbiting      3.367361e-04     3.009392e-04   0.893694   0.893694   0.893694     7.4512         7.4512
+surface       3.367361e-04     2.726220e-04   0.809601              0.809601     2.9024         2.9024
+rising        3.367361e-04     2.386840e-04   0.708816   0.708816   0.708816     9.8480         9.8480
+horizon       3.367361e-04     0.000000e+00   0.000000              0.000000     1.0000         1.0000

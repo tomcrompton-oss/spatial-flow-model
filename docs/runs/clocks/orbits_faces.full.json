@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "orbits_faces.prefs.json",
+  "config": "orbits_faces.config.json"
+}

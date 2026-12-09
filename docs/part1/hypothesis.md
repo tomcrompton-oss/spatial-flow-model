@@ -82,10 +82,14 @@ classical Newtonian picture, in which the stone falls through space that stands 
 space itself, falling in, and the stone is carried along with them. Press play to watch.*
 [Open full screen](../../viewer/index.html?state=z3VFBbsIwEPwK2ksvjgmhtGoeUAmVQ1WOCCHX2RC3xo5sJxGN8vdukpZCJT6AT6MZ72pmtoUa0hmDWmHjId204CrTgw1wPu3x1JdCYi60_kM7H6xBnlda8w9vDTC4rm23DEqHOW1twRe2WcuiEe7Ly0LpDFIa8sgG5VWEYoV7NJf0s7bNJaFQZy94PJEOSy2OK2tLSIOrTsy6RKRdsICup3ylQ2-jGwNTzOh-Ho-Px-wcXxMozLuQn3tnq94lrFGjDJhNxu13foKmVs6aA5pAvQR1wKUJ6Gqh6TsxudVDHkMNUZyfedL-VbhL4uQhmiVR_LibxVGSRPMnLn1NKzKV5-jQSOxPte3YzZ5tHFya3uKbMns_frzpa5IpIYOqEdKYAdWBbjiCOm-hHbxkv71laLwK1GzCF13XfQM){ target=_blank }
 
-A clock held still near the body is then not really still. Space is streaming inward past it, so the clock is moving
-outward through its space at the escape speed, like a swimmer who has to swim against the tide just to stay in one
-place. Special relativity slows a moving clock, and for this speed it slows the clock by exactly the amount that
-general relativity requires.
+This is just another way of looking at the Newtonian view of gravity.
+
+In general relativity, clocks record time differently depending on where they are in a gravitational potential. Take
+two clocks: one stationary and far away, the second on the surface of the Earth. If we take the view that space falls
+to the Earth, then the clock held still on the ground is not really still. Space is streaming down past it, so the
+clock is moving up through its space at the escape speed, like a swimmer who has to swim against the tide just to
+stay in one place. Special relativity slows a moving clock, and for this speed it slows the clock by exactly the
+amount that general relativity requires.
 
 ![Two pictures of a clock on the ground and a clock at rest far away. In both, the clock on the ground shows an earlier hour. On the left, general relativity: nothing moves, and the clock on the ground is lower in the gravitational potential, so it runs slow. On the right, spatial flow: space is at rest far away and falls in lower down, past the clock on the ground, so that clock is moving up through its space at the escape speed, and it runs slow by the same amount.](images/groundclock.svg)
 

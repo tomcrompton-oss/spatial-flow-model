@@ -77,7 +77,7 @@ def escapes(folder, calc, i):
 
 
 def writeViewerFiles(folder, name, made, selection=(('pos_x', 'pos_y'),), styles=None, preferences=None, frames=None,
-                     background=None):
+                     background=None, lines=None, entry=None):
   """
   a full config for the viewer in folder: <name>.full.json naming its .prefs.json and .config.json, for the
   csvs in made, [(path, colour)] or [(path, colour, line style)]; selection is the column pairs to plot, styles (colour -> the viewer's path styles)
@@ -86,12 +86,16 @@ def writeViewerFiles(folder, name, made, selection=(('pos_x', 'pos_y'),), styles
   frames: a calculator whose steady flow is the run's background: <name>.backgrounds.json (engine/backgrounds.py
   steadyBackground - u and g on a polar grid round the bodies, and the seam of a flow with one), named in each csv's
   log, for the browser viewer; background (name, description) names it in the viewer's Background menu
+  lines: [(label, [(n, 2) arrays, in metres])] drawn with that background: a body's surface, say
+  entry: more settings for every result's config entry, such as {'arrowV': True} for a velocity arrow at each path's head
   """
   if frames is not None:
     #the steady flow as a backgrounds file (engine/backgrounds.py), named in each csv's log
     bg = Backgrounds()
-    steadyBackground(bg, frames, boxAround([path for path, *_ in made]), background[0] if background else 'the flow',
-                     background[1] if background else None)
+    b = steadyBackground(bg, frames, boxAround([path for path, *_ in made]), background[0] if background else 'the flow',
+                         background[1] if background else None)
+    for label, drawn in lines or []:
+      b.lines(label, lambda t, drawn=drawn: drawn)
     bg.write(os.path.join(folder, name + '.backgrounds.json'))
     for path, *_ in made:
       with open(path[:-4] + '.log', 'a') as log:
@@ -99,7 +103,7 @@ def writeViewerFiles(folder, name, made, selection=(('pos_x', 'pos_y'),), styles
   styles = styles or (lambda colour, style='solid': {'pos': [colour, style, colour]})
   results = [{'path': path, 'relative': os.path.basename(path), 'visible': True, 'straight': False, 'ends': False,
               'periapsis': False, 'apoapsis': False, 'styles': styles(colour, *style),
-              'selection': [list(pair) for pair in selection], 'group': None, 'hiddenOrbits': []}
+              'selection': [list(pair) for pair in selection], 'group': None, 'hiddenOrbits': [], **(entry or {})}
              for path, colour, *style in made]
   config = {'kind': 'config', 'version': 1, 'results': results, 'selected': made[0][0], 'background': None, 'timeInterval': ''}
   prefs = {'kind': 'preferences', 'version': 1, 'preferences': {'mode': 'xy', 'equalAspect': True, 'showFlow': False,

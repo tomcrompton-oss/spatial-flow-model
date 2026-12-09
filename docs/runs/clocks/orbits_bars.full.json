@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "orbits_bars.prefs.json",
+  "config": "orbits_bars.config.json"
+}
