@@ -9,8 +9,6 @@
     "showMarkers": false,
     "showBodies": true,
     "showPathLegend": true,
-    "legendBox": "closed",
-    "groupLegend": true,
     "showFieldKey": false,
     "ctTime": true,
     "unit": 5,
@@ -18,6 +16,8 @@
     "showFlowLines": true,
     "showCones": true,
     "showSchwarzschild": true,
+    "legendBox": "closed",
+    "groupLegend": true,
     "replaySpeed": "5"
   }
 }

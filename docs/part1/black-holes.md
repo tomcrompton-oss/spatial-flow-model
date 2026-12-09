@@ -75,13 +75,13 @@ the space there.
 The player below draws this map twice, in two different times, from a simulated fall. The hole is at the right-hand
 edge, so the faller moves from left to right:
 
-<iframe src="../../viewer/index.html?player&state=z7VNtj5QwEP4rm_oVOBb35Y5vetHEeMZEzRlz2Wy6MEC125K2wOGG_-5MYRc1Mfrd24Rl5unwzMszPbGWpcuAtQI6y9KHEzONIuOBRdEV2VeVlvCO17OxP0iefYuKRsroq9WKBeyPR7tdwGoDBVKeWKOEY-kqYLbS3WupO5YWXFqYAAEyfwv9BTzqHFjKnDgCpsjcJzJSZxqYGe6EAvszeKt_A77cc9kQNLEaqCXvP9YAOZKvkZkS3GrZHBVls4hIKEHlL_UjApnUFkMDVhrd1Hf-ZOQfiMw20vnmfOeYQ-6TONmEyySMb_bLdbhah3EcZbaloFZYcZBzF85wUVbuUpzjCvkdheLwLihLFU4UZ6ClNmfHup6YWM5thQViNVjZ3Cc3Rnf3v7qfL642B-FetWB6L7_n8m3UmtRnzxK-vc432LbVUmD7U06hSky6w2QWJGROUJm4LPjZ_hGj6d171f24zrVWIs9BvaekRI_HnchdhcswDOPyIRomzzfJJqZfFAdkXt-cPXq2q1WyPCNIccCBUxbSg7kKFgUuxEIopxfk0U5O6r5RDkzLJcYhUmjpd29qyffhl-HvEgYsF0UBBlQGvpEh-B9vzNP9eLof_3g_sA6OY2hRiRgXh_dgxs3GP2ytHF8245Kb0XadsG6CgR9HK9NYduM_Ra-Y93g6HMXBGVrhULI42pIY3zHrMlpjiFBU9wsSefpoRD6gYB4Yhh8" width="100%" height="520" loading="lazy" title="One fall into a black hole, against Schwarzschild's time and against the flow's time, over lines of falling space and light cones"></iframe>
+<iframe src="../../viewer/index.html?player&state=z7VNtj5NAEP4rzfoVOIqlveObXjQxnjFRc8ZcmmYLQ1nd7pLdBQ4b_rszCy1qNPG714Qy8-zwzMsze2Ity5YBawV0lmUPJ2YaRcYDi6Irsq8qLeEdr2djt5c8_xaVjZTRV6sVC9hfj7bbgNUGSqQ8sUYJx7JVwGylu9dSdywrubQwAQJk8Rb6C3jUBbCMOXEETJG7T2RkzjQwM9wJBfZn8Fb_Bny557IhaGI1UEvef6wBCiRPkZkS3GrZHBVls4hIOIAqXupHBHKpLYYG7GB0U9_5k5F_IDLbSOeb851jDrlL4mQdLpMwvtklSZiuwzSJcttSUCus2Mu5C2e4OFTuUpzjCvkdheLwLijLFE4UZ6ClNmfHup6YWMFthQViNVjZ3Cc3Rnf3v7qfL642e-FetWB6L7_n8m3UmtRnzxK-uS7W2LbVUmD7U06hDph0i8ksSMidoDJxWfCz3SNG07v3qvtxnWutRFGAek9JiR6PO1G4CpdhGMblQzRMnq-TdUy_KA7IvL45e_RsVqtkeUaQYo8DpyykB3MVLEpciIVQTi_Io52c1H2jHJiWS4xDpNTS797Uku_DL8MfJVym4SoNMSVJGLBClCUYUDn4Robgf7wxT_fj6X784_3AOjiOoUUlYlwc3oMZNxv_sLXD-LI5l9yMtuuEdRMM_DhaucayG_8peuW8x9PhKA7O0AqHksXRhsT4jlmXUYohQlHdL0jk6aMR-YCCeWAYfgA" width="100%" height="520" loading="lazy" title="One fall into a black hole, against Schwarzschild's time and against the flow's time, over lines of falling space and light cones"></iframe>
 
 *Distance from the hole across, and time up. Left, Schwarzschild's time. Right, the flow's time. The thin lines are
 falling space, the small cones show which ways light can go from each point, and the dotted line is the horizon. The
 faller (blue) is the same in both, $2.5\,r_s$ from the hole at the start. On the right it crosses the horizon after
-78 s and reaches the centre after 104 s. On the left it climbs beside the horizon and never reaches it.*
-[Open full screen](../../viewer/index.html?state=z7VNtj5QwEP4rm_oVOBb35Y5vetHEeMZEzRlz2Wy6MEC125K2wOGG_-5MYRc1Mfrd24Rl5unwzMszPbGWpcuAtQI6y9KHEzONIuOBRdEV2VeVlvCO17OxP0iefYuKRsroq9WKBeyPR7tdwGoDBVKeWKOEY-kqYLbS3WupO5YWXFqYAAEyfwv9BTzqHFjKnDgCpsjcJzJSZxqYGe6EAvszeKt_A77cc9kQNLEaqCXvP9YAOZKvkZkS3GrZHBVls4hIKEHlL_UjApnUFkMDVhrd1Hf-ZOQfiMw20vnmfOeYQ-6TONmEyySMb_bLdbhah3EcZbaloFZYcZBzF85wUVbuUpzjCvkdheLwLihLFU4UZ6ClNmfHup6YWM5thQViNVjZ3Cc3Rnf3v7qfL642B-FetWB6L7_n8m3UmtRnzxK-vc432LbVUmD7U06hSky6w2QWJGROUJm4LPjZ_hGj6d171f24zrVWIs9BvaekRI_HnchdhcswDOPyIRomzzfJJqZfFAdkXt-cPXq2q1WyPCNIccCBUxbSg7kKFgUuxEIopxfk0U5O6r5RDkzLJcYhUmjpd29qyffhl-HvEgYsF0UBBlQGvpEh-B9vzNP9eLof_3g_sA6OY2hRiRgXh_dgxs3GP2ytHF8245Kb0XadsG6CgR9HK9NYduM_Ra-Y93g6HMXBGVrhULI42pIY3zHrMlpjiFBU9wsSefpoRD6gYB4Yhh8){ target=_blank }
+83 s and reaches the centre after 111 s. On the left it climbs beside the horizon and never reaches it.*
+[Open full screen](../../viewer/index.html?state=z7VNtj5NAEP4rzfoVOIqlveObXjQxnjFRc8ZcmmYLQ1nd7pLdBQ4b_rszCy1qNPG714Qy8-zwzMsze2Ity5YBawV0lmUPJ2YaRcYDi6Irsq8qLeEdr2djt5c8_xaVjZTRV6sVC9hfj7bbgNUGSqQ8sUYJx7JVwGylu9dSdywrubQwAQJk8Rb6C3jUBbCMOXEETJG7T2RkzjQwM9wJBfZn8Fb_Bny557IhaGI1UEvef6wBCiRPkZkS3GrZHBVls4hIOIAqXupHBHKpLYYG7GB0U9_5k5F_IDLbSOeb851jDrlL4mQdLpMwvtklSZiuwzSJcttSUCus2Mu5C2e4OFTuUpzjCvkdheLwLijLFE4UZ6ClNmfHup6YWMFthQViNVjZ3Cc3Rnf3v7qfL642e-FetWB6L7_n8m3UmtRnzxK-uS7W2LbVUmD7U06hDph0i8ksSMidoDJxWfCz3SNG07v3qvtxnWutRFGAek9JiR6PO1G4CpdhGMblQzRMnq-TdUy_KA7IvL45e_RsVqtkeUaQYo8DpyykB3MVLEpciIVQTi_Io52c1H2jHJiWS4xDpNTS797Uku_DL8MfJVym4SoNMSVJGLBClCUYUDn4Robgf7wxT_fj6X784_3AOjiOoUUlYlwc3oMZNxv_sLXD-LI5l9yMtuuEdRMM_DhaucayG_8peuW8x9PhKA7O0AqHksXRhsT4jlmXUYohQlHdL0jk6aMR-YCCeWAYfgA){ target=_blank }
 
 The left panel uses Schwarzschild's time, the time of an observer holding still far away and the usual way of drawing
 a black hole. The light cones narrow as they approach the horizon and close up at it, and the falling observer (blue)
@@ -108,82 +108,84 @@ recede faster than light.
 
 ## Falling in
 
-The simulations use a hole of 4 million solar masses, about the size of Sagittarius A\* at the centre of our galaxy.
-Its Schwarzschild radius is $1.18\times10^{10}$ m, about 17 times the Sun's radius, and light takes $r_s/c = 39.4$ s
-to cross it.
+The simulations use a hole of 4.30 million solar masses, the mass of Sagittarius A\* at the centre of our galaxy, as
+the GRAVITY collaboration measured it in 2022 from the orbits of the stars close to it. Its Schwarzschild radius is
+$1.27\times10^{10}$ m, about 18 times the Sun's radius, and light takes $r_s/c = 42.4$ s to cross it.
 
-An observer at $20\,r_s$ holds still against the flow and stays there. A traveller falls in from rest far away,
+An observer at $17\,r_s$ holds still against the flow and stays there. A traveller falls in from rest far away,
 moving with the space, so its speed relative to space is zero all the way down. The traveller passes the observer at
 $t = 0$, and they set their clocks together. On the way in, the traveller sends a light signal straight back out
-every minute and a half by its own clock, 26 signals in all.
+every 75 seconds by its own clock, 26 signals in all. The last is sent 1.1 seconds before it crosses the
+horizon.
 
 <iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_fall.full.json" width="100%" height="480" loading="lazy" title="Falling into a black hole"></iframe>
 
 *Distance from the hole across, time up, with the hole at the right, as in the player above, so that the
 traveller falls from left to right. Blue: the traveller. Orange: its signals, climbing back out to the observer at
-$20\,r_s$. Purple: the signal sent from inside the horizon. The solid line at $x = 0$ is the hole, and the dotted lines
+$17\,r_s$. The solid line at $x = 0$ is the hole, and the dotted lines
 either side are its horizon.*
 [Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_fall.full.json){ target=_blank }
 
-For the traveller, the trip is uneventful. It reaches the horizon after **2323.3 s** (38.7 minutes) on its own clock,
-and the centre **26.3 s** later. With w = 0 throughout, its clock keeps the flow's time exactly. The observer sees
+For the traveller, the trip is uneventful. It reaches the horizon after **1951.1 s** (32.5 minutes) on its own clock,
+and the centre **28.2 s** later. With w = 0 throughout, its clock keeps the flow's time exactly. The observer sees
 something quite different:
 
-| Signal sent (traveller's clock, s) | Sent from ($r_s$) | Arrives at $20\,r_s$ (s) | Exact general relativity (s) | Gap since the last (s) |
+| Signal sent (traveller's clock, s) | Sent from ($r_s$) | Arrives at $17\,r_s$ (s) | Exact general relativity (s) | Gap since the last (s) |
 | --- | --- | --- | --- | --- |
-| 90 | 19.49 | 116.14 | 116.14 |  |
-| 180 | 18.97 | 232.73 | 232.73 | 116.6 |
-| 270 | 18.44 | 349.80 | 349.80 | 117.1 |
-| 360 | 17.90 | 467.39 | 467.39 | 117.6 |
-| 450 | 17.36 | 585.52 | 585.52 | 118.1 |
-| 540 | 16.80 | 704.25 | 704.25 | 118.7 |
-| 630 | 16.24 | 823.62 | 823.62 | 119.4 |
-| 720 | 15.67 | 943.67 | 943.67 | 120.1 |
-| 810 | 15.09 | 1064.48 | 1064.48 | 120.8 |
-| 900 | 14.49 | 1186.11 | 1186.11 | 121.6 |
-| 990 | 13.89 | 1308.63 | 1308.63 | 122.5 |
-| 1080 | 13.27 | 1432.15 | 1432.15 | 123.5 |
-| 1170 | 12.63 | 1556.79 | 1556.79 | 124.6 |
-| 1260 | 11.98 | 1682.67 | 1682.67 | 125.9 |
-| 1350 | 11.31 | 1809.97 | 1809.97 | 127.3 |
-| 1440 | 10.62 | 1938.91 | 1938.91 | 128.9 |
-| 1530 | 9.91 | 2069.75 | 2069.75 | 130.8 |
-| 1620 | 9.17 | 2202.84 | 2202.84 | 133.1 |
-| 1710 | 8.40 | 2338.67 | 2338.67 | 135.8 |
-| 1800 | 7.59 | 2477.93 | 2477.93 | 139.3 |
-| 1890 | 6.74 | 2621.63 | 2621.63 | 143.7 |
-| 1980 | 5.83 | 2771.41 | 2771.41 | 149.8 |
-| 2070 | 4.84 | 2930.25 | 2930.25 | 158.8 |
-| 2160 | 3.73 | 3104.66 | 3104.66 | 174.4 |
-| 2250 | 2.43 | 3315.71 | 3315.71 | 211.1 |
-| 2340 | 0.51 | never: reaches the centre at 2362.06 | 2362.06 | |
+| 75 | 16.57 | 99.22 | 99.22 |  |
+| 150 | 16.13 | 198.86 | 198.86 | 99.6 |
+| 225 | 15.69 | 298.96 | 298.96 | 100.1 |
+| 300 | 15.24 | 399.54 | 399.54 | 100.6 |
+| 375 | 14.78 | 500.64 | 500.64 | 101.1 |
+| 450 | 14.31 | 602.29 | 602.29 | 101.7 |
+| 525 | 13.84 | 704.54 | 704.54 | 102.3 |
+| 600 | 13.36 | 807.44 | 807.44 | 102.9 |
+| 675 | 12.87 | 911.05 | 911.05 | 103.6 |
+| 750 | 12.38 | 1015.43 | 1015.43 | 104.4 |
+| 825 | 11.87 | 1120.65 | 1120.65 | 105.2 |
+| 900 | 11.35 | 1226.82 | 1226.82 | 106.2 |
+| 975 | 10.82 | 1334.02 | 1334.02 | 107.2 |
+| 1050 | 10.27 | 1442.40 | 1442.40 | 108.4 |
+| 1125 | 9.71 | 1552.12 | 1552.12 | 109.7 |
+| 1200 | 9.13 | 1663.37 | 1663.37 | 111.2 |
+| 1275 | 8.54 | 1776.40 | 1776.40 | 113.0 |
+| 1350 | 7.92 | 1891.54 | 1891.54 | 115.1 |
+| 1425 | 7.28 | 2009.25 | 2009.25 | 117.7 |
+| 1500 | 6.61 | 2130.15 | 2130.15 | 120.9 |
+| 1575 | 5.90 | 2255.17 | 2255.17 | 125.0 |
+| 1650 | 5.14 | 2385.79 | 2385.79 | 130.6 |
+| 1725 | 4.33 | 2524.65 | 2524.65 | 138.9 |
+| 1800 | 3.43 | 2677.27 | 2677.27 | 152.6 |
+| 1875 | 2.39 | 2859.87 | 2859.87 | 182.6 |
+| 1950 | 1.03 | 3352.30 | 3352.30 | 492.4 |
 
-*(Times are the flow's time. The observer's own clock, holding still at $20\,r_s$, runs at 0.975 of it. An observer
+*(Times are the flow's time. The observer's own clock, holding still at $17\,r_s$, runs at 0.970 of it. An observer
 further out sees the same gaps, a constant time later. The simulation agrees with exact general relativity on every signal to within a
 ten-thousandth of a second.)*
 
-The signals are sent every minute and a half, but they arrive further and further apart, from 1.9 minutes to 3.5.
-Each one starts deeper in the well, where the flow is faster, so it climbs out more slowly. The first takes 26
-seconds to reach the observer, and the twenty-fifth, sent from $2.4\,r_s$, takes nearly 18 minutes. A signal sent closer to the
-horizon would take longer still, and one sent exactly at the horizon would hold still there for ever. So the
-observer never sees the traveller cross. The signals arrive later and later, more and more redshifted, and slowly
-fade out. The last signal, sent from inside the horizon, goes inward, carried by space falling faster than it can
-climb. It reaches the centre and never arrives at all.
+The signals are sent every 75 seconds, but they arrive further and further apart, from 100 seconds to 183. Each one
+starts deeper in the well, where the flow is faster, so it climbs out more slowly. The first takes 24 seconds to
+reach the observer. The last, sent from $1.03\,r_s$ only 1.1 seconds before the traveller crosses the horizon, takes
+23 minutes, and arrives more than 8 minutes after the one before it. A signal sent closer to the horizon would take
+longer still, and one sent exactly at the horizon would hold still there for ever. So the observer never sees the
+traveller cross. The signals arrive later and later, more and more redshifted, and slowly fade out. A signal sent
+from inside the horizon would go inward, carried by space falling faster than it can climb, and never arrive at all,
+as the flashes below show.
 
 None of this needs a special theory of the horizon. It is light at $c$ through space that is falling at nearly $c$.
 
 ### Light cones in space
 
 The same fall in space, rather than in spacetime. At $3$, $1.5$, $1$ and $0.6\,r_s$ the traveller sends a flash of
-light in twelve directions, each followed for $0.4\,r_s/c$ (15.8 s):
+light in twelve directions, each followed for $0.4\,r_s/c$ (16.9 s):
 
-<iframe src="../../viewer/index.html?player&state=z7dtBb9owFAfwr1J51yR1HBICt02atEqVJu1aVSgkDnh1YxQ7oaziu-_ZFDQe3XarVPVdwBjn2f4lh_wPfmYjm6cRG5XcWja_e2b90PnGHUuSa9--XuqqfvhmtPyzuWh1ZdfSJu2gdfLTmo5F7J9_399HbNPLFoo_M7s225uurbT-oboVdLl-kBHTciW75ot5YnNWa2NlA1VXvRk2t-Gfw7h9xHppB-1CqTCTr7QQXBRxKmI-WwgRixLaSW1HP2hUVi21PM5jXV-p1dqxOVxoocNVHdR3figs9dTL5h2sP2K10aY__rBu5yuxxu-wYbAaWJk9XWT6pXJfR9nvAmwYHRa6Md6VfRLVtGwK2Jg1WsEGX6qCA5S9h3JWalk75RcCtwEuWzzBaP-9C4oB5LiatWoa2X33k_ry_vogwhecvxcRuSzKbPIGIimJIBFBIkgkIxEkMiERJJKTCBIpSASJTEkEiZQkgkRmJHIuktI7Kxahd9YzkZRyzaUIPSNYhHINFqFcg0Uo12ARyjVYhHINFqFcg0Uo12ARyjVIhHLNhQi9s56JCMo1lyL0jGARyjVYhHINFqFcg0Uo12ARyjVYhHINFqFcg0Uo1yARyjUXIvTOeiaSvaNcU1Z53ZRvIJKSCBIRJIJEMhJBIhMSQSI5iSCRgkSQyJREkEhJIkjktVyTfWSRV3PNxxZJSSSI7A-HpaAdZ9OSpwXPJlkixIRznkd5yjORFpMiy5JcTKI4LYqcZ3yawqBpKko-iy67YNJlVT_4if0hJ-bW8qrVZnulOmeu_K-1gcWDmHqUN52T_VhpGAc9rdEw8GQXtiZ9DXwuKo3FNNy3PM5n4b5FrFFtK3vZ1fKwN1hHBTIj8POI6Won-0C7gg8PV1e66g9tt1XWvXTL6vHQqg2sdwjXhCfHbG9VJ-3pz2NzOHypcALsc9-bbZjGPwYD1Gdx_Di4cPgL7K1y_lYnhb-Jv2S461vVuLXvFNC5kX7D6angy5Gy_9T7S5H9_jc" width="100%" height="480" loading="lazy" title="Flashes of light falling into a black hole"></iframe>
+<iframe src="../../viewer/index.html?player&state=z7dtPb9owFADwr1J514TFzh8Ct02atEqVJu1aVSgkDnh1YxQ7UFbx3fdsCioPtt0qVbwLGMd-fv45B97BL2zNpjxiayU3lk3vX1g_dL5xz0ajz779ea6r-vG70fJtc9bqyi6lHbWD1qNf1nQsYv98_PAQsVUvWwj-wuzSbG67ttL6p-oW0OX6QUZMy4Xsmq_mmU1ZrY2VDURd9GZY3YUn-3G7iPXSDtqFUGElH2kmElHEXMTJZCZEnBdxlo5qu_aD1sqquZaHdazrK7VYOjaFiRY6XNVBfOeHQqrHXjbtIP-I1Uab_vDDuq2PxBq_w4ZBNpCZPU4y_Vy5b2vZbwNsGB0SXRnvyj6Jalw2BWzMGq1gg69RwQHCPkA4K7WsnfKJwDHAtNkzjPbf26AYQA7ZLFXTyO6HX9SH9_ODSDJLko8iIudFmWbvIMJJBIkIEkEiKYkgkYxEkEhOIkikuCCSXbXImESQSEkiSGRCIqciPCERJMJJ5K0Iv1zXXLcIvSNYRJAIEklJBIlkJIJEchJBIlTXYBGqa7AI1TVYhOoaJEJ1zZkI_Wc9ERFU15yL0DuCRaiuwSJU12ARqmuwCNU1WITqGixCdQ0WoboGi1Bdg0SorjkTof-sJyLpB6pryiqvm_IdRDiJIBFBIkgkJREkkpEIEslJBIkUJIJELtU1-VWLlCSCRCYkcipysa65bhFOIkFkt78sBe04HZcJL5I0S0dCZEmS5FHOk1TwIivSdJSLLIp5UeRJmow5DBpzUSaT6LwLFp1X9aNf2F9yYm4pb1ptNjeqc-bG_1oaSB7E1JO87Zzs15WGcdDTGg0Dj3Zha9LHwPeieCzG_txEHueTcG4Ra1Tbyl52tdzvDfKoQGYN_EnEdLWVfaBdwIeHqytd9fu22yjrXrtl9bRv1QbyHcKc8OaYzZ3qpD0-PDSH_ZcKN8C-9L3ZhGX8azBAfBbHT4MLl7_A3irnj3pU-EP8LcOpb1Tjlr5TQOdK-g3zY8DXK2X_ifeXILvdHw" width="100%" height="480" loading="lazy" title="Flashes of light falling into a black hole"></iframe>
 
 *The traveller (blue) falls along the axis. The grey rings are space itself, falling in faster and faster as it
 nears the hole, at a speed chosen for the picture. Each flash would spread in a circle in still space. Here the whole
 circle is carried inward by the flow (arrows) and stretched by it, as the rings are. At the horizon (circle) no ray
 gains any ground: the one sent straight out holds still. Inside it (purple), every ray ends closer to the centre than
-it began.* [Open full screen](../../viewer/index.html?state=z7dtBb9owFAfwr1J51yR1HBICt02atEqVJu1aVSgkDnh1YxQ7oaziu-_ZFDQe3XarVPVdwBjn2f4lh_wPfmYjm6cRG5XcWja_e2b90PnGHUuSa9--XuqqfvhmtPyzuWh1ZdfSJu2gdfLTmo5F7J9_399HbNPLFoo_M7s225uurbT-oboVdLl-kBHTciW75ot5YnNWa2NlA1VXvRk2t-Gfw7h9xHppB-1CqTCTr7QQXBRxKmI-WwgRixLaSW1HP2hUVi21PM5jXV-p1dqxOVxoocNVHdR3figs9dTL5h2sP2K10aY__rBu5yuxxu-wYbAaWJk9XWT6pXJfR9nvAmwYHRa6Md6VfRLVtGwK2Jg1WsEGX6qCA5S9h3JWalk75RcCtwEuWzzBaP-9C4oB5LiatWoa2X33k_ry_vogwhecvxcRuSzKbPIGIimJIBFBIkgkIxEkMiERJJKTCBIpSASJTEkEiZQkgkRmJHIuktI7Kxahd9YzkZRyzaUIPSNYhHINFqFcg0Uo12ARyjVYhHINFqFcg0Uo12ARyjVIhHLNhQi9s56JCMo1lyL0jGARyjVYhHINFqFcg0Uo12ARyjVYhHINFqFcg0Uo1yARyjUXIvTOeiaSvaNcU1Z53ZRvIJKSCBIRJIJEMhJBIhMSQSI5iSCRgkSQyJREkEhJIkjktVyTfWSRV3PNxxZJSSSI7A-HpaAdZ9OSpwXPJlkixIRznkd5yjORFpMiy5JcTKI4LYqcZ3yawqBpKko-iy67YNJlVT_4if0hJ-bW8qrVZnulOmeu_K-1gcWDmHqUN52T_VhpGAc9rdEw8GQXtiZ9DXwuKo3FNNy3PM5n4b5FrFFtK3vZ1fKwN1hHBTIj8POI6Won-0C7gg8PV1e66g9tt1XWvXTL6vHQqg2sdwjXhCfHbG9VJ-3pz2NzOHypcALsc9-bbZjGPwYD1Gdx_Di4cPgL7K1y_lYnhb-Jv2S461vVuLXvFNC5kX7D6angy5Gy_9T7S5H9_jc){ target=_blank }
+it began.* [Open full screen](../../viewer/index.html?state=z7dtPb9owFADwr1J514TFzh8Ct02atEqVJu1aVSgkDnh1YxQ7UFbx3fdsCioPtt0qVbwLGMd-fv45B97BL2zNpjxiayU3lk3vX1g_dL5xz0ajz779ea6r-vG70fJtc9bqyi6lHbWD1qNf1nQsYv98_PAQsVUvWwj-wuzSbG67ttL6p-oW0OX6QUZMy4Xsmq_mmU1ZrY2VDURd9GZY3YUn-3G7iPXSDtqFUGElH2kmElHEXMTJZCZEnBdxlo5qu_aD1sqquZaHdazrK7VYOjaFiRY6XNVBfOeHQqrHXjbtIP-I1Uab_vDDuq2PxBq_w4ZBNpCZPU4y_Vy5b2vZbwNsGB0SXRnvyj6Jalw2BWzMGq1gg69RwQHCPkA4K7WsnfKJwDHAtNkzjPbf26AYQA7ZLFXTyO6HX9SH9_ODSDJLko8iIudFmWbvIMJJBIkIEkEiKYkgkYxEkEhOIkikuCCSXbXImESQSEkiSGRCIqciPCERJMJJ5K0Iv1zXXLcIvSNYRJAIEklJBIlkJIJEchJBIlTXYBGqa7AI1TVYhOoaJEJ1zZkI_Wc9ERFU15yL0DuCRaiuwSJU12ARqmuwCNU1WITqGixCdQ0WoboGi1Bdg0SorjkTof-sJyLpB6pryiqvm_IdRDiJIBFBIkgkJREkkpEIEslJBIkUJIJELtU1-VWLlCSCRCYkcipysa65bhFOIkFkt78sBe04HZcJL5I0S0dCZEmS5FHOk1TwIivSdJSLLIp5UeRJmow5DBpzUSaT6LwLFp1X9aNf2F9yYm4pb1ptNjeqc-bG_1oaSB7E1JO87Zzs15WGcdDTGg0Dj3Zha9LHwPeieCzG_txEHueTcG4Ra1Tbyl52tdzvDfKoQGYN_EnEdLWVfaBdwIeHqytd9fu22yjrXrtl9bRv1QbyHcKc8OaYzZ3qpD0-PDSH_ZcKN8C-9L3ZhGX8azBAfBbHT4MLl7_A3irnj3pU-EP8LcOpb1Tjlr5TQOdK-g3zY8DXK2X_ifeXILvdHw){ target=_blank }
 
 | Flash from ($r_s$) | Space flowing in at | Rays ending further out than they started |
 | --- | --- | --- |
@@ -197,7 +199,7 @@ it began.* [Open full screen](../../viewer/index.html?state=z7dtBb9owFAfwr1J51yR
 Before, we looked at something falling into a black hole. Now let's imagine a probe that somehow manages to go close
 to a black hole and subsequently escapes. The simulation takes it through three stages:
 
-1. **Down.** It falls from $20\,r_s$, moving with the space as before, to $1.5625\,r_s$, where space falls in at $0.8c$.
+1. **Down.** It falls from $17\,r_s$, moving with the space as before, to $1.5625\,r_s$, where space falls in at $0.8c$.
 2. **Held.** It holds itself still there, against the flow. It is now moving outward through its space at $0.8c$,
    so its clock runs at $\sqrt{1 - 0.8^2} = 0.6$. It stays for as long by its own clock as the fall took.
 3. **Up.** It climbs back out ballistically, launched at the escape speed relative to where it was held: $0.8c$
@@ -217,17 +219,17 @@ On the way, it sends a light signal straight back out every 5 minutes by its own
 <iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_probe.full.json" width="100%" height="480" loading="lazy" title="A probe close to a black hole and back"></iframe>
 
 *The probe (blue): down, held at $1.5625\,r_s$ (where space falls in at $0.8c$), and back out. Orange: its signals
-to the observer at $20\,r_s$. Solid line: the hole. Dotted: its horizon.*
+to the observer at $17\,r_s$. Solid line: the hole. Dotted: its horizon.*
 [Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_probe.full.json){ target=_blank }
 
 | Stage | Probe's clock (s) | Flow's time (s) | Exact general relativity (s) |
 | --- | --- | --- | --- |
-| Down, $20 \to 1.5625\,r_s$ | 2298.3 | 2298.3 | 2298.3 |
-| Held at $1.5625\,r_s$ | 2298.3 | 3830.5 | 2298.3 by its clock, 3830.5 of the flow's |
-| Up, back to $20\,r_s$ | 2298.9 | 2944.1 | 2298.9 and 2944.1 |
-| The whole trip | 6895.4 (1 h 55 min) | 9072.9 (2 h 31 min) | |
+| Down, $17 \to 1.5625\,r_s$ | 1924.2 | 1924.2 | 1924.2 |
+| Held at $1.5625\,r_s$ | 1924.2 | 3207.0 | 1924.2 by its clock, 3207.0 of the flow's |
+| Up, back to $17\,r_s$ | 1924.8 | 2555.9 | 1924.8 and 2555.9 |
+| The whole trip | 5773.2 (1 h 36 min) | 7687.1 (2 h 8 min) | |
 
-*(The climb ends a step past $20\,r_s$, at $20.003\,r_s$, which is why it takes 0.5 s more than the fall. Exact general relativity is
+*(The climb ends a step past $17\,r_s$, at $17.003\,r_s$, which is why it takes 0.5 s more than the fall. Exact general relativity is
 taken to the same point.)*
 
 **For the probe, the trip is symmetrical.** The climb takes as long by its clock as the fall, even though it falls
@@ -236,19 +238,19 @@ slow. But it is climbing against the flow, and that slows its progress outward b
 cancel. In each second on its own clock it gains as much height as it lost in a second at the same place on the way
 down. The climb is the fall run backwards.
 
-**For the flow's time, it is not.** The fall takes 2298 s and the climb 2944 s. The flow's time treats in and out
+**For the flow's time, it is not.** The fall takes 1924 s and the climb 2556 s. The flow's time treats in and out
 differently: it is the time of clocks falling *in* with the space.
 
-**For the observer at $20\,r_s$, it is not symmetrical either**, and this is what the signals show:
+**For the observer at $17\,r_s$, it is not symmetrical either**, and this is what the signals show:
 
 | Leg | Signals sent every (probe's clock) | Arrive every (s) |
 | --- | --- | --- |
-| Down | 300 s | 395 → 508, spreading out |
+| Down | 300 s | 408 → 547, spreading out |
 | Held | 300 s | 500.0 |
-| Up | 300 s | 213 → 242 |
+| Up | 300 s | 201 → 240 |
 
-The light from the landing arrives at 3486 s, the light from the launch at 7317 s, and the probe itself is back at
-9073 s. So the observer *sees* the descent take 3486 s, the stay 3830 s, and the climb only 1756 s. The descent is
+The light from the landing arrives at 3036 s, the light from the launch at 6243 s, and the probe itself is back at
+7687 s. So the observer *sees* the descent take 3036 s, the stay 3207 s, and the climb only 1445 s. The descent is
 stretched out and the climb compressed, by the same Doppler shift as anything moving away and then coming back,
 added to the gravitational redshift. The held stage is the simplest: signals sent every 300 s arrive every 500 s, the
 probe's clock rate of 0.6 exactly. That is the [gravitational redshift](tests/redshift.md) as a stream of pulses.
@@ -256,7 +258,7 @@ probe's clock rate of 0.6 exactly. That is the [gravitational redshift](tests/re
 You might expect the distant observer to see the two legs as mirror images. There is a sense in which
 they are. Schwarzschild's time, the time an observer far away would assign to each event after allowing for the light
 travel time, differs from the flow's time by an amount that depends only on distance. In Schwarzschild's time the
-fall and the climb take **2620.9 s each**, exactly. Which way of setting distant clocks shows the symmetry is a choice.
+fall and the climb take **2239.7 s each**, exactly. Which way of setting distant clocks shows the symmetry is a choice.
 What arrives when is not, and the simulation agrees with exact general relativity on every arrival to a
 ten-thousandth of a second.
 
@@ -274,7 +276,9 @@ gravity and special relativity. The picture that comes with it is simple too:
 - and the distant observer's slowed and frozen view, which is just the light's long climb out.
 
 *The code: studies/hole_maps.py (the fall in the player with light cones) and studies/black_holes.py (fall, flashes and probe), checked against exact general relativity in
-Gullstrand–Painlevé time; the diagrams: scripts/draw_diagrams.py.*
+Gullstrand–Painlevé time; the diagrams: scripts/draw_diagrams.py. The hole's mass is Sagittarius A\*'s, from the GRAVITY
+Collaboration, "Mass distribution in the Galactic Center based on interferometric astrometry of multiple stellar
+orbits", Astronomy & Astrophysics 657, L12 (2022).*
 
 !!! example "Going further"
     - [References: space as a flowing river](../references/references.md#the-model-space-as-a-flowing-river): Gullstrand, Painlevé and the river model.

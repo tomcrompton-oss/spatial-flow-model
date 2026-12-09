@@ -3,15 +3,15 @@ the Black Holes page (docs/part1/black-holes.md): an observer falling into a bla
 to one and comes back, each sending light back out to an observer who stays put, checked against exact general
 relativity
 
-the hole is 4 million solar masses, about the size of Sagittarius A* at the centre of our galaxy (Schwarzschild radius
-rs = 1.18e10 m, rs/c = 39.4 s). the observer who stays put holds still against the flow at START = 20 rs (their
-clock runs at sqrt(1 - rs/r) = 0.975 of the flow's time; one further out sees the same gaps between arrivals, since the
-flow is steady, a constant time later)
+the hole is 4.30 million solar masses, Sagittarius A* at the centre of our galaxy as the GRAVITY collaboration
+measured it (2022; Schwarzschild radius rs = 1.270e10 m, rs/c = 42.36 s). the observer who stays put holds still
+against the flow at START = 17 rs (their clock runs at sqrt(1 - rs/r) = 0.970 of the flow's time; one further out sees
+the same gaps between arrivals, since the flow is steady, a constant time later)
 
   fall     falling from rest at infinity (moving with the flow, w = 0), passing the observer at t = 0 and falling
            through the horizon to the centre (stopped at 0.05 rs), sending light straight out at a steady rate by its
-           own clock, every SIGNAL_EVERY = 90 s (a minute and a half): 26 signals, 25 from outside the horizon (crossed at
-           2323.3 s) and one from inside. x against t: a spacetime diagram, with the
+           own clock, every SIGNAL_EVERY = 75 s: 26 signals, the last 1.1 s before it crosses the horizon
+           (the mass, START and the interval chosen together for that). x against t: a spacetime diagram, with the
            hole and its horizon drawn by the viewer as lines
   flashes  the same fall in space (x, y): at 3, 1.5, 1 and 0.6 rs it sends light out in 12 directions, followed for
            0.4 rs/c, over the flow - the light's circle is carried in with the space, and from the horizon in all of it
@@ -27,7 +27,7 @@ when it was sent, and when it reaches START
 writes logs/blackHoles/blackHoles_<datetime>/: a csv and log for each path, a viewer file per example
 (blackHoles_<example>.full.json), and summary.log; flashes has the steady flow as its backgrounds file
 
-settings: SIGNAL_EVERY=<seconds> sets the falling traveller's signal interval (90 by default; the White Holes study
+settings: SIGNAL_EVERY=<seconds> sets the falling traveller's signal interval (75 by default; the White Holes study
 uses the same, so that the two falls' signals match)
 
 run: python3 studies/black_holes.py      (then: python3 scripts/publish_run.py logs/blackHoles/blackHoles_<datetime>)
@@ -45,10 +45,10 @@ from engine.exact import schwarzschildRadius, fallTime
 from part1_examples import write
 from two_body_escapes import writeViewerFiles
 
-MASS = 4e6*MS
+MASS = 4.30e6*MS         #Sagittarius A*: GRAVITY Collaboration, A&A 657, L12 (2022)
 RS = schwarzschildRadius(MASS)
 GM = G*MASS
-START = 20*RS
+START = 17*RS
 CENTRE = 0.05*RS         #where a path into the hole is stopped
 STEP = 1e-3              #each step moves about this fraction of the distance to the hole
 EVERY = 20               #steps between csv rows
@@ -57,7 +57,7 @@ COLOURS = {'object': '#2a78d6', 'ray': '#eb6834', 'inside': '#8a5cd8'}
 CALC = SpecialFlowCalculator([Body(MASS)], 2)
 X_T = lambda colour, style='solid': {'pos_x / t': [colour, style, colour]}
 COLUMNS = ['t', 'pt', 'pos_x', 'pos_y', 'v_x', 'v_y']
-SIGNAL_EVERY = float(os.environ.get('SIGNAL_EVERY', 90))   #the falling traveller's signals, by its own clock (s)
+SIGNAL_EVERY = float(os.environ.get('SIGNAL_EVERY', 75))   #the falling traveller's signals, by its own clock (s)
 
 
 # --- exact general relativity, in Gullstrand-Painleve time (the flow's) ------------------------------------------
@@ -147,11 +147,11 @@ def fall(folder):
   CALC.initPFreefall(p)
   rows = [row(p)]
   falling(p, lambda p: np.linalg.norm(p.pos) < CENTRE, emitAt, lambda p: emissions.append((p.t, p.pt, p.pos.copy())), rows)
-  lines.append('fall: from rest at infinity, passing START = 20 rs at t = 0; the horizon at proper time %.2f s (exact),'
+  lines.append('fall: from rest at infinity, passing START = 17 rs at t = 0; the horizon at proper time %.2f s (exact),'
                ' %.2f s more to the centre; reached %.3f rs at t %.3f s, proper time %.3f s (exact to there %.3f s)'
                % (fallTime(GM, START, RS), fallTime(GM, RS, 0), np.linalg.norm(p.pos)/RS, p.t, p.pt,
                   fallTime(GM, START, np.linalg.norm(p.pos))))
-  made.append((write(folder, 'fall', CALC, rows, COLUMNS, ['falling from rest at infinity, from 20 rs (t = 0) into the'
+  made.append((write(folder, 'fall', CALC, rows, COLUMNS, ['falling from rest at infinity, from 17 rs (t = 0) into the'
                      ' hole, moving with the flow (w = 0)', lines[-1]]), COLOURS['object'], 'solid'))
   lines.append('  %-3s %10s %10s %10s %12s %12s %12s %12s' % ('ray', 'sent pt', 'r (rs)', 'exact r', 'back at t',
                'exact', 'gap', 'ratio - 1'))
@@ -209,9 +209,9 @@ def flashes(folder):
                  (r/RS, math.sqrt(RS/r), outward, span))
   writeViewerFiles(folder, 'blackHoles_flashes', made, preferences={'showFlow': True, 'showPathLegend': True, 'legendBox': 'closed', 'groupLegend': True,
                    'showSchwarzschild': True}, frames=CALC,
-                   background=('the flow into the hole', 'Space flowing in towards a black hole of 4 million solar'
+                   background=('the flow into the hole', 'Space flowing in towards a black hole of 4.30 million solar'
                                ' masses at the escape speed, u = sqrt(2GM/r), reaching the speed of light at the'
-                               ' Schwarzschild radius (1.18e10 m) and faster inside it; g is the acceleration of'
+                               ' Schwarzschild radius (1.270e10 m) and faster inside it; g is the acceleration of'
                                ' space falling with it, GM/r^2, inward.'))
   return lines
 
@@ -250,7 +250,7 @@ def probe(folder):
   launched = p.t
   u = CALC.flow(p.pos)
   CALC.initPW(p, CALC.addSI(-u, -u))
-  lines.append('probe: fell from 20 rs to %.4f rs (exact %.4f) in %.3f s (exact %.3f s) by its clock and the flow\'s;'
+  lines.append('probe: fell from 17 rs to %.4f rs (exact %.4f) in %.3f s (exact %.3f s) by its clock and the flow\'s;'
                ' held at %.4f rs for %.3f s of its clock (%.3f s of the flow\'s: its clock at %.4f); launched at w = %.5fc'
                ' outward (v = %.5fc)' % (rLand/RS, HOVER/RS, landed, Td, HOVER/RS, Td, launched - landed, rate,
                                          np.linalg.norm(p.w)/C, np.dot(p.v, p.pos)/np.linalg.norm(p.pos)/C))
@@ -260,7 +260,7 @@ def probe(folder):
   lines.append('  climbed back to %.4f rs: %.3f s by its clock (exact %.3f s; the fall took %.3f s), %.3f s of the'
                ' flow\'s time (exact %.3f s); back at t %.3f s, its clock %.3f s'
                % (rTop/RS, p.pt - 2*Td, fallTime(GM, rTop, HOVER), Td, p.t - launched, climbExact, p.t, p.pt))
-  made.append((write(folder, 'probe', CALC, rows, COLUMNS, ['the probe: down from 20 rs to 1.5625 rs, held there, and'
+  made.append((write(folder, 'probe', CALC, rows, COLUMNS, ['the probe: down from 17 rs to 1.5625 rs, held there, and'
                      ' back out', lines[0], lines[1]]), COLOURS['object'], 'solid'))
   lines.append('  %-3s %-5s %9s %9s %9s %10s %10s %11s %11s %9s %10s' % ('ray', 'leg', 'sent pt', 'sent t', 'exact t', 'r (rs)',
                'exact r', 'back at t', 'exact', 'gap', 'ratio - 1'))
@@ -290,7 +290,7 @@ def probe(folder):
 def main():
   folder = os.path.join(LOG_DIR, 'blackHoles', 'blackHoles_' + datetime.now().strftime('%Y-%m-%d_%H-%M-%S'))
   os.makedirs(folder)
-  lines = ['a %g solar mass hole: rs %.6e m, rs/c %.4f s; the observer who stays put at 20 rs, clock at %.5f'
+  lines = ['a %g solar mass hole: rs %.6e m, rs/c %.4f s; the observer who stays put at 17 rs, clock at %.5f'
            % (MASS/MS, RS, RS/C, math.sqrt(1 - RS/START)), '']
   for example in (fall, flashes, probe):
     found = example(folder)

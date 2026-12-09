@@ -5,8 +5,8 @@ lines of flowing space and its light cones, which the viewer draws from each run
 page sets the black hole's time beside the white hole's; the Black Holes page sets Schwarzschild's time beside the
 flow's
 
-the hole is the Black Holes page's: 4 million solar masses (rs = 1.18e10 m, rs/c = 39.4 s). each faller comes in from
-rest far away and is picked up at FROM = 2.5 rs at t = 0, and each run lasts SPAN = 6 rs/c (236 s)
+the hole is the Black Holes page's: 4.30 million solar masses (Sagittarius A*) (rs = 1.270e10 m, rs/c = 42.36 s). each faller comes in from
+rest far away and is picked up at FROM = 2.5 rs at t = 0, and each run lasts SPAN = 6 rs/c (254 s)
 
   black    the faller moves with the space (w = 0), so its clock keeps the hole's time. it crosses the horizon after
            1.97 rs/c and reaches the centre (stopped at 0.05 rs) after 2.63 rs/c. its csv also has Schwarzschild's
@@ -49,7 +49,7 @@ from engine.exact import schwarzschildRadius, fallTime
 from part1_examples import write
 from two_body_escapes import writeViewerFiles
 
-MASS = 4e6*MS
+MASS = 4.30e6*MS         #Sagittarius A*: GRAVITY Collaboration, A&A 657, L12 (2022)
 RS = schwarzschildRadius(MASS)
 GM = G*MASS
 FROM = 2.5*RS            #where each faller is at t = 0
@@ -58,11 +58,11 @@ CENTRE = 0.05*RS         #where the fall into the black hole is stopped
 COLOUR = '#2a78d6'
 COLUMNS = ['t', 'pt', 'pos_x', 'pos_y', 'v_x', 'v_y']   #the black hole's faller has ts as well, after pt
 HOLES = {'black': ('the flow into the hole',
-                   'Space falling into a black hole of 4 million solar masses at the escape speed, u = sqrt(2GM/r): at '
-                   'the speed of light at the Schwarzschild radius (1.18e10 m, 39.4 light-seconds), slower further out.'),
+                   'Space falling into a black hole of 4.30 million solar masses at the escape speed, u = sqrt(2GM/r): at '
+                   'the speed of light at the Schwarzschild radius (1.270e10 m, 42.4 light-seconds), slower further out.'),
          'white': ('the flow out of the hole',
-                   'Space flowing out of a white hole of 4 million solar masses at the escape speed, u = sqrt(2GM/r): '
-                   'at the speed of light at the Schwarzschild radius (1.18e10 m, 39.4 light-seconds), slower further '
+                   'Space flowing out of a white hole of 4.30 million solar masses at the escape speed, u = sqrt(2GM/r): '
+                   'at the speed of light at the Schwarzschild radius (1.270e10 m, 42.4 light-seconds), slower further '
                    'out.')}
 PREFERENCES = {'mode': 'time', 'ctTime': True, 'unit': 5, 'showYValues': False, 'showFlowLines': True, 'showCones': True,
                'showFlow': False, 'showBodies': True, 'showSchwarzschild': True, 'showPathLegend': True, 'legendBox': 'closed', 'groupLegend': True,

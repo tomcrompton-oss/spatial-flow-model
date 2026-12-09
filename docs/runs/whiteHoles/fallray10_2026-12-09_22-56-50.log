@@ -1,0 +1,4 @@
+bodies: 1
+body 1: mass 8.550163e+36 kg (4.3e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 860.152 s from 12.3752 rs by the falling observer
+  10     750.000   12.37525   12.37525    860.152    860.152     1015.428     1015.428     1015.428    104.377    -4.77e-09

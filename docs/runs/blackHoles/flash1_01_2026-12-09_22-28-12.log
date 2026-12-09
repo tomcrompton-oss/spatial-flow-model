@@ -1,4 +1,0 @@
-bodies: 1
-body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
-light from 1.50 rs at t 2301.34 s, at 30 degrees
-backgrounds: blackHoles_flashes.backgrounds.json

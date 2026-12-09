@@ -3,16 +3,16 @@ the White Holes page (docs/part1/white-holes.md): the Black Holes page's fall, i
 flowing out of the hole at the escape speed, u = sqrt(2GM/r) outward, decelerating (g = GM/r^2, still inward) - checked
 against exact general relativity
 
-the hole is the Black Holes page's: 4 million solar masses (rs = 1.18e10 m, rs/c = 39.4 s), the observer who stays put
-at START = 20 rs (holding still against the outflow, moving in through it at u: clock at sqrt(1 - rs/r) = 0.975 of the
+the hole is the Black Holes page's: 4.30 million solar masses (Sagittarius A*) (rs = 1.270e10 m, rs/c = 42.36 s), the observer who stays put
+at START = 17 rs (holding still against the outflow, moving in through it at u: clock at sqrt(1 - rs/r) = 0.970 of the
 flow's time, as for the black hole)
 
   fall     falling from rest at infinity, against the outflow (initPAgainstFlow: w = -2u/(1 + u^2/c^2), so a
            stationary observer sees it pass at the escape speed), passing the observer at t = 0. its proper time is a
            black hole fall's, but in the white hole's time it only creeps towards the horizon, its clock slowing to a
            stop. it sends light straight out at the same proper times as the black hole's traveller (every
-           SIGNAL_EVERY = 90 s of its own time: the 25 the black hole's traveller sends outside its horizon; its clock
-           never reaches the 26th), and the light reaches START at the same times after t = 0. x against
+           SIGNAL_EVERY = 75 s of its own time: the 26 the black hole's traveller sends, the last 1.1 s of its
+           own time before its horizon), and the light reaches START at the same times after t = 0. x against
            t, followed to t = END
   flashes  the same fall in space (x, y): at 3, 1.5 and 1.1 rs light in 12 directions, followed for 0.4 rs/c, over
            the outflow (u, and g pointing in) - the light's circle carried out with the space, the ray sent straight
@@ -25,7 +25,7 @@ out climbs at dr/dT = c(1 + sqrt(rs/r))
 writes logs/whiteHoles/whiteHoles_<datetime>/: a csv and log for each path, whiteHoles_fall.full.json and
 whiteHoles_flashes.full.json (with the outflow as its backgrounds file), and summary.log
 
-settings: SIGNAL_EVERY=<seconds> sets the traveller's signal interval (90 by default, as in the Black Holes study)
+settings: SIGNAL_EVERY=<seconds> sets the traveller's signal interval (75 by default, as in the Black Holes study)
 
 run: python3 studies/white_holes.py      (then: python3 scripts/publish_run.py logs/whiteHoles/whiteHoles_<datetime>)
 """
@@ -43,11 +43,11 @@ from engine.exact import schwarzschildRadius, fallTime
 from part1_examples import write
 from two_body_escapes import writeViewerFiles
 
-MASS = 4e6*MS
+MASS = 4.30e6*MS         #Sagittarius A*: GRAVITY Collaboration, A&A 657, L12 (2022)
 RS = schwarzschildRadius(MASS)
 GM = G*MASS
-START = 20*RS
-SIGNAL_EVERY = float(os.environ.get('SIGNAL_EVERY', 90))   #the traveller's signals, by its own clock (s)
+START = 17*RS
+SIGNAL_EVERY = float(os.environ.get('SIGNAL_EVERY', 75))   #the traveller's signals, by its own clock (s)
 END = 4000.0             #the fall is followed to this time (s)
 STEP = 1e-3              #each step moves about this fraction of the distance to the hole
 EVERY = 20               #steps between csv rows
@@ -55,8 +55,8 @@ COLOURS = {'object': '#2a78d6', 'ray': '#eb6834'}
 CALC = SpecialFlowCalculator([Body(MASS, black=False)], 2)
 COLUMNS = ['t', 'pt', 'pos_x', 'pos_y', 'v_x', 'v_y']
 X_T = lambda colour, style='solid': {'pos_x / t': [colour, style, colour]}
-DESCRIPTION = ('Space flowing out of a white hole of 4 million solar masses at the escape speed, u = sqrt(2GM/r): at'
-               ' the speed of light at the Schwarzschild radius (1.18e10 m), slower further out. It slows as it goes,'
+DESCRIPTION = ('Space flowing out of a white hole of 4.30 million solar masses at the escape speed, u = sqrt(2GM/r): at'
+               ' the speed of light at the Schwarzschild radius (1.270e10 m), slower further out. It slows as it goes,'
                ' so its acceleration g (dark arrows) points back in, at GM/r^2: a white hole attracts, as a black hole'
                ' does.')
 
@@ -148,11 +148,11 @@ def fall(folder):
   rows = [row(p)]
   falling(p, lambda p: p.t >= END, emitAt, lambda p: emissions.append((p.t, p.pt, p.pos.copy())), rows)
   r = np.linalg.norm(p.pos)
-  lines.append('fall: from rest at infinity against the outflow, passing START = 20 rs at t = 0; at t %.1f s it is at'
+  lines.append('fall: from rest at infinity against the outflow, passing START = 17 rs at t = 0; at t %.1f s it is at'
                ' %.6f rs, its clock at %.3f s (exact %.3f s; a black hole fall reaches the horizon at %.3f s), running'
                ' at %.2e of the white hole\'s time' % (p.t, r/RS, p.pt, fallTime(GM, START, r), fallTime(GM, START, RS),
                                                       math.sqrt(1 - (p.w @ p.w)/C**2)))
-  made.append((write(folder, 'fall', CALC, rows, COLUMNS, ['falling from rest at infinity into a white hole, from 20 rs'
+  made.append((write(folder, 'fall', CALC, rows, COLUMNS, ['falling from rest at infinity into a white hole, from 17 rs'
                      ' (t = 0), against the outflow', lines[-1]]), COLOURS['object'], 'solid'))
   lines.append('  %-3s %10s %10s %10s %10s %10s %12s %12s %12s %10s %12s' % ('ray', 'sent pt', 'r (rs)', 'exact r',
                'sent t', 'exact t', 'back at t', 'exact', 'black hole', 'gap', 'ratio - 1'))
@@ -213,7 +213,7 @@ def flashes(folder):
 def main():
   folder = os.path.join(LOG_DIR, 'whiteHoles', 'whiteHoles_' + datetime.now().strftime('%Y-%m-%d_%H-%M-%S'))
   os.makedirs(folder)
-  lines = ['a %g solar mass white hole: rs %.6e m, rs/c %.4f s; the observer who stays put at 20 rs, clock at %.5f'
+  lines = ['a %g solar mass white hole: rs %.6e m, rs/c %.4f s; the observer who stays put at 17 rs, clock at %.5f'
            % (MASS/MS, RS, RS/C, math.sqrt(1 - RS/START)), '']
   for example in (fall, flashes):
     found = example(folder)

@@ -1,0 +1,4 @@
+bodies: 1
+body 1: mass 8.550163e+36 kg (4.3e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 5292.02 s from 2.4258 rs by the probe (up)
+  13  up       3900.0   5292.02   5292.02    2.42585    2.42585     6272.70     6272.70    444.27   2.73e-10

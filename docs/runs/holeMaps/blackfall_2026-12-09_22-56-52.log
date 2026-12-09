@@ -1,0 +1,5 @@
+bodies: 1
+body 1: mass 8.550163e+36 kg (4.3e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+falling from rest far away into a black hole, from 2.50 rs at t = 0
+black: the faller moves with the space. it ends at 0.04980 rs at t 111.3125 s (exact 111.3125 s), its clock at 111.3125 s (exact 111.3125 s); at half the step it ends at 0.04991 rs at t 111.3115 s (exact 111.3115 s). it crosses the horizon at 83.3869 s, exactly
+backgrounds: holeMaps_black.backgrounds.json
