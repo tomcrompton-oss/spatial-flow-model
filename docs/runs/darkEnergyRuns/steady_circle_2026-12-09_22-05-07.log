@@ -1,0 +1,4 @@
+bodies: 1
+body 1: mass 2.584933e+42 kg (1.3e+12 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+a circle at 0.5 r0: it is still going at 150.0 billion years, at 0.50000 r0, having been between 0.5000 and 0.5000 r0. Newton's gravity with the push H^2 r has it 1.69e-05 r0 from there at that time (its distance 0.50000 r0); at half the step the flow model ends at 0.50000 r0
+backgrounds: darkEnergyRuns_orbits.backgrounds.json

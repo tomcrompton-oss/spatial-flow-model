@@ -14,7 +14,7 @@ const G = 6.6743e-11, C = 299792458, AU = 1.495978707e11, MS = 1.989e30;
 const TIME_COLUMN = /^(t|time|pt|proper_t|tau)$/;   //columns of time: against them bodies and horizons are lines
 //columns of length, shown in the chosen unit: positions, and the added results (DERIVED) that are distances
 const LENGTH_COLUMN = /^(pos_[xyz]|[xyzr]|height|radius|range|.*\bdistance\b.*|difference in [xy]|semi-major axis)$/i;
-const UNITS = [['m', 1], ['km', 1e3], ['AU', AU], ['light-seconds', C], ['rs', 0]];   //rs: a Schwarzschild radius, worked out by unitNow()
+const UNITS = [['m', 1], ['km', 1e3], ['AU', AU], ['light-seconds', C], ['rs', 0], ['kpc', 3.0856776e19], ['Mpc', 3.0856776e22]];   //rs: a Schwarzschild radius, worked out by unitNow()
 const SPEEDS = ['0.1', '0.2', '0.5', '1', '2', '5', '10'];
 const speedName = s => '×' + s;   //×0.1 ... ×10
 const SERIES = ['#2a78d6', '#eb6834', '#1baf7a', '#8a5cd8', '#d6a21e', '#d64c7a', '#4fb3c8', '#7a7a74'];
@@ -944,6 +944,8 @@ function fmt(v) {
    ns, so that it is not written with an exponent */
 function timeUnit(span) {
   const a = Math.abs(span);
+  if (a >= 3.15576e16) return [3.15576e16, 'billion years'];   //a galaxy's orbit, or longer
+  if (a >= 3.15576e13) return [3.15576e13, 'million years'];
   return !(a > 0) || a >= 1e-3 ? [1, 's'] : a >= 1e-6 ? [1e-6, 'µs'] : [1e-9, 'ns'];
 }
 function timeText(v, span) {

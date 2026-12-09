@@ -1,0 +1,4 @@
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent inward from far out, from 8.0000 rs: it ends at 0.04981 rs at t 7.47441 rs/c (the exact integral of dr/(u + w): 7.47441, - 1 1.7e-07); at half the step it ends at 0.04991 rs at t 7.47439 (exact 7.47439, - 1 4.3e-08)
+backgrounds: darkEnergyRuns_rest.backgrounds.json
