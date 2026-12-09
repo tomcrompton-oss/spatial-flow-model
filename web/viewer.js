@@ -1,6 +1,6 @@
 /*
 the viewer: it runs in a browser with no server. it reads
-a run's files as docs/appendix-a/formats.md describes them - full.json, its prefs and config, the result csvs and their logs, and
+a run's files as docs/tools/formats.md describes them - full.json, its prefs and config, the result csvs and their logs, and
 background frames - and draws them; the physics stays in engine/, so nothing here works anything out beyond drawing
 (the one formula is a horizon's radius, 2GM/c^2)
 
@@ -24,6 +24,18 @@ const MARGIN = {right: 10, top: 16, bottom: 38};
 const AXIS_FONT = '11px -apple-system, Helvetica, Arial, sans-serif';
 const ARROW_SPACING = 40;   //pixels between background arrows
 const PLAYER = new URLSearchParams(location.search).has('player');   //the cut-down player, for embedding in pages
+//animation (?player&animation, not offered anywhere): the player as a moving picture, with no controls, axes, scales,
+//keys, legends or labels, playing at once and endlessly. for the landing page
+const ANIMATION = PLAYER && new URLSearchParams(location.search).has('animation');
+const ANIMATION_PREFS = {showPathLegend: false, showFieldKey: false, showGrid: false, showMarkNote: false, showMarkLabels: false,
+                         showBodyLabels: false, showTimeMarks: false, showMarkers: false, showPeri: false, showApo: false,
+                         clockBars: '', showGlobalClock: false, showClockCounter: false,
+                         replayLoop: true, replayDelay: 0, replayEndless: true, replayInTurn: false};
+if (ANIMATION) {
+  //every label is text drawn on a canvas, from many places: in animation none is drawn
+  CanvasRenderingContext2D.prototype.fillText = function () {};
+  CanvasRenderingContext2D.prototype.strokeText = function () {};
+}
 //a small screen (a phone, or a player in a narrow page): the y axis's values start hidden and the legend boxes start
 //half open, to leave the plot more room, and a player with two views has a button to put one above the other
 const SMALL = window.innerWidth <= 560;
@@ -42,7 +54,7 @@ const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showG
                showClocks: false, showClockCounter: false, clockBars: '', colourByClock: false, clockTurn: '',
                //a clock for the global time on the plot's top edge, and falling space keeping time with the replay
                //unless that has been set in this browser (layer)
-               showGlobalClock: false, infallTimed: false};
+               showGlobalClock: false, infallTimed: false, clockTrail: false};
 //the columns each time option matches, by name, any case
 const TIME_OPTIONS = {t: ['t', 'time', 'coord_time'], pt: ['pt', 'tau', 'proper_time', 'proper_t']};
 const TIME_LABELS = {t: 'global time (t)', pt: 'proper time (pt)'};
@@ -189,7 +201,7 @@ function pairs(names) {
   return out;
 }
 
-/* the log lines a viewer reads (docs/appendix-a/formats.md) */
+/* the log lines a viewer reads (docs/tools/formats.md) */
 function parseLog(text) {
   const bodies = [];
   for (const m of text.matchAll(/^body \d+: mass (\S+) kg .*?x (\S+) m\s+y (\S+) m\s+(black|white)(?:\s+spin (\S+))?/gm))
@@ -214,7 +226,7 @@ function files(text) {
   return text.split(',').map(f => f.trim()).filter(Boolean);
 }
 
-/* background frames (docs/appendix-a/formats.md): on a grid at a run of times, t, x, y and any of the flow (u_x, u_y),
+/* background frames (docs/tools/formats.md): on a grid at a run of times, t, x, y and any of the flow (u_x, u_y),
    its acceleration (a_x, a_y) and a scalar s (a wave's strain, say) drawn as a colour map. nan where a field has no
    value (a flow worked out only near some points); a field a file doesn't carry has no reference, so isn't drawn */
 function parseFrames(text) {
@@ -302,6 +314,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
   const progress = text => { message(text); pane.loadingNote.textContent = text; };
   pane.loading = true; pane.loadingNote.hidden = false;
   progress('loading…');
+  let framed = null;   //the view the run's config sets, if it sets one
   if (!add) {
     state.results = []; state.environments = []; state.selected = null; state.backgrounds = null; state.liveBackgrounds = false; state.sources = [];
     state.trailStart = null; state.timeInterval = '';
@@ -313,7 +326,13 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
     let entries, chosen = null;
     if (fullName) {
       const full = JSON.parse(await wait(source.read(fullName)));
-      if (full.preferences && !keep) Object.assign(state.prefs, pickPrefs(JSON.parse(await wait(source.read(full.preferences))).preferences || {}));
+      if (full.preferences && !keep) {
+        const saved = JSON.parse(await wait(source.read(full.preferences)));
+        Object.assign(state.prefs, pickPrefs(saved.preferences || {}));
+        //the looks a run sets for its background layers (colour, density, ...), which a player shows it with
+        if (saved.layers && typeof saved.layers === 'object') for (const [name, look] of Object.entries(saved.layers))
+          if (LAYERS[name] && look && typeof look === 'object') sharedLayers[name] = {...(sharedLayers[name] || {}), ...look};
+      }
       const config = full.config ? JSON.parse(await wait(source.read(full.config))) : {results: []};
       entries = config.results || [];
       if (!add) {
@@ -322,6 +341,8 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
         if (config.timeInterval && !keep) state.timeInterval = String(config.timeInterval);
         const view = config.view || {};
         if (!keep) Object.assign(state.prefs, pickPrefs({mode: view.mode, logX: view.logX, logY: view.logY, unit: view.unit}));
+        //a run may set the view it starts framed on (x from, x to, y from, y to, in metres), in place of fitting its paths
+        if (Array.isArray(view.range) && view.range.length === 4 && view.range.every(isFinite)) framed = view.range.slice();
       }
     } else {
       entries = source.names().filter(n => n.endsWith('.csv') && !n.startsWith('background_')).sort().map(n => ({relative: n}));
@@ -373,7 +394,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
   pane.loading = false; pane.loadingNote.hidden = true;
   invalidatePlot();
   if (pane === active) syncControls();
-  fit();
+  if (framed) { state.view = framed; state.keepView = true; equalise(); draw(); } else fit();
   usePane(active);
   //in the studio, a run with no backgrounds file gets one worked out live (again when a run is added to it)
   const st = pane.state, fromFiles = st.results.some(r => r.log && r.log.backgrounds);
@@ -683,6 +704,7 @@ function interpolate(xs, ys, x) {
 
 function plotRect() {
   const w = canvas.clientWidth, h = canvas.clientHeight, top = PLAYER ? MARGIN.top : MARGIN.top + 18;   //the viewer's title line
+  if (ANIMATION) return {l: 0, t: 0, r: w, b: h};   //no axes, so the plot fills the picture
   return {l: state.left ?? 60, t: top, r: w - MARGIN.right, b: h - MARGIN.bottom - (state.bars || 0)};
 }
 
@@ -934,7 +956,7 @@ function draw() {
   ctx.fillStyle = css('--surface'); ctx.fillRect(l, t, r - l, b - t);
   ctx.save();
   ctx.beginPath(); ctx.rect(l, t, r - l, b - t); ctx.clip();
-  drawAxes(true);
+  if (!ANIMATION) drawAxes(true);
   const keys = [];
   prepareTimeMarks();
   if (planeView() || timeMode()) keys.push(...drawOverlaysUnder());
@@ -983,6 +1005,7 @@ function draw() {
     ctx.setLineDash([]);
   }
   ctx.restore();
+  if (ANIMATION) return;   //no frame, axes, clock bars, legends or keys
   ctx.strokeStyle = css('--axis'); ctx.lineWidth = 1; ctx.strokeRect(l, t, r - l, b - t);
   drawAxes(false);
   drawGlobalClock(clocks);
@@ -2967,11 +2990,21 @@ function clockFace(sx, sy, turns, colour, rim, stopped) {
   const whole = Math.floor(turns + 1e-9), part = Math.max(0, turns - whole), angle = 2 * Math.PI * part;
   ctx.setLineDash([]);
   ctx.fillStyle = css('--surface'); ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill();
-  //what the hand has swept: the turns it has finished faintly (a turn just finished in full), this turn's part in full
   ctx.fillStyle = colour;
-  if (stopped) { ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
-  if (whole >= 1) { ctx.globalAlpha = part < 1e-9 ? 0.85 : 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
-  if (part >= 1e-9) {
+  if (state.prefs.clockTrail && !stopped) {
+    //a trail behind the hand, fading from full at the hand to nothing a turn behind it: the same at every turn, so a
+    //clock that goes round and round never jumps (for a replay that repeats)
+    const steps = 48;
+    for (let k = 0; k < steps; k++) {
+      ctx.globalAlpha = 0.85 * (1 - (k + 0.5) / steps);
+      const a1 = top + angle - k * 2 * Math.PI / steps, a0 = a1 - 2 * Math.PI / steps - 0.004;   //a hair's overlap: no seams
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.arc(sx, sy, R, a0, a1); ctx.closePath(); ctx.fill();
+    }
+  }
+  //what the hand has swept: the turns it has finished faintly (a turn just finished in full), this turn's part in full
+  else if (stopped) { ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
+  if (!state.prefs.clockTrail && whole >= 1) { ctx.globalAlpha = part < 1e-9 ? 0.85 : 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
+  if (!state.prefs.clockTrail && part >= 1e-9) {
     ctx.globalAlpha = 0.85;
     ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - R); ctx.arc(sx, sy, R, top, top + angle); ctx.closePath(); ctx.fill();
   }
@@ -4113,15 +4146,24 @@ async function openLinked(linked) {
 
 //---------------------------------------------------------------- help
 
-//the manual (docs/appendix-a/viewers/): on the site, beside the viewer; anywhere else, the published site's
-const MANUAL = 'https://spatialflowmodel.com/appendix-a/viewers/';
-function helpUrl(page) {
+//the manual (docs/tools/viewers/): on the site, beside the viewer; anywhere else, the published site's
+const SITE = 'https://spatialflowmodel.com/';
+function sitePage(page) {
   const onSite = /\/viewer\/[^/]*$/.test(location.pathname);
-  return onSite ? new URL('../appendix-a/viewers/' + page, location.href).href : MANUAL + page;
+  return onSite ? new URL('../' + page, location.href).href : SITE + page;
 }
+function helpUrl(page) { return sitePage('tools/viewers/' + page); }
 
 /* each ? button and each menu's Help opens its page of the manual in a new tab; the panel's ? opens the shown tab's */
 function setupHelpButtons() {
+  //the replay bar's ?: in a player embedded in a page, how to use the players; in the explorer, the manual's replay page
+  const pHelp = document.querySelector('#player .pHelp');
+  if (PLAYER && pHelp) {
+    pHelp.removeAttribute('data-help');
+    pHelp.dataset.tip = 'How to use the players, in a new tab';
+    pHelp.setAttribute('aria-label', 'Help: using the players');
+    pHelp.addEventListener('click', e => { e.preventDefault(); window.open(sitePage('about/players/'), '_blank', 'noopener'); });
+  }
   for (const el of document.querySelectorAll('[data-help]')) el.addEventListener('click', e => {
     e.preventDefault();
     window.open(helpUrl(el.dataset.help), '_blank', 'noopener');
@@ -4305,7 +4347,7 @@ function openSaveDialog() {
 
 function saveError(text) { $('saveNote').textContent = text; $('saveNote').className = 'note error'; }
 
-/* the views as they are, as a full.json with a config and preferences beside it (docs/appendix-a/formats.md): the
+/* the views as they are, as a full.json with a config and preferences beside it (docs/tools/formats.md): the
    config lists the selected view's results, as any viewer reads them, and keeps every view whole under "studio" */
 async function saveConfig(path) {
   const linked = viewLinkState();
@@ -5428,10 +5470,11 @@ function setup() {
       catch (e) { message('could not open the link: ' + e.message); syncControls(); draw(); }
     } else if (run) {
       const url = new URL(run, location.href);
-      loadRun(urlSource(new URL('.', url)), url.pathname.split('/').pop());
+      await loadRun(urlSource(new URL('.', url)), url.pathname.split('/').pop());
     } else {
       syncControls(); draw();
     }
+    if (ANIMATION) startAnimation();
   };
   if (PLAYER && (run || linked) && window.IntersectionObserver && window.top !== window) {
     syncControls(); draw();
@@ -5442,6 +5485,15 @@ function setup() {
     }, {rootMargin: '300px'});
     watch.observe(document.body);
   } else open();
+}
+
+/* animation: every view's run with nothing but its picture, fitted to the whole frame, played endlessly */
+function startAnimation() {
+  for (const p of panes) withPane(p, () => {
+    Object.assign(state.prefs, ANIMATION_PREFS); state.bars = 0; state.left = 0; invalidatePlot();
+    if (state.keepView) { equalise(); draw(); } else fit();   //a view the run sets is kept
+  });
+  play('together');
 }
 
 /* remembered between visits, in this browser only (and not at all where storage is blocked) */
@@ -5597,6 +5649,7 @@ function setupHelp() {
 /* the player: icons for the replay, like a music player's, and a button to open the run in the full viewer */
 function setupPlayer() {
   if (PLAYER) document.body.classList.add('player');
+  if (ANIMATION) document.body.classList.add('animation');
   for (const el of document.querySelectorAll('#player [data-tip], #player button')) {
     el.addEventListener('pointerenter', () => showTip(el));
     el.addEventListener('pointerleave', hideTip);

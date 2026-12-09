@@ -5,7 +5,7 @@ relativity's first post-Newtonian metric (engine/metric.py PostNewtonian)
 
 GR's static metric doesn't know which way time runs: a white body's outside is a black body's, and PostNewtonian
 takes no black or white. so GR's paths and times are the same for all three pairs, and a model that is right must
-give the same paths and times in all three. the models (docs/appendix-a/models.md):
+give the same paths and times in all three. the models (docs/tools/models.md):
   Newton    Newton's gravity (massive particles only)
   2.1       the potential flow, flat space: SpecialFlowCalculator(bodies, 2), its own momentum step and seam rule.
             with bodies at rest, 1.2 (one body) and 3.1 (carried space) are this

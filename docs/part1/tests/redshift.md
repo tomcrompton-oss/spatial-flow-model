@@ -7,7 +7,7 @@
 
 General relativity predicts that light climbing out of a gravitational well is redshifted, because of time dilation:
 an oscillator driving a transmitter deep in the well runs slower, so it produces waves of lower frequency.
-Pound and Rebka first measured it, in 1960, over 22.5 m of a tower ([Pound and Rebka, 1960](../../appendix-c/references.md#measurements)).
+Pound and Rebka first measured it, in 1960, over 22.5 m of a tower ([Pound and Rebka, 1960](../../references/references.md#measurements)).
 
 ![Light emitted by a clock deep in a gravitational well, where clocks run slow, and received by a clock far out: the same crests arrive further apart, at a lower frequency](images/redshift.svg)
 
@@ -68,5 +68,5 @@ to the precision of the arithmetic, and each pulse's climb agrees with general r
 *The code: studies/redshift_pulses.py.*
 
 !!! example "Going further"
-    - [Results](../../appendix-a/results.md): the runs behind this page.
-    - [References: measurements](../../appendix-c/references.md#measurements): Pound and Rebka's experiment.
+    - [Results](../../tools/results.md): the runs behind this page.
+    - [References: measurements](../../references/references.md#measurements): Pound and Rebka's experiment.

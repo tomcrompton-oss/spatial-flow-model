@@ -1,0 +1,24 @@
+{
+  "kind": "preferences",
+  "version": 1,
+  "preferences": {
+    "mode": "xy",
+    "equalAspect": true,
+    "showFlow": false,
+    "showTimeMarks": false,
+    "showMarkers": false,
+    "showBodies": true,
+    "showPathLegend": false,
+    "showFieldKey": true,
+    "replayLoop": true,
+    "replayEndless": true,
+    "showInfallArrows": true
+  },
+  "layers": {
+    "infallArrows": {
+      "colour": "--axis",
+      "density": 0.55,
+      "width": 1
+    }
+  }
+}

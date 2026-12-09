@@ -1,0 +1,11 @@
+three clocks round a black hole of one solar mass (r_s = 2953.3 m), for one orbit at 6 r_s: 0.00128647 s of the global time
+integrator: the flow model's second-order momentum step (SpecialFlowCalculator); each step at most a fraction of the distance to the hole, 0.0002 and again at half that
+a clock face turns once every 0.000371373 s of its own time (a third of the orbiting clock's own time over the run)
+
+fraction 2.0e-04: orbiting clock ends 0.0031 m from its start, its rate 0.86602541 (exact 0.86602540), 3.000000 turns (exact 3);
+  falling clock starts and ends 14.8786 r_s out (ends 14.8786 r_s), closest 2.8773 r_s (GR 2.8773), swings 402.6 deg round the hole
+fraction 1.0e-04: orbiting clock ends 0.0008 m from its start, its rate 0.86602540 (exact 0.86602540), 3.000000 turns (exact 3);
+  falling clock starts and ends 14.8786 r_s out (ends 14.8786 r_s), closest 2.8773 r_s (GR 2.8773), swings 402.6 deg round the hole
+held clock at 1.50 r_s: rate sqrt(1 - r_s/r) = 0.57735027, 2.000000 turns over the run (exact 2)
+
+written for the viewer at fraction 2.0e-04 (threeDials.full.json): framed 8.5 r_s either side of the hole, playing endlessly

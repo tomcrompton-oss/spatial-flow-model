@@ -1,5 +1,5 @@
 """
-an example for the viewer's clock displays (docs/appendix-a/viewers/clocks.md): proper time against the far clock's,
+an example for the viewer's clock displays (docs/tools/viewers/clocks.md): proper time against the far clock's,
 round a black hole of a million solar masses, in Part 1's relativistic flow (model 1.2, exact Schwarzschild)
 
   orbits  three bodies going round the hole for one turn of the outer one:

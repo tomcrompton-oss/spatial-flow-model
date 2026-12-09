@@ -1,6 +1,6 @@
 """
 two flows at once: the flow of space round two bodies as a superposition of each body's own flow, in the way waves
-superpose (docs/appendix-b/superposition.md). a first look, in flat space, with the bodies at rest
+superpose (docs/rabbit-holes/superposition.md). a first look, in flat space, with the bodies at rest
 
 each body's flow is u_i = -grad S_i with |grad S_i|^2 = 2U (U = sum GM/r), the Hamilton-Jacobi equation of a thing
 falling from rest far away. that equation is the short-wave limit of a wave equation that is linear,
@@ -329,7 +329,7 @@ def lineRatio(m0, m1, x):
   body taking space in at a rate in proportion to its mass: sinh^2(k I_1)/sinh^2(k I_0), where
   I_0 and I_1 are the integrals of d eta/(2 sqrt((c + g eta)(1 - eta^2))) from body 0 to x and from x to body 1,
   eta = 2x/D, c = m0 + m1, g = m1 - m0 and k = sqrt(2c). it comes from the two-centre problem's separation in
-  elliptic coordinates, for the paths close to the line (docs/appendix-b/superposition.md)"""
+  elliptic coordinates, for the paths close to the line (docs/rabbit-holes/superposition.md)"""
   import mpmath
   eta = 2*x/D
   c, g = m0 + m1, m1 - m0

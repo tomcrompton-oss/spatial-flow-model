@@ -1,10 +1,10 @@
-/* the navigation on the left, when it is a sidebar (60em and wider): a bigger title, and the four main entries in
-   bold with a gap above each. the four are picked out by their place in mkdocs.yml's nav: Synopsis (1st), Preface
-   (2nd), The Model (3rd) and Appendices (12th). if an entry is added to or taken from the top level of the nav, the
-   12 below has to change with it */
+/* the navigation on the left, when it is a sidebar (60em and wider): a bigger title, and the three main entries in
+   bold with a gap above each. the three are picked out by their place in mkdocs.yml's nav: Synopsis (1st), The Model
+   (2nd) and Appendices (11th). if an entry is added to or taken from the top level of the nav, the 11 below has to
+   change with it */
 @media screen and (min-width: 60em) {
   .md-nav--primary > .md-nav__title[for=__drawer] { font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
-  .md-nav--primary > .md-nav__list > .md-nav__item:is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(12)) { margin-top: 1.1rem; }
+  .md-nav--primary > .md-nav__list > .md-nav__item:is(:nth-child(1), :nth-child(2), :nth-child(11)) { margin-top: 1.1rem; }
   .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(1) { margin-top: 0.4rem; }
-  .md-nav--primary > .md-nav__list > .md-nav__item:is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(12)) > .md-nav__link { font-weight: 700; }
+  .md-nav--primary > .md-nav__list > .md-nav__item:is(:nth-child(1), :nth-child(2), :nth-child(11)) > .md-nav__link { font-weight: 700; }
 }

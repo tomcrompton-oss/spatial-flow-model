@@ -14,7 +14,7 @@ shows whose clocks keep the flow's time.
 
 *A radar pulse to Venus and its echo, both passing close to the Sun. The round trip takes about 200 µs longer than it would at c in flat space.*
 
-The delay was first seen by bouncing radio waves off Mercury and Venus when they were on the far side of the Sun ([Shapiro and others, 1968](../../appendix-c/references.md#one-body-the-exact-results-it-is-checked-against)). The
+The delay was first seen by bouncing radio waves off Mercury and Venus when they were on the far side of the Sun ([Shapiro and others, 1968](../../references/references.md#one-body-the-exact-results-it-is-checked-against)). The
 simulation sends radar from the Earth (1 AU from the Sun) past the Sun to Venus (0.723 AU) and back, the light passing
 1 to 30 solar radii from the Sun's centre. Each leg is aimed so that it arrives exactly at the other planet, and the
 planets are placed where exact general relativity's light ray with that closest approach would take it, so the two
@@ -34,7 +34,7 @@ the legs differ by **0.0420 s**, far more than the delay itself. Nothing has gon
 
 *(Step: 1 × 10⁻⁴ of the distance to the Sun; the next column at a third of that.)* The simulation agrees with
 **exact** general relativity (from the full integral for the light's time along its path; see
-[References](../../appendix-c/references.md)) to 5 parts in 10⁸ for light grazing the Sun at the finer step. Further out the light
+[References](../../references/references.md)) to 5 parts in 10⁸ for light grazing the Sun at the finer step. Further out the light
 takes longer steps, and the difference grows, but it falls as the step squared: tenfold at a third of the step.
 
 The approximation, written for the experiment as
@@ -88,5 +88,5 @@ than in flat space: the Shapiro delay, close to the weak-field estimate of about
 *The code: studies/four_tests.py (shapiro), against exact general relativity in engine/exact.py.*
 
 !!! example "Going further"
-    - [Results](../../appendix-a/results.md): the runs behind this page.
-    - [References: one body](../../appendix-c/references.md#one-body-the-exact-results-it-is-checked-against): Shapiro's measurement and the exact delay.
+    - [Results](../../tools/results.md): the runs behind this page.
+    - [References: one body](../../references/references.md#one-body-the-exact-results-it-is-checked-against): Shapiro's measurement and the exact delay.

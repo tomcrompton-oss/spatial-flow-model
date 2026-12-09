@@ -36,12 +36,12 @@ But the amount isn't a property of anything measurable. Three things show it.
 
 Nothing that light or matter does can tell how much space a seam makes, or whether it makes any.
 
-[What Is Kept for Space](../appendix-b/space-conservation.md) takes this further, treating the flow as a fluid and
+[What Is Kept for Space](../rabbit-holes/space-conservation.md) takes this further, treating the flow as a fluid and
 asking what is kept. Two of its results belong here. Away from a seam, space is lost through every cubic metre, at a
 rate that Einstein's equations tie to the curvature of space. And a density can be given to space that makes every
 balance close, but for unequal bodies it cannot be made to agree on the two sides of the seam. Both say the same
 thing as this page: the flow's account of how much space there is belongs to the description, not to the world.
-[Two Flows at Once](../appendix-b/superposition.md) then asks what happens if both bodies' flows are kept
+[Two Flows at Once](../rabbit-holes/superposition.md) then asks what happens if both bodies' flows are kept
 everywhere, and finds that no space is made at the seam at all.
 
 ## No conservation law broken
@@ -76,7 +76,7 @@ measured.
 
 ## Seams elsewhere
 
-The seam's geometry is familiar in several fields, under other names. [References](../appendix-c/references.md) has
+The seam's geometry is familiar in several fields, under other names. [References](../references/references.md) has
 the sources.
 
 - **The cut locus.** Each body's $S$ is a kind of distance from that body. The places that two different shortest
@@ -91,7 +91,7 @@ the sources.
   its streams cross, and the model that repairs it has the same geometry as a seam moved by a constant.
 - **Flowing-space pictures of gravity.** The river model and its relatives treat a single body, so they have no
   seam. General relativity done on a computer knows that coordinates carried by free-falling observers fail where
-  the observers' paths cross ([Prior Work](../appendix-c/prior-work.md)).
+  the observers' paths cross ([Prior Work](../references/prior-work.md)).
 
 The mathematics is standard. Its use here, for a flow of space round several bodies with a rule for crossing, was
 not found in that literature.
@@ -109,8 +109,8 @@ not found in that literature.
 - **Bodies moving through space that is at rest far away.** Their seams are too tangled for the simulation to map.
 
 !!! example "Going further"
-    - [One Time or Many](../appendix-b/one-time-or-many.md): what goes wrong at a moving seam when the two sides' times disagree.
-    - [Prior Work](../appendix-c/prior-work.md): what is known about folds like this in general relativity.
-    - [References](../appendix-c/references.md): the sources on the cut locus, weighted Voronoi diagrams and crossing streams.
+    - [One Time or Many](../rabbit-holes/one-time-or-many.md): what goes wrong at a moving seam when the two sides' times disagree.
+    - [Prior Work](../references/prior-work.md): what is known about folds like this in general relativity.
+    - [References](../references/references.md): the sources on the cut locus, weighted Voronoi diagrams and crossing streams.
 
 *The code: studies/seam_space.py (space made at the seam).*

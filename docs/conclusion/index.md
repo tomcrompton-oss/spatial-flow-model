@@ -20,7 +20,7 @@ Round a single body, all of it. The flow is exact general relativity, and Part 1
 tests and inside a black hole.
 
 Round several bodies, the simple idea is not enough. The obvious ways of combining two flows fail, and eight models
-were tried and dropped along the way ([The Discarded Models](../appendix-b/discarded-models.md)). What works is
+were tried and dropped along the way ([The Discarded Models](../rabbit-holes/discarded-models.md)). What works is
 general relativity's own choice of flow: no swirl, space stretched across the flow, and small corrections when the
 bodies move. With those the model is general relativity's first step beyond Newton, written in the time kept by
 clocks that fall with space. That step is as far as the Solar System and the binary pulsars test gravity.
@@ -67,12 +67,12 @@ the energy loss, so it tests the simulation more than the model.
   comes from and the tests it adds.
 - **[What Comes From Outside](from-outside.md)**: which of those sources could come from the flow itself. All but
   three can: special relativity locally, the bodies' masses, and Einstein's equation, as one law about falling space.
-- **[Against the Objectives](objectives.md)**: how far the model meets the four things that [Origins and Objectives](../preface/why.md)
+- **[Against the Objectives](objectives.md)**: how far the model meets the four things that [Origins and Objectives](../about/why.md)
   hoped it would.
 - **[What Is Still Open](still-open.md)**: what has not been run, what is put in and not derived, and where the model
   stops.
 
 !!! example "Going further"
-    - [The Discarded Models](../appendix-b/discarded-models.md): the eight models that were tried and not kept.
-    - [Prior Work](../appendix-c/prior-work.md): which parts of this are already in the published literature.
-    - [Results](../appendix-a/results.md): every run behind the scorecard, each opening in the explorer.
+    - [The Discarded Models](../rabbit-holes/discarded-models.md): the eight models that were tried and not kept.
+    - [Prior Work](../references/prior-work.md): which parts of this are already in the published literature.
+    - [Results](../tools/results.md): every run behind the scorecard, each opening in the explorer.

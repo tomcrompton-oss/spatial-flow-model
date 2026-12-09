@@ -7,7 +7,7 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Special Relativity](../../appendix-d/special-relativity.md): why a moving clock runs slow.
+    - [Special Relativity](../../explanatory-notes/special-relativity.md): why a moving clock runs slow.
 
 Now we add special relativity. The first question is where it applies.
 
@@ -103,5 +103,5 @@ as Newton's gravity says. [The Bending of Light](../tests/bending.md) runs it: t
 measured bending, and the relativistic rule gives all of it.
 
 !!! example "Going further"
-    - [The Simulator](../../appendix-a/simulator.md): the step with special relativity in it.
-    - [How Much Gravity Can Go in the Clocks?](../../appendix-b/clocks.md): models that slow clocks by more than their speed.
+    - [The Simulator](../../tools/simulator.md): the step with special relativity in it.
+    - [How Much Gravity Can Go in the Clocks?](../../rabbit-holes/clocks.md): models that slow clocks by more than their speed.

@@ -56,7 +56,7 @@ With no spin, the same orbits turn as exact Schwarzschild's, to a part in a mill
 The model's swirl is exact Kerr only to the first order in the spin. That is why the close orbit at spin 0.5 comes
 out at 0.9997 and not 1. The test also compares only the part of the turning that changes sign with the spin.
 
-*(The textbook formula, Lense and Thirring's ([1918](../appendix-c/references.md#rotating-holes)), is only the first term: it gives 4% less at 233–400 M and 19% less at
+*(The textbook formula, Lense and Thirring's ([1918](../references/references.md#rotating-holes)), is only the first term: it gives 4% less at 233–400 M and 19% less at
 55–100 M. Exact Kerr, for each orbit's own closest and furthest points, is the right comparison.)*
 
 <iframe src="../../viewer/index.html?player&run=../runs/frameDragging/frameDragging.full.json" width="100%" height="560" loading="lazy" title="Orbits with and against a body's spin"></iframe>
@@ -79,18 +79,18 @@ their speed, is the Lense–Thirring spacetime in Painlevé–Gullstrand form, g
 
 The swirl is the one place the model's flow has curl. That is allowed: outside matter Einstein's equations require
 the curl to have no curl of its own, which this swirl's hasn't, and it is far too small to matter anywhere but close
-to a spinning body ([Flows With Curl](../appendix-b/flows-with-curl.md)). With curl, the simulator steps on the particle's
-momentum, which is the true path through the flow ([The Step and the Geodesic](../appendix-b/step-and-geodesic.md)).
+to a spinning body ([Flows With Curl](../rabbit-holes/flows-with-curl.md)). With curl, the simulator steps on the particle's
+momentum, which is the true path through the flow ([The Step and the Geodesic](../rabbit-holes/step-and-geodesic.md)).
 
 ## Where it stops
 
 - **Off the plane.** The engine is planar, so only orbits in the body's equator are run. Frame dragging also tilts an
-  orbit out of its plane, which the LAGEOS satellites measure round the Earth ([Ciufolini and Pavlis, 2004](../appendix-c/references.md#measurements)), and turns a gyroscope, which Gravity
-  Probe B measured ([Everitt and others, 2011](../appendix-c/references.md#measurements)). Neither is run.
+  orbit out of its plane, which the LAGEOS satellites measure round the Earth ([Ciufolini and Pavlis, 2004](../references/references.md#measurements)), and turns a gyroscope, which Gravity
+  Probe B measured ([Everitt and others, 2011](../references/references.md#measurements)). Neither is run.
 - **Spinning bodies moving each other.** The run is one spinning body at rest. In a binary, each body's spin also
   couples to the orbit; by the same moving potentials it should be general relativity's, but that isn't run.
 
 *The code: studies/frame_dragging.py (the orbits, the comparison with exact Kerr in engine/exact.py, and the player).*
 
 !!! example "Going further"
-    - [References: rotating holes](../appendix-c/references.md#rotating-holes): Kerr's solution and frame dragging.
+    - [References: rotating holes](../references/references.md#rotating-holes): Kerr's solution and frame dragging.

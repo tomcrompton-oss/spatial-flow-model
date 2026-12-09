@@ -5,7 +5,7 @@
     - It gives pictures that can be watched for most of what general relativity predicts. Past one body the pictures need extra parts that are less tidy.
     - It cannot say whether flowing space or curved spacetime is the truer description, because the two predict the same things.
 
-[Origins and Objectives](../preface/why.md) set out four things this work hoped to address. This page takes them one at a time and asks
+[Origins and Objectives](../about/why.md) set out four things this work hoped to address. This page takes them one at a time and asks
 how far the model, as it stands at the end, has met each. The verdicts are a judgement, not a result of any run.
 
 | The objective | How far it was met |
@@ -30,7 +30,7 @@ a flow that is written down in advance. It never has to solve Einstein's equatio
 a moving planet, or two stars round their orbit.
 
 **Where it falls short.** The difficulty does not go away for more than one body. It moves. The point that
-[Origins and Objectives](../preface/why.md) made about general relativity, that solutions cannot be added together, came back at once
+[Origins and Objectives](../about/why.md) made about general relativity, that solutions cannot be added together, came back at once
 in [Part 2](../part2/two-body-problem.md): the flows of two bodies cannot simply be added either. Eight models were
 tried and dropped before one worked. The one that worked has a flow with no swirl, space stretched across the flow,
 and small corrections when the bodies move, and each of those was taken from general relativity's own equations.
@@ -81,10 +81,10 @@ curving of space, at least, is a matter of how time is sliced, and not something
 coordinates, and it predicts nothing that general relativity does not
 ([Could the picture differ from general relativity?](still-open.md#could-the-picture-differ-from-general-relativity)).
 No measurement can prefer one to the other. The flow also has parts that are plainly bookkeeping: the seams, and the
-choice between seams and waves in [Two Flows at Once](../appendix-b/superposition.md). And for several bodies the
+choice between seams and waves in [Two Flows at Once](../rabbit-holes/superposition.md). And for several bodies the
 flow needs curved space after all.
 
-So the light in the example from [Origins and Objectives](../preface/why.md) has not been caught in the act. The work has shown that
+So the light in the example from [Origins and Objectives](../about/why.md) has not been caught in the act. The work has shown that
 there are two rules that give the same answers, and it has not shown which of them is the summary and which is the
 mechanism, or whether either is.
 
@@ -102,10 +102,10 @@ up as it crosses the horizon ([Part 6](../part6/index.md)).
 
 **Where it falls short.** The radiation itself is quantum mechanics, which the model does not include, so the
 original question, whether space could supply the energy, is not answered. The view from flowing space of horizons
-was also known already ([Prior Work](../appendix-c/prior-work.md)).
+was also known already ([Prior Work](../references/prior-work.md)).
 
 The Rabbit Holes look at whether the density of space in the wave picture could have anything to do with dark matter
-or dark energy ([What the Waves Mean](../appendix-b/waves-meaning.md)). Those pages are speculation and they find
+or dark energy ([What the Waves Mean](../rabbit-holes/waves-meaning.md)). Those pages are speculation and they find
 objections, not answers.
 
 **The verdict.** A little. The picture explains something about horizons. It predicts nothing new, and no test is

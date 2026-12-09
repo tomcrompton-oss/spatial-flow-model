@@ -102,4 +102,4 @@ the stretch go away: there, it is a real curvature, and it carries the bodies' e
 Experiment in Gravitational Physics (2nd edition, 2018).*
 
 !!! example "Going further"
-    - [References: beyond Newton](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): the standard first post-Newtonian metric.
+    - [References: beyond Newton](../references/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): the standard first post-Newtonian metric.

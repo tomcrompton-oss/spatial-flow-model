@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Flow Model</title>
+<meta name="description" content="Gravity as a flow of space: a picture of general relativity, built up and tested one simulation at a time, with every simulation replayable in the page.">
+<style>
+  /* the site's landing page: a few words, one player to watch, and the way in to the documentation and the code. the
+     players are the site's own, served from viewer/ with the published runs in runs/ */
+  :root {
+    --page: #f4f3ef; --surface: #fbfbf9; --ink: #1f1f1d; --ink2: #5c5b56; --muted: #8a8983; --line: #e2e1dc;
+    --accent: #2a78d6; --accent-ink: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #1b1b1a; --surface: #232321; --ink: #ecebe6; --ink2: #b5b3ab; --muted: #8f8d86; --line: #333330;
+            --accent: #5b9ce8; --accent-ink: #10151c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 40px; }
+  header { text-align: center; }
+  header h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
+  header .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--ink2); max-width: 46em; margin: 0 auto 26px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+  .button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: min(380px, 100%); padding: 12px 20px;
+            border-radius: 10px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+  .button .title { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+  .button .sub { font-size: 14px; line-height: 1.4; opacity: 0.85; }
+  .button:hover, .button:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .button svg { width: 18px; height: 18px; fill: currentColor; }
+  /* three players: in a row where the window is wide enough, else one above another */
+  .players { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .players figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+                    display: flex; flex-direction: column; }
+  .players iframe { display: block; width: 100%; height: 520px; border: 0; }
+  .players figcaption { padding: 12px 16px 14px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 15px; line-height: 1.5; flex: 1; }
+  .players figcaption a { color: var(--accent); }
+  @media (min-width: 1100px) {
+    main { max-width: 1440px; }
+    .players { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .players iframe { height: 480px; }
+  }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; margin: 48px 0 0; }
+  .points h2 { font-size: 18px; margin: 0 0 6px; }
+  .points p { margin: 0; color: var(--ink2); font-size: 16px; }
+  .points a { color: var(--accent); }
+  .original { max-width: 46em; margin: 44px auto 0; text-align: center; }
+  .original h2 { font-size: 18px; margin: 0 0 6px; }
+  .original p { margin: 0; color: var(--ink2); font-size: 16px; }
+  footer { max-width: 1440px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer a { color: inherit; }
+  @media (max-width: 600px) { main { padding-top: 32px; } .players iframe { height: 440px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Spatial Flow Model</h1>
+    <p class="lead">Gravity pictured as space flowing into matter. Built up one test at a time, the picture ends as
+      general relativity written another way, and every step is a simulation you can watch.</p>
+    <div class="actions">
+      <a class="button" href="synopsis/">
+        <span class="title">Read about the Spatial Flow Model</span>
+        <span class="sub">Written for keen amateur physicists: the ideas in plain words, the mathematics set apart, and
+          a simulation behind every result.</span></a>
+      <a class="button" href="https://github.com/tomcrompton-oss/spatial-flow-model">
+        <span class="title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Download the code</span>
+        <span class="sub">From GitHub: the simulator (Python), all the studies, and the players (JavaScript), free to
+          download and run.</span></a>
+    </div>
+  </header>
+
+  <section class="players" aria-label="Three simulations to watch">
+    <figure>
+      <iframe src="viewer/index.html?player&animation&run=../runs/threeDials/threeDials.full.json" loading="lazy" title="Three clocks round a black hole: held still, orbiting, and falling in and out"></iframe>
+      <figcaption>Special and general relativity's slowing of time, in one: each clock runs slow by its speed through
+        the flowing space.
+        <a href="part1/mechanics/four-clocks/">More in The Seven Dials.</a></figcaption>
+    </figure>
+    <figure>
+      <iframe src="viewer/index.html?player&animation&run=../runs/closedOrbits/closed.full.json" loading="lazy" title="Two orbits round a black hole that both end where they started"></iframe>
+      <figcaption>The precession of orbits, explained by the flow of space.
+        <a href="part1/tests/precession/">More in The Precession of Mercury.</a></figcaption>
+    </figure>
+    <figure>
+      <iframe src="viewer/waves.html?player&animation" loading="lazy" title="The waves of two bodies' streams, added together"></iframe>
+      <figcaption>With two bodies, the model becomes more complex.
+        <a href="rabbit-holes/superposition/">More in Two Flows at Once.</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="points">
+    <div>
+      <h2>A picture, not a new theory</h2>
+      <p>Space falls into a body at the speed something dropped from far away would reach. Clocks are slowed only by
+        their speed through that space. From that start, the model is checked against general relativity one case at a
+        time.</p>
+    </div>
+    <div>
+      <h2>Tested against general relativity</h2>
+      <p>The four classic tests, black holes, white holes, spinning holes, several bodies and gravitational waves, each
+        compared with general relativity or with a measurement, and each failure kept and explained. Every result comes
+        with its simulation, embedded in the page, and the studio runs the studies, or simulations of your own, on your
+        own computer.</p>
+    </div>
+    <div>
+      <h2>Beyond the model</h2>
+      <p>For more than one body the model is built to the first order beyond Newton, in a plane, and Hawking radiation
+        needs quantum mechanics, which it leaves out. The seams, where one body's flow meets another's, are where the
+        picture is under most strain. What Is Still Open sets out where it stops, and the Rabbit Holes keep the ideas
+        that went further than can yet be shown.</p>
+    </div>
+  </section>
+
+  <section class="original">
+    <h2>Not the first, but further</h2>
+    <p>The picture of space flowing into a black hole is not new: Painlevé and Gullstrand found it in the 1920s, and
+      Hamilton and Lisle's river model draws it in much the same way. This work arrived at it independently, and sets
+      it out more simply, more interactively and more completely, and carries it further than any account found
+      elsewhere.</p>
+  </section>
+</main>
+<footer>
+  Spatial Flow Model, by Tom Crompton. The pages are under
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under the
+  <a href="https://github.com/tomcrompton-oss/spatial-flow-model/blob/main/LICENSE">MIT licence</a>.
+</footer>
+</body>
+</html>

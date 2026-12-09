@@ -33,7 +33,7 @@ it is flat space in other coordinates, so Part 1 stands; with more, it carries t
 
 The table gives each model's result on each test. The first two are the obvious ways of combining two flows, from
 [The Two Body Problem](two-body-problem.md). They were not kept, so they have letters in place of numbers, and
-[The Discarded Models](../appendix-b/discarded-models.md) has a page on each.
+[The Discarded Models](../rabbit-holes/discarded-models.md) has a page on each.
 
 | Test | 2.A Added flows | 2.B Flow along g | 2.1 Potential flow | 2.2 Curved space | 2.3 The flow corrected |
 | --- | --- | --- | --- | --- | --- |
@@ -73,5 +73,5 @@ round the Sun, two stars round each other. Moving bodies carry their flows with 
 are.
 
 !!! example "Going further"
-    - [The Discarded Models](../appendix-b/discarded-models.md): models 2.A and 2.B in full.
-    - [Two Checks on Every Model](../appendix-b/two-checks.md): two quick checks applied to every model in Part 2.
+    - [The Discarded Models](../rabbit-holes/discarded-models.md): models 2.A and 2.B in full.
+    - [Two Checks on Every Model](../rabbit-holes/two-checks.md): two quick checks applied to every model in Part 2.

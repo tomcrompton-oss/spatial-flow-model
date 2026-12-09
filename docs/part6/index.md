@@ -36,7 +36,7 @@ k_B T = \frac{\hbar}{2\pi}\left|\frac{dv}{dx}\right|_\text{horizon}
 $$
 
 Experiments with ultracold gases, Bose–Einstein condensates, have since made sonic horizons in the laboratory.
-In 2019 Jeff Steinhauer's group reported thermal sound from one, at the temperature this predicts ([Muñoz de Nova and others, 2019](../appendix-c/references.md#hawking-and-unruh-radiation)).
+In 2019 Jeff Steinhauer's group reported thermal sound from one, at the temperature this predicts ([Muñoz de Nova and others, 2019](../references/references.md#hawking-and-unruh-radiation)).
 
 ## The same in flowing space
 
@@ -158,4 +158,4 @@ reaches the speed of the waves in it, and the temperature is set by how fast the
 *The code: studies/horizon_peeling.py (light peeling off the horizon, against exact general relativity).*
 
 !!! example "Going further"
-    - [References: Hawking and Unruh radiation](../appendix-c/references.md#hawking-and-unruh-radiation): the original papers.
+    - [References: Hawking and Unruh radiation](../references/references.md#hawking-and-unruh-radiation): the original papers.

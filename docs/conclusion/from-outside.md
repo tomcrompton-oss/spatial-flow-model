@@ -187,4 +187,4 @@ flat space and with curved space), studies/field_from_bodies.py (a body's own fi
 studies/lapse_two_bodies.py (light past Jupiter), studies/corrected_flow.py (the fast mass passing two bodies).*
 
 !!! example "Going further"
-    - [References: where the model's rules come from](../appendix-c/references.md#where-the-models-rules-come-from): the sources for each rule.
+    - [References: where the model's rules come from](../references/references.md#where-the-models-rules-come-from): the sources for each rule.

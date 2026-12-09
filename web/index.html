@@ -123,7 +123,10 @@
   #tabs button#helpTab { margin: 0 0 4px auto; border: 1px solid var(--axis); border-radius: 50%; padding: 0; color: var(--ink2); }
   .helpCorner { position: absolute; top: 12px; right: 14px; }
   #player button.pHelp { width: 26px; height: 26px; border-radius: 50%; margin-left: 6px; font-size: 13px; }
-  body.player button.help, body.player #player .buttons button.help { display: none; }
+  body.player button.help:not(.pHelp) { display: none; }   /* a player keeps the replay bar's ?, for using the players */
+  /* animation: the picture alone */
+  body.animation #player, body.animation #tip, body.animation .paneTag, body.animation .loading { display: none !important; }
+  body.animation canvas { cursor: default; }
   /* the studio's dialogs */
   dialog.box { border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 14px 18px; width: min(460px, 92vw); }
   dialog.box.wide { width: min(720px, 94vw); }

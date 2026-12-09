@@ -16,7 +16,7 @@ That fails at once. Let a ball go at rest beside the Earth, 100 km up, and follo
 orbital speed, 29.8 km/s. Seen from the Earth, the ball should fall straight down, as it does round an Earth at rest:
 motion at a steady speed changes nothing that can be measured nearby. Instead the balls drift sideways, by up to 575 km
 in two and a half minutes, and Newton's $g$ beside the Earth is out by 26–52 m/s², several times $g$ itself.
-[Carried Pattern](../appendix-b/carried-pattern.md) has the full account.
+[Carried Pattern](../rabbit-holes/carried-pattern.md) has the full account.
 
 ## The model: the space moves with the body
 
@@ -51,7 +51,7 @@ minutes. The background is the space as the Earth sees it (in full screen, the B
 ## Two bodies going round each other
 
 With the Sun as well, each body has to carry its own flow. Two models were tried here and not kept. Each has a page
-of its own in [the Rabbit Holes](../appendix-b/discarded-models.md), and this is the short account.
+of its own in [the Rabbit Holes](../rabbit-holes/discarded-models.md), and this is the short account.
 
 **Model 3.B: the turning flow.** The Earth goes round the Sun on a circle, so there is one frame where the pair are
 both still: a frame turning with them, once a year. In that frame the flow doesn't change with time, and the
@@ -77,10 +77,10 @@ Sun term without curving space, where Part 2's flow with the bodies held still w
 
 It fails the next one. The Cassini spacecraft measured how radio signals passing close to the Sun are bent, and
 confirmed general relativity to about 0.01 milliarcseconds (mas) for light grazing the Sun at 2 solar radii
-([Bertotti, Iess and Tortora, 2003](../appendix-c/references.md#measurements)). The turning flow bends that light
+([Bertotti, Iess and Tortora, 2003](../references/references.md#measurements)). The turning flow bends that light
 9.6 milliarcseconds too little: a thousand times what Cassini allows. The constant that suits the Earth is wrong for
 the Sun. It makes the Sun's space fall a little slower than its escape speed, everywhere.
-[Turning Flow](../appendix-b/turning-flow.md) has the full account.
+[Turning Flow](../rabbit-holes/turning-flow.md) has the full account.
 
 **Model 3.C: the turning flow, curved.** Part 2 met the same kind of trouble and fixed it by stretching space across
 the flow, so the same was tried here. It does fix light past the Sun, to a tenth of Cassini's limit, because light in
@@ -88,7 +88,7 @@ curved space sees only the flow's speed and not its direction.
 
 But it only hides the constant from light. The Moon, which moves through the flow for months, still sees it: its
 orbit turns half as much as it should. Light past a moving Jupiter is out by twice what radio telescopes can measure.
-[Turning Flow, Curved](../appendix-b/turning-flow-curved.md) has the full account, and the next page describes both
+[Turning Flow, Curved](../rabbit-holes/turning-flow-curved.md) has the full account, and the next page describes both
 tests.
 
 | Test | 3.B Turning flow | 3.C Turning flow, curved | Measured to |
@@ -111,6 +111,6 @@ constant $J$, and [One Potential](one-potential.md) removes it.
 turning flow); the flow: engine/turning.py.*
 
 !!! example "Going further"
-    - [3.A Carried Pattern](../appendix-b/carried-pattern.md): the first model, in full.
-    - [3.B Turning Flow](../appendix-b/turning-flow.md): the turning flow and light past the Sun.
-    - [3.C Turning Flow, Curved](../appendix-b/turning-flow-curved.md): the same with space curved.
+    - [3.A Carried Pattern](../rabbit-holes/carried-pattern.md): the first model, in full.
+    - [3.B Turning Flow](../rabbit-holes/turning-flow.md): the turning flow and light past the Sun.
+    - [3.C Turning Flow, Curved](../rabbit-holes/turning-flow-curved.md): the same with space curved.

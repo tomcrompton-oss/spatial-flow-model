@@ -137,5 +137,5 @@ orbit's turning); studies/eccentric_bodies.py (each body's space off circles, on
 studies/eccentric_flow.py); studies/binary_model_time.py (the circular binary in the model's own time, and the control); studies/binary_any_orbit.py and studies/binary_centre.py (each body's acceleration and the pair's centre on any orbit); studies/binary_eccentric_orbit.py (the eccentric binary followed, with fourth-order Runge–Kutta at 4,000 and 8,000 steps an orbit).*
 
 !!! example "Going further"
-    - [References: beyond Newton](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): general relativity's two-body equations.
-    - [Prior Work](../appendix-c/prior-work.md): where the averaging rule comes from.
+    - [References: beyond Newton](../references/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): general relativity's two-body equations.
+    - [Prior Work](../references/prior-work.md): where the averaging rule comes from.
