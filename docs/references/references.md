@@ -478,6 +478,67 @@ A moving hole made by adding a steady flow to its own.
 **H. G. Ellis, "Ether flow through a drainhole: a particle model in general relativity", *Journal of Mathematical Physics* 14, 104–118 (1973).** [doi:10.1063/1.1666161](https://doi.org/10.1063/1.1666161)
 An early reading of a solution as a flow.
 
+## The expanding universe, dark energy and dark matter
+
+The sources behind the rabbit holes [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md),
+[Light Across the Universe](../rabbit-holes/dark-energy-light.md),
+[Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md) and
+[A Halo That Forms](../rabbit-holes/forming-halo.md).
+
+**A. Einstein and E. G. Straus, "The influence of the expansion of space on the gravitation fields surrounding the individual stars", *Reviews of Modern Physics* 17, 120–124 (1945).** [doi:10.1103/RevModPhys.17.120](https://doi.org/10.1103/RevModPhys.17.120)
+A star in an empty hole in an expanding universe. [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md).
+
+**G. E. Volovik, "Painlevé–Gullstrand coordinates for Schwarzschild–de Sitter spacetime" (2022).** [arXiv:2209.02698](https://arxiv.org/abs/2209.02698)
+The flow round a body with dark energy, its change of direction, and the flow that starts from rest. [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md).
+
+**G. W. Gibbons and S. W. Hawking, "Cosmological event horizons, thermodynamics, and particle creation", *Physical Review D* 15, 2738–2751 (1977).** [doi:10.1103/PhysRevD.15.2738](https://doi.org/10.1103/PhysRevD.15.2738)
+The temperature of the universe's horizon. [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md).
+
+**R. Bousso and S. W. Hawking, "Pair creation of black holes during inflation", *Physical Review D* 54, 6312–6322 (1996).** [arXiv:gr-qc/9606052](https://arxiv.org/abs/gr-qc/9606052)
+The temperatures of a hole's two horizons in dark energy, and the clock they are measured against. [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md).
+
+**A. G. Riess and others, "Observational evidence from supernovae for an accelerating universe and a cosmological constant", *The Astronomical Journal* 116, 1009–1038 (1998).** [arXiv:astro-ph/9805201](https://arxiv.org/abs/astro-ph/9805201) ·
+**S. Perlmutter and others, "Measurements of Ω and Λ from 42 high-redshift supernovae", *The Astrophysical Journal* 517, 565–586 (1999).** [arXiv:astro-ph/9812133](https://arxiv.org/abs/astro-ph/9812133)
+The two measurements of far supernovae from which dark energy was found. [Light Across the Universe](../rabbit-holes/dark-energy-light.md).
+
+**D. M. Scolnic and others, "The complete light-curve sample of spectroscopically confirmed SNe Ia from Pan-STARRS1 and cosmological constraints from the combined Pantheon sample", *The Astrophysical Journal* 859, 101 (2018).** [arXiv:1710.00845](https://arxiv.org/abs/1710.00845)
+The 1,048 supernovae, in 40 bins, that the flow of the expanding universe is set against. [Light Across the Universe](../rabbit-holes/dark-energy-light.md).
+
+**Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", *Astronomy & Astrophysics* 641, A6 (2020).** [arXiv:1807.06209](https://arxiv.org/abs/1807.06209)
+The rate of expansion and dark energy's share of the density used on these pages.
+
+**T. M. Davis and C. H. Lineweaver, "Expanding confusion: common misconceptions of cosmological horizons and the superluminal expansion of the universe", *Publications of the Astronomical Society of Australia* 21, 97–109 (2004).** [arXiv:astro-ph/0310808](https://arxiv.org/abs/astro-ph/0310808)
+The horizons of the expanding universe, and light from places that recede faster than light. [Light Across the Universe](../rabbit-holes/dark-energy-light.md).
+
+**A. W. Kerr, J. C. Hauck and B. Mashhoon, "Standard clocks, orbital precession and the cosmological constant", *Classical and Quantum Gravity* 20, 2727 (2003).** [arXiv:gr-qc/0301057](https://arxiv.org/abs/gr-qc/0301057)
+The turning of an orbit by dark energy. [Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md).
+
+**P. Boonserm, T. Ngampitipan, A. Simpson and M. Visser, "ISCOs and OSCOs in the presence of positive cosmological constant", *Physical Review D* 101, 024050 (2020).** [arXiv:1909.06755](https://arxiv.org/abs/1909.06755)
+The outermost steady circular orbit round a body in dark energy. [Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md).
+
+**I. D. Karachentsev, O. G. Kashibadze, D. I. Makarov and R. B. Tully, "The Hubble flow around the Local Group", *Monthly Notices of the Royal Astronomical Society* 393, 1265–1274 (2009).** [arXiv:0811.4610](https://arxiv.org/abs/0811.4610) · [doi:10.1111/j.1365-2966.2008.14300.x](https://doi.org/10.1111/j.1365-2966.2008.14300.x)
+The speeds and distances of 30 galaxies round the Local Group, and the Group's mass from where they are at rest. [Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md), [A Halo That Forms](../rabbit-holes/forming-halo.md).
+
+**A. D. Chernin, P. Teerikorpi, M. J. Valtonen, G. G. Byrd, V. P. Dolgachev and L. M. Domozhilova, "Dark energy and the mass of the Local Group" (2009).** [arXiv:0902.3871](https://arxiv.org/abs/0902.3871)
+The zero-gravity radius of the Local Group. [Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md).
+
+**A. W. McConnachie, "The observed properties of dwarf galaxies in and around the Local Group", *The Astronomical Journal* 144, 4 (2012).** [arXiv:1204.1562](https://arxiv.org/abs/1204.1562)
+The distance of the Andromeda galaxy. [Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md).
+
+**R. P. van der Marel and others, "The M31 velocity vector. II. Radial orbit towards the Milky Way and implied Local Group mass", *The Astrophysical Journal* 753, 8 (2012).** [arXiv:1205.6864](https://arxiv.org/abs/1205.6864)
+The speed at which the Milky Way and Andromeda are closing, and the Local Group's mass from it. [Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md).
+
+**F. D. Kahn and L. Woltjer, "Intergalactic matter and the Galaxy", *The Astrophysical Journal* 130, 705–717 (1959).**
+The timing argument: the mass of the Milky Way and Andromeda from their motion since the Big Bang. [Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md).
+
+**P. J. McMillan, "The mass distribution and gravitational potential of the Milky Way", *Monthly Notices of the Royal Astronomical Society* 465, 76–94 (2017).** [arXiv:1608.00971](https://arxiv.org/abs/1608.00971)
+The Milky Way's mass and the density of dark matter at the Sun. [If Space Piled Up](../rabbit-holes/dense-space.md), [A Halo That Forms](../rabbit-holes/forming-halo.md).
+
+**J. E. Gunn and J. R. Gott, "On the infall of matter into clusters of galaxies and some effects on their evolution", *The Astrophysical Journal* 176, 1–19 (1972).** ·
+**J. A. Fillmore and P. Goldreich, "Self-similar gravitational collapse in an expanding universe", *The Astrophysical Journal* 281, 1–8 (1984).** [doi:10.1086/162070](https://doi.org/10.1086/162070) ·
+**E. Bertschinger, "Self-similar secondary infall and accretion in an Einstein–de Sitter universe", *The Astrophysical Journal Supplement Series* 58, 39 (1985).**
+Secondary infall: a halo built by shell after shell of matter that stops, falls back and passes through the centre. [A Halo That Forms](../rabbit-holes/forming-halo.md).
+
 ## Numerical methods
 
 **B. C. Carlson, "Numerical computation of real or complex elliptic integrals", *Numerical Algorithms* 10, 13–26

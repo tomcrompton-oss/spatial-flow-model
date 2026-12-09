@@ -7,7 +7,7 @@
     - The wave picture borrows the mathematics of quantum mechanics, but nothing in it is quantum. It has no Planck's constant, no probabilities and no quanta.
     - It gives the flow an amount that is counted and kept, and it ties that amount to mass. It does not make the flow something an experiment could detect.
     - The model says empty space carries no energy. The flow's share and the curvature's share cancel.
-    - The current of space falls as the inverse square of distance, which is the fall-off a galaxy's dark matter needs. It fails as dark matter all the same, and the model has nothing to offer for dark energy.
+    - The current of space falls as the inverse square of distance, which is the fall-off a galaxy's dark matter needs. It fails as dark matter all the same. The wave picture has nothing to offer for dark energy, though the flow without the waves can carry it.
 
 Most of this page is interpretation. Where a figure comes from a run, the page says so. The sections on energy,
 dark matter and dark energy are worked out from how each quantity falls with distance, and none of that has been
@@ -194,6 +194,7 @@ it is not put forward here as dark matter.
 
 [Streams That Cross](crossing-streams.md) takes the next step. It adds a stream coming out to each stream going
 in and gives both weight. The result is a halo that does hold a level orbit speed, and it is cold dark matter.
+[A Halo That Forms](forming-halo.md) lets such a halo grow over the age of the universe.
 
 ## Dark energy
 
@@ -209,5 +210,9 @@ The wave picture has nothing to offer for it.
 - **The model already sets the energy of empty space to zero.** That is the cancellation above. Dark energy would
   be a remainder that does not cancel, and the model has no such remainder.
 
-The site does not model the expansion of the universe at all, so this is a statement about what the wave picture
-lacks, and not a result.
+This is a statement about what the wave picture lacks, and not a result.
+
+The flow without the waves does better. [If Space Were Dark Energy](dark-energy-space.md) gives space a small
+density that does not thin as space spreads, and the model's one rule then gives the expanding universe and dark
+energy's push. [Light Across the Universe](dark-energy-light.md) sends light through that flow and sets it
+against the supernovae from which dark energy was found. Neither page says why space should have that density.

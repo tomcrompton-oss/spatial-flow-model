@@ -1,0 +1,249 @@
+{
+  "kind": "config",
+  "version": 1,
+  "results": [
+    {
+      "relative": "light_reddened_0.5_2026-12-10_07-48-56.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos_x / t": [
+          "#2a78d6",
+          "solid",
+          "#2a78d6"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "t"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "source_reddened_0.5_2026-12-10_07-48-56.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos_x / t": [
+          "#2a78d6",
+          "dashed",
+          "#2a78d6"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "t"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "light_reddened_1_2026-12-10_07-48-56.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos_x / t": [
+          "#eb6834",
+          "solid",
+          "#eb6834"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "t"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "source_reddened_1_2026-12-10_07-48-56.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos_x / t": [
+          "#eb6834",
+          "dashed",
+          "#eb6834"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "t"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "light_reddened_2_2026-12-10_07-48-56.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos_x / t": [
+          "#1baf7a",
+          "solid",
+          "#1baf7a"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "t"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "source_reddened_2_2026-12-10_07-48-56.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos_x / t": [
+          "#1baf7a",
+          "dashed",
+          "#1baf7a"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "t"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "light_reddened_5_2026-12-10_07-48-56.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos_x / t": [
+          "#8a5cd8",
+          "solid",
+          "#8a5cd8"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "t"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "source_reddened_5_2026-12-10_07-48-56.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos_x / t": [
+          "#8a5cd8",
+          "dashed",
+          "#8a5cd8"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "t"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "light_sent_today_near_2026-12-10_07-48-56.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos_x / t": [
+          "#d6a21e",
+          "solid",
+          "#d6a21e"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "t"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "light_sent_today_far_2026-12-10_07-48-56.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos_x / t": [
+          "#d64c7a",
+          "solid",
+          "#d64c7a"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "t"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    }
+  ],
+  "selected": null,
+  "background": null,
+  "timeInterval": ""
+}

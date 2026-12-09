@@ -1,0 +1,24 @@
+{
+  "kind": "preferences",
+  "version": 1,
+  "preferences": {
+    "mode": "time",
+    "equalAspect": true,
+    "showFlow": false,
+    "showTimeMarks": false,
+    "showMarkers": false,
+    "showBodies": false,
+    "showPathLegend": true,
+    "showFieldKey": false,
+    "ctTime": false,
+    "unit": 7,
+    "reverseX": false,
+    "showYValues": false,
+    "showFlowLines": false,
+    "showCones": false,
+    "showSchwarzschild": false,
+    "legendBox": "closed",
+    "groupLegend": true,
+    "replaySpeed": "1"
+  }
+}

@@ -76,9 +76,16 @@ These pages answer questions that the main text does not need to ask.
 - **[If Space Were Dark Energy](dark-energy-space.md)** *Open passage.* The flow as a fluid whose density stays the same
   while its volume changes. The model's one rule gives Hubble's law, Friedmann's equation and dark energy's push,
   and round a star the flow is exact general relativity, falling in near the star and flowing out beyond a seam.
+- **[Light Across the Universe](dark-energy-light.md)** *Open passage.* Light sent through the flow of the expanding
+  universe. The simulator gives far light its reddening and far supernovae their faintness, which is the measurement
+  from which dark energy was found, and shows how light reaches us from space that has always outrun it.
 - **[Dark Energy Round a Galaxy](dark-energy-galaxies.md)** *Open passage.* The same flow at the scale of galaxies. The
-  orbits are right. The flow that starts from rest is not the flow of the galaxies round us, the space made at the
-  seam cannot be dark matter, and round two galaxies the place where the outward flow begins is not settled.
+  orbits are right. The flow that starts from rest is not the flow of the galaxies round us, and the space made at the
+  seam cannot be dark matter. Round two galaxies the outward flow begins at a seam that the model's rule allows, with
+  one number left to choose.
+- **[A Halo That Forms](forming-halo.md)** *Detour.* The halo of Streams That Cross, grown from a small seed over the age
+  of the universe. Space stays flat, with the clocks carrying whatever does not move with the flow. The halo has
+  about the Milky Way's mass, dark energy stops its growth, and it is the standard account of cold dark matter.
 - **[Two Flows at Once](superposition.md)** *Detour.* Whether space could be both bodies' flows at once, as waves are. It can,
   and nothing measurable changes: light follows general relativity's path in either stream, and with both kept no
   space is made at the seam. It is a group of eight pages, which also cover the wave's length, three bodies, how

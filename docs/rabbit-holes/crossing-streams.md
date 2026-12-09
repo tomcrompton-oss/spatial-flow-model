@@ -219,7 +219,7 @@ of these to the galaxy's mass, by a three-quarter power. Nothing here gives that
 
 - **Streams of every shape.** Every stream here falls almost straight through the centre and reaches the same
   edge. A real halo has orbits of every shape and size, and it grows from the inside outward as more matter
-  arrives.
+  arrives. [A Halo That Forms](forming-halo.md) lets it grow, with streams that still fall straight through.
 - **The streams' pressure.** Matter moving in and out presses along its line of travel. That adds a few parts in
   a million to the clock rate, and it was left out.
 - **A galaxy with its stars spread out.** The body at the centre is a point, so the figures inside a few
