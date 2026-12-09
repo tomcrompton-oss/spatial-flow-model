@@ -139,7 +139,8 @@ itself, which [Two Streams](waves-streams.md) describes, and the picture makes t
 - **Three bodies beyond a first look.** One triangle with one set of masses was tried. The wave at a tail that has
   opened into a tube, a stream folded by one body and then by another, and the fringes between three waves have
   not been worked out.
-- **Curved space, moving bodies, and a white body beside a black one.**
+- **Curved space, moving bodies, and a white body beside a black one.** An outward stream added to the inward one
+  round a single body is on [Streams That Cross](crossing-streams.md#the-two-streams-as-waves).
 
 *The code: studies/flow_superposition.py, and studies/three_waves.py for three bodies. In the first, the densities
 come from a volume followed down each flow by a fourth-order Runge–Kutta step, each step 0.01 and 0.005 of the

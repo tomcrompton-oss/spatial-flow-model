@@ -67,7 +67,12 @@ These pages answer questions that the main text does not need to ask.
   Newton's inverse square law becomes an inverse fifth power, and no orbit lasts.
 - **[If Space Piled Up](dense-space.md)** *Wrong turn.* The flow as a real fluid that gets denser as it falls in, with
   weight. It builds a halo that gives flat orbit speeds, as dark matter does, and then has to deliver the mass of
-  dozens of galaxies to the centre of one.
+  dozens of galaxies to the centre of one. Measured galaxies would tie the inflow to the mass by a three-quarter
+  power, which the model does not supply.
+- **[Streams That Cross](crossing-streams.md)** *Detour.* The way out that the page before this one left: a halo of streams
+  that fall in, pass the centre and climb out again. It works, and it is cold dark matter. To describe it the model
+  has to slow the clocks as well as move the space: the flow carries the gravity of the mass inside, and the clocks
+  that of the mass outside.
 - **[If Space Were Dark Energy](dark-energy-space.md)** *Open passage.* The flow as a fluid whose density stays the same
   while its volume changes. The model's one rule gives Hubble's law, Friedmann's equation and dark energy's push,
   and round a star the flow is exact general relativity, falling in near the star and flowing out beyond a seam.

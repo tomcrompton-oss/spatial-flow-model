@@ -146,6 +146,8 @@ wave's flow at each place and time.
 | Flows With Curl | `curl_flows.py` |
 | What Is Kept for Space | `space_conservation.py` |
 | If Space Could Not Be Squeezed, If Space Piled Up, If Space Were Dark Energy | `space_as_substance.py` |
+| If Space Piled Up | `halo_inflow.py` |
+| Streams That Cross | `crossing_streams.py` |
 | If Space Were Dark Energy, Dark Energy Round a Galaxy | `dark_energy_checks.py`, `dark_energy_runs.py` |
 | Two Flows at Once, and its pages | `flow_superposition.py`, `three_waves.py` |
 | One Time or Many | `light_two_rays.py` |
