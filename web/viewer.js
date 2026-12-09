@@ -24,6 +24,18 @@ const MARGIN = {right: 10, top: 16, bottom: 38};
 const AXIS_FONT = '11px -apple-system, Helvetica, Arial, sans-serif';
 const ARROW_SPACING = 40;   //pixels between background arrows
 const PLAYER = new URLSearchParams(location.search).has('player');   //the cut-down player, for embedding in pages
+//animation (?player&animation, not offered anywhere): the player as a moving picture, with no controls, axes, scales,
+//keys, legends or labels, playing at once and endlessly. for the landing page
+const ANIMATION = PLAYER && new URLSearchParams(location.search).has('animation');
+const ANIMATION_PREFS = {showPathLegend: false, showFieldKey: false, showGrid: false, showMarkNote: false, showMarkLabels: false,
+                         showBodyLabels: false, showTimeMarks: false, showMarkers: false, showPeri: false, showApo: false,
+                         clockBars: '', showGlobalClock: false, showClockCounter: false,
+                         replayLoop: true, replayDelay: 0, replayEndless: true, replayInTurn: false};
+if (ANIMATION) {
+  //every label is text drawn on a canvas, from many places: in animation none is drawn
+  CanvasRenderingContext2D.prototype.fillText = function () {};
+  CanvasRenderingContext2D.prototype.strokeText = function () {};
+}
 //a small screen (a phone, or a player in a narrow page): the y axis's values start hidden and the legend boxes start
 //half open, to leave the plot more room, and a player with two views has a button to put one above the other
 const SMALL = window.innerWidth <= 560;
@@ -683,6 +695,7 @@ function interpolate(xs, ys, x) {
 
 function plotRect() {
   const w = canvas.clientWidth, h = canvas.clientHeight, top = PLAYER ? MARGIN.top : MARGIN.top + 18;   //the viewer's title line
+  if (ANIMATION) return {l: 0, t: 0, r: w, b: h};   //no axes, so the plot fills the picture
   return {l: state.left ?? 60, t: top, r: w - MARGIN.right, b: h - MARGIN.bottom - (state.bars || 0)};
 }
 
@@ -934,7 +947,7 @@ function draw() {
   ctx.fillStyle = css('--surface'); ctx.fillRect(l, t, r - l, b - t);
   ctx.save();
   ctx.beginPath(); ctx.rect(l, t, r - l, b - t); ctx.clip();
-  drawAxes(true);
+  if (!ANIMATION) drawAxes(true);
   const keys = [];
   prepareTimeMarks();
   if (planeView() || timeMode()) keys.push(...drawOverlaysUnder());
@@ -983,6 +996,7 @@ function draw() {
     ctx.setLineDash([]);
   }
   ctx.restore();
+  if (ANIMATION) return;   //no frame, axes, clock bars, legends or keys
   ctx.strokeStyle = css('--axis'); ctx.lineWidth = 1; ctx.strokeRect(l, t, r - l, b - t);
   drawAxes(false);
   drawGlobalClock(clocks);
@@ -5428,10 +5442,11 @@ function setup() {
       catch (e) { message('could not open the link: ' + e.message); syncControls(); draw(); }
     } else if (run) {
       const url = new URL(run, location.href);
-      loadRun(urlSource(new URL('.', url)), url.pathname.split('/').pop());
+      await loadRun(urlSource(new URL('.', url)), url.pathname.split('/').pop());
     } else {
       syncControls(); draw();
     }
+    if (ANIMATION) startAnimation();
   };
   if (PLAYER && (run || linked) && window.IntersectionObserver && window.top !== window) {
     syncControls(); draw();
@@ -5442,6 +5457,12 @@ function setup() {
     }, {rootMargin: '300px'});
     watch.observe(document.body);
   } else open();
+}
+
+/* animation: every view's run with nothing but its picture, fitted to the whole frame, played endlessly */
+function startAnimation() {
+  for (const p of panes) withPane(p, () => { Object.assign(state.prefs, ANIMATION_PREFS); state.bars = 0; state.left = 0; invalidatePlot(); fit(); });
+  play('together');
 }
 
 /* remembered between visits, in this browser only (and not at all where storage is blocked) */
@@ -5597,6 +5618,7 @@ function setupHelp() {
 /* the player: icons for the replay, like a music player's, and a button to open the run in the full viewer */
 function setupPlayer() {
   if (PLAYER) document.body.classList.add('player');
+  if (ANIMATION) document.body.classList.add('animation');
   for (const el of document.querySelectorAll('#player [data-tip], #player button')) {
     el.addEventListener('pointerenter', () => showTip(el));
     el.addEventListener('pointerleave', hideTip);

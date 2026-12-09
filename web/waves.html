@@ -30,6 +30,10 @@
   #notes p { margin: 0 0 6px; }
   body.player h1, body.player #notes { display: none; }
   body.player #app { padding: 4px 6px 6px; }
+  /* animation (?player&animation, for the landing page): the moving picture alone, filling the frame */
+  body.animation #app { max-width: none; padding: 0; }
+  body.animation h1, body.animation #notes, body.animation #controls, body.animation #caption { display: none; }
+  body.animation #plot { width: 100vw; height: 100vh; object-fit: cover; border: 0; border-radius: 0; }
 </style>
 </head>
 <body>
@@ -334,6 +338,7 @@ function frame(now) {
 
 const query = new URLSearchParams(location.search);
 if (query.has('player')) document.body.classList.add('player');
+if (query.has('player') && query.has('animation')) { document.body.classList.add('animation'); el('moving').checked = true; }
 for (const id of ['wavelength', 'ratio', 'show']) if (query.has(id)) el(id).value = query.get(id);
 if (query.has('paths')) el('paths').checked = true;
 if (query.has('seams')) el('seams').checked = true;
