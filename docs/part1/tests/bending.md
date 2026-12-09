@@ -29,7 +29,7 @@ The simulation sends light from 10 AU on the far side of the Sun to 10 AU on the
 Sun's centre at $b = 7\times10^8$ m, which the simulation takes as one solar radius, with steps that shrink as the
 light nears the Sun. The general
 relativity approximation is $\delta\phi \approx 4GM/c^2b$; exact general relativity is the full deflection integral
-(see [References](../../appendix-c/references.md)).
+(see [References](../../references/references.md)).
 
 | Calculator | Simulated deflection (rad) | Deflection (arcsec) | Exact general relativity (rad) |
 | --- | --- | --- | --- |
@@ -76,5 +76,5 @@ towards the factor of two in the table (2.8 at 30 Schwarzschild radii, from 150 
 exact general relativity in engine/exact.py.*
 
 !!! example "Going further"
-    - [Results](../../appendix-a/results.md): the runs behind this page.
-    - [References: one body](../../appendix-c/references.md#one-body-the-exact-results-it-is-checked-against): the exact results the simulation is checked against.
+    - [Results](../../tools/results.md): the runs behind this page.
+    - [References: one body](../../references/references.md#one-body-the-exact-results-it-is-checked-against): the exact results the simulation is checked against.

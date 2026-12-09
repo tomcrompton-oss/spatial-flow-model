@@ -8,7 +8,7 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Clocks and Coordinates](../appendix-d/clocks-and-coordinates.md): whose clocks set the time, and what does not depend on the choice.
+    - [Clocks and Coordinates](../explanatory-notes/clocks-and-coordinates.md): whose clocks set the time, and what does not depend on the choice.
 
 So far we have looked at bodies in the solar system: the Sun, the Earth, Mercury and Venus. But in the model every
 one of them is a black hole. A body is a point that space flows into at the escape speed,
@@ -259,4 +259,4 @@ gravity and special relativity. The picture that comes with it is simple too:
 Gullstrand–Painlevé time; the diagrams: scripts/draw_diagrams.py.*
 
 !!! example "Going further"
-    - [References: space as a flowing river](../appendix-c/references.md#the-model-space-as-a-flowing-river): Gullstrand, Painlevé and the river model.
+    - [References: space as a flowing river](../references/references.md#the-model-space-as-a-flowing-river): Gullstrand, Painlevé and the river model.

@@ -108,4 +108,4 @@ the flow from the body's own rotating matter, and gives the same frame dragging:
 *The code: studies/kerr_paths.py (the players) and studies/kerr_comparison.py (the comparison with exact Kerr).*
 
 !!! example "Going further"
-    - [References: rotating holes](../appendix-c/references.md#rotating-holes): Hamilton and Lisle's paper and Kerr's solution.
+    - [References: rotating holes](../references/references.md#rotating-holes): Hamilton and Lisle's paper and Kerr's solution.

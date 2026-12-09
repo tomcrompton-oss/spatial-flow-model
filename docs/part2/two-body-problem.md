@@ -66,7 +66,7 @@ it would have to be moving at full speed in all of those directions at once.
 ## Two obvious ways out
 
 Two models suggest themselves at once. Neither is kept, so each has a letter in place of a number, and a page of its
-own in [the Rabbit Holes](../appendix-b/discarded-models.md).
+own in [the Rabbit Holes](../rabbit-holes/discarded-models.md).
 
 **Model 2.A: added flows.** Give each body the flow it would have alone, straight in towards it, and add the two as
 vectors. This is the first thing anyone would try, because it is how Newton's pulls combine, and each body's own flow
@@ -77,7 +77,7 @@ cancel, and space doesn't move. A clock held still there would run at the rate o
 dilation at all, which isn't what general relativity says. Away from the centre the speed of the added flows no
 longer matches the potential, so space no longer falls at Newton's $g$. With the Sun held 1 AU from the Earth, space
 at the Earth's surface falls wrongly by 74 m/s², several times $g$ itself, and a clock on the equator runs fast and
-then slow as the Earth turns, by up to 69 microseconds in a day. [Added Flows](../appendix-b/added-flows.md) has the full account.
+then slow as the Earth turns, by up to 69 microseconds in a day. [Added Flows](../rabbit-holes/added-flows.md) has the full account.
 
 **Model 2.B: flow along g.** Keep the speed that the potential sets, and point it along Newton's $g$. That is the
 first guess, drawn in the diagram above. It is worth trying because it gives the right speed everywhere, so clocks held still are right, and
@@ -85,7 +85,7 @@ the right direction near either body.
 
 It fails in two ways. At the centre $g$ is zero and has no direction to give. And between the bodies the lines of $g$
 give the flow a little swirl, so space falls at the wrong rate: by 0.54 m/s² at the Earth's surface.
-[Flow Along g](../appendix-b/flow-along-g.md) has the full account.
+[Flow Along g](../rabbit-holes/flow-along-g.md) has the full account.
 
 With one body, the speed of space and its direction came from the same place: the body. With two, they come apart.
 The potential says how fast space must move, but nothing says which way. That is the two body problem, and the rest
@@ -95,6 +95,6 @@ of Part 2 is about how to resolve it.
 studies/multi_body_clocks.py (the clock on the equator, in model 2.A).*
 
 !!! example "Going further"
-    - [2.A Added Flows](../appendix-b/added-flows.md): the full account of the first model that failed.
-    - [2.B Flow Along g](../appendix-b/flow-along-g.md): the full account of the second.
-    - [Each Body Separately](../appendix-b/each-body-separately.md): a third way of combining bodies, with no single flow.
+    - [2.A Added Flows](../rabbit-holes/added-flows.md): the full account of the first model that failed.
+    - [2.B Flow Along g](../rabbit-holes/flow-along-g.md): the full account of the second.
+    - [Each Body Separately](../rabbit-holes/each-body-separately.md): a third way of combining bodies, with no single flow.

@@ -8,17 +8,17 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Orders of Approximation](../appendix-d/orders.md): what "to the first order beyond Newton" means.
+    - [Orders of Approximation](../explanatory-notes/orders.md): what "to the first order beyond Newton" means.
 
 The [potential flow](potential-flow.md) passes every test at Newton's level, and keeps clocks at general relativity's
 rates. This page starts with the first test it fails, and the change that fixes it: space that is no longer flat.
 
 ## The test: lunar laser ranging
 
-Lunar laser ranging measures the distance to the Moon to millimetres ([Murphy and others, 2012](../appendix-c/references.md#measurements)), by timing laser pulses to reflectors left on its
+Lunar laser ranging measures the distance to the Moon to millimetres ([Murphy and others, 2012](../references/references.md#measurements)), by timing laser pulses to reflectors left on its
 surface. In general relativity, the Sun's relativistic effect on the measured range to the Moon comes only through its
 tide, and is about 25 micrometres. Any effect that follows the Moon's angle from the Sun as it goes round each month is tightly measured: it
-is (2.8 ± 4.1) mm ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)).
+is (2.8 ± 4.1) mm ([Williams, Turyshev and Boggs, 2004](../references/references.md#measurements)).
 
 ![Lunar laser ranging: laser pulses from the Earth to the Moon and back, the Moon at angle D from the direction of the Sun, 1 AU away. A dashed seam between the Earth's region of the flow and the Sun's crosses the Moon's orbit about 60 degrees either side of the Sun's direction; on the Sun's side of it, in flat flowing space, the range comes out shorter](images/lunarranging.svg)
 
@@ -125,7 +125,7 @@ relativity's.
 ## Light past Jupiter
 
 A second test fails in flat space for the same reason. Radio telescopes measure the positions of distant sources
-near Jupiter to better than 10 microarcseconds (µas) ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)). In general relativity, light passing Jupiter, with the Sun 5.2 AU
+near Jupiter to better than 10 microarcseconds (µas) ([Fomalont and Kopeikin, 2003](../references/references.md#measurements)). In general relativity, light passing Jupiter, with the Sun 5.2 AU
 away, bends by the Sun's bending plus Jupiter's: the two simply add, to first order. In flat flowing space they
 don't.
 
@@ -210,5 +210,5 @@ hollow sphere with the flow slowed), studies/hollow_sphere_curved.py (the hollow
 curved-space engine: engine/metric.py.*
 
 !!! example "Going further"
-    - [References: measurements](../appendix-c/references.md#measurements): lunar laser ranging and light past Jupiter.
-    - [How Much Gravity Can Go in the Clocks?](../appendix-b/clocks.md): the other ways general relativity can be divided.
+    - [References: measurements](../references/references.md#measurements): lunar laser ranging and light past Jupiter.
+    - [How Much Gravity Can Go in the Clocks?](../rabbit-holes/clocks.md): the other ways general relativity can be divided.

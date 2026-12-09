@@ -10,8 +10,8 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Orders of Approximation](../appendix-d/orders.md): what "to the first order beyond Newton" means.
-    - [Checking a Simulation](../appendix-d/checking-a-simulation.md): why a result is run again at half the step.
+    - [Orders of Approximation](../explanatory-notes/orders.md): what "to the first order beyond Newton" means.
+    - [Checking a Simulation](../explanatory-notes/checking-a-simulation.md): why a result is run again at half the step.
 
 [Curved Space](curved-space.md) passes every test with light and with clocks. It fails one test with a fast mass,
 which the [scorecard](conclusion.md#the-scorecard) lists last. This page finds what model 2.2 leaves out, puts it
@@ -188,4 +188,4 @@ Jupiter; about an hour and a half), studies/seam_unit_lapse.py (the light past t
 size), studies/part2_scorecard.py (the scorecard's other tests, with models 2.2 and 2.3; about an hour).*
 
 !!! example "Going further"
-    - [References: beyond Newton](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): the standard first post-Newtonian metric.
+    - [References: beyond Newton](../references/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against): the standard first post-Newtonian metric.

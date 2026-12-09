@@ -10,8 +10,8 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Special Relativity](../../appendix-d/special-relativity.md): why a moving clock runs slow, and how speeds add.
-    - [Clocks and Coordinates](../../appendix-d/clocks-and-coordinates.md): whose clocks set the time, and what does not depend on the choice.
+    - [Special Relativity](../../explanatory-notes/special-relativity.md): why a moving clock runs slow, and how speeds add.
+    - [Clocks and Coordinates](../../explanatory-notes/clocks-and-coordinates.md): whose clocks set the time, and what does not depend on the choice.
 
 Time dilation in flowing space comes down to one rule: a clock runs slow by special relativity's factor for its speed
 *through the space it is in*,
@@ -181,10 +181,10 @@ signals sent between distant clocks to make the same point close to a black hole
     off, and the two do not agree about which moments far apart are the same moment. The rates on this page come
     from one choice of those moments, the flow's time.
 
-    - [Special Relativity](../../appendix-d/special-relativity.md#moving-clocks-run-slow): why each of two passing clocks sees the other run slow, and why that is not a contradiction.
+    - [Special Relativity](../../explanatory-notes/special-relativity.md#moving-clocks-run-slow): why each of two passing clocks sees the other run slow, and why that is not a contradiction.
 
 !!! example "Going further"
-    - [How Much Gravity Can Go in the Clocks?](../../appendix-b/clocks.md): a family of models that share gravity between the flow and the clocks.
-    - [Clocks](../../appendix-a/viewers/clocks.md): the viewer's clock displays, which the player on this page uses.
+    - [How Much Gravity Can Go in the Clocks?](../../rabbit-holes/clocks.md): a family of models that share gravity between the flow and the clocks.
+    - [Clocks](../../tools/viewers/clocks.md): the viewer's clock displays, which the player on this page uses.
 
 *The code: studies/falling_clocks.py (the six clocks in the player, each checked against exact general relativity).*

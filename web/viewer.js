@@ -1,6 +1,6 @@
 /*
 the viewer: it runs in a browser with no server. it reads
-a run's files as docs/appendix-a/formats.md describes them - full.json, its prefs and config, the result csvs and their logs, and
+a run's files as docs/tools/formats.md describes them - full.json, its prefs and config, the result csvs and their logs, and
 background frames - and draws them; the physics stays in engine/, so nothing here works anything out beyond drawing
 (the one formula is a horizon's radius, 2GM/c^2)
 
@@ -201,7 +201,7 @@ function pairs(names) {
   return out;
 }
 
-/* the log lines a viewer reads (docs/appendix-a/formats.md) */
+/* the log lines a viewer reads (docs/tools/formats.md) */
 function parseLog(text) {
   const bodies = [];
   for (const m of text.matchAll(/^body \d+: mass (\S+) kg .*?x (\S+) m\s+y (\S+) m\s+(black|white)(?:\s+spin (\S+))?/gm))
@@ -226,7 +226,7 @@ function files(text) {
   return text.split(',').map(f => f.trim()).filter(Boolean);
 }
 
-/* background frames (docs/appendix-a/formats.md): on a grid at a run of times, t, x, y and any of the flow (u_x, u_y),
+/* background frames (docs/tools/formats.md): on a grid at a run of times, t, x, y and any of the flow (u_x, u_y),
    its acceleration (a_x, a_y) and a scalar s (a wave's strain, say) drawn as a colour map. nan where a field has no
    value (a flow worked out only near some points); a field a file doesn't carry has no reference, so isn't drawn */
 function parseFrames(text) {
@@ -4146,15 +4146,24 @@ async function openLinked(linked) {
 
 //---------------------------------------------------------------- help
 
-//the manual (docs/appendix-a/viewers/): on the site, beside the viewer; anywhere else, the published site's
-const MANUAL = 'https://spatialflowmodel.com/appendix-a/viewers/';
-function helpUrl(page) {
+//the manual (docs/tools/viewers/): on the site, beside the viewer; anywhere else, the published site's
+const SITE = 'https://spatialflowmodel.com/';
+function sitePage(page) {
   const onSite = /\/viewer\/[^/]*$/.test(location.pathname);
-  return onSite ? new URL('../appendix-a/viewers/' + page, location.href).href : MANUAL + page;
+  return onSite ? new URL('../' + page, location.href).href : SITE + page;
 }
+function helpUrl(page) { return sitePage('tools/viewers/' + page); }
 
 /* each ? button and each menu's Help opens its page of the manual in a new tab; the panel's ? opens the shown tab's */
 function setupHelpButtons() {
+  //the replay bar's ?: in a player embedded in a page, how to use the players; in the explorer, the manual's replay page
+  const pHelp = document.querySelector('#player .pHelp');
+  if (PLAYER && pHelp) {
+    pHelp.removeAttribute('data-help');
+    pHelp.dataset.tip = 'How to use the players, in a new tab';
+    pHelp.setAttribute('aria-label', 'Help: using the players');
+    pHelp.addEventListener('click', e => { e.preventDefault(); window.open(sitePage('about/players/'), '_blank', 'noopener'); });
+  }
   for (const el of document.querySelectorAll('[data-help]')) el.addEventListener('click', e => {
     e.preventDefault();
     window.open(helpUrl(el.dataset.help), '_blank', 'noopener');
@@ -4338,7 +4347,7 @@ function openSaveDialog() {
 
 function saveError(text) { $('saveNote').textContent = text; $('saveNote').className = 'note error'; }
 
-/* the views as they are, as a full.json with a config and preferences beside it (docs/appendix-a/formats.md): the
+/* the views as they are, as a full.json with a config and preferences beside it (docs/tools/formats.md): the
    config lists the selected view's results, as any viewer reads them, and keeps every view whole under "studio" */
 async function saveConfig(path) {
   const linked = viewLinkState();

@@ -148,7 +148,7 @@ no figure is given for it here.
   evidence that the space a seam appears to make is bookkeeping ([What a Seam Means](meaning.md)).
 - **The clocks need not agree on a seam, while nothing changes with time.** What must be carried across is the
   static time and the energy. With bodies that move there is no static time to carry, and the earlier model that let
-  its regions' times disagree failed badly ([One Time or Many](../appendix-b/one-time-or-many.md)). A white body and
+  its regions' times disagree failed badly ([One Time or Many](../rabbit-holes/one-time-or-many.md)). A white body and
   a black body in motion have not been tried, and by that argument they should not be expected to work with this
   seam.
 - **The model passes the test.** With the rule as it now stands, and the static time carried across, the three

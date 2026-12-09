@@ -35,7 +35,7 @@ $$
 with $N$ the distance along the wave and $M$ the distance across it. The first two terms in the bracket are a flow,
 $\mathbf u = \tfrac12 \dot h\,(\mathbf m\cdot\mathbf X)\,\mathbf m$, where $\mathbf m$ is the unit vector across the
 wave. The last term is not a flow. It curves space, by how fast the flow changes along the wave, and flat space
-cannot hold it. That is why model 5.A fails for light ([Wave Flow in Flat Space](../appendix-b/wave-flow.md)).
+cannot hold it. That is why model 5.A fails for light ([Wave Flow in Flat Space](../rabbit-holes/wave-flow.md)).
 
 With the clocks as before and the same flow, the last term is space's metric,
 
@@ -140,4 +140,4 @@ previous page moves by EIH plus the reaction.
 binary_waves.py, grav_wave_curved.py, wave_source.py, flow_reaction.py and binary_inspiral.py.*
 
 !!! example "Going further"
-    - [References: gravitational waves](../appendix-c/references.md#gravitational-waves): the quadrupole formula, Peters and Mathews, and the Burke–Thorne potential.
+    - [References: gravitational waves](../references/references.md#gravitational-waves): the quadrupole formula, Peters and Mathews, and the Burke–Thorne potential.

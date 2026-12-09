@@ -8,9 +8,9 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Newton's Gravity](../appendix-d/newtonian-gravity.md): the pull, the potential and the escape speed, and how they differ.
-    - [Special Relativity](../appendix-d/special-relativity.md): why a moving clock runs slow.
-    - [General Relativity](../appendix-d/general-relativity.md): gravity as curved space and time, and what it predicts.
+    - [Newton's Gravity](../explanatory-notes/newtonian-gravity.md): the pull, the potential and the escape speed, and how they differ.
+    - [Special Relativity](../explanatory-notes/special-relativity.md): why a moving clock runs slow.
+    - [General Relativity](../explanatory-notes/general-relativity.md): gravity as curved space and time, and what it predicts.
 
 ## Two views of gravity
 
@@ -113,5 +113,5 @@ site to test the model, and to make sure that it stays on track.
     ["river model of black holes"](https://arxiv.org/abs/gr-qc/0411060) (2008) develops the picture, including a
     spinning hole (see [Rotating Black Holes](rotating-black-holes.md)).
 
-    - [Gullstrand–Painlevé Coordinates](../appendix-d/gullstrand-painleve.md): an explanatory note on these coordinates, and how they turn curved spacetime into flat space that flows.
-    - [References: space as a flowing river](../appendix-c/references.md#the-model-space-as-a-flowing-river): where the picture has appeared before.
+    - [Gullstrand–Painlevé Coordinates](../explanatory-notes/gullstrand-painleve.md): an explanatory note on these coordinates, and how they turn curved spacetime into flat space that flows.
+    - [References: space as a flowing river](../references/references.md#the-model-space-as-a-flowing-river): where the picture has appeared before.

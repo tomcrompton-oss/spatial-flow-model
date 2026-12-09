@@ -7,7 +7,7 @@
 The model was built up one feature at a time, from a Newtonian flow to the flow that is general relativity for bodies
 moving each other. Parts 1 to 5 tell that story with every rule that failed along the way. Here only the steps that
 stay are listed: each adds one thing and keeps everything before it. The models that were tried and not kept have
-letters in place of numbers, such as 2.A, and are listed in [The Discarded Models](../appendix-b/discarded-models.md).
+letters in place of numbers, such as 2.A, and are listed in [The Discarded Models](../rabbit-holes/discarded-models.md).
 
 | No. | Model | Feature added | Where it comes from | New tests passed |
 | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ letters in place of numbers, such as 2.A, and are listed in [The Discarded Model
 | 5.1 | Radiation reaction | the waves' reaction put into the flow, through Bernoulli's equation | the Burke–Thorne potential; space's own evolution equation | the Hulse–Taylor pulsar's orbital decay |
 
 With step 3.3 the model is general relativity's whole first post-Newtonian metric, written in the time of observers
-falling freely with the flow. [Prior Work](../appendix-c/prior-work.md) compares each piece with the published
+falling freely with the flow. [Prior Work](../references/prior-work.md) compares each piece with the published
 literature. [What Comes From Outside](from-outside.md) asks which of the sources in the fourth column could come from
 the flow itself.
 
@@ -139,6 +139,6 @@ at its horizon, and [Part 6](../part6/index.md) follows that from the flow as it
   run; step 4.2's equatorial orbits match exact Kerr's to the first order in the spin.
 
 !!! example "Going further"
-    - [The Discarded Models](../appendix-b/discarded-models.md): the steps that were not kept.
-    - [Models](../appendix-a/models.md): the code for each step.
-    - [Prior Work](../appendix-c/prior-work.md): each step against the published literature.
+    - [The Discarded Models](../rabbit-holes/discarded-models.md): the steps that were not kept.
+    - [Models](../tools/models.md): the code for each step.
+    - [Prior Work](../references/prior-work.md): each step against the published literature.

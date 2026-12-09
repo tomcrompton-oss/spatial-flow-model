@@ -27,16 +27,11 @@ theme:
       scheme: slate
       toggle: {icon: material/weather-sunny, name: Light mode}
 
-# the navigation has four main entries, shown in bold: Synopsis, Preface, The Model and Appendices. The Model and
-# Appendices are pages that list what follows them; the Parts and the appendices stay at the top level of the tree.
-# docs/stylesheets/navigation.css picks the four out by their place in this list
+# the navigation has three main entries, shown in bold: Synopsis, The Model and Appendices. The Model and Appendices
+# are pages that list what follows them; the Parts and the appendices stay at the top level of the tree.
+# docs/stylesheets/navigation.css picks the three out by their place in this list
 nav:
   - Synopsis: synopsis.md
-  - Preface:
-      - About This Work: preface/about.md
-      - Origins and Objectives: preface/why.md
-      - Reading This Document: preface/reading.md
-      - Using the Players and the Simulator: preface/players.md
   - The Model: model.md
   - Part 1 – Flow around a Single Body:
       - Hypothesis: part1/hypothesis.md
@@ -93,72 +88,77 @@ nav:
       - Against the Objectives: conclusion/objectives.md
       - What Is Still Open: conclusion/still-open.md
   - Appendices: appendices.md
-  - Appendix A – Tools:
-      - appendix-a/index.md
-      - Running Your Own Simulations: appendix-a/running-your-own.md
-      - The Simulator: appendix-a/simulator.md
-      - Models: appendix-a/models.md
-      - The Viewer:
-          - appendix-a/viewers/index.md
-          - Opening Runs: appendix-a/viewers/opening-runs.md
-          - The Results Panel: appendix-a/viewers/results.md
-          - Added Results: appendix-a/viewers/added-results.md
-          - The View Panel: appendix-a/viewers/view.md
-          - The Background Panel: appendix-a/viewers/background.md
-          - Replay: appendix-a/viewers/replay.md
-          - Clocks: appendix-a/viewers/clocks.md
-          - Layout: appendix-a/viewers/layout.md
-          - Sharing and the Player: appendix-a/viewers/sharing.md
-          - The Studio: appendix-a/viewers/studio.md
-          - Sims and Studies: appendix-a/viewers/sims.md
-      - Results: appendix-a/results.md
-      - File Formats: appendix-a/formats.md
-      - Symbols and Terms: appendix-a/symbols.md
-  - Appendix B – Rabbit Holes:
-      - appendix-b/index.md
-      - The Discarded Models:
-          - appendix-b/discarded-models.md
-          - 2.A Added Flows: appendix-b/added-flows.md
-          - 2.B Flow Along g: appendix-b/flow-along-g.md
-          - 3.A Carried Pattern: appendix-b/carried-pattern.md
-          - 3.B Turning Flow: appendix-b/turning-flow.md
-          - 3.C Turning Flow, Curved: appendix-b/turning-flow-curved.md
-          - 4.A Bodies in Each Other's Flow: appendix-b/bodies-in-each-others-flow.md
-          - 4.B Bodies in Each Other's Flow, Curved: appendix-b/bodies-in-each-others-flow-curved.md
-          - 5.A Wave Flow in Flat Space: appendix-b/wave-flow.md
-      - How Much Gravity Can Go in the Clocks?: appendix-b/clocks.md
-      - Each Body Separately: appendix-b/each-body-separately.md
-      - Two Checks on Every Model: appendix-b/two-checks.md
-      - Flows With Curl: appendix-b/flows-with-curl.md
-      - What Is Kept for Space: appendix-b/space-conservation.md
-      - Two Flows at Once:
-          - appendix-b/superposition.md
-          - Two Streams: appendix-b/waves-streams.md
-          - The Streams as Waves: appendix-b/waves-equation.md
-          - How Long Is the Wave?: appendix-b/waves-wavelength.md
-          - Three Bodies: appendix-b/waves-three-bodies.md
-          - Waves or Seams?: appendix-b/waves-or-seams.md
-          - What the Waves Mean: appendix-b/waves-meaning.md
-          - Where This Has Been Seen Before: appendix-b/waves-seen-before.md
-      - One Time or Many: appendix-b/one-time-or-many.md
-      - The Step and the Geodesic: appendix-b/step-and-geodesic.md
-  - Appendix C – References:
-      - appendix-c/index.md
-      - References: appendix-c/references.md
-      - Prior Work: appendix-c/prior-work.md
-  - Appendix D – Explanatory Notes:
-      - appendix-d/index.md
-      - Newton's Gravity: appendix-d/newtonian-gravity.md
-      - Special Relativity: appendix-d/special-relativity.md
-      - General Relativity: appendix-d/general-relativity.md
-      - Orders of Approximation: appendix-d/orders.md
-      - Clocks and Coordinates: appendix-d/clocks-and-coordinates.md
-      - Gullstrand–Painlevé Coordinates: appendix-d/gullstrand-painleve.md
-      - Reading a Flow: appendix-d/reading-a-flow.md
-      - Energy and Momentum: appendix-d/energy-and-momentum.md
-      - Units, Angles and Small Numbers: appendix-d/units.md
-      - Checking a Simulation: appendix-d/checking-a-simulation.md
+  - Appendix A – About This Work:
+      - about/index.md
+      - Origins and Objectives: about/why.md
+      - Reading This Document: about/reading.md
+      - Using the Players and the Simulator: about/players.md
+  - Appendix B – Explanatory Notes:
+      - explanatory-notes/index.md
+      - Newton's Gravity: explanatory-notes/newtonian-gravity.md
+      - Special Relativity: explanatory-notes/special-relativity.md
+      - General Relativity: explanatory-notes/general-relativity.md
+      - Orders of Approximation: explanatory-notes/orders.md
+      - Clocks and Coordinates: explanatory-notes/clocks-and-coordinates.md
+      - Gullstrand–Painlevé Coordinates: explanatory-notes/gullstrand-painleve.md
+      - Reading a Flow: explanatory-notes/reading-a-flow.md
+      - Energy and Momentum: explanatory-notes/energy-and-momentum.md
+      - Units, Angles and Small Numbers: explanatory-notes/units.md
+      - Checking a Simulation: explanatory-notes/checking-a-simulation.md
 
+  - Appendix C – Rabbit Holes:
+      - rabbit-holes/index.md
+      - The Discarded Models:
+          - rabbit-holes/discarded-models.md
+          - 2.A Added Flows: rabbit-holes/added-flows.md
+          - 2.B Flow Along g: rabbit-holes/flow-along-g.md
+          - 3.A Carried Pattern: rabbit-holes/carried-pattern.md
+          - 3.B Turning Flow: rabbit-holes/turning-flow.md
+          - 3.C Turning Flow, Curved: rabbit-holes/turning-flow-curved.md
+          - 4.A Bodies in Each Other's Flow: rabbit-holes/bodies-in-each-others-flow.md
+          - 4.B Bodies in Each Other's Flow, Curved: rabbit-holes/bodies-in-each-others-flow-curved.md
+          - 5.A Wave Flow in Flat Space: rabbit-holes/wave-flow.md
+      - How Much Gravity Can Go in the Clocks?: rabbit-holes/clocks.md
+      - Each Body Separately: rabbit-holes/each-body-separately.md
+      - Two Checks on Every Model: rabbit-holes/two-checks.md
+      - Flows With Curl: rabbit-holes/flows-with-curl.md
+      - What Is Kept for Space: rabbit-holes/space-conservation.md
+      - Two Flows at Once:
+          - rabbit-holes/superposition.md
+          - Two Streams: rabbit-holes/waves-streams.md
+          - The Streams as Waves: rabbit-holes/waves-equation.md
+          - How Long Is the Wave?: rabbit-holes/waves-wavelength.md
+          - Three Bodies: rabbit-holes/waves-three-bodies.md
+          - Waves or Seams?: rabbit-holes/waves-or-seams.md
+          - What the Waves Mean: rabbit-holes/waves-meaning.md
+          - Where This Has Been Seen Before: rabbit-holes/waves-seen-before.md
+      - One Time or Many: rabbit-holes/one-time-or-many.md
+      - The Step and the Geodesic: rabbit-holes/step-and-geodesic.md
+  - Appendix D – Tools:
+      - tools/index.md
+      - Running Your Own Simulations: tools/running-your-own.md
+      - The Simulator: tools/simulator.md
+      - Models: tools/models.md
+      - The Viewer:
+          - tools/viewers/index.md
+          - Opening Runs: tools/viewers/opening-runs.md
+          - The Results Panel: tools/viewers/results.md
+          - Added Results: tools/viewers/added-results.md
+          - The View Panel: tools/viewers/view.md
+          - The Background Panel: tools/viewers/background.md
+          - Replay: tools/viewers/replay.md
+          - Clocks: tools/viewers/clocks.md
+          - Layout: tools/viewers/layout.md
+          - Sharing and the Player: tools/viewers/sharing.md
+          - The Studio: tools/viewers/studio.md
+          - Sims and Studies: tools/viewers/sims.md
+      - Results: tools/results.md
+      - File Formats: tools/formats.md
+      - Symbols and Terms: tools/symbols.md
+  - Appendix E – References:
+      - references/index.md
+      - References: references/references.md
+      - Prior Work: references/prior-work.md
 markdown_extensions:
   - abbr
   - admonition

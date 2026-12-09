@@ -66,6 +66,6 @@ kept, and that moving it changes nothing that can be measured. If the picture ev
 relativity, a seam is where to look first. No run has found a difference there.
 
 !!! example "Going further"
-    - [Prior Work](../appendix-c/prior-work.md) says what in the model looks new and what does not.
-    - [Flows With Curl](../appendix-b/flows-with-curl.md) and [One Time or Many](../appendix-b/one-time-or-many.md)
+    - [Prior Work](../references/prior-work.md) says what in the model looks new and what does not.
+    - [Flows With Curl](../rabbit-holes/flows-with-curl.md) and [One Time or Many](../rabbit-holes/one-time-or-many.md)
       follow two of the open questions further.

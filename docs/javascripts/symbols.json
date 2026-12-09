@@ -239,8 +239,8 @@
    "name": "space's metric",
    "text": "The metric of space: it gives the distance between neighbouring points. Flat space has γ = δ.",
    "on": {
-    "appendix-b/clocks": "On this page: the post-Newtonian parameter γ, which measures how much space is curved by a mass. General relativity has γ = 1.",
-    "appendix-b/step-and-geodesic": "On this page: the Lorentz factor, 1/√(1 − w²/c²)."
+    "rabbit-holes/clocks": "On this page: the post-Newtonian parameter γ, which measures how much space is curved by a mass. General relativity has γ = 1.",
+    "rabbit-holes/step-and-geodesic": "On this page: the Lorentz factor, 1/√(1 − w²/c²)."
    }
   },
   {
