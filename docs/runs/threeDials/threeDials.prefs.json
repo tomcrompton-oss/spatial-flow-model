@@ -14,8 +14,14 @@
     "showClocks": true,
     "showGlobalClock": false,
     "clockTurn": "0.000371373292",
+    "clockTrail": true,
     "showInfallRings": true,
     "replayLoop": true,
     "replayEndless": true
+  },
+  "layers": {
+    "infallRings": {
+      "colour": "--muted"
+    }
   }
 }
