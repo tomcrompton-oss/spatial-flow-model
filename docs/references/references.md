@@ -395,6 +395,89 @@ A plane gravitational wave in coordinates with a velocity field.
 **K. Lin, S. Mukohyama, A. Wang and T. Zhu, "Post-Newtonian approximations in the Hořava-Lifshitz gravity with extra U(1) symmetry" (2014).** [arXiv:1310.6666](https://arxiv.org/abs/1310.6666)
 A post-Newtonian expansion in a theory whose clocks keep a single time.
 
+**J. Natário, "Newtonian limits of warp drive spacetimes", *General Relativity and Gravitation* 38, 475 (2006).** [arXiv:gr-qc/0408085](https://arxiv.org/abs/gr-qc/0408085) · [doi:10.1007/s10714-006-0234-0](https://doi.org/10.1007/s10714-006-0234-0)
+Flat space, free-fall clocks and a flow that is the slope of a potential, with its Bernoulli equation: the framework
+behind steps 2.1 and 3.2, worked for one body, a flat expanding universe and a warp drive.
+
+**K. Martel and E. Poisson, "Regular coordinate systems for Schwarzschild and other spherical spacetimes", *American Journal of Physics* 69, 476 (2001).** [arXiv:gr-qc/0001069](https://arxiv.org/abs/gr-qc/0001069)
+A teaching account of Painlevé and Gullstrand's coordinates among others.
+
+**M. Pössel, "Deriving the Schwarzschild solution from a local Newtonian limit" (2020).** [arXiv:2009.03738](https://arxiv.org/abs/2009.03738)
+The one-body metric in the flowing form from Newton's free fall.
+
+**K. Kassner, "Classroom reconstruction of the Schwarzschild metric", *European Journal of Physics* 36, 065031 (2015).** [doi:10.1088/0143-0807/36/6/065031](https://doi.org/10.1088/0143-0807/36/6/065031)
+A teaching derivation of the one-body metric. Only the abstract was read.
+
+**G. B. Cook, "Initial data for numerical relativity", *Living Reviews in Relativity* 3, 5 (2000).** [arXiv:gr-qc/0007085](https://arxiv.org/abs/gr-qc/0007085)
+Includes the Bowen–York data for spinning, moving black holes, whose spin terms add body by body.
+
+**L. F. O. Costa and J. Natário, "Frame-dragging: meaning, myths, and misconceptions", *Universe* 7, 388 (2021).** [arXiv:2109.14641](https://arxiv.org/abs/2109.14641)
+What frame dragging turns, and what it does not.
+
+**J. Guven and N. Ó Murchadha, "Flat foliations of spherically symmetric geometries", *Physical Review D* 60, 104015 (1999).** [arXiv:gr-qc/9905014](https://arxiv.org/abs/gr-qc/9905014)
+**A. Herrero and J. A. Morales-Lladosa, "Painlevé–Gullstrand synchronizations in spherical symmetry", *Classical and Quantum Gravity* 27, 175007 (2010).** [arXiv:1006.3182](https://arxiv.org/abs/1006.3182)
+When round spacetimes have flat slices.
+
+**H. Bray, B. Hamm, S. Hirsch, J. Wheeler and Y. Zhang, "Flatly foliated relativity", *Pure and Applied Mathematics Quarterly* 15, 707 (2019).** [arXiv:1911.00967](https://arxiv.org/abs/1911.00967)
+General relativity with flat slices imposed, which makes a different theory.
+
+**H. Barzegar, T. Buchert and Q. Vigneron, "General formalism, classification, and demystification of the current warp-drive spacetimes" (2026).** [arXiv:2602.16495](https://arxiv.org/abs/2602.16495)
+Flat, flowing metrics classified, with a theorem on flows that are the slope of a potential.
+
+**C. Rampf and A. Wiegand, "Relativistic Lagrangian displacement field and tensor perturbations", *Physical Review D* 90, 123503 (2014).** [arXiv:1409.2688](https://arxiv.org/abs/1409.2688)
+**T. Buchert, "Direct correspondence between Newtonian gravitation and general relativity", *Physical Review D* 108, L101502 (2023).** [arXiv:2306.12253](https://arxiv.org/abs/2306.12253)
+Dust with no vorticity, in the time of observers moving with it.
+
+**T. Clifton, C. S. Gallagher, S. Goldberg and K. A. Malik, "Viable gauge choices in cosmologies with nonlinear structures", *Physical Review D* 101, 063530 (2020).** [arXiv:2001.00394](https://arxiv.org/abs/2001.00394)
+**J. Hartong and J. Musaeus, "Toward a covariant framework for post-Newtonian expansions for radiative sources", *Physical Review D* 109, 124058 (2024).** [arXiv:2311.07546](https://arxiv.org/abs/2311.07546)
+Why the time of free-falling observers is not among the post-Newtonian gauges.
+
+**L. Sarieddine, "Newtonian and post-Newtonian aspects of mimetic gravity" (2023).** [arXiv:2309.16367](https://arxiv.org/abs/2309.16367)
+A free-fall time expanded beyond Newton, in a modified theory.
+
+**L. Blanchet and G. Faye, "Hadamard regularization", *Journal of Mathematical Physics* 41, 7675 (2000).** [arXiv:gr-qc/0004008](https://arxiv.org/abs/gr-qc/0004008)
+The averaging rule of step 4.1.
+
+**P. D. Lasky, A. W. C. Lun and R. B. Burston, "Initial value formalism for dust collapse" (2006).** [arXiv:gr-qc/0606003](https://arxiv.org/abs/gr-qc/0606003)
+**J. M. Stewart, D. S. Salopek and K. M. Croudace, "The Zeldovich approximation and the relativistic Hamilton–Jacobi equation", *Monthly Notices of the Royal Astronomical Society* 271, 1005 (1994).** [arXiv:astro-ph/9403053](https://arxiv.org/abs/astro-ph/9403053)
+**E. Babichev and S. Ramazanov, "Caustic free completion of pressureless perfect fluid and k-essence", *Journal of High Energy Physics* 08, 040 (2017).** [arXiv:1704.03367](https://arxiv.org/abs/1704.03367)
+**V. Faraoni and G. Vachon, "When Painlevé–Gullstrand coordinates fail", *European Physical Journal C* 80, 771 (2020).** [arXiv:2006.10827](https://arxiv.org/abs/2006.10827)
+Free-fall time failing where the paths of free fall cross, in dust and in modified theories, and for one body.
+
+**F. Biscani and D. Izzo, "A complete and explicit solution to the three-dimensional problem of two fixed centres", *Monthly Notices of the Royal Astronomical Society* (2016).** [arXiv:1510.07959](https://arxiv.org/abs/1510.07959)
+Orbits about two fixed centres, the problem whose zero-energy case step 2.1's flow solves.
+
+**A. Gough and C. Uhlemann, "Making (dark matter) waves: untangling wave interference for multi-streaming dark matter", *Open Journal of Astrophysics* 5 (2022).** [arXiv:2206.11918](https://arxiv.org/abs/2206.11918)
+Several streams of dark matter as a sum of waves, one for each.
+
+**P. Sikivie and S. Wick, "Solar wakes of dark matter flows", *Physical Review D* 66, 023504 (2002).** [arXiv:astro-ph/0203448](https://arxiv.org/abs/astro-ph/0203448)
+**H. Kim and A. Lenoci, "Gravitational focusing of wave dark matter", *Physical Review D* 105, 063032 (2022).** [arXiv:2112.05718](https://arxiv.org/abs/2112.05718)
+A stream focused onto the line behind the Sun, as particles and as a wave.
+
+**M. Visser, "Essential and inessential features of Hawking radiation", *International Journal of Modern Physics D* 12, 649 (2003).** [arXiv:hep-th/0106111](https://arxiv.org/abs/hep-th/0106111)
+**C. Barceló, S. Liberati, S. Sonego and M. Visser, "Minimal conditions for the existence of a Hawking-like flux", *Physical Review D* 83, 041501 (2011).** [arXiv:1011.5593](https://arxiv.org/abs/1011.5593)
+Hawking's temperature from the flow's gradient at the horizon, and from how fast light peels away from it.
+
+**T. Assumpcao, V. Cardoso, A. Ishibashi, M. Richartz and M. Zilhão, "Black hole binaries: ergoregions, photon surfaces, wave scattering, and quasinormal modes", *Physical Review D* 98, 064036 (2018).** [arXiv:1806.07909](https://arxiv.org/abs/1806.07909)
+**D. Solnyshkov and others, "Towards analogue black hole merger", *Comptes Rendus Physique* 25 (2024).** [arXiv:2309.06269](https://arxiv.org/abs/2309.06269)
+Analogues of two black holes in fluids, which are not gravity.
+
+**É. É. Flanagan and S. A. Hughes, "The basics of gravitational wave theory", *New Journal of Physics* 7, 204 (2005).** [arXiv:gr-qc/0501041](https://arxiv.org/abs/gr-qc/0501041)
+**M. Rakhmanov, "Response of test masses to gravitational waves in the local Lorentz gauge", *Physical Review D* 71, 084003 (2005).** [arXiv:gr-qc/0406009](https://arxiv.org/abs/gr-qc/0406009)
+How free masses move in a wave, in the frame of a detector.
+
+**X. Jaén and A. Molina, "Rigid covariance as a natural extension of Painlevé–Gullstrand space-times: gravitational waves", *General Relativity and Gravitation* 49, 108 (2017).** [arXiv:1611.08090](https://arxiv.org/abs/1611.08090)
+A travelling wave in Painlevé and Gullstrand's form needs more than flat space.
+
+**R. T. Cahill, "The dynamical velocity superposition effect in the quantum-foam in-flow theory of gravity" (2004).** [arXiv:physics/0407133](https://arxiv.org/abs/physics/0407133) · T. D. Martin, "Comments on Cahill's quantum foam inflow theory of gravity" (2004), [arXiv:gr-qc/0407059](https://arxiv.org/abs/gr-qc/0407059)
+Flows of several bodies added as vectors, and a criticism of it.
+
+**A. Praveen and D. Kothawala, "Dynamical friction on black holes in scalar field environment" (2026).** [arXiv:2608.28029](https://arxiv.org/abs/2608.28029)
+A moving hole made by adding a steady flow to its own.
+
+**H. G. Ellis, "Ether flow through a drainhole: a particle model in general relativity", *Journal of Mathematical Physics* 14, 104–118 (1973).** [doi:10.1063/1.1666161](https://doi.org/10.1063/1.1666161)
+An early reading of a solution as a flow.
+
 ## Numerical methods
 
 **B. C. Carlson, "Numerical computation of real or complex elliptic integrals", *Numerical Algorithms* 10, 13–26
