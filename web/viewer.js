@@ -54,7 +54,7 @@ const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showG
                showClocks: false, showClockCounter: false, clockBars: '', colourByClock: false, clockTurn: '',
                //a clock for the global time on the plot's top edge, and falling space keeping time with the replay
                //unless that has been set in this browser (layer)
-               showGlobalClock: false, infallTimed: false};
+               showGlobalClock: false, infallTimed: false, clockTrail: false};
 //the columns each time option matches, by name, any case
 const TIME_OPTIONS = {t: ['t', 'time', 'coord_time'], pt: ['pt', 'tau', 'proper_time', 'proper_t']};
 const TIME_LABELS = {t: 'global time (t)', pt: 'proper time (pt)'};
@@ -326,7 +326,13 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
     let entries, chosen = null;
     if (fullName) {
       const full = JSON.parse(await wait(source.read(fullName)));
-      if (full.preferences && !keep) Object.assign(state.prefs, pickPrefs(JSON.parse(await wait(source.read(full.preferences))).preferences || {}));
+      if (full.preferences && !keep) {
+        const saved = JSON.parse(await wait(source.read(full.preferences)));
+        Object.assign(state.prefs, pickPrefs(saved.preferences || {}));
+        //the looks a run sets for its background layers (colour, density, ...), which a player shows it with
+        if (saved.layers && typeof saved.layers === 'object') for (const [name, look] of Object.entries(saved.layers))
+          if (LAYERS[name] && look && typeof look === 'object') sharedLayers[name] = {...(sharedLayers[name] || {}), ...look};
+      }
       const config = full.config ? JSON.parse(await wait(source.read(full.config))) : {results: []};
       entries = config.results || [];
       if (!add) {
@@ -2984,11 +2990,21 @@ function clockFace(sx, sy, turns, colour, rim, stopped) {
   const whole = Math.floor(turns + 1e-9), part = Math.max(0, turns - whole), angle = 2 * Math.PI * part;
   ctx.setLineDash([]);
   ctx.fillStyle = css('--surface'); ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill();
-  //what the hand has swept: the turns it has finished faintly (a turn just finished in full), this turn's part in full
   ctx.fillStyle = colour;
-  if (stopped) { ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
-  if (whole >= 1) { ctx.globalAlpha = part < 1e-9 ? 0.85 : 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
-  if (part >= 1e-9) {
+  if (state.prefs.clockTrail && !stopped) {
+    //a trail behind the hand, fading from full at the hand to nothing a turn behind it: the same at every turn, so a
+    //clock that goes round and round never jumps (for a replay that repeats)
+    const steps = 48;
+    for (let k = 0; k < steps; k++) {
+      ctx.globalAlpha = 0.85 * (1 - (k + 0.5) / steps);
+      const a1 = top + angle - k * 2 * Math.PI / steps, a0 = a1 - 2 * Math.PI / steps - 0.004;   //a hair's overlap: no seams
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.arc(sx, sy, R, a0, a1); ctx.closePath(); ctx.fill();
+    }
+  }
+  //what the hand has swept: the turns it has finished faintly (a turn just finished in full), this turn's part in full
+  else if (stopped) { ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
+  if (!state.prefs.clockTrail && whole >= 1) { ctx.globalAlpha = part < 1e-9 ? 0.85 : 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
+  if (!state.prefs.clockTrail && part >= 1e-9) {
     ctx.globalAlpha = 0.85;
     ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - R); ctx.arc(sx, sy, R, top, top + angle); ctx.closePath(); ctx.fill();
   }

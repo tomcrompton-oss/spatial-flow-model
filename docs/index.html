@@ -19,11 +19,14 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 40px; }
+  header { text-align: center; }
   header h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
-  header .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--ink2); max-width: 46em; margin: 0 0 26px; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
-  .button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-weight: 600;
-            text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+  header .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--ink2); max-width: 46em; margin: 0 auto 26px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+  .button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: min(380px, 100%); padding: 12px 20px;
+            border-radius: 10px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+  .button .title { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+  .button .sub { font-size: 14px; line-height: 1.4; opacity: 0.85; }
   .button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .button:hover { filter: brightness(1.05); border-color: var(--ink2); }
   .button svg { width: 18px; height: 18px; fill: currentColor; }
@@ -42,6 +45,7 @@
   .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; margin: 48px 0 0; }
   .points h2 { font-size: 18px; margin: 0 0 6px; }
   .points p { margin: 0; color: var(--ink2); font-size: 16px; }
+  .points a { color: var(--accent); }
   footer { max-width: 1440px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   footer a { color: inherit; }
   @media (max-width: 600px) { main { padding-top: 32px; } .players iframe { height: 440px; } }
@@ -54,30 +58,32 @@
     <p class="lead">Gravity pictured as space flowing into matter. Built up one test at a time, the picture ends as
       general relativity written another way, and every step is a simulation you can watch.</p>
     <div class="actions">
-      <a class="button primary" href="synopsis/">Read the documentation</a>
+      <a class="button primary" href="synopsis/">
+        <span class="title">Read about the Spatial Flow Model</span>
+        <span class="sub">Written for keen amateur physicists: the ideas in plain words, the mathematics set apart, and
+          a simulation behind every result.</span></a>
       <a class="button" href="https://github.com/tomcrompton-oss/spatial-flow-model">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        The code on GitHub</a>
+        <span class="title"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> The code</span>
+        <span class="sub">The simulator (Python), all the studies, and the players (JavaScript), free to download and
+          run.</span></a>
     </div>
   </header>
 
   <section class="players" aria-label="Three simulations to watch">
     <figure>
       <iframe src="viewer/index.html?player&animation&run=../runs/threeDials/threeDials.full.json" loading="lazy" title="Three clocks round a black hole: held still, orbiting, and falling in and out"></iframe>
-      <figcaption>Three clocks round a black hole. The one held still low down runs slowest, and the orbiting one
-        faster. The one that falls in from far away runs slow most as it swings past the hole, then goes back out.
+      <figcaption>Special and general relativity's slowing of time, in one: each clock runs slow by its speed through
+        the flowing space.
         <a href="part1/mechanics/four-clocks/">More in The Seven Dials.</a></figcaption>
     </figure>
     <figure>
       <iframe src="viewer/index.html?player&animation&run=../runs/closedOrbits/closed.full.json" loading="lazy" title="Two orbits round a black hole that both end where they started"></iframe>
-      <figcaption>Two orbits close to a black hole. One swings on 120° each time round and the other 90°, and both
-        are back where they started at the same moment, so the replay goes round for ever.
+      <figcaption>The precession of orbits, explained by the flow of space.
         <a href="part1/tests/precession/">More in The Precession of Mercury.</a></figcaption>
     </figure>
     <figure>
       <iframe src="viewer/waves.html?player&animation" loading="lazy" title="The waves of two bodies' streams, added together"></iframe>
-      <figcaption>The streams of space into two bodies, drawn as waves and added together. Where the waves meet they
-        make fringes, and each place the two flows' seam could go runs along a bright one.
+      <figcaption>With two bodies, the model becomes more complex.
         <a href="appendix-b/superposition/">More in Two Flows at Once.</a></figcaption>
     </figure>
   </section>
@@ -92,12 +98,16 @@
     <div>
       <h2>Tested against general relativity</h2>
       <p>The four classic tests, black holes, white holes, spinning holes, several bodies and gravitational waves, each
-        compared with general relativity or with a measurement, and each failure kept and explained.</p>
+        compared with general relativity or with a measurement, and each failure kept and explained. Every result comes
+        with its simulation, embedded in the page, and the studio runs the studies, or simulations of your own, on your
+        own computer.</p>
     </div>
     <div>
-      <h2>Every claim can be replayed</h2>
-      <p>Each result in the documentation comes with its simulation, embedded in the page. The code is open, and the
-        studio lets you run the studies, or simulations of your own, on your own computer.</p>
+      <h2>Beyond the model</h2>
+      <p>For more than one body the model is built to the first order beyond Newton, in a plane, and Hawking radiation
+        needs quantum mechanics, which it leaves out. The seams, where one body's flow meets another's, are where the
+        picture is under most strain. <a href="conclusion/still-open/">What Is Still Open</a> sets out where it stops,
+        and the <a href="appendix-b/">Rabbit Holes</a> keep the ideas that went further than can yet be shown.</p>
     </div>
   </section>
 </main>

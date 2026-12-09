@@ -159,6 +159,11 @@ File names are relative to the full.json.
 ```
 
 Keys the viewer does not know are ignored; missing keys keep the viewer's default.
+A prefs file may also set the looks of the background's layers, beside `preferences`: `"layers": {"infallArrows":
+{"colour": "--axis", "density": 0.55}}` sets the falling-space arrows grey and sparse. The names and settings are the
+viewer's own: `u`, `g`, `scalar`, `twist`, `seam`, `contours`, `flowLines`, `cones`, `infallArrows` and `infallRings`,
+each with its `colour` (a colour, or one of the viewer's own, such as `--muted`), `density`, `size`, `width` and, for
+falling space, `speed`.
 
 | Key | Sets |
 | --- | --- |
@@ -171,7 +176,7 @@ Keys the viewer does not know are ignored; missing keys keep the viewer's defaul
 | `showPathLegend`, `showFieldKey` | The paths' legend; the background's key. |
 | `graduateOrbits` | Each earlier orbit drawn fainter than the current one. |
 | `replaySpeed`, `replayLoop`, `replayDelay`, `replayEndless`, `replayInTurn` | The replay's speed (`"0.1"` to `"10"`), whether it repeats, the seconds it pauses at the end before repeating (0 or 1), whether it repeats endlessly with the paths fading as they age, and whether it plays the results in turn, one after another. |
-| `showClocks`, `clockTurn`, `showGlobalClock`, `showClockCounter`, `clockBars`, `colourByClock` | The [clock displays](viewers/clocks.md): clock faces and the time of one turn, the global time clock, the own time counter, the clock bars (`"proper"` or `"marks"`), and paths coloured by clock rate. |
+| `showClocks`, `clockTurn`, `clockTrail`, `showGlobalClock`, `showClockCounter`, `clockBars`, `colourByClock` | The [clock displays](viewers/clocks.md): clock faces and the time of one turn, each face's colour drawn as a trail fading behind its hand (for a replay that repeats), the global time clock, the own time counter, the clock bars (`"proper"` or `"marks"`), and paths coloured by clock rate. |
 | `infallTimed` | Falling space keeps time with the replay, unless that has been set in the browser's own [Background](viewers/background.md) settings. |
 | `showMarkers`, `showTimeMarks`, `showContours`, `showFlowLines` | Markers, time marks, lines of equal $|u|$ and flow lines. |
 

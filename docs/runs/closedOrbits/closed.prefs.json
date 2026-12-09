@@ -13,5 +13,12 @@
     "replayLoop": true,
     "replayEndless": true,
     "showInfallArrows": true
+  },
+  "layers": {
+    "infallArrows": {
+      "colour": "--axis",
+      "density": 0.55,
+      "width": 1
+    }
   }
 }

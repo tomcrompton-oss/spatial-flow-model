@@ -2,7 +2,7 @@
 three clocks round a black hole, made to repeat without a jump: a simpler Seven Dials (docs/part1/mechanics/
 four-clocks.md) for the landing page's endless player
 
-  held      held still 1.5 r_s below the hole: it moves up through the falling space at the flow's speed u, so its
+  held      held still 1.5 r_s above the hole: it moves up through the falling space at the flow's speed u, so its
             clock runs at sqrt(1 - u^2/c^2) = sqrt(1 - r_s/r) = sqrt(1/3)
   orbiting  on a circle at 6 r_s: sqrt(1 - 3 r_s/(2 r)) = sqrt(3/4)
   falling   falls in from rest far away (energy 1), with enough angular momentum to swing once round the hole and go
@@ -11,18 +11,21 @@ four-clocks.md) for the landing page's endless player
 the two rates are in the ratio 2 : 3, so over one orbit, with the clock faces turning once every third of the
 orbiting clock's own time over it, the orbiting clock goes round 3 "hours" and the held clock 2: both hands, and the
 orbiting clock itself, are back where they started, and the replay repeats without a jump. the falling clock starts
-and ends at the same distance, far enough out to be off the picture, so its jump is not seen either
+and ends at the same distance, far enough out to be off the picture, so its jump is not seen either. each clock face's
+colour is a trail fading behind its hand over one turn, the same at every turn, so the faces do not jump either
 
 the falling clock: E = 1 and L = 4.2 G M / c (in units G = c = M = 1: periapsis (L^2 + sqrt(L^4 - 16 L^2))/4 = 5.75 M,
 2.88 r_s). it starts with general relativity's velocity in the river's (Gullstrand-Painleve) coordinates:
 dr/dtau = -sqrt(E^2 - (1 - 2/r)(1 + L^2/r^2)), dphi/dtau = L/r^2, dT/dtau = (E + sqrt(2/r) dr/dtau)/(1 - 2/r), so
 v = (dr/dT, r dphi/dT); its starting distance is found by bisection, so that the flow model brings it back out to the
-same distance at the end of the orbit. the picture is turned so that it passes closest above the hole
+same distance at the end of the orbit. the picture is turned so that it passes closest below the hole, away from the
+held clock
 
   python3 studies/three_dials.py [--fraction 2e-4]      (under a minute: the run at the step fraction and at half)
 writes logs/threeDials/threeDials_<datetime>/: a csv and log for each clock, summary.log (the step, the integrator,
 each clock's rate and turns, and the closure), and the viewer files threeDials.full.json (with
-threeDials.backgrounds.json), framed on the hole, with clock faces and space falling in as rings, playing endlessly;
+threeDials.backgrounds.json), framed on the hole, with dashed paths, clock faces with fading trails and space falling
+in as grey rings, playing endlessly;
 publish with python3 scripts/publish_run.py <that folder> threeDials
 """
 import argparse
@@ -50,7 +53,7 @@ TURN = DURATION*math.sqrt(1 - 1.5*RS/ORBIT)/3   #a clock face's turn: a third of
 VIEW = 8.5*RS                                #the picture's half size
 COLOURS = {'held': '#8c6239', 'orbiting': '#8a5cd8', 'falling': '#2a78d6'}
 BACKGROUND = ('the flow', 'Space falling straight in to a black hole of one solar mass, at the escape speed for each'
-                          ' distance (model 1.2). Three clocks: one held still low down, one on a circle, and one that'
+                          ' distance (model 1.2). Three clocks: one held still just above the hole, one on a circle, and one that'
                           ' falls in from far away, swings once round the hole and goes back out.')
 
 
@@ -141,28 +144,33 @@ def main():
   say('held clock at %.2f r_s: rate sqrt(1 - r_s/r) = %.8f, %.6f turns over the run (exact 2)' % (HELD/RS, heldRate, DURATION*heldRate/TURN))
   say()
   calc, orbit, start, fall = results[args.fraction]
-  #turn the falling clock's path so that it passes closest above the hole
+  #turn the falling clock's path so that it passes closest below the hole, away from the held clock above it
   k = min(range(len(fall)), key=lambda i: math.hypot(fall[i][2], fall[i][3]))
-  angle = math.pi/2 - math.atan2(fall[k][3], fall[k][2])
+  angle = -math.pi/2 - math.atan2(fall[k][3], fall[k][2])
   fall = [(t, pt, *turn((x, y), angle), *turn((vx, vy), angle)) for t, pt, x, y, vx, vy in fall]
-  held = [(t, t*heldRate, 0.0, -HELD) for t in np.linspace(0.0, DURATION, 201)]
+  held = [(t, t*heldRate, 0.0, HELD) for t in np.linspace(0.0, DURATION, 201)]
   columns = ['t', 'pt', 'pos_x', 'pos_y', 'v_x', 'v_y']
-  made = [(write(folder, 'held', calc, held, columns[:4], ['a clock held still %.2f r_s below a black hole of one solar mass' % (HELD/RS),
+  made = [(write(folder, 'held', calc, held, columns[:4], ['a clock held still %.2f r_s above a black hole of one solar mass' % (HELD/RS),
                                                             'it moves up through the falling space at the flow\'s speed, so it runs at %.6f of the global time\'s rate' % heldRate]),
-           COLOURS['held']),
+           COLOURS['held'], 'dashed'),
           (write(folder, 'orbiting', calc, orbit, columns, ['a clock on a circle at %.1f r_s round a black hole of one solar mass, once round' % (ORBIT/RS)]),
-           COLOURS['orbiting']),
+           COLOURS['orbiting'], 'dashed'),
           (write(folder, 'falling', calc, fall, columns, ['a clock falling in from rest far away, with angular momentum %.2f G M / c, swinging once round the hole and out' % L]),
-           COLOURS['falling'])]
+           COLOURS['falling'], 'dashed')]
   writeViewerFiles(folder, 'threeDials', made, frames=calculator(), background=BACKGROUND,
                    preferences={'showFlow': False, 'showFieldKey': False, 'showPathLegend': False, 'unit': 2,
-                                'showClocks': True, 'showGlobalClock': False, 'clockTurn': '%.9g' % TURN,
+                                'showClocks': True, 'showGlobalClock': False, 'clockTurn': '%.9g' % TURN, 'clockTrail': True,
                                 'showInfallRings': True, 'replayLoop': True, 'replayEndless': True})
   #framed on the hole, not fitted to the paths: the falling clock starts and ends off the picture
   path = os.path.join(folder, 'threeDials.config.json')
   config = json.load(open(path))
   config['view'] = {'mode': 'xy', 'range': [-VIEW, VIEW, -VIEW, VIEW]}
   json.dump(config, open(path, 'w'), indent=2)
+  #the rings of falling space in grey, behind the clocks
+  path = os.path.join(folder, 'threeDials.prefs.json')
+  prefs = json.load(open(path))
+  prefs['layers'] = {'infallRings': {'colour': '--muted'}}
+  json.dump(prefs, open(path, 'w'), indent=2)
   say('written for the viewer at fraction %.1e (threeDials.full.json): framed %.1f r_s either side of the hole, playing endlessly' % (args.fraction, VIEW/RS))
   with open(os.path.join(folder, 'summary.log'), 'w') as f:
     f.write('\n'.join(lines) + '\n')

@@ -26,6 +26,7 @@ closed.full.json (with closed.backgrounds.json); publish with python3 scripts/pu
 """
 import argparse
 import csv
+import json
 import math
 import os
 import sys
@@ -43,6 +44,7 @@ GM = G*MS
 LENGTH, TIME = GM/C**2, GM/C**3          #one M in metres and in seconds
 RS = schwarzschildRadius(MS)
 X, W = np.polynomial.legendre.leggauss(400)
+ARROWS = {'infallArrows': {'colour': '--axis', 'density': 0.55, 'width': 1}}   #the background's look: grey, faint, sparse
 BODY_LINES = 'bodies: 1\nbody 1: mass %.6e kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black\n' % MS   #as engine/logger.py
 
 
@@ -167,6 +169,11 @@ def main():
                                ' a time, closing after four, and both are back where they started at the same moment.'),
                    preferences={'showFlow': False, 'showInfallArrows': True, 'showPathLegend': False, 'replayLoop': True,
                                 'replayEndless': True})
+  #the falling-space arrows in grey, fainter and sparser than usual, behind the orbits
+  path = os.path.join(folder, 'closed.prefs.json')
+  prefs = json.load(open(path))
+  prefs['layers'] = ARROWS
+  json.dump(prefs, open(path, 'w'), indent=2)
   with open(os.path.join(folder, 'summary.log'), 'w') as f:
     f.write('\n'.join(lines) + '\n')
 
