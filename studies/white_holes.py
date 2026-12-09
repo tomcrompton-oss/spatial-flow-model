@@ -10,8 +10,9 @@ flow's time, as for the black hole)
   fall     falling from rest at infinity, against the outflow (initPAgainstFlow: w = -2u/(1 + u^2/c^2), so a
            stationary observer sees it pass at the escape speed), passing the observer at t = 0. its proper time is a
            black hole fall's, but in the white hole's time it only creeps towards the horizon, its clock slowing to a
-           stop. it sends light straight out at the same proper times as the black hole's traveller (every 4 minutes,
-           and at 2, 1.5, 1.2, 1.05 and 1.01 rs), and the light reaches START at the same times after t = 0. x against
+           stop. it sends light straight out at the same proper times as the black hole's traveller (every
+           SIGNAL_EVERY = 180 s of its own time: the 12 the black hole's traveller sends outside its horizon; its clock
+           never reaches the 13th), and the light reaches START at the same times after t = 0. x against
            t, followed to t = END
   flashes  the same fall in space (x, y): at 3, 1.5 and 1.1 rs light in 12 directions, followed for 0.4 rs/c, over
            the outflow (u, and g pointing in) - the light's circle carried out with the space, the ray sent straight
@@ -23,6 +24,8 @@ out climbs at dr/dT = c(1 + sqrt(rs/r))
 
 writes logs/whiteHoles/whiteHoles_<datetime>/: a csv and log for each path, whiteHoles_fall.full.json and
 whiteHoles_flashes.full.json (with the outflow as its backgrounds file), and summary.log
+
+settings: SIGNAL_EVERY=<seconds> sets the traveller's signal interval (180 by default, as in the Black Holes study)
 
 run: python3 studies/white_holes.py      (then: python3 scripts/publish_run.py logs/whiteHoles/whiteHoles_<datetime>)
 """
@@ -44,6 +47,7 @@ MASS = 4e6*MS
 RS = schwarzschildRadius(MASS)
 GM = G*MASS
 START = 20*RS
+SIGNAL_EVERY = float(os.environ.get('SIGNAL_EVERY', 180))   #the traveller's signals, by its own clock (s)
 END = 4000.0             #the fall is followed to this time (s)
 STEP = 1e-3              #each step moves about this fraction of the distance to the hole
 EVERY = 20               #steps between csv rows
@@ -135,8 +139,8 @@ def falling(p, until, emitAt, onEmit, rows):
 
 def fall(folder):
   lines, made = [], []
-  inner = [2, 1.5, 1.2, 1.05, 1.01]
-  emitAt = [240.0*k for k in range(1, int(fallTime(GM, START, RS)/240) + 1)] + [fallTime(GM, START, r*RS) for r in inner]
+  #a signal every SIGNAL_EVERY of its own time, as the black hole's traveller sends them, up to its horizon crossing
+  emitAt = [SIGNAL_EVERY*k for k in range(1, int(fallTime(GM, START, RS)/SIGNAL_EVERY) + 1)]
   emissions = []
   p = Particle()
   p.pos = np.array([START, 0.0])
@@ -169,7 +173,7 @@ def fall(folder):
                  COLOURS['ray'], 'solid'))
   writeViewerFiles(folder, 'whiteHoles_fall', made, selection=(('pos_x', 't'),), styles=X_T,
                    preferences={'equalAspect': False, 'reverseX': True, 'showBodies': True, 'showSchwarzschild': True, 'showFlow': False,
-                                'showPathLegend': False})
+                                'showPathLegend': True, 'legendBox': 'closed', 'groupLegend': True})
   return lines
 
 
@@ -201,7 +205,7 @@ def flashes(folder):
     lines.append('flash at %.2f rs (space flowing out at %.3fc): %d of 12 rays further out after %.2f s' %
                  (r/RS, math.sqrt(RS/r), outward, span))
   writeViewerFiles(folder, 'whiteHoles_flashes', made, preferences={'showFlow': True, 'showGravity': True,
-                   'showPathLegend': False, 'showSchwarzschild': True}, frames=CALC,
+                   'showPathLegend': True, 'legendBox': 'closed', 'groupLegend': True, 'showSchwarzschild': True}, frames=CALC,
                    background=('the flow out of the hole', DESCRIPTION))
   return lines
 

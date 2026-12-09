@@ -9,8 +9,9 @@ clock runs at sqrt(1 - rs/r) = 0.975 of the flow's time; one further out sees th
 flow is steady, a constant time later)
 
   fall     falling from rest at infinity (moving with the flow, w = 0), passing the observer at t = 0 and falling
-           through the horizon to the centre (stopped at 0.05 rs), sending light straight out every 4 minutes of its
-           own time and at 2, 1.5, 1.2, 1.05, 1.01, 0.9 and 0.5 rs. x against t: a spacetime diagram, with the
+           through the horizon to the centre (stopped at 0.05 rs), sending light straight out at a steady rate by its
+           own clock, every SIGNAL_EVERY = 180 s (3 minutes): 13 signals, 12 from outside the horizon (crossed at
+           2323.3 s) and one from inside. x against t: a spacetime diagram, with the
            hole and its horizon drawn by the viewer as lines
   flashes  the same fall in space (x, y): at 3, 1.5, 1 and 0.6 rs it sends light out in 12 directions, followed for
            0.4 rs/c, over the flow - the light's circle is carried in with the space, and from the horizon in all of it
@@ -25,6 +26,9 @@ when it was sent, and when it reaches START
 
 writes logs/blackHoles/blackHoles_<datetime>/: a csv and log for each path, a viewer file per example
 (blackHoles_<example>.full.json), and summary.log; flashes has the steady flow as its backgrounds file
+
+settings: SIGNAL_EVERY=<seconds> sets the falling traveller's signal interval (180 by default; the White Holes study
+uses the same, so that the two falls' signals match)
 
 run: python3 studies/black_holes.py      (then: python3 scripts/publish_run.py logs/blackHoles/blackHoles_<datetime>)
 """
@@ -53,6 +57,7 @@ COLOURS = {'object': '#2a78d6', 'ray': '#eb6834', 'inside': '#8a5cd8'}
 CALC = SpecialFlowCalculator([Body(MASS)], 2)
 X_T = lambda colour, style='solid': {'pos_x / t': [colour, style, colour]}
 COLUMNS = ['t', 'pt', 'pos_x', 'pos_y', 'v_x', 'v_y']
+SIGNAL_EVERY = float(os.environ.get('SIGNAL_EVERY', 180))   #the falling traveller's signals, by its own clock (s)
 
 
 # --- exact general relativity, in Gullstrand-Painleve time (the flow's) ------------------------------------------
@@ -134,8 +139,8 @@ def fall(folder):
   lines = []
   made = []
   T = fallTime(GM, START, 0.0)
-  inner = [2, 1.5, 1.2, 1.05, 1.01, 0.9, 0.5]
-  emitAt = [240.0*k for k in range(1, int(fallTime(GM, START, RS)/240) + 1)] + [fallTime(GM, START, r*RS) for r in inner]
+  #a signal every SIGNAL_EVERY of its own time, all the way down to where it is stopped
+  emitAt = [SIGNAL_EVERY*k for k in range(1, int(fallTime(GM, START, CENTRE)/SIGNAL_EVERY) + 1)]
   emissions = []
   p = Particle()
   p.pos = np.array([START, 0.0])
@@ -171,7 +176,7 @@ def fall(folder):
                  COLOURS['inside' if inside else 'ray'], 'solid'))
   writeViewerFiles(folder, 'blackHoles_fall', made, selection=(('pos_x', 't'),), styles=X_T,
                    preferences={'equalAspect': False, 'reverseX': True, 'showBodies': True, 'showSchwarzschild': True, 'showFlow': False,
-                                'showPathLegend': False})
+                                'showPathLegend': True, 'legendBox': 'closed', 'groupLegend': True})
   return lines
 
 
@@ -202,7 +207,7 @@ def flashes(folder):
                    COLOURS['inside' if r <= RS else 'ray'], 'solid'))
     lines.append('flash at %.2f rs (space flowing in at %.3fc): %d of 12 rays further out after %.2f s' %
                  (r/RS, math.sqrt(RS/r), outward, span))
-  writeViewerFiles(folder, 'blackHoles_flashes', made, preferences={'showFlow': True, 'showPathLegend': False,
+  writeViewerFiles(folder, 'blackHoles_flashes', made, preferences={'showFlow': True, 'showPathLegend': True, 'legendBox': 'closed', 'groupLegend': True,
                    'showSchwarzschild': True}, frames=CALC,
                    background=('the flow into the hole', 'Space flowing in towards a black hole of 4 million solar'
                                ' masses at the escape speed, u = sqrt(2GM/r), reaching the speed of light at the'
@@ -278,7 +283,7 @@ def probe(folder):
                        ' by the probe (%s)' % (t, r/RS, leg), lines[-1]]), COLOURS['ray'], 'solid'))
   writeViewerFiles(folder, 'blackHoles_probe', made, selection=(('pos_x', 't'),), styles=X_T,
                    preferences={'equalAspect': False, 'reverseX': True, 'showBodies': True, 'showSchwarzschild': True, 'showFlow': False,
-                                'showPathLegend': False})
+                                'showPathLegend': True, 'legendBox': 'closed', 'groupLegend': True})
   return lines
 
 

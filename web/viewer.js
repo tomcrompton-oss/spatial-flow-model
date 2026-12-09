@@ -54,7 +54,12 @@ const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showG
                showClocks: false, showClockCounter: false, clockBars: '', colourByClock: false, clockTurn: '',
                //a clock for the global time on the plot's top edge, and falling space keeping time with the replay
                //unless that has been set in this browser (layer)
-               showGlobalClock: false, infallTimed: false, clockTrail: false};
+               showGlobalClock: false, infallTimed: false, clockTrail: false,
+               //how the paths' legend and the background's key start: '' as usual (open, or half open on a small screen),
+               //'closed' (only the button, to open them), 'lines' (half open) or 'open'
+               legendBox: '', keyBox: '',
+               //the path legend with paths of the same colour and line as one entry (a run's many light rays as one)
+               groupLegend: false};
 //the columns each time option matches, by name, any case
 const TIME_OPTIONS = {t: ['t', 'time', 'coord_time'], pt: ['pt', 'tau', 'proper_time', 'proper_t'], ts: ['ts', 't_s', 'schwarzschild_time']};
 const TIME_LABELS = {t: 'global time (t)', pt: 'proper time (pt)', ts: 'Schwarzschild\'s time (ts)'};
@@ -114,7 +119,7 @@ function makeState() {
     marks: {note: '', column: null, interval: null, key: null},   //the time markers worked out (prepareTimeMarks)
     flowLineCache: {key: null, lines: []},
     //the legend boxes: fully open, or on a small screen half open (lines only), with the button set to open them
-    boxes: {legend: {mode: SMALL ? 'min' : 'max', out: SMALL, from: null}, key: {mode: SMALL ? 'min' : 'max', out: SMALL, from: null}},
+    boxes: {legend: {mode: null, out: SMALL, from: null}, key: {mode: null, out: SMALL, from: null}},   //mode set at first drawing (boxStart)
     left: null,          //the left margin in pixels, fitted to the y axis's values (leftMargin)
     bars: 0,             //the height in pixels of the strip of clock bars under the plot (clockBarsHeight)
     clockHandle: null,   //where the global time's bar is on the canvas, to drag it: {x0, wide, y, span} (drawClockBars)
@@ -329,6 +334,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
       if (full.preferences && !keep) {
         const saved = JSON.parse(await wait(source.read(full.preferences)));
         Object.assign(state.prefs, pickPrefs(saved.preferences || {}));
+        for (const box of Object.values(state.boxes)) box.mode = null;   //each starts as the run's prefs ask
         //the looks a run sets for its background layers (colour, density, ...), which a player shows it with
         if (saved.layers && typeof saved.layers === 'object') for (const [name, look] of Object.entries(saved.layers))
           if (LAYERS[name] && look && typeof look === 'object') sharedLayers[name] = {...(sharedLayers[name] || {}), ...look};
@@ -2628,6 +2634,14 @@ function boxProgress(box) {
   return box.from.w + (goal - box.from.w) * ease(f);
 }
 
+/* how a box starts, from its pref (legendBox, keyBox): closed, half open (lines) or open, and by default open, or
+   half open on a small screen */
+function boxStart(name, box) {
+  const pref = state.prefs[name === 'legend' ? 'legendBox' : 'keyBox'];
+  box.mode = pref === 'closed' ? 'hidden' : pref === 'lines' ? 'min' : pref === 'open' ? 'max' : SMALL ? 'min' : 'max';
+  box.out = box.mode !== 'max';
+}
+
 /* which way the button points: out at hidden, in at max, and between, the way it was last going */
 const boxGoesOut = box => box.mode === 'hidden' ? true : box.mode === 'max' ? false : box.out;
 
@@ -2664,7 +2678,9 @@ const BOX_TIPS = {legend: {'hidden>': 'Show the paths\' lines', 'min>': 'Show th
 /* lines: [colour, text, dash, path] - path, for a path's row, is {result, p} */
 function drawBox(lines, anchor, name) {
   const {l, t, r, b} = plotRect(), rowH = 18, swatch = 26, btn = 18;
-  const box = state.boxes[name], f = boxProgress(box), right = anchor === 'top-right';
+  const box = state.boxes[name], right = anchor === 'top-right';
+  if (box.mode === null) boxStart(name, box);
+  const f = boxProgress(box);
   //the text shrinks (to 9px) to keep the box inside the plot
   let size = 12, widest;
   for (; ; size--) {
@@ -2802,10 +2818,30 @@ function hoverAt(e) {
 }
 
 function drawLegend() {
-  const lines = [];
+  let lines = [];
   for (const r of state.results.filter(r => r.visible))
     for (const p of r.paths) lines.push([p.color || r.color, r.name + (r.paths.length > 1 ? ' ' + p.name : ''), DASHES[p.style], {result: r, p}]);
+  if (state.prefs.groupLegend) lines = groupedLines(lines);
   if (lines.length) drawBox(lines.slice(0, 16), 'top-right', 'legend');
+}
+
+/* the legend's lines with those of the same colour and line as one, named by what their names share, less any
+   numbering (fallray1 to fallray14: fallray), and how many there are. a group's row picks out no one path */
+function groupedLines(lines) {
+  const groups = new Map();
+  for (const line of lines) {
+    const key = line[0] + '|' + (line[2] || []).join(',');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(line);
+  }
+  return [...groups.values()].map(group => {
+    if (group.length === 1) return group[0];
+    const names = group.map(line => line[1]);
+    let shared = names[0];
+    for (const name of names) while (!name.startsWith(shared)) shared = shared.slice(0, -1);
+    shared = shared.replace(/[\s_\-.(\d]+$/, '').trim() || names[0];   //less the numbering: flash3_ is flash
+    return [group[0][0], shared + ' (' + group.length + ')', group[0][2], null];
+  });
 }
 
 function drawKey(keys) { drawBox(keys, 'bottom-left', 'key'); }
@@ -4201,6 +4237,7 @@ async function openLinked(linked) {
     }
     withPane(pane, () => {
       state.prefs = {...PREFS, ...(saved.prefs || {})};
+      for (const box of Object.values(state.boxes)) box.mode = null;   //each starts as the link's prefs ask
       state.background = saved.background || state.background;
       state.timeInterval = saved.timeInterval || '';
       state.follow = saved.follow || null;
@@ -4904,7 +4941,7 @@ function message(text) { $('message').textContent = text; }
 
 //the checkboxes that are just a display option, by the option's name
 const OPTION_BOXES = ['showYValues', 'showFlow', 'showGravity', 'showScalar', 'showTwist', 'showSeam', 'showBodies', 'showSchwarzschild', 'showSpin',
-                      'showGrid', 'showPathLegend', 'showPeri', 'showApo', 'showFieldKey', 'showMarkers', 'showTimeMarks', 'showContours',
+                      'showGrid', 'showPathLegend', 'groupLegend', 'showPeri', 'showApo', 'showFieldKey', 'showMarkers', 'showTimeMarks', 'showContours',
                       'showFlowLines', 'showSpecialOrbits', 'showCones', 'showMarkNote', 'showMarkLabels', 'showBodyLabels', 'reverseX', 'reverseY',
                       'showInfallArrows', 'showInfallRings', 'showClocks', 'showClockCounter', 'colourByClock', 'showGlobalClock'];
 //those that change what is plotted (the paths' plotted values), or the aspect

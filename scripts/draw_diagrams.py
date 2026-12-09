@@ -675,53 +675,6 @@ def falling():
   return W, H, shapes
 
 
-def spacetime():
-  """lines of space falling into a black hole, with light cones, drawn against Schwarzschild's time (left) and the
-  flow's (Gullstrand-Painleve, right): r across in Schwarzschild radii, t up in rs/c, light at 45 degrees far out"""
-  W, H = 760, 450
-  PX, TOP, SIDE, RMAX, TMAX = 58, 52, 315, 5.4, 5.2
-  f = lambda r: 2*math.sqrt(r) + math.log((math.sqrt(r) - 1)/(math.sqrt(r) + 1))   #GP less Schwarzschild time
-  shapes = []
-  for left, gp, title in ((48, False, 'against Schwarzschild\'s time'), (418, True, 'against the flow\'s time')):
-    P = lambda r, t: (left + r*PX, TOP + SIDE - t*PX)
-    inside = lambda r, t: 0 <= r <= RMAX and 0 <= t <= TMAX
-    shapes += [arrow(P(0, 0), P(RMAX + 0.25, 0), 'ink', 1.0), arrow(P(0, 0), P(0, TMAX + 0.3), 'ink', 1.0),
-               text(*P(RMAX + 0.1, -0.4), 'r', 'ink', 1.1, math_=True), text(*P(-0.35, TMAX + 0.1), 't', 'ink', 1.1, math_=True),
-               text(*P(RMAX/2, TMAX + 0.55), title, 'ink', 0.95, anchor='middle')]
-    for k in range(1, 6):
-      shapes += [line(P(k, 0), P(k, -0.1), 'ink', width=0.8), text(P(k, 0)[0], P(k, -0.42)[1], '%d' % k, 'ink', 0.8, anchor='middle')]
-    shapes += [line(P(1, 0), P(1, TMAX), 'ink', dash=True, width=0.9)]
-    if gp:
-      shapes += [text(P(1, 0)[0] + 5, P(0, TMAX - 0.15)[1], 'horizon', 'ink', 0.8)]
-    #lines of falling space: r^1.5 = 1.5 (c0 - t) in the flow's time; Schwarzschild's time is less by f(r)
-    for c0 in (1.0, 2.6, 4.0, 5.6, 7.2, 8.8, 10.4):
-      pts = []
-      for k in range(400):
-        r = 0.02 + (RMAX - 0.02)*k/399
-        t = c0 - (2/3)*r**1.5
-        if not gp:
-          if r <= 1.004:
-            continue
-          t = t - f(r) + f(3.3)        #the two panels agree where the observer (c0 = 4) starts, at t = 0
-        if inside(r, t):
-          pts.append(P(r, t))
-      if len(pts) > 1:
-        shapes += poly(pts, 'u' if c0 == 4.0 else 'faint', 2.0 if c0 == 4.0 else 1.0)
-    #light cones: the future edges, dr/dt = -sqrt(rs/r) +- c in the flow's time, +-(1 - rs/r) in Schwarzschild's
-    for r, t in (((0.5, 1.4), (1.0, 2.6), (1.7, 1.4), (2.7, 2.6), (4.2, 1.4)) if gp else
-                 ((1.12, 2.6), (1.7, 1.4), (2.7, 2.6), (4.2, 1.4))):
-      x, y = P(r, t)
-      for s in ((-1/math.sqrt(r) + 1, -1/math.sqrt(r) - 1) if gp else ((1 - 1/r), -(1 - 1/r))):
-        n = math.hypot(s, 1)
-        shapes.append(line((x, y), (x + 30*s/n, y - 30/n), 'v', width=1.5))
-      shapes.append(ellipse(x, y, 2.6, 2.6, 'v'))
-  shapes += [text(W/2, 412, 'r in Schwarzschild radii, t in rₛ/c; light far out at 45°', 'faint', 0.85, anchor='middle'),
-             line((60, 438), (94, 438), 'faint', width=1.0), text(104, 443, 'space falling in', 'ink', 0.85),
-             line((250, 438), (284, 438), 'u', width=2.0), text(294, 443, 'an observer falling with it', 'ink', 0.85),
-             line((500, 438), (534, 438), 'v', width=1.5), text(544, 443, 'light sent out and in', 'ink', 0.85)]
-  return W, H, shapes
-
-
 def twister():
   """a spinning hole from above, in the river model: the river flowing straight in (no swirl), its twist turning
   whatever it carries round with the spin (stronger close in), the horizon, and the ergosphere outside it"""
@@ -865,59 +818,6 @@ def outflow():
   shapes += [text(x0, 384, 'faller as seen from outside:', 'faint', 0.8), text(x0, 400, 'its speed through space, less the flow', 'faint', 0.8),
              text(W/2, 432, 'Space flows out at u = c √(rₛ/r), slowing as it goes, so g (green) points in. Light moves at c through the space it is in.',
                   'ink', 0.85, anchor='middle')]
-  return W, H, shapes
-
-
-def whitetime():
-  """the fall from far away, passing 1.8 rs at t = 0.8 rs/c, against each hole's own time: into a black hole (the flow's time, space falling in) it
-  crosses the horizon; into a white hole (space flowing out) it only creeps towards it, as space carries it back out
-  ever faster - the same path through spacetime, the same clock"""
-  W, H = 760, 450
-  PX, TOP, SIDE, RMAX, TMAX = 58, 52, 315, 5.4, 5.2
-  f = lambda r: 2*math.sqrt(r) + math.log((math.sqrt(r) - 1)/(math.sqrt(r) + 1))
-  shapes = []
-  for left, white, title in ((48, False, 'a black hole, in its own time'), (418, True, 'a white hole, in its own time')):
-    P = lambda r, t: (left + r*PX, TOP + SIDE - t*PX)
-    inside = lambda r, t: 0 <= r <= RMAX and 0 <= t <= TMAX
-    shapes += [arrow(P(0, 0), P(RMAX + 0.25, 0), 'ink', 1.0), arrow(P(0, 0), P(0, TMAX + 0.3), 'ink', 1.0),
-               text(*P(RMAX + 0.1, -0.4), 'r', 'ink', 1.1, math_=True), text(*P(-0.35, TMAX + 0.1), 't', 'ink', 1.1, math_=True),
-               text(*P(RMAX/2, TMAX + 0.55), title, 'ink', 0.95, anchor='middle')]
-    for k in range(1, 6):
-      shapes += [line(P(k, 0), P(k, -0.1), 'ink', width=0.8), text(P(k, 0)[0], P(k, -0.42)[1], '%d' % k, 'ink', 0.8, anchor='middle')]
-    shapes += [line(P(1, 0), P(1, TMAX), 'ink', dash=True, width=0.9), text(P(1, 0)[0] + 5, P(0, TMAX - 0.15)[1], 'horizon', 'ink', 0.8)]
-    #lines of space: in, r^1.5 = 1.5 (c0 - t), or out, r^1.5 = 1.5 (t - c0)
-    for c0 in ((1.0, 2.6, 4.0, 5.6, 7.2, 8.8, 10.4) if not white else (-6.4, -4.8, -3.2, -1.6, 0.0, 1.6, 3.2, 4.8)):
-      pts = []
-      for k in range(400):
-        r = 0.02 + (RMAX - 0.02)*k/399
-        t = c0 + (2/3)*r**1.5 if white else c0 - (2/3)*r**1.5
-        if inside(r, t):
-          pts.append(P(r, t))
-      if len(pts) > 1:
-        shapes += poly(pts, 'faint', 1.0)
-    #the fall, at 1.8 rs at t = 0.8 (and further out before): the black hole's time is its clock; the white hole's runs
-    #ahead by 2 (f(1.8) - f(r))
-    pts = []
-    for k in range(3000):
-      r = RMAX - (RMAX - (0.02 if not white else 1.0005))*k/2999
-      tau = (2/3)*(1.8**1.5 - r**1.5)
-      t = 0.8 + (tau - 2*(f(r) - f(1.8)) if white else tau)
-      if inside(r, t):
-        pts.append(P(r, t))
-    shapes += poly(pts, 'v', 2.0)
-    #light cones: future edges, dr/dt = -+sqrt(1/r) +- 1
-    for r, t in (((0.5, 3.4), (1.0, 2.6), (2.0, 3.4), (2.7, 1.4), (4.2, 3.0)) if not white else
-                 ((0.5, 1.4), (1.0, 0.7), (2.0, 4.2), (2.7, 1.4), (4.2, 3.0))):
-      x, y = P(r, t)
-      d = 1/math.sqrt(r)*(1 if white else -1)
-      for sl in (d + 1, d - 1):
-        n = math.hypot(sl, 1)
-        shapes.append(line((x, y), (x + 30*sl/n, y - 30/n), 'u', width=1.5))
-      shapes.append(ellipse(x, y, 2.6, 2.6, 'u'))
-  shapes += [text(W/2, 412, 'r in Schwarzschild radii, t in rₛ/c; light far out at 45°', 'faint', 0.85, anchor='middle'),
-             line((60, 438), (94, 438), 'faint', width=1.0), text(104, 443, 'lines of flowing space', 'ink', 0.85),
-             line((270, 438), (304, 438), 'v', width=2.0), text(314, 443, 'falling in from far away', 'ink', 0.85),
-             line((500, 438), (534, 438), 'u', width=1.5), text(544, 443, 'light sent out and in', 'ink', 0.85)]
   return W, H, shapes
 
 
@@ -3141,11 +3041,11 @@ def tailtube():
 
 
 DIAGRAMS = {'seamkinds': seamkinds, 'seamclosed': seamclosed, 'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'redshift': redshift, 'bending': bending, 'precession': precession, 'shapiro': shapiro,
-            'funnel': funnel, 'falling': falling, 'spacetime': spacetime,
-            'spacefall': spacefall, 'twister': twister, 'twobodies': twobodies, 'movingbodies': movingbodies, 'pipeline': pipeline, 'classes': classes, 'midpoint': midpoint, 'onepotential': onepotential, 'squeeze': squeeze, 'selfmoving': selfmoving, 'othersflow': othersflow, 'ownspace': ownspace, 'grazing': grazing, 'desitter': desitter, 'jupiterrays': jupiterrays, 'carrying': carrying, 'peeling': peeling, 'pairs': pairs, 'dumbhole': dumbhole, 'hollowsphere': hollowsphere, 'shelloptions': shelloptions, 'potentialflow': potentialflow, 'threebodies': threebodies, 'watershed': watershed, 'stretched': stretched, 'lunarranging': lunarranging, 'jupiterlight': jupiterlight, 'bounce': bounce, 'reverse': reverse, 'outflow': outflow, 'whitetime': whitetime}
+            'funnel': funnel, 'falling': falling,
+            'spacefall': spacefall, 'twister': twister, 'twobodies': twobodies, 'movingbodies': movingbodies, 'pipeline': pipeline, 'classes': classes, 'midpoint': midpoint, 'onepotential': onepotential, 'squeeze': squeeze, 'selfmoving': selfmoving, 'othersflow': othersflow, 'ownspace': ownspace, 'grazing': grazing, 'desitter': desitter, 'jupiterrays': jupiterrays, 'carrying': carrying, 'peeling': peeling, 'pairs': pairs, 'dumbhole': dumbhole, 'hollowsphere': hollowsphere, 'shelloptions': shelloptions, 'potentialflow': potentialflow, 'threebodies': threebodies, 'watershed': watershed, 'stretched': stretched, 'lunarranging': lunarranging, 'jupiterlight': jupiterlight, 'bounce': bounce, 'reverse': reverse, 'outflow': outflow}
 FOLDER = {'seamkinds': PART2, 'seamclosed': PART2, 'wavering': PART5, 'wavedirections': PART5, 'spinswirl': PART4, 'seamwhy': PART2, 'seamprofile': PART2, 'seamlevels': PART2, 'seamrule': PART2, 'seamframes': PART2, 'seamfold': PART2, 'redshift': TESTS, 'bending': TESTS, 'precession': TESTS, 'shapiro': TESTS,
-          'funnel': PART1, 'falling': PART1, 'spacetime': PART1,
-          'spacefall': PART1, 'twister': PART1, 'twobodies': PART2, 'movingbodies': PART3, 'pipeline': SIMS, 'classes': SIMS, 'midpoint': SIMS, 'onepotential': PART3, 'squeeze': PART3, 'selfmoving': PART4, 'othersflow': PART4, 'ownspace': PART4, 'grazing': PART3, 'desitter': PART3, 'jupiterrays': PART3, 'carrying': PART3, 'peeling': PART6, 'pairs': PART6, 'dumbhole': PART6, 'hollowsphere': PART2, 'shelloptions': PART2, 'potentialflow': PART2, 'threebodies': PART2, 'watershed': PART2, 'stretched': PART2, 'lunarranging': PART2, 'jupiterlight': PART2, 'bounce': PART1, 'reverse': PART1, 'outflow': PART1, 'whitetime': PART1}     #the rest go in OUT
+          'funnel': PART1, 'falling': PART1,
+          'spacefall': PART1, 'twister': PART1, 'twobodies': PART2, 'movingbodies': PART3, 'pipeline': SIMS, 'classes': SIMS, 'midpoint': SIMS, 'onepotential': PART3, 'squeeze': PART3, 'selfmoving': PART4, 'othersflow': PART4, 'ownspace': PART4, 'grazing': PART3, 'desitter': PART3, 'jupiterrays': PART3, 'carrying': PART3, 'peeling': PART6, 'pairs': PART6, 'dumbhole': PART6, 'hollowsphere': PART2, 'shelloptions': PART2, 'potentialflow': PART2, 'threebodies': PART2, 'watershed': PART2, 'stretched': PART2, 'lunarranging': PART2, 'jupiterlight': PART2, 'bounce': PART1, 'reverse': PART1, 'outflow': PART1}     #the rest go in OUT
 
 DIAGRAMS['groundclock'] = groundclock
 FOLDER['groundclock'] = PART1

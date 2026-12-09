@@ -72,20 +72,16 @@ paths of bits of space falling in from far away. A clock placed on one of these 
 follows it. Then add light cones: the two directions light can go from each point, outward and inward, at $c$ through
 the space there.
 
-![Lines of falling space and light cones near a black hole, drawn against Schwarzschild's time on the left and the flow's time on the right. On the left the cones close up at the horizon and the falling observer never reaches it. On the right the cones are tipped inward by the flow, the outward edge is vertical at the horizon and points inward inside it, and the falling observer crosses the horizon and reaches the centre](images/spacetime.svg)
+The player below draws this map twice, in two different times, from a simulated fall. The hole is at the right-hand
+edge, so the faller moves from left to right:
 
-*Left, Schwarzschild's time: the light cones close up at the horizon, and the faller never arrives. Right, the flow's time: the cones tip inward, and the faller crosses the horizon and reaches the centre.*
-
-The player below draws the same two pictures from a simulated fall. Here the hole is at the right-hand edge, so the
-faller moves from left to right:
-
-<iframe src="../../viewer/index.html?player&state=z7VNtj9MwDP4rk_na9bqyl7t-QydOQhwCATqETtOUte4ayJIqSVvGqf_97LTbOCTEH9ikrvZTx4_tx3mCFrJZBK3EzkH2-AS20Ww8QhxfsX1VGYUfRH02Nlsl8p9x2SgV_3BGQwT__LReR1BbLCnlEzRaesjmEbjKdHfKdJCVQjkcgE_CV_e4Q128gO8kquI9Hk7g3hQIGXi5R2LO_Vc2Mm8bPCe-lxrdn-Ct-Qv4_iBUw9CY1WKtxOFLjUj0sKDMTHBrVLPXzOag5yDXKB96CY3SWbVJk3Q5naXT5GYzW0zni2mSxLlrOaiVTm7VuTpvhdxV_kTqhaZ-PYfSrE4oZJoGSL0ZZezRcf7AmaAQrqIaqRqa1Ll-Ya3pHl66306usVvp37ZoD0HtkCu0URsWG16lYnVdLKlrZ5QsIBo5pd4R6ZrIHCrMveQyaTfo2OYXRfP7EETeWdPUx1orWRSoPzIpp6fPnSx8Rdr3_bBrhE7T18t0mfAvTiI2r2-OHj-r-TydHRFKsaWBMwvvB_gKJyUJPZHamwl7vIKjau-0R9sKRXGElEaFVRtbCn0Ekf8vYQSFLEu0qHMMjfTR5YKMF-RyHS7Xoac6BI2hJSWSCGg_0A6LTH_U2m54uVwoYQfbd9L5EUaxH6zcUNlNOEpeed7P8eMgDs3QSU-SJfGKxfhNrLN4QSFSc91vWOTx0IB8JsEC0PfP" width="100%" height="520" loading="lazy" title="One fall into a black hole, against Schwarzschild's time and against the flow's time, over lines of falling space and light cones"></iframe>
+<iframe src="../../viewer/index.html?player&state=z7VNtj5QwEP4rm_oVOBb35Y5vetHEeMZEzRlz2Wy6MEC125K2wOGG_-5MYRc1Mfrd24Rl5unwzMszPbGWpcuAtQI6y9KHEzONIuOBRdEV2VeVlvCO17OxP0iefYuKRsroq9WKBeyPR7tdwGoDBVKeWKOEY-kqYLbS3WupO5YWXFqYAAEyfwv9BTzqHFjKnDgCpsjcJzJSZxqYGe6EAvszeKt_A77cc9kQNLEaqCXvP9YAOZKvkZkS3GrZHBVls4hIKEHlL_UjApnUFkMDVhrd1Hf-ZOQfiMw20vnmfOeYQ-6TONmEyySMb_bLdbhah3EcZbaloFZYcZBzF85wUVbuUpzjCvkdheLwLihLFU4UZ6ClNmfHup6YWM5thQViNVjZ3Cc3Rnf3v7qfL642B-FetWB6L7_n8m3UmtRnzxK-vc432LbVUmD7U06hSky6w2QWJGROUJm4LPjZ_hGj6d171f24zrVWIs9BvaekRI_HnchdhcswDOPyIRomzzfJJqZfFAdkXt-cPXq2q1WyPCNIccCBUxbSg7kKFgUuxEIopxfk0U5O6r5RDkzLJcYhUmjpd29qyffhl-HvEgYsF0UBBlQGvpEh-B9vzNP9eLof_3g_sA6OY2hRiRgXh_dgxs3GP2ytHF8245Kb0XadsG6CgR9HK9NYduM_Ra-Y93g6HMXBGVrhULI42pIY3zHrMlpjiFBU9wsSefpoRD6gYB4Yhh8" width="100%" height="520" loading="lazy" title="One fall into a black hole, against Schwarzschild's time and against the flow's time, over lines of falling space and light cones"></iframe>
 
 *Distance from the hole across, and time up. Left, Schwarzschild's time. Right, the flow's time. The thin lines are
 falling space, the small cones show which ways light can go from each point, and the dotted line is the horizon. The
 faller (blue) is the same in both, $2.5\,r_s$ from the hole at the start. On the right it crosses the horizon after
 78 s and reaches the centre after 104 s. On the left it climbs beside the horizon and never reaches it.*
-[Open full screen](../../viewer/index.html?state=z7VNtj9MwDP4rk_na9bqyl7t-QydOQhwCATqETtOUte4ayJIqSVvGqf_97LTbOCTEH9ikrvZTx4_tx3mCFrJZBK3EzkH2-AS20Ww8QhxfsX1VGYUfRH02Nlsl8p9x2SgV_3BGQwT__LReR1BbLCnlEzRaesjmEbjKdHfKdJCVQjkcgE_CV_e4Q128gO8kquI9Hk7g3hQIGXi5R2LO_Vc2Mm8bPCe-lxrdn-Ct-Qv4_iBUw9CY1WKtxOFLjUj0sKDMTHBrVLPXzOag5yDXKB96CY3SWbVJk3Q5naXT5GYzW0zni2mSxLlrOaiVTm7VuTpvhdxV_kTqhaZ-PYfSrE4oZJoGSL0ZZezRcf7AmaAQrqIaqRqa1Ll-Ya3pHl66306usVvp37ZoD0HtkCu0URsWG16lYnVdLKlrZ5QsIBo5pd4R6ZrIHCrMveQyaTfo2OYXRfP7EETeWdPUx1orWRSoPzIpp6fPnSx8Rdr3_bBrhE7T18t0mfAvTiI2r2-OHj-r-TydHRFKsaWBMwvvB_gKJyUJPZHamwl7vIKjau-0R9sKRXGElEaFVRtbCn0Ekf8vYQSFLEu0qHMMjfTR5YKMF-RyHS7Xoac6BI2hJSWSCGg_0A6LTH_U2m54uVwoYQfbd9L5EUaxH6zcUNlNOEpeed7P8eMgDs3QSU-SJfGKxfhNrLN4QSFSc91vWOTx0IB8JsEC0PfP){ target=_blank }
+[Open full screen](../../viewer/index.html?state=z7VNtj5QwEP4rm_oVOBb35Y5vetHEeMZEzRlz2Wy6MEC125K2wOGG_-5MYRc1Mfrd24Rl5unwzMszPbGWpcuAtQI6y9KHEzONIuOBRdEV2VeVlvCO17OxP0iefYuKRsroq9WKBeyPR7tdwGoDBVKeWKOEY-kqYLbS3WupO5YWXFqYAAEyfwv9BTzqHFjKnDgCpsjcJzJSZxqYGe6EAvszeKt_A77cc9kQNLEaqCXvP9YAOZKvkZkS3GrZHBVls4hIKEHlL_UjApnUFkMDVhrd1Hf-ZOQfiMw20vnmfOeYQ-6TONmEyySMb_bLdbhah3EcZbaloFZYcZBzF85wUVbuUpzjCvkdheLwLihLFU4UZ6ClNmfHup6YWM5thQViNVjZ3Cc3Rnf3v7qfL642B-FetWB6L7_n8m3UmtRnzxK-vc432LbVUmD7U06hSky6w2QWJGROUJm4LPjZ_hGj6d171f24zrVWIs9BvaekRI_HnchdhcswDOPyIRomzzfJJqZfFAdkXt-cPXq2q1WyPCNIccCBUxbSg7kKFgUuxEIopxfk0U5O6r5RDkzLJcYhUmjpd29qyffhl-HvEgYsF0UBBlQGvpEh-B9vzNP9eLof_3g_sA6OY2hRiRgXh_dgxs3GP2ytHF8245Kb0XadsG6CgR9HK9NYduM_Ra-Y93g6HMXBGVrhULI42pIY3zHrMlpjiFBU9wsSefpoRD6gYB4Yhh8){ target=_blank }
 
 The left panel uses Schwarzschild's time, the time of an observer holding still far away and the usual way of drawing
 a black hole. The light cones narrow as they approach the horizon and close up at it, and the falling observer (blue)
@@ -119,13 +115,13 @@ to cross it.
 An observer at $20\,r_s$ holds still against the flow and stays there. A traveller falls in from rest far away,
 moving with the space, so its speed relative to space is zero all the way down. The traveller passes the observer at
 $t = 0$, and they set their clocks together. On the way in, the traveller sends a light signal straight back out
-every 4 minutes by its own clock, and a few more in its last moments.
+every 3 minutes by its own clock, 13 signals in all.
 
 <iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_fall.full.json" width="100%" height="480" loading="lazy" title="Falling into a black hole"></iframe>
 
-*Distance from the hole across, time up, as in the diagram above, but with the hole at the right, so that the
+*Distance from the hole across, time up, with the hole at the right, as in the player above, so that the
 traveller falls from left to right. Blue: the traveller. Orange: its signals, climbing back out to the observer at
-$20\,r_s$. Purple: signals sent from inside the horizon. The solid line at $x = 0$ is the hole, and the dotted lines
+$20\,r_s$. Purple: the signal sent from inside the horizon. The solid line at $x = 0$ is the hole, and the dotted lines
 either side are its horizon.*
 [Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_fall.full.json){ target=_blank }
 
@@ -135,34 +131,31 @@ something quite different:
 
 | Signal sent (traveller's clock, s) | Sent from ($r_s$) | Arrives at $20\,r_s$ (s) | Exact general relativity (s) | Gap since the last (s) |
 | --- | --- | --- | --- | --- |
-| 240 | 18.61 | 310.72 | 310.72 | |
-| 480 | 17.17 | 625.03 | 625.03 | 314.3 |
-| 720 | 15.67 | 943.67 | 943.67 | 318.6 |
-| 960 | 14.09 | 1267.68 | 1267.68 | 324.0 |
-| 1200 | 12.42 | 1598.60 | 1598.60 | 330.9 |
-| 1440 | 10.62 | 1938.91 | 1938.91 | 340.3 |
-| 1680 | 8.66 | 2293.06 | 2293.06 | 354.1 |
-| 1920 | 6.44 | 2670.77 | 2670.77 | 377.7 |
-| 2160 | 3.73 | 3104.66 | 3104.66 | 433.9 |
-| 2275.3 | 2 | 3393.11 | 3393.11 | |
-| 2301.3 | 1.5 | 3501.97 | 3501.97 | |
-| 2315.1 | 1.2 | 3605.20 | 3605.20 | |
-| 2321.3 | 1.05 | 3729.50 | 3729.50 | |
-| 2322.9 | 1.01 | 3860.29 | 3860.29 | |
-| 2327.2 | 0.9 | never: reaches the centre at 2450.63 | 2450.63 | |
-| 2340.3 | 0.5 | never: reaches the centre at 2361.30 | 2361.30 | |
+| 180 | 18.97 | 232.73 | 232.73 | |
+| 360 | 17.90 | 467.39 | 467.39 | 234.7 |
+| 540 | 16.80 | 704.25 | 704.25 | 236.9 |
+| 720 | 15.67 | 943.67 | 943.67 | 239.4 |
+| 900 | 14.49 | 1186.11 | 1186.11 | 242.4 |
+| 1080 | 13.27 | 1432.15 | 1432.15 | 246.0 |
+| 1260 | 11.98 | 1682.67 | 1682.67 | 250.5 |
+| 1440 | 10.62 | 1938.91 | 1938.91 | 256.2 |
+| 1620 | 9.17 | 2202.84 | 2202.84 | 263.9 |
+| 1800 | 7.59 | 2477.93 | 2477.93 | 275.1 |
+| 1980 | 5.83 | 2771.41 | 2771.41 | 293.5 |
+| 2160 | 3.73 | 3104.66 | 3104.66 | 333.3 |
+| 2340 | 0.51 | never: reaches the centre at 2362.06 | 2362.06 | |
 
 *(Times are the flow's time. The observer's own clock, holding still at $20\,r_s$, runs at 0.975 of it. An observer
-further out sees the same gaps, a constant time later. The simulation agrees with exact general relativity to better
-than 1 part in 10⁷ of each signal's flight time, a ten-thousandth of a second.)*
+further out sees the same gaps, a constant time later. The simulation agrees with exact general relativity on every signal to within a
+ten-thousandth of a second.)*
 
-The signals sent every 4 minutes arrive further and further apart, from 5.2 minutes to 7.2. Each one starts deeper in
-the well, where the flow is faster, so it climbs out more slowly. The traveller takes its last 48 seconds outside
-the horizon to fall from $2\,r_s$, but the signals from $2$ to $1.01\,r_s$ alone arrive over nearly 8 minutes, and
-the signal sent 0.4 s before the crossing arrives 25 minutes after it was sent. A signal sent exactly at the horizon would hold still there for ever. So the
+The signals are sent every 3 minutes, but they arrive further and further apart, from 3.9 minutes to 5.6. Each one
+starts deeper in the well, where the flow is faster, so it climbs out more slowly. The first takes 53 seconds to
+reach the observer, and the twelfth, sent from $3.7\,r_s$, takes nearly 16 minutes. A signal sent closer to the
+horizon would take longer still, and one sent exactly at the horizon would hold still there for ever. So the
 observer never sees the traveller cross. The signals arrive later and later, more and more redshifted, and slowly
-fade out. Signals sent from inside the horizon go inward, carried by space falling faster than they can climb. They
-reach the centre and never arrive at all.
+fade out. The last signal, sent from inside the horizon, goes inward, carried by space falling faster than it can
+climb. It reaches the centre and never arrives at all.
 
 None of this needs a special theory of the horizon. It is light at $c$ through space that is falling at nearly $c$.
 
@@ -171,13 +164,13 @@ None of this needs a special theory of the horizon. It is light at $c$ through s
 The same fall in space, rather than in spacetime. At $3$, $1.5$, $1$ and $0.6\,r_s$ the traveller sends a flash of
 light in twelve directions, each followed for $0.4\,r_s/c$ (15.8 s):
 
-<iframe src="../../viewer/index.html?player&state=z7ds7b9swEADgvxKwq6SS1MOPrUOBBgjQomsQGLJEWWwY0RApu27g_96jnBjxOW22AIFvsSiaPB4_adANfGQbNhcR22i1dWx--8j6oQuNW5Ykn0P789KU1f03a9TL5qIxpWuVS5rBmOSXsx2L2H__vruL2LpXDQR_ZK612x-lb2_USnU1mzelcSoau687uDE_dbeCkb4f1D5ivXKD8ePMMXAYsZBcFrEQsZwspIxlHuezpHKbMGijnV4adZgPYX1f6lXrj-v4soN1fRgKmR172byDdCNWWWP75xvndyESq8OGagbZQMbuOMn2S-2_blS_Gx3H0WOiaxsY2SdZTqZ1ATrOGl2z6Ckq7A_C3kE4p4yqvA6JgDpMW_yG0eG6G9FWvR3Wz9m0uq5V9z0sGsKH-aMIX3D-UUTUspim2TuICBJBIpJEkEhKIkgkIxEkkpMIEimwSBFzftEiExJBIlMSQSIzEjkVEZxEkIggkZci4pW65uJF6B3BIpJEkEhKIkgkIxEkkpMIEqG6BotQXYNFqK7BIlTXIBGqa85E6Jv1RERSXXMuQu8IFqG6BotQXYNFqK7BIlTXYBGqa7AI1TVYhOoaLEJ1DRKhuuZMhL5ZT0TSD1TXTMu8qqfvICJIBIlIEkEiKYkgkYxEkEhOIkikIBEkMiERJPJaXSMuWmRGIqcir9Y1ly0iSGQU2R_ORkE7TidTLgqeZmkiZcY5z6Nc8FSKIivSNMllFsWiKHKe8omAQRMhp3wWnXfBosuyug8Lh8NPzLfqqjF2e6U7b6_CXWsheRDTD-q686rflAbGQU9jDQw82o1bUyHG2-eiIlbrplG96ip12BvkUYLMBvh5xEy5U_1Iu4KfAFeVpuwPbb_Vzj91q_Lh0Kos5DuMc8Y3x25vdKfc8c_n5nC46PFk15e-t9txmfAaDBCfxfHDEHYBGarOaR8edVKEh_hHjU99q2vfhk4JnWsVNiyOAZ-Oir0R7x9B9vu_" width="100%" height="480" loading="lazy" title="Flashes of light falling into a black hole"></iframe>
+<iframe src="../../viewer/index.html?player&state=z7dvPa9swFAfwf6VoV9u15Z_JbYPBCoXBrqUEx5YTraoVLNlpVvK_70lpwvLSbbdC6bskiiI_SR_74O9Bz2xi8yRgkxRbw-Z3z2wYe9e4Y1F07drXS1U3D9-0En82F52qzVqYqBuVin4a3bOA_fPv-_uAbQbRQfFnZtZ6e9N3tVI_ZL-CLjuMImBKrETfftFPbM4apY1ooepq0OPm1v9zGLcP2CDMqKwv5WdylRY85kWY8DCeLTh8lmFWRo2Z3KBJGrlU4jiPsUMtV2vL5nChgQ5b91DfuqGw1FMvm_ew_oA1Wunh-MPYnavEWrfDlsFqYGXmdJEeltJ-ncSw87B-tF_oRjtX9onXZdUWsDGjlYQNvlQFByh7D-WMUKKx0i0EbgNctniC0e575xU9yHE1a9m2ov_uJnXl3fVeJF7E8XsREcuiSrM3EElIBIlwEkEiKYkgkYxEkEhOIkikIBEkUpIIEqlIBInMSORcJKF3VixC76xnIgnlmksRekawCOUaLEK5BotQrsEilGuwCOUaLEK5BotQrsEilGuQCOWaCxF6Zz0T4ZRrLkXoGcEilGuwCOUaLEK5BotQrsEilGuwCOUaLEK5BotQrkEilGsuROid9UwkfUe5pqrzpq3eQCQhESTCSQSJpCSCRDISQSI5iSCRgkSQSEkiSOS1XFN9aJEZiZyLvJprPrZIQiJeZH84LAXtMC2rOCniNEsjzrM4jvMgT-KUJ0VWpGmU8ywIk6LI4zQuExhUJryKZ8FlF0y6rJsHN7E75MTsWlx1Sm-vZG_1lfu11rB4EJOP4qa3YphqBeOgp9MKBp7s_NaEq4HPRSUhL91943mYz_x9C1gru04Mom_EYW-wjhpkJuCPA6bqnRg87Qo-HFxTq3o4tO1WGvvSLerHQ6vRsN7RX-OfHL29lb0wpz-PzfHwJf0JsM_DoLd-GvcYjFCfheHjaP3hL7A30rpbHRXuJv4S_q5vZWvXrpND50a4DSengi9Hyv5T7y9F9vvf" width="100%" height="480" loading="lazy" title="Flashes of light falling into a black hole"></iframe>
 
 *The traveller (blue) falls along the axis. The grey rings are space itself, falling in faster and faster as it
 nears the hole, at a speed chosen for the picture. Each flash would spread in a circle in still space. Here the whole
 circle is carried inward by the flow (arrows) and stretched by it, as the rings are. At the horizon (circle) no ray
 gains any ground: the one sent straight out holds still. Inside it (purple), every ray ends closer to the centre than
-it began.* [Open full screen](../../viewer/index.html?state=z7ds7b9swEADgvxKwq6SS1MOPrUOBBgjQomsQGLJEWWwY0RApu27g_96jnBjxOW22AIFvsSiaPB4_adANfGQbNhcR22i1dWx--8j6oQuNW5Ykn0P789KU1f03a9TL5qIxpWuVS5rBmOSXsx2L2H__vruL2LpXDQR_ZK612x-lb2_USnU1mzelcSoau687uDE_dbeCkb4f1D5ivXKD8ePMMXAYsZBcFrEQsZwspIxlHuezpHKbMGijnV4adZgPYX1f6lXrj-v4soN1fRgKmR172byDdCNWWWP75xvndyESq8OGagbZQMbuOMn2S-2_blS_Gx3H0WOiaxsY2SdZTqZ1ATrOGl2z6Ckq7A_C3kE4p4yqvA6JgDpMW_yG0eG6G9FWvR3Wz9m0uq5V9z0sGsKH-aMIX3D-UUTUspim2TuICBJBIpJEkEhKIkgkIxEkkpMIEimwSBFzftEiExJBIlMSQSIzEjkVEZxEkIggkZci4pW65uJF6B3BIpJEkEhKIkgkIxEkkpMIEqG6BotQXYNFqK7BIlTXIBGqa85E6Jv1RERSXXMuQu8IFqG6BotQXYNFqK7BIlTXYBGqa7AI1TVYhOoaLEJ1DRKhuuZMhL5ZT0TSD1TXTMu8qqfvICJIBIlIEkEiKYkgkYxEkEhOIkikIBEkMiERJPJaXSMuWmRGIqcir9Y1ly0iSGQU2R_ORkE7TidTLgqeZmkiZcY5z6Nc8FSKIivSNMllFsWiKHKe8omAQRMhp3wWnXfBosuyug8Lh8NPzLfqqjF2e6U7b6_CXWsheRDTD-q686rflAbGQU9jDQw82o1bUyHG2-eiIlbrplG96ip12BvkUYLMBvh5xEy5U_1Iu4KfAFeVpuwPbb_Vzj91q_Lh0Kos5DuMc8Y3x25vdKfc8c_n5nC46PFk15e-t9txmfAaDBCfxfHDEHYBGarOaR8edVKEh_hHjU99q2vfhk4JnWsVNiyOAZ-Oir0R7x9B9vu_){ target=_blank }
+it began.* [Open full screen](../../viewer/index.html?state=z7dvPa9swFAfwf6VoV9u15Z_JbYPBCoXBrqUEx5YTraoVLNlpVvK_70lpwvLSbbdC6bskiiI_SR_74O9Bz2xi8yRgkxRbw-Z3z2wYe9e4Y1F07drXS1U3D9-0En82F52qzVqYqBuVin4a3bOA_fPv-_uAbQbRQfFnZtZ6e9N3tVI_ZL-CLjuMImBKrETfftFPbM4apY1ooepq0OPm1v9zGLcP2CDMqKwv5WdylRY85kWY8DCeLTh8lmFWRo2Z3KBJGrlU4jiPsUMtV2vL5nChgQ5b91DfuqGw1FMvm_ew_oA1Wunh-MPYnavEWrfDlsFqYGXmdJEeltJ-ncSw87B-tF_oRjtX9onXZdUWsDGjlYQNvlQFByh7D-WMUKKx0i0EbgNctniC0e575xU9yHE1a9m2ov_uJnXl3fVeJF7E8XsREcuiSrM3EElIBIlwEkEiKYkgkYxEkEhOIkikIBEkUpIIEqlIBInMSORcJKF3VixC76xnIgnlmksRekawCOUaLEK5BotQrsEilGuwCOUaLEK5BotQrsEilGuQCOWaCxF6Zz0T4ZRrLkXoGcEilGuwCOUaLEK5BotQrsEilGuwCOUaLEK5BotQrkEilGsuROid9UwkfUe5pqrzpq3eQCQhESTCSQSJpCSCRDISQSI5iSCRgkSQSEkiSOS1XFN9aJEZiZyLvJprPrZIQiJeZH84LAXtMC2rOCniNEsjzrM4jvMgT-KUJ0VWpGmU8ywIk6LI4zQuExhUJryKZ8FlF0y6rJsHN7E75MTsWlx1Sm-vZG_1lfu11rB4EJOP4qa3YphqBeOgp9MKBp7s_NaEq4HPRSUhL91943mYz_x9C1gru04Mom_EYW-wjhpkJuCPA6bqnRg87Qo-HFxTq3o4tO1WGvvSLerHQ6vRsN7RX-OfHL29lb0wpz-PzfHwJf0JsM_DoLd-GvcYjFCfheHjaP3hL7A30rpbHRXuJv4S_q5vZWvXrpND50a4DSengi9Hyv5T7y9F9vvf){ target=_blank }
 
 | Flash from ($r_s$) | Space flowing in at | Rays ending further out than they started |
 | --- | --- | --- |

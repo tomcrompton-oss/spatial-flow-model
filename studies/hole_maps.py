@@ -65,7 +65,7 @@ HOLES = {'black': ('the flow into the hole',
                    'at the speed of light at the Schwarzschild radius (1.18e10 m, 39.4 light-seconds), slower further '
                    'out.')}
 PREFERENCES = {'mode': 'time', 'ctTime': True, 'unit': 5, 'showYValues': False, 'showFlowLines': True, 'showCones': True,
-               'showFlow': False, 'showBodies': True, 'showSchwarzschild': True, 'showPathLegend': False,
+               'showFlow': False, 'showBodies': True, 'showSchwarzschild': True, 'showPathLegend': True, 'legendBox': 'closed', 'groupLegend': True,
                'showFieldKey': False, 'replaySpeed': '5'}
 
 

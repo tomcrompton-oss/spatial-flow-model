@@ -8,9 +8,11 @@
     "showTimeMarks": false,
     "showMarkers": false,
     "showBodies": true,
-    "showPathLegend": false,
+    "showPathLegend": true,
     "showFieldKey": true,
     "showGravity": true,
+    "legendBox": "closed",
+    "groupLegend": true,
     "showSchwarzschild": true
   }
 }

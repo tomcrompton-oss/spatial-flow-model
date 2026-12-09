@@ -178,6 +178,8 @@ falling space, `speed`.
 | `showScalar`, `showTwist`, `showSeam` | The background's colour map, twist arcs and lines. |
 | `showBodies`, `showSchwarzschild`, `showSpin` | Bodies, horizons, and spinning bodies turning. |
 | `showPathLegend`, `showFieldKey` | The paths' legend; the background's key. |
+| `groupLegend` | Paths of the same colour and line as one entry in the path legend. |
+| `legendBox`, `keyBox` | How the legend and the key start: `"closed"`, showing only the button that opens them; `"lines"`, half open, with the lines but not the names; or `"open"`. Left out, they start open, or half open on a small screen. A run with many paths, such as one light ray to a path, can start its legend closed. |
 | `graduateOrbits` | Each earlier orbit drawn fainter than the current one. |
 | `replaySpeed`, `replayLoop`, `replayDelay`, `replayEndless`, `replayInTurn` | The replay's speed (`"0.1"` to `"10"`), whether it repeats, the seconds it pauses at the end before repeating (0 or 1), whether it repeats endlessly with the paths fading as they age, and whether it plays the results in turn, one after another. |
 | `showClocks`, `clockTurn`, `clockTrail`, `showGlobalClock`, `showClockCounter`, `clockBars`, `colourByClock` | The [clock displays](viewers/clocks.md): clock faces and the time of one turn, each face's colour drawn as a trail fading behind its hand (for a replay that repeats), the global time clock, the own time counter, the clock bars (`"proper"` or `"marks"`), and paths coloured by clock rate. |

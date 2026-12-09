@@ -58,6 +58,11 @@ markers' **interval** (above the plot) and **times** (beside each marker), and *
 spin under it. **All** and **None** turn them all on or off. The path legend and the background key can each be folded
 away to one side with the arrow on their edge.
 
+**Group alike paths** puts paths drawn in the same colour and the same line under one entry in the path legend. The
+entry is named by what the paths' names share, with how many there are, so fourteen light rays named fallray1 to
+fallray14 become one entry, fallray (14). It is for runs with many paths of one kind, which would otherwise fill the
+legend.
+
 ## Export
 
 - **Image (PNG)** saves the selected view as a picture, as it is now.

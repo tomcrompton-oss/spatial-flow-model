@@ -4,13 +4,15 @@
   "preferences": {
     "mode": "xy",
     "equalAspect": false,
-    "reverseX": true,
     "showFlow": false,
     "showTimeMarks": false,
     "showMarkers": false,
     "showBodies": true,
-    "showPathLegend": false,
+    "showPathLegend": true,
     "showFieldKey": true,
-    "showSchwarzschild": true
+    "reverseX": true,
+    "showSchwarzschild": true,
+    "legendBox": "closed",
+    "groupLegend": true
   }
 }

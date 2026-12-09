@@ -1,4 +1,0 @@
-bodies: 1
-body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
-falling from rest at infinity into a white hole, from 20 rs (t = 0), against the outflow
-fall: from rest at infinity against the outflow, passing START = 20 rs at t = 0; at t 4000.0 s it is at 1.000002 rs, its clock at 2323.327 s (exact 2323.327 s; a black hole fall reaches the horizon at 2323.327 s), running at 7.58e-07 of the white hole's time

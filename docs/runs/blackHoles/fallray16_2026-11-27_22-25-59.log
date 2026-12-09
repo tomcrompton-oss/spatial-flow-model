@@ -1,4 +1,0 @@
-bodies: 1
-body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
-light sent straight out at t 2340.31 s from 0.5000 rs by the falling observer
-  16    2340.309    0.50000    0.50000   inside: reaches 0.050 rs at t 2361.300 s (exact 2361.300 s): it never comes out
