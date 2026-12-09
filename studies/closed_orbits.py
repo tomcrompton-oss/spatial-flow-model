@@ -44,6 +44,7 @@ GM = G*MS
 LENGTH, TIME = GM/C**2, GM/C**3          #one M in metres and in seconds
 RS = schwarzschildRadius(MS)
 X, W = np.polynomial.legendre.leggauss(400)
+VIEW = 1.075   #the picture's half size, as a share of the farthest point
 ARROWS = {'infallArrows': {'colour': '--axis', 'density': 0.55, 'width': 1}}   #the background's look: grey, faint, sparse
 BODY_LINES = 'bodies: 1\nbody 1: mass %.6e kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black\n' % MS   #as engine/logger.py
 
@@ -169,6 +170,12 @@ def main():
                                ' a time, closing after four, and both are back where they started at the same moment.'),
                    preferences={'showFlow': False, 'showInfallArrows': True, 'showPathLegend': False, 'replayLoop': True,
                                 'replayEndless': True})
+  #framed on the hole, out to a little beyond the farthest point, rather than fitted to the paths, which would put the
+  #hole off the middle (the orbits reach further on some sides than others)
+  path = os.path.join(folder, 'closed.config.json')
+  config = json.load(open(path))
+  config['view'] = {'mode': 'xy', 'range': [-VIEW*raA*LENGTH, VIEW*raA*LENGTH, -VIEW*raA*LENGTH, VIEW*raA*LENGTH]}
+  json.dump(config, open(path, 'w'), indent=2)
   #the falling-space arrows in grey, fainter and sparser than usual, behind the orbits
   path = os.path.join(folder, 'closed.prefs.json')
   prefs = json.load(open(path))

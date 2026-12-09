@@ -51,5 +51,14 @@
   ],
   "selected": null,
   "background": null,
-  "timeInterval": ""
+  "timeInterval": "",
+  "view": {
+    "mode": "xy",
+    "range": [
+      -63494.880765088456,
+      63494.880765088456,
+      -63494.880765088456,
+      63494.880765088456
+    ]
+  }
 }
