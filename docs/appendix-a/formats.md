@@ -148,6 +148,8 @@ File names are relative to the full.json.
   one for its velocity through the flowing space. [Clocks](viewers/clocks.md#velocity-arrows) describes them.
 - `background`: the environment the older backgrounds are drawn for, by name; `"All environments"` for all; `null`
   for the selected result's.
+- `view` (optional): how the view starts, as `mode` (`xy` or `time`), `logX`, `logY` and `unit`, and `range`,
+  `[x from, x to, y from, y to]` in metres, to start framed there in place of fitted to the paths.
 - The viewer may ignore keys it does not support.
 
 ## prefs.json

@@ -4,13 +4,14 @@
   "preferences": {
     "mode": "xy",
     "equalAspect": true,
-    "showFlow": true,
+    "showFlow": false,
     "showTimeMarks": false,
     "showMarkers": false,
     "showBodies": true,
     "showPathLegend": false,
     "showFieldKey": true,
     "replayLoop": true,
-    "replayEndless": true
+    "replayEndless": true,
+    "showInfallArrows": true
   }
 }

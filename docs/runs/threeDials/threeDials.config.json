@@ -1,0 +1,87 @@
+{
+  "kind": "config",
+  "version": 1,
+  "results": [
+    {
+      "relative": "held_2026-12-09_16-42-51.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#8c6239",
+          "solid",
+          "#8c6239"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    },
+    {
+      "relative": "orbiting_2026-12-09_16-42-51.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#8a5cd8",
+          "solid",
+          "#8a5cd8"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    },
+    {
+      "relative": "falling_2026-12-09_16-42-51.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#2a78d6",
+          "solid",
+          "#2a78d6"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    }
+  ],
+  "selected": null,
+  "background": null,
+  "timeInterval": "",
+  "view": {
+    "mode": "xy",
+    "range": [
+      -25102.627279221015,
+      25102.627279221015,
+      -25102.627279221015,
+      25102.627279221015
+    ]
+  }
+}

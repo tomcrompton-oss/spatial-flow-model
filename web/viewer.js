@@ -314,6 +314,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
   const progress = text => { message(text); pane.loadingNote.textContent = text; };
   pane.loading = true; pane.loadingNote.hidden = false;
   progress('loading…');
+  let framed = null;   //the view the run's config sets, if it sets one
   if (!add) {
     state.results = []; state.environments = []; state.selected = null; state.backgrounds = null; state.liveBackgrounds = false; state.sources = [];
     state.trailStart = null; state.timeInterval = '';
@@ -334,6 +335,8 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
         if (config.timeInterval && !keep) state.timeInterval = String(config.timeInterval);
         const view = config.view || {};
         if (!keep) Object.assign(state.prefs, pickPrefs({mode: view.mode, logX: view.logX, logY: view.logY, unit: view.unit}));
+        //a run may set the view it starts framed on (x from, x to, y from, y to, in metres), in place of fitting its paths
+        if (Array.isArray(view.range) && view.range.length === 4 && view.range.every(isFinite)) framed = view.range.slice();
       }
     } else {
       entries = source.names().filter(n => n.endsWith('.csv') && !n.startsWith('background_')).sort().map(n => ({relative: n}));
@@ -385,7 +388,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
   pane.loading = false; pane.loadingNote.hidden = true;
   invalidatePlot();
   if (pane === active) syncControls();
-  fit();
+  if (framed) { state.view = framed; state.keepView = true; equalise(); draw(); } else fit();
   usePane(active);
   //in the studio, a run with no backgrounds file gets one worked out live (again when a run is added to it)
   const st = pane.state, fromFiles = st.results.some(r => r.log && r.log.backgrounds);
@@ -5461,7 +5464,10 @@ function setup() {
 
 /* animation: every view's run with nothing but its picture, fitted to the whole frame, played endlessly */
 function startAnimation() {
-  for (const p of panes) withPane(p, () => { Object.assign(state.prefs, ANIMATION_PREFS); state.bars = 0; state.left = 0; invalidatePlot(); fit(); });
+  for (const p of panes) withPane(p, () => {
+    Object.assign(state.prefs, ANIMATION_PREFS); state.bars = 0; state.left = 0; invalidatePlot();
+    if (state.keepView) { equalise(); draw(); } else fit();   //a view the run sets is kept
+  });
   play('together');
 }
 

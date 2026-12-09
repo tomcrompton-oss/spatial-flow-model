@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "threeDials.prefs.json",
+  "config": "threeDials.config.json"
+}

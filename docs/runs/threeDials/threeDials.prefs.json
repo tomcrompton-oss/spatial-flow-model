@@ -1,0 +1,21 @@
+{
+  "kind": "preferences",
+  "version": 1,
+  "preferences": {
+    "mode": "xy",
+    "equalAspect": true,
+    "showFlow": false,
+    "showTimeMarks": false,
+    "showMarkers": false,
+    "showBodies": true,
+    "showPathLegend": false,
+    "showFieldKey": false,
+    "unit": 2,
+    "showClocks": true,
+    "showGlobalClock": false,
+    "clockTurn": "0.000371373292",
+    "showInfallRings": true,
+    "replayLoop": true,
+    "replayEndless": true
+  }
+}

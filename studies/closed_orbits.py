@@ -162,10 +162,11 @@ def main():
     made.append((path, colour))
   writeViewerFiles(folder, 'closed', made, frames=SpecialFlowCalculator([Body(MS)]),
                    background=('the flow', 'The flow of space round a black hole of one solar mass, straight in at the'
-                               ' escape speed (grey arrows), and its acceleration g. Two orbits run through it: one'
+                               ' escape speed, drawn moving as arrows carried in by the flow, and its acceleration g. Two orbits run through it: one'
                                ' swings on 120 degrees a time and closes after three times round, the other 90 degrees'
                                ' a time, closing after four, and both are back where they started at the same moment.'),
-                   preferences={'showFlow': True, 'showPathLegend': False, 'replayLoop': True, 'replayEndless': True})
+                   preferences={'showFlow': False, 'showInfallArrows': True, 'showPathLegend': False, 'replayLoop': True,
+                                'replayEndless': True})
   with open(os.path.join(folder, 'summary.log'), 'w') as f:
     f.write('\n'.join(lines) + '\n')
 
