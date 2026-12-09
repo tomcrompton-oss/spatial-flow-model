@@ -13,7 +13,7 @@ flow has to be like to stay GR for several bodies, tested against exact GR, post
 - `web/` — the viewer: static HTML and JavaScript, in three forms (the player, the explorer and the studio)
 - `docs/` — the website's pages, the file formats the viewer follows, and the published runs
 
-Python 3.9 or later with numpy (`requirements.txt`; sympy for six studies).
+Python 3.9 or later with numpy (`requirements.txt`; sympy for eight studies).
 
 ```bash
 python3 studies/grav_wave.py

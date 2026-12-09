@@ -11,7 +11,7 @@ flowing space, and its studies compare each model with general relativity or wit
 
 ## Setting up
 
-- Python 3.9 or later with numpy (`pip install -r requirements.txt`). Six studies also need sympy.
+- Python 3.9 or later with numpy (`pip install -r requirements.txt`). Eight studies also need sympy.
 - Building the website needs `pip install mkdocs-material==9.5.39`.
 
 Everything is run from the project folder.

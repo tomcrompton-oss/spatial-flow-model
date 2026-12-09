@@ -192,6 +192,9 @@ to carry energy in proportion to how fast it is flowing through, and nothing in 
 So the current of space is the one quantity in the model with dark matter's slope. That is a neat coincidence, and
 it is not put forward here as dark matter.
 
+[Streams That Cross](crossing-streams.md) takes the next step. It adds a stream coming out to each stream going
+in and gives both weight. The result is a halo that does hold a level orbit speed, and it is cold dark matter.
+
 ## Dark energy
 
 Dark energy is the name for whatever makes the expansion of the universe speed up. The simplest account of it is
