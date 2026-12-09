@@ -63,6 +63,17 @@ These pages answer questions that the main text does not need to ask.
   why Einstein's equations close it.
 - **[What Is Kept for Space](space-conservation.md)** *Open passage.* The flow treated as a fluid: what is kept and what is not for a
   box fixed in place and for a volume of space followed as it falls, round one body and two.
+- **[If Space Could Not Be Squeezed](incompressible-space.md)** *Dead end.* The flow as a real fluid that keeps its volume.
+  Newton's inverse square law becomes an inverse fifth power, and no orbit lasts.
+- **[If Space Piled Up](dense-space.md)** *Wrong turn.* The flow as a real fluid that gets denser as it falls in, with
+  weight. It builds a halo that gives flat orbit speeds, as dark matter does, and then has to deliver the mass of
+  dozens of galaxies to the centre of one.
+- **[If Space Were Dark Energy](dark-energy-space.md)** *Open passage.* The flow as a fluid whose density stays the same
+  while its volume changes. The model's one rule gives Hubble's law, Friedmann's equation and dark energy's push,
+  and round a star the flow is exact general relativity, falling in near the star and flowing out beyond a seam.
+- **[Dark Energy Round a Galaxy](dark-energy-galaxies.md)** *Open passage.* The same flow at the scale of galaxies. The
+  orbits are right. The flow that starts from rest is not the flow of the galaxies round us, the space made at the
+  seam cannot be dark matter, and round two galaxies the place where the outward flow begins is not settled.
 - **[Two Flows at Once](superposition.md)** *Detour.* Whether space could be both bodies' flows at once, as waves are. It can,
   and nothing measurable changes: light follows general relativity's path in either stream, and with both kept no
   space is made at the seam. It is a group of eight pages, which also cover the wave's length, three bodies, how

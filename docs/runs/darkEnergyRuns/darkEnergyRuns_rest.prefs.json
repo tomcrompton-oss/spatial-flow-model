@@ -1,0 +1,21 @@
+{
+  "kind": "preferences",
+  "version": 1,
+  "preferences": {
+    "mode": "time",
+    "equalAspect": true,
+    "showFlow": false,
+    "showTimeMarks": false,
+    "showMarkers": false,
+    "showBodies": true,
+    "showPathLegend": true,
+    "showFieldKey": false,
+    "ctTime": true,
+    "unit": 5,
+    "showYValues": false,
+    "showFlowLines": true,
+    "showCones": true,
+    "showSchwarzschild": false,
+    "replaySpeed": "5"
+  }
+}

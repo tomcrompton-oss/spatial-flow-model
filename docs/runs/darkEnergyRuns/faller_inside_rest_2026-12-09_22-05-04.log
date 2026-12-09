@@ -1,0 +1,4 @@
+bodies: 1
+body 1: mass 7.953640e+36 kg (4e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+a faller moving with the space, from just inside where the flow turns, from 4.3062 rs: it ends at 0.04989 rs at t 10.66154 rs/c (the exact integral of dr/(u + w): 10.66154, - 1 1.2e-07); at half the step it ends at 0.04993 rs at t 10.66153 (exact 10.66153, - 1 3.1e-08)
+backgrounds: darkEnergyRuns_rest.backgrounds.json

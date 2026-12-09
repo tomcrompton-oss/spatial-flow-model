@@ -1,0 +1,31 @@
+integrator: the flow model's momentum step (SpecialFlowCalculator, second order). part 1: each step 0.001 r/c; part 2: each step 0.001 of a radian; and each again at half that
+
+1. two horizons at once: a hole of 4e+06 solar masses (rs 1.1813e+10 m), with H = c/(10 rs) = 2.5378e-03 /s. C = 3(GMH)^(2/3)/c^2 = 0.40716
+  the seam flow: the flow turns round at 3.6840 rs, the hole's horizon is at 1.0103 rs and the universe's at 9.4565 rs; the flow at the seam is 0.6381 c each way
+    a faller moving with the space, from just inside where the flow turns, from 3.6472 rs: it ends at 0.04984 rs at t 4.32471 rs/c (the exact integral of dr/(u + w): 4.32471, - 1 5.2e-08); at half the step it ends at 0.04997 rs at t 4.32468 (exact 4.32468, - 1 1.3e-08)
+    a faller moving with the space, from just outside where the flow turns, from 3.7209 rs: it ends at 11.50293 rs at t 9.35574 rs/c (the exact integral of dr/(u + w): 9.35574, - 1 7.6e-08); at half the step it ends at 11.50678 rs at t 9.35898 (exact 9.35898, - 1 1.9e-08)
+    light sent outward from near the hole, from 1.5000 rs: it ends at 11.51759 rs at t 11.62615 rs/c (the exact integral of dr/(u + w): 11.62615, - 1 3.7e-08); at half the step it ends at 11.50524 rs at t 11.62050 (exact 11.62050, - 1 9.3e-09)
+    light sent inward from far out, from 6.0000 rs: it ends at 0.04983 rs at t 8.99846 rs/c (the exact integral of dr/(u + w): 8.99846, - 1 2.1e-08); at half the step it ends at 0.04988 rs at t 8.99845 (exact 8.99845, - 1 5.1e-09)
+  the rest flow: the flow turns round at 4.7847 rs, the hole's horizon is at 1.3122 rs and the universe's at 12.2818 rs (ruler distance along the radius, 1.2988 of the circle's radius)
+    a faller moving with the space, from just inside where the flow turns, from 4.3062 rs: it ends at 0.04989 rs at t 10.66154 rs/c (the exact integral of dr/(u + w): 10.66154, - 1 1.2e-07); at half the step it ends at 0.04993 rs at t 10.66153 (exact 10.66153, - 1 3.1e-08)
+    a faller moving with the space, from just outside where the flow turns, from 5.2632 rs: it ends at 13.51265 rs at t 19.09399 rs/c (the exact integral of dr/(u + w): 19.09398, - 1 1.8e-07); at half the step it ends at 13.50089 rs at t 19.08367 (exact 19.08367, - 1 4.5e-08)
+    light sent outward from near the hole, from 1.9000 rs: it ends at 13.50795 rs at t 10.28353 rs/c (the exact integral of dr/(u + w): 10.28353, - 1 1.4e-07); at half the step it ends at 13.50767 rs at t 10.28340 (exact 10.28340, - 1 3.5e-08)
+    light sent inward from far out, from 8.0000 rs: it ends at 0.04981 rs at t 7.47441 rs/c (the exact integral of dr/(u + w): 7.47441, - 1 1.7e-07); at half the step it ends at 0.04991 rs at t 7.47439 (exact 7.47439, - 1 4.3e-08)
+
+2. orbits round a galaxy in dark energy
+  the Milky Way as one point of 1.3e+12 solar masses, H 1.8078e-18 /s (55.78 km/s for each megaparsec): r0 = 1.2157 Mpc
+  the speed of a circular orbit is sqrt(GM/r - H^2 r^2): none past r0. the furthest steady one is at r0/4^(1/3) = 0.6300 r0 = 0.7659 Mpc, at 74.00 km/s, taking 63.6 billion years, 4.61 ages of the universe (13.8 billion years)
+    at 0.10 r0 = 122 kpc: 214.35 km/s (214.46 with no dark energy), one orbit 3.48 billion years
+    at 0.25 r0 = 304 kpc: 134.57 km/s (135.63 with no dark energy), one orbit 13.88 billion years
+    at 0.50 r0 = 608 kpc: 89.71 km/s (95.91 with no dark energy), one orbit 41.63 billion years
+    a circle at 0.5 r0: it is still going at 150.0 billion years, at 0.50000 r0, having been between 0.5000 and 0.5000 r0. Newton's gravity with the push H^2 r has it 1.69e-05 r0 from there at that time (its distance 0.50000 r0); at half the step the flow model ends at 0.50000 r0
+    a circle at 0.8 r0, started 1% fast: it passes 3 r0 after 80.981 billion years (half the step: 80.981), having been between 0.8000 and 3.0003 r0. Newton's gravity with the push H^2 r has it 1.41e-04 r0 from there at that time (its distance 3.00024 r0); at half the step the flow model ends at 3.00026 r0
+    a circle at 0.8 r0, started 1% slow: it is still going at 150.0 billion years, at 0.77967 r0, having been between 0.3058 and 0.8000 r0. Newton's gravity with the push H^2 r has it 1.96e-04 r0 from there at that time (its distance 0.77979 r0); at half the step the flow model ends at 0.77976 r0
+    let go at rest at 0.97 r0: it reaches the centre after 37.422 billion years (half the step: 37.422), having been between 0.0200 and 0.9700 r0. Newton's gravity with the push H^2 r has it 1.28e-05 r0 from there at that time (its distance 0.01997 r0); at half the step the flow model ends at 0.01999 r0
+    let go at rest at 1.03 r0: it passes 3 r0 after 54.338 billion years (half the step: 54.338), having been between 1.0300 and 3.0010 r0. Newton's gravity with the push H^2 r has it 4.63e-06 r0 from there at that time (its distance 3.00096 r0); at half the step the flow model ends at 3.00096 r0
+  oval orbits of ovalness 0.3 (as they would be with no dark energy), in Newton's gravity with the push, by fourth-order Runge-Kutta steps of 1/20,000 of an orbit. Kerr, Hauck and Mashhoon's formula is 3 pi (a/r0)^3 sqrt(1 - e^2) an orbit:
+    half-width 0.05 r0: it turns forward by 0.001125 radians (0.064 degrees) an orbit (half the step: 0.001125); the formula gives 0.001124 (0.064 degrees): the measured is 0.1% more
+    half-width 0.10 r0: it turns forward by 0.009063 radians (0.519 degrees) an orbit (half the step: 0.009063); the formula gives 0.008991 (0.515 degrees): the measured is 0.8% more
+    half-width 0.20 r0: it turns forward by 0.076896 radians (4.406 degrees) an orbit (half the step: 0.076896); the formula gives 0.071925 (4.121 degrees): the measured is 6.9% more
+    the Earth round the Sun: 3 pi (a/r0)^3 = 7.77e-22 radians an orbit
+    Neptune round the Sun: 3 pi (a/r0)^3 = 2.11e-17 radians an orbit
