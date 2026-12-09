@@ -10,7 +10,7 @@ flow is steady, a constant time later)
 
   fall     falling from rest at infinity (moving with the flow, w = 0), passing the observer at t = 0 and falling
            through the horizon to the centre (stopped at 0.05 rs), sending light straight out at a steady rate by its
-           own clock, every SIGNAL_EVERY = 180 s (3 minutes): 13 signals, 12 from outside the horizon (crossed at
+           own clock, every SIGNAL_EVERY = 90 s (a minute and a half): 26 signals, 25 from outside the horizon (crossed at
            2323.3 s) and one from inside. x against t: a spacetime diagram, with the
            hole and its horizon drawn by the viewer as lines
   flashes  the same fall in space (x, y): at 3, 1.5, 1 and 0.6 rs it sends light out in 12 directions, followed for
@@ -27,7 +27,7 @@ when it was sent, and when it reaches START
 writes logs/blackHoles/blackHoles_<datetime>/: a csv and log for each path, a viewer file per example
 (blackHoles_<example>.full.json), and summary.log; flashes has the steady flow as its backgrounds file
 
-settings: SIGNAL_EVERY=<seconds> sets the falling traveller's signal interval (180 by default; the White Holes study
+settings: SIGNAL_EVERY=<seconds> sets the falling traveller's signal interval (90 by default; the White Holes study
 uses the same, so that the two falls' signals match)
 
 run: python3 studies/black_holes.py      (then: python3 scripts/publish_run.py logs/blackHoles/blackHoles_<datetime>)
@@ -57,7 +57,7 @@ COLOURS = {'object': '#2a78d6', 'ray': '#eb6834', 'inside': '#8a5cd8'}
 CALC = SpecialFlowCalculator([Body(MASS)], 2)
 X_T = lambda colour, style='solid': {'pos_x / t': [colour, style, colour]}
 COLUMNS = ['t', 'pt', 'pos_x', 'pos_y', 'v_x', 'v_y']
-SIGNAL_EVERY = float(os.environ.get('SIGNAL_EVERY', 180))   #the falling traveller's signals, by its own clock (s)
+SIGNAL_EVERY = float(os.environ.get('SIGNAL_EVERY', 90))   #the falling traveller's signals, by its own clock (s)
 
 
 # --- exact general relativity, in Gullstrand-Painleve time (the flow's) ------------------------------------------

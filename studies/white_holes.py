@@ -11,8 +11,8 @@ flow's time, as for the black hole)
            stationary observer sees it pass at the escape speed), passing the observer at t = 0. its proper time is a
            black hole fall's, but in the white hole's time it only creeps towards the horizon, its clock slowing to a
            stop. it sends light straight out at the same proper times as the black hole's traveller (every
-           SIGNAL_EVERY = 180 s of its own time: the 12 the black hole's traveller sends outside its horizon; its clock
-           never reaches the 13th), and the light reaches START at the same times after t = 0. x against
+           SIGNAL_EVERY = 90 s of its own time: the 25 the black hole's traveller sends outside its horizon; its clock
+           never reaches the 26th), and the light reaches START at the same times after t = 0. x against
            t, followed to t = END
   flashes  the same fall in space (x, y): at 3, 1.5 and 1.1 rs light in 12 directions, followed for 0.4 rs/c, over
            the outflow (u, and g pointing in) - the light's circle carried out with the space, the ray sent straight
@@ -25,7 +25,7 @@ out climbs at dr/dT = c(1 + sqrt(rs/r))
 writes logs/whiteHoles/whiteHoles_<datetime>/: a csv and log for each path, whiteHoles_fall.full.json and
 whiteHoles_flashes.full.json (with the outflow as its backgrounds file), and summary.log
 
-settings: SIGNAL_EVERY=<seconds> sets the traveller's signal interval (180 by default, as in the Black Holes study)
+settings: SIGNAL_EVERY=<seconds> sets the traveller's signal interval (90 by default, as in the Black Holes study)
 
 run: python3 studies/white_holes.py      (then: python3 scripts/publish_run.py logs/whiteHoles/whiteHoles_<datetime>)
 """
@@ -47,7 +47,7 @@ MASS = 4e6*MS
 RS = schwarzschildRadius(MASS)
 GM = G*MASS
 START = 20*RS
-SIGNAL_EVERY = float(os.environ.get('SIGNAL_EVERY', 180))   #the traveller's signals, by its own clock (s)
+SIGNAL_EVERY = float(os.environ.get('SIGNAL_EVERY', 90))   #the traveller's signals, by its own clock (s)
 END = 4000.0             #the fall is followed to this time (s)
 STEP = 1e-3              #each step moves about this fraction of the distance to the hole
 EVERY = 20               #steps between csv rows

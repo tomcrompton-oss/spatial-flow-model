@@ -115,7 +115,7 @@ to cross it.
 An observer at $20\,r_s$ holds still against the flow and stays there. A traveller falls in from rest far away,
 moving with the space, so its speed relative to space is zero all the way down. The traveller passes the observer at
 $t = 0$, and they set their clocks together. On the way in, the traveller sends a light signal straight back out
-every 3 minutes by its own clock, 13 signals in all.
+every minute and a half by its own clock, 26 signals in all.
 
 <iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_fall.full.json" width="100%" height="480" loading="lazy" title="Falling into a black hole"></iframe>
 
@@ -131,27 +131,40 @@ something quite different:
 
 | Signal sent (traveller's clock, s) | Sent from ($r_s$) | Arrives at $20\,r_s$ (s) | Exact general relativity (s) | Gap since the last (s) |
 | --- | --- | --- | --- | --- |
-| 180 | 18.97 | 232.73 | 232.73 | |
-| 360 | 17.90 | 467.39 | 467.39 | 234.7 |
-| 540 | 16.80 | 704.25 | 704.25 | 236.9 |
-| 720 | 15.67 | 943.67 | 943.67 | 239.4 |
-| 900 | 14.49 | 1186.11 | 1186.11 | 242.4 |
-| 1080 | 13.27 | 1432.15 | 1432.15 | 246.0 |
-| 1260 | 11.98 | 1682.67 | 1682.67 | 250.5 |
-| 1440 | 10.62 | 1938.91 | 1938.91 | 256.2 |
-| 1620 | 9.17 | 2202.84 | 2202.84 | 263.9 |
-| 1800 | 7.59 | 2477.93 | 2477.93 | 275.1 |
-| 1980 | 5.83 | 2771.41 | 2771.41 | 293.5 |
-| 2160 | 3.73 | 3104.66 | 3104.66 | 333.3 |
+| 90 | 19.49 | 116.14 | 116.14 |  |
+| 180 | 18.97 | 232.73 | 232.73 | 116.6 |
+| 270 | 18.44 | 349.80 | 349.80 | 117.1 |
+| 360 | 17.90 | 467.39 | 467.39 | 117.6 |
+| 450 | 17.36 | 585.52 | 585.52 | 118.1 |
+| 540 | 16.80 | 704.25 | 704.25 | 118.7 |
+| 630 | 16.24 | 823.62 | 823.62 | 119.4 |
+| 720 | 15.67 | 943.67 | 943.67 | 120.1 |
+| 810 | 15.09 | 1064.48 | 1064.48 | 120.8 |
+| 900 | 14.49 | 1186.11 | 1186.11 | 121.6 |
+| 990 | 13.89 | 1308.63 | 1308.63 | 122.5 |
+| 1080 | 13.27 | 1432.15 | 1432.15 | 123.5 |
+| 1170 | 12.63 | 1556.79 | 1556.79 | 124.6 |
+| 1260 | 11.98 | 1682.67 | 1682.67 | 125.9 |
+| 1350 | 11.31 | 1809.97 | 1809.97 | 127.3 |
+| 1440 | 10.62 | 1938.91 | 1938.91 | 128.9 |
+| 1530 | 9.91 | 2069.75 | 2069.75 | 130.8 |
+| 1620 | 9.17 | 2202.84 | 2202.84 | 133.1 |
+| 1710 | 8.40 | 2338.67 | 2338.67 | 135.8 |
+| 1800 | 7.59 | 2477.93 | 2477.93 | 139.3 |
+| 1890 | 6.74 | 2621.63 | 2621.63 | 143.7 |
+| 1980 | 5.83 | 2771.41 | 2771.41 | 149.8 |
+| 2070 | 4.84 | 2930.25 | 2930.25 | 158.8 |
+| 2160 | 3.73 | 3104.66 | 3104.66 | 174.4 |
+| 2250 | 2.43 | 3315.71 | 3315.71 | 211.1 |
 | 2340 | 0.51 | never: reaches the centre at 2362.06 | 2362.06 | |
 
 *(Times are the flow's time. The observer's own clock, holding still at $20\,r_s$, runs at 0.975 of it. An observer
 further out sees the same gaps, a constant time later. The simulation agrees with exact general relativity on every signal to within a
 ten-thousandth of a second.)*
 
-The signals are sent every 3 minutes, but they arrive further and further apart, from 3.9 minutes to 5.6. Each one
-starts deeper in the well, where the flow is faster, so it climbs out more slowly. The first takes 53 seconds to
-reach the observer, and the twelfth, sent from $3.7\,r_s$, takes nearly 16 minutes. A signal sent closer to the
+The signals are sent every minute and a half, but they arrive further and further apart, from 1.9 minutes to 3.5.
+Each one starts deeper in the well, where the flow is faster, so it climbs out more slowly. The first takes 26
+seconds to reach the observer, and the twenty-fifth, sent from $2.4\,r_s$, takes nearly 18 minutes. A signal sent closer to the
 horizon would take longer still, and one sent exactly at the horizon would hold still there for ever. So the
 observer never sees the traveller cross. The signals arrive later and later, more and more redshifted, and slowly
 fade out. The last signal, sent from inside the horizon, goes inward, carried by space falling faster than it can
@@ -164,13 +177,13 @@ None of this needs a special theory of the horizon. It is light at $c$ through s
 The same fall in space, rather than in spacetime. At $3$, $1.5$, $1$ and $0.6\,r_s$ the traveller sends a flash of
 light in twelve directions, each followed for $0.4\,r_s/c$ (15.8 s):
 
-<iframe src="../../viewer/index.html?player&state=z7dvPa9swFAfwf6VoV9u15Z_JbYPBCoXBrqUEx5YTraoVLNlpVvK_70lpwvLSbbdC6bskiiI_SR_74O9Bz2xi8yRgkxRbw-Z3z2wYe9e4Y1F07drXS1U3D9-0En82F52qzVqYqBuVin4a3bOA_fPv-_uAbQbRQfFnZtZ6e9N3tVI_ZL-CLjuMImBKrETfftFPbM4apY1ooepq0OPm1v9zGLcP2CDMqKwv5WdylRY85kWY8DCeLTh8lmFWRo2Z3KBJGrlU4jiPsUMtV2vL5nChgQ5b91DfuqGw1FMvm_ew_oA1Wunh-MPYnavEWrfDlsFqYGXmdJEeltJ-ncSw87B-tF_oRjtX9onXZdUWsDGjlYQNvlQFByh7D-WMUKKx0i0EbgNctniC0e575xU9yHE1a9m2ov_uJnXl3fVeJF7E8XsREcuiSrM3EElIBIlwEkEiKYkgkYxEkEhOIkikIBEkUpIIEqlIBInMSORcJKF3VixC76xnIgnlmksRekawCOUaLEK5BotQrsEilGuwCOUaLEK5BotQrsEilGuQCOWaCxF6Zz0T4ZRrLkXoGcEilGuwCOUaLEK5BotQrsEilGuwCOUaLEK5BotQrkEilGsuROid9UwkfUe5pqrzpq3eQCQhESTCSQSJpCSCRDISQSI5iSCRgkSQSEkiSOS1XFN9aJEZiZyLvJprPrZIQiJeZH84LAXtMC2rOCniNEsjzrM4jvMgT-KUJ0VWpGmU8ywIk6LI4zQuExhUJryKZ8FlF0y6rJsHN7E75MTsWlx1Sm-vZG_1lfu11rB4EJOP4qa3YphqBeOgp9MKBp7s_NaEq4HPRSUhL91943mYz_x9C1gru04Mom_EYW-wjhpkJuCPA6bqnRg87Qo-HFxTq3o4tO1WGvvSLerHQ6vRsN7RX-OfHL29lb0wpz-PzfHwJf0JsM_DoLd-GvcYjFCfheHjaP3hL7A30rpbHRXuJv4S_q5vZWvXrpND50a4DSengi9Hyv5T7y9F9vvf" width="100%" height="480" loading="lazy" title="Flashes of light falling into a black hole"></iframe>
+<iframe src="../../viewer/index.html?player&state=z7dtBb9owFAfwr1J51yR1HBICt02atEqVJu1aVSgkDnh1YxQ7oaziu-_ZFDQe3XarVPVdwBjn2f4lh_wPfmYjm6cRG5XcWja_e2b90PnGHUuSa9--XuqqfvhmtPyzuWh1ZdfSJu2gdfLTmo5F7J9_399HbNPLFoo_M7s225uurbT-oboVdLl-kBHTciW75ot5YnNWa2NlA1VXvRk2t-Gfw7h9xHppB-1CqTCTr7QQXBRxKmI-WwgRixLaSW1HP2hUVi21PM5jXV-p1dqxOVxoocNVHdR3figs9dTL5h2sP2K10aY__rBu5yuxxu-wYbAaWJk9XWT6pXJfR9nvAmwYHRa6Md6VfRLVtGwK2Jg1WsEGX6qCA5S9h3JWalk75RcCtwEuWzzBaP-9C4oB5LiatWoa2X33k_ry_vogwhecvxcRuSzKbPIGIimJIBFBIkgkIxEkMiERJJKTCBIpSASJTEkEiZQkgkRmJHIuktI7Kxahd9YzkZRyzaUIPSNYhHINFqFcg0Uo12ARyjVYhHINFqFcg0Uo12ARyjVIhHLNhQi9s56JCMo1lyL0jGARyjVYhHINFqFcg0Uo12ARyjVYhHINFqFcg0Uo1yARyjUXIvTOeiaSvaNcU1Z53ZRvIJKSCBIRJIJEMhJBIhMSQSI5iSCRgkSQyJREkEhJIkjktVyTfWSRV3PNxxZJSSSI7A-HpaAdZ9OSpwXPJlkixIRznkd5yjORFpMiy5JcTKI4LYqcZ3yawqBpKko-iy67YNJlVT_4if0hJ-bW8qrVZnulOmeu_K-1gcWDmHqUN52T_VhpGAc9rdEw8GQXtiZ9DXwuKo3FNNy3PM5n4b5FrFFtK3vZ1fKwN1hHBTIj8POI6Won-0C7gg8PV1e66g9tt1XWvXTL6vHQqg2sdwjXhCfHbG9VJ-3pz2NzOHypcALsc9-bbZjGPwYD1Gdx_Di4cPgL7K1y_lYnhb-Jv2S461vVuLXvFNC5kX7D6angy5Gy_9T7S5H9_jc" width="100%" height="480" loading="lazy" title="Flashes of light falling into a black hole"></iframe>
 
 *The traveller (blue) falls along the axis. The grey rings are space itself, falling in faster and faster as it
 nears the hole, at a speed chosen for the picture. Each flash would spread in a circle in still space. Here the whole
 circle is carried inward by the flow (arrows) and stretched by it, as the rings are. At the horizon (circle) no ray
 gains any ground: the one sent straight out holds still. Inside it (purple), every ray ends closer to the centre than
-it began.* [Open full screen](../../viewer/index.html?state=z7dvPa9swFAfwf6VoV9u15Z_JbYPBCoXBrqUEx5YTraoVLNlpVvK_70lpwvLSbbdC6bskiiI_SR_74O9Bz2xi8yRgkxRbw-Z3z2wYe9e4Y1F07drXS1U3D9-0En82F52qzVqYqBuVin4a3bOA_fPv-_uAbQbRQfFnZtZ6e9N3tVI_ZL-CLjuMImBKrETfftFPbM4apY1ooepq0OPm1v9zGLcP2CDMqKwv5WdylRY85kWY8DCeLTh8lmFWRo2Z3KBJGrlU4jiPsUMtV2vL5nChgQ5b91DfuqGw1FMvm_ew_oA1Wunh-MPYnavEWrfDlsFqYGXmdJEeltJ-ncSw87B-tF_oRjtX9onXZdUWsDGjlYQNvlQFByh7D-WMUKKx0i0EbgNctniC0e575xU9yHE1a9m2ov_uJnXl3fVeJF7E8XsREcuiSrM3EElIBIlwEkEiKYkgkYxEkEhOIkikIBEkUpIIEqlIBInMSORcJKF3VixC76xnIgnlmksRekawCOUaLEK5BotQrsEilGuwCOUaLEK5BotQrsEilGuQCOWaCxF6Zz0T4ZRrLkXoGcEilGuwCOUaLEK5BotQrsEilGuwCOUaLEK5BotQrkEilGsuROid9UwkfUe5pqrzpq3eQCQhESTCSQSJpCSCRDISQSI5iSCRgkSQSEkiSOS1XFN9aJEZiZyLvJprPrZIQiJeZH84LAXtMC2rOCniNEsjzrM4jvMgT-KUJ0VWpGmU8ywIk6LI4zQuExhUJryKZ8FlF0y6rJsHN7E75MTsWlx1Sm-vZG_1lfu11rB4EJOP4qa3YphqBeOgp9MKBp7s_NaEq4HPRSUhL91943mYz_x9C1gru04Mom_EYW-wjhpkJuCPA6bqnRg87Qo-HFxTq3o4tO1WGvvSLerHQ6vRsN7RX-OfHL29lb0wpz-PzfHwJf0JsM_DoLd-GvcYjFCfheHjaP3hL7A30rpbHRXuJv4S_q5vZWvXrpND50a4DSengi9Hyv5T7y9F9vvf){ target=_blank }
+it began.* [Open full screen](../../viewer/index.html?state=z7dtBb9owFAfwr1J51yR1HBICt02atEqVJu1aVSgkDnh1YxQ7oaziu-_ZFDQe3XarVPVdwBjn2f4lh_wPfmYjm6cRG5XcWja_e2b90PnGHUuSa9--XuqqfvhmtPyzuWh1ZdfSJu2gdfLTmo5F7J9_399HbNPLFoo_M7s225uurbT-oboVdLl-kBHTciW75ot5YnNWa2NlA1VXvRk2t-Gfw7h9xHppB-1CqTCTr7QQXBRxKmI-WwgRixLaSW1HP2hUVi21PM5jXV-p1dqxOVxoocNVHdR3figs9dTL5h2sP2K10aY__rBu5yuxxu-wYbAaWJk9XWT6pXJfR9nvAmwYHRa6Md6VfRLVtGwK2Jg1WsEGX6qCA5S9h3JWalk75RcCtwEuWzzBaP-9C4oB5LiatWoa2X33k_ry_vogwhecvxcRuSzKbPIGIimJIBFBIkgkIxEkMiERJJKTCBIpSASJTEkEiZQkgkRmJHIuktI7Kxahd9YzkZRyzaUIPSNYhHINFqFcg0Uo12ARyjVYhHINFqFcg0Uo12ARyjVIhHLNhQi9s56JCMo1lyL0jGARyjVYhHINFqFcg0Uo12ARyjVYhHINFqFcg0Uo1yARyjUXIvTOeiaSvaNcU1Z53ZRvIJKSCBIRJIJEMhJBIhMSQSI5iSCRgkSQyJREkEhJIkjktVyTfWSRV3PNxxZJSSSI7A-HpaAdZ9OSpwXPJlkixIRznkd5yjORFpMiy5JcTKI4LYqcZ3yawqBpKko-iy67YNJlVT_4if0hJ-bW8qrVZnulOmeu_K-1gcWDmHqUN52T_VhpGAc9rdEw8GQXtiZ9DXwuKo3FNNy3PM5n4b5FrFFtK3vZ1fKwN1hHBTIj8POI6Won-0C7gg8PV1e66g9tt1XWvXTL6vHQqg2sdwjXhCfHbG9VJ-3pz2NzOHypcALsc9-bbZjGPwYD1Gdx_Di4cPgL7K1y_lYnhb-Jv2S461vVuLXvFNC5kX7D6angy5Gy_9T7S5H9_jc){ target=_blank }
 
 | Flash from ($r_s$) | Space flowing in at | Rays ending further out than they started |
 | --- | --- | --- |
