@@ -79,7 +79,7 @@ and gravitational waves can all be watched happening in that picture, and the si
 ## Where to go next
 
 Start with the Preface, which gives the context for the document. [About This Work](preface/about.md) says who made
-it and how, [Why](preface/why.md) says what it set out to do, and [Reading This Document](preface/reading.md)
+it and how, [Origins and Objectives](preface/why.md) says what it set out to do, and [Reading This Document](preface/reading.md)
 explains how the pages are laid out.
 
 After that, there are three ways to read the document.

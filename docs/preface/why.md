@@ -1,9 +1,9 @@
-# Why
+# Origins and Objectives
 
 ## Background
 
-This project started a long way from where it has ended up. Originally it was about Hawking radiation. I was
-interested in the claim that the energy for Hawking radiation has to come from the black hole. If the vacuum has
+This project has come a long way from its starting point. Originally it was just some random musing on Hawking
+radiation. I was interested in the claim that the energy for Hawking radiation has to come from the black hole. If the vacuum has
 energy, I wondered, could space itself provide the energy for the radiation?
 
 That led me to look at how space would be stretched round a black hole. I tried to work through the mathematics of
@@ -17,7 +17,7 @@ As I went further into flowing space, I began to wonder how it would look beyond
 simulations started to show effects that appeared to meet the classical tests of general relativity.
 
 At this point I was very excited, because I thought I might have found something new, something that none of the
-books on general relativity seemed to mention. Eventually I discovered that Gullstrand, Painlevé, Hamilton, Lisle
+books on general relativity that I had read seemed to mention. Eventually I discovered that Gullstrand, Painlevé, Hamilton, Lisle
 and others had all been here before me, as [Prior Work](../appendix-c/prior-work.md) sets out. But I could find no
 simple account of what it all meant, and I had a tantalising wish to follow the path as far as it would lead. Those
 two things kept me going.
@@ -83,7 +83,7 @@ Earth the path bends mostly because time is curved: clocks lower down run slower
 is correct and elegant too. But how does a falling body know what a geodesic is? It knows no more about geodesics
 than light knows about the quickest route. So is there something more direct happening underneath?
 
-### Could another view help?
+### What might a different perspective reveal?
 
 Could looking at general relativity in a different way give us better ways to visualise and understand phenomena
 that are unexplained at present, or not fully understood? There are several of them.

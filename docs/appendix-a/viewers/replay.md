@@ -9,9 +9,14 @@ The controls under the plot replay a run, drawing its paths as they went. A run 
   them in turn, one after another, each drawn over the last. It appears when more than one result is shown.
 - **Loop**: start again at the end, or play once.
 - **Speed**: from ×0.1 to ×10.
-- **The track**: click or drag to go to any moment in the run. The time beside it is the replay's time.
+- **The track**: click or drag to go to any moment in the run. The time beside it is the replay's time. It is in
+  seconds, or in microseconds (µs) or nanoseconds (ns) for a run that lasts less than a thousandth of a second.
 
 When it is stopped, the replay shows the whole run.
+
+A [link or a player](sharing.md) keeps the replay's speed, whether it loops, and whether it plays the results
+together or in turn. A run's own preferences can set the same three things, so a player on a page can start set to
+play its results in turn.
 
 With [two views](layout.md), **Play** plays both views on one clock, so both are always at the same time.
 

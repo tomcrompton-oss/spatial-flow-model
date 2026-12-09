@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "clocks_bars.prefs.json",
+  "config": "clocks_bars.config.json"
+}

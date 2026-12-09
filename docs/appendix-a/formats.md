@@ -144,6 +144,8 @@ File names are relative to the full.json.
   absolute paths out: no `path`, and `selected` is `null`.
 - `selection`: the column pairs drawn, x then y. `styles`: pair label → `[colour, line style, second colour]`, line
   style `solid`, `dashed` or `dotted`.
+- `arrowV`, `arrowW` (optional, `true` or `false`): an arrow at the head of the result's path for its velocity, and
+  one for its velocity through the flowing space. [Clocks](viewers/clocks.md#velocity-arrows) describes them.
 - `background`: the environment the older backgrounds are drawn for, by name; `"All environments"` for all; `null`
   for the selected result's.
 - The viewer may ignore keys it does not support.
@@ -166,7 +168,9 @@ Keys the viewer does not know are ignored; missing keys keep the viewer's defaul
 | `showBodies`, `showSchwarzschild`, `showSpin` | Bodies, horizons, and spinning bodies turning. |
 | `showPathLegend`, `showFieldKey` | The paths' legend; the background's key. |
 | `graduateOrbits` | Each earlier orbit drawn fainter than the current one. |
-| `replaySpeed`, `replayLoop` | The replay's speed (`"0.1"` to `"10"`) and whether it loops. |
+| `replaySpeed`, `replayLoop`, `replayInTurn` | The replay's speed (`"0.1"` to `"10"`), whether it loops, and whether it plays the results in turn, one after another. |
+| `showClocks`, `clockTurn`, `showGlobalClock`, `showClockCounter`, `clockBars`, `colourByClock` | The [clock displays](viewers/clocks.md): clock faces and the time of one turn, the global time clock, the own time counter, the clock bars (`"proper"` or `"marks"`), and paths coloured by clock rate. |
+| `infallTimed` | Falling space keeps time with the replay, unless that has been set in the browser's own [Background](viewers/background.md) settings. |
 | `showMarkers`, `showTimeMarks`, `showContours`, `showFlowLines` | Markers, time marks, lines of equal $|u|$ and flow lines. |
 
 ## Environments

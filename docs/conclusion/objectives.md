@@ -5,7 +5,7 @@
     - It gives pictures that can be watched for most of what general relativity predicts. Past one body the pictures need extra parts that are less tidy.
     - It cannot say whether flowing space or curved spacetime is the truer description, because the two predict the same things.
 
-[Why](../preface/why.md) set out four things this work hoped to address. This page takes them one at a time and asks
+[Origins and Objectives](../preface/why.md) set out four things this work hoped to address. This page takes them one at a time and asks
 how far the model, as it stands at the end, has met each. The verdicts are a judgement, not a result of any run.
 
 | The objective | How far it was met |
@@ -30,7 +30,7 @@ a flow that is written down in advance. It never has to solve Einstein's equatio
 a moving planet, or two stars round their orbit.
 
 **Where it falls short.** The difficulty does not go away for more than one body. It moves. The point that
-[Why](../preface/why.md) made about general relativity, that solutions cannot be added together, came back at once
+[Origins and Objectives](../preface/why.md) made about general relativity, that solutions cannot be added together, came back at once
 in [Part 2](../part2/two-body-problem.md): the flows of two bodies cannot simply be added either. Eight models were
 tried and dropped before one worked. The one that worked has a flow with no swirl, space stretched across the flow,
 and small corrections when the bodies move, and each of those was taken from general relativity's own equations.
@@ -84,7 +84,7 @@ No measurement can prefer one to the other. The flow also has parts that are pla
 choice between seams and waves in [Two Flows at Once](../appendix-b/superposition.md). And for several bodies the
 flow needs curved space after all.
 
-So the light in the example from [Why](../preface/why.md) has not been caught in the act. The work has shown that
+So the light in the example from [Origins and Objectives](../preface/why.md) has not been caught in the act. The work has shown that
 there are two rules that give the same answers, and it has not shown which of them is the summary and which is the
 mechanism, or whether either is.
 

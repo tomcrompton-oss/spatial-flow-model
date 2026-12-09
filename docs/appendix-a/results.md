@@ -13,6 +13,7 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | A stone falling to the Earth | [Synopsis](../index.md) and [Hypothesis](../part1/hypothesis.md) | a sim, run by `run_study.py` | [explorer](../../viewer/index.html?run=../runs/spacefall/spacefall_stone.full.json){ target=_blank } |
 | Newton's apple | [Newtonian](../part1/mechanics/newtonian.md) | `newtonian_flow.py` | [explorer](../../viewer/index.html?run=../runs/newtonianFlow/newtonian_apple.full.json){ target=_blank } |
 | An orbit of the Earth | [Newtonian](../part1/mechanics/newtonian.md) | `newtonian_flow.py` | [explorer](../../viewer/index.html?run=../runs/newtonianFlow/newtonian_orbit.full.json){ target=_blank } |
+| Falling, held and thrown: six clocks round a planet | [The Seven Dials](../part1/mechanics/four-clocks.md) and [Clocks](viewers/clocks.md) | `falling_clocks.py` | [explorer](../../viewer/index.html?run=../runs/fallingClocks/clocks_bars.full.json){ target=_blank } |
 | Light pulses climbing from a neutron star | [The Gravitational Redshift of Light](../part1/tests/redshift.md) | `redshift_pulses.py` | [explorer](../../viewer/index.html?run=../runs/redshift/redshift_star.full.json){ target=_blank } |
 | Light bending round a black hole | [The Bending of Light](../part1/tests/bending.md) | `part1_examples.py` | [explorer](../../viewer/index.html?run=../runs/part1/part1_bending.full.json){ target=_blank } |
 | Mercury's perihelion over a century | [The Precession of Mercury](../part1/tests/precession.md) | `four_tests.py` | [explorer](../../viewer/index.html?run=../runs/mercuryCentury/mercuryCentury.full.json){ target=_blank } |
@@ -81,6 +82,13 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | Run | Page | Study | Open |
 | --- | --- | --- | --- |
 | Light crossing a flow with curl: the step and the geodesic | [The Step and the Geodesic](../appendix-b/step-and-geodesic.md) | `part1_examples.py` | [explorer](../../viewer/index.html?run=../runs/curlRegions/part1_regions.full.json){ target=_blank } |
+
+### Appendix A
+
+| Run | Page | Study | Open |
+| --- | --- | --- | --- |
+| Three bodies round a black hole, with their clocks | [Clocks](viewers/clocks.md) | `clock_orbits.py` | [explorer](../../viewer/index.html?run=../runs/clocks/orbits_all.full.json){ target=_blank } |
+| Three clocks held still near a black hole | [Clocks](viewers/clocks.md) | `clock_orbits.py` | [explorer](../../viewer/index.html?run=../runs/clocks/held.full.json){ target=_blank } |
 
 ## Other published runs
 

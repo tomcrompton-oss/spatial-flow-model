@@ -1,0 +1,12 @@
+three bodies round a black hole of 1e+06 solar masses (rs = 2.95325e+09 m), for 7829.236 s of the far clock's time
+integrator: the relativistic flow's second-order step (SpecialFlowCalculator, order 2); each step 0.0005 r / max(|v|, |u|), and again at half that
+body      far clock (s)  own clock (s)         rate    half step        exact   nearest (rs)
+inner         7829.2364      6189.5552     0.790569     0.790569     0.790569         4.0000
+middle        7829.2364      7259.6404     0.927248     0.927248                      5.5000
+outer         7829.2364      7529.9185     0.961769     0.961769     0.961769        20.0000
+
+three clocks held still round the same hole, for 400 s of the far clock's time: rate sqrt(1 - u^2/c^2), u the flow's speed
+clock        r (rs)          u / c  own clock (s)         rate
+low            1.25       0.894427       178.8854     0.447214
+middle         3.00       0.577350       326.5986     0.816497
+high           8.00       0.353553       374.1657     0.935414

@@ -15,7 +15,7 @@ Pound and Rebka first measured it, in 1960, over 22.5 m of a tower ([Pound and R
 
 ## The clocks
 
-As [clock 3 of The Four Clocks](../mechanics/four-clocks.md#clock-3-held-still-on-the-surface) shows, a clock
+As [clock 3 of The Seven Dials](../mechanics/four-clocks.md#clock-3-held-still-on-the-surface) shows, a clock
 held still at distance $r$ from a body is moving up through its space at the escape speed $u$, and so runs at
 $\sqrt{1 - u^2/c^2} = \sqrt{1 - r_s/r}$ of the flow's time, where $r_s = 2GM/c^2$. Deeper in the well space falls faster, so a clock held still there runs
 slower. A clock held still further out runs faster, and one far away keeps the flow's time.
@@ -39,7 +39,7 @@ which is general relativity's gravitational redshift, exactly.
 The simulation holds an emitter still on a body's surface and a receiver still further out, and sends eight pulses of
 light straight up between them. The light is followed step by step through the flowing space by the mechanics of
 [Special Relativistic](../mechanics/special-relativistic.md); each clock runs at the rate above, as in
-[The Four Clocks](../mechanics/four-clocks.md). The redshift is
+[The Seven Dials](../mechanics/four-clocks.md). The redshift is
 largest for the densest bodies, so the player shows a neutron star: 1.4 solar masses within 12 km, with a receiver
 240 km out.
 

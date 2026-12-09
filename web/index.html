@@ -397,6 +397,13 @@
       <label class="check" data-tip="An open square at the closest point of each whole orbit, where a run's log says where its orbits end"><input type="checkbox" id="showPeri"> periapsis</label>
       <label class="check" data-tip="An open diamond at the farthest point of each whole orbit"><input type="checkbox" id="showApo"> apoapsis</label>
       <label class="row" data-tip="Mark the periapsis and apoapsis of every Nth orbit only (the first, then every N on): 1 marks them all">on every <input id="apsisEvery" type="number" min="1" step="1" value="1"> orbits</label>
+      <h2>Clocks</h2>
+      <label class="check" data-tip="A clock face at the head of each path that has its own time (a pt column). Its hand is turned by the path's own time, and the part it has swept is red on the slowest clock, green on a clock that keeps the global time, and shaded between red and green on any other, by where its rate sits between those two. A clock that does not run at all is red, and is left out of the shading"><input type="checkbox" id="showClocks"> clock faces</label>
+      <label class="check" data-tip="A clock face for the global time, the time of a clock at rest far away. It sits on the plot's top edge, half in and half out, and is always green"><input type="checkbox" id="showGlobalClock"> global time clock</label>
+      <label class="row" data-tip="The time of one turn of a clock face, in seconds of the path's own time; leave it empty for the whole run, so that a clock at rest far away would turn once">one turn every <input id="clockTurn" size="8" placeholder="the run"> s</label>
+      <label class="check" data-tip="Each path's own time, as a number that moves with the head of the path"><input type="checkbox" id="showClockCounter"> own time counter</label>
+      <label class="row" data-tip="Bars under the plot, the first for the global time and one for each path's own time. By own time: each bar is as long as its own time, so a slow clock's bar stops short of the end. With marks: every bar moves with the global time and is marked at equal steps of its own time, so a slow clock's marks are further apart">clock bars <select id="clockBars"><option value="">off</option><option value="proper">by own time</option><option value="marks">with marks</option></select></label>
+      <label class="check" data-tip="Each stretch of a path coloured by its clock's rate there: the slowest rate among the shown paths red, the fastest green"><input type="checkbox" id="colourByClock"> colour paths by clock rate</label>
       </div></div>
     </section>
     <section data-panel="view">

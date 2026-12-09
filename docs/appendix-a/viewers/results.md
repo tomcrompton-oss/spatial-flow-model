@@ -32,6 +32,9 @@ Below the colours are:
 
 - **tangent**: the straight line along the path at a chosen moment, where the particle would go with no gravity from
   then on. The moment can be dragged to on the plot or typed in, and the line has its own colour and style;
+- **velocity arrow (v)** and **through-space arrow (w)**: arrows at the head of the path, which move with it in a
+  replay. The first is its velocity, and the second is its velocity through the flowing space.
+  [Clocks](clocks.md#velocity-arrows) describes them;
 - **end arrows**: each velocity-like pair of columns (v, u, a) drawn as an arrow where a path ends;
 - **orbits**: a run that goes round is split into orbits where its log says each one ended. Each orbit can be shown
   or hidden in the list, and **show every** shows only every Nth.
@@ -46,6 +49,11 @@ The markers are under the selected result's appearance, and apply to every resul
   Left empty, the interval is a round one giving about ten markers, and **Auto** goes back to it;
 - **periapsis** and **apoapsis**: an open square at each whole orbit's closest point and an open diamond at its
   farthest, where the run's log says where its orbits end. **On every** marks only every Nth orbit.
+
+## Clocks
+
+Below the markers are the clock displays, for results that record their own time: **clock faces**, the **global
+time clock**, the **own time counter**, **clock bars** and **colour paths by clock rate**. [Clocks](clocks.md) describes each, with an example.
 
 ## Details
 

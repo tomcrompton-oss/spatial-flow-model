@@ -10,6 +10,8 @@
     "showBodies": false,
     "showPathLegend": true,
     "showFieldKey": true,
-    "showSchwarzschild": false
+    "showSchwarzschild": false,
+    "replaySpeed": "10",
+    "replayInTurn": true
   }
 }

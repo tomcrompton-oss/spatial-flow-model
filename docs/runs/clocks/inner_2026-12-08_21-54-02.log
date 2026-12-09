@@ -1,0 +1,5 @@
+bodies: 1
+body 1: mass 1.988410e+36 kg (1e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+a circle at 4 rs round a black hole of a million solar masses, for one turn of the outer circle
+its own clock runs at 0.7906 of the far clock's rate over the run
+backgrounds: orbits_faces.backgrounds.json

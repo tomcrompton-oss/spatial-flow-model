@@ -45,7 +45,7 @@ speed speeds up at $(\mathbf u\cdot\nabla)\mathbf u = \nabla(u^2/2)$, which is N
 in 1.4272 s, against Newton's 1.4271 s, and orbits are Kepler's fixed ellipses.
 
 **1.2 Relativistic flow** ([Special Relativistic](../part1/mechanics/special-relativistic.md),
-[The Four Clocks](../part1/mechanics/four-clocks.md), [The Four Tests](../part1/tests/index.md)). Motion through the
+[The Seven Dials](../part1/mechanics/four-clocks.md), [The Four Tests](../part1/tests/index.md)). Motion through the
 flow is special relativity: velocities add relativistically, light moves at $c$ through space, and a clock is slowed
 only by its speed through space. A clock held still moves through space at the escape speed, and special relativity's
 rate there, $\sqrt{1 - 2GM/rc^2}$, is general relativity's. The four classical tests come out exactly: the

@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "clocks_marks.prefs.json",
+  "config": "clocks_marks.config.json"
+}

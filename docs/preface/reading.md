@@ -50,8 +50,11 @@ clearly marked and can be skipped.
 ## What you need to know
 
 School physics is enough for most pages: speed, acceleration, Newton's law of gravity, and the idea from special
-relativity that a moving clock runs slow. A few pages use vector calculus. Each of those opens with a Reader's note
-that says what can be skipped. Some knowledge of the concepts of general relativity is also useful.
+relativity that a moving clock runs slow. A few pages use vector calculus or more advanced maths, but those pages open
+with a Reader's note that says what can be skipped. Some knowledge of the concepts of general relativity (time
+dilation, curved spacetime) is also useful.
+
+The document starts slowly and gets harder, by necessity, as it goes on.
 
 !!! question "Explanatory notes"
     If any of that is rusty, [Appendix D, the Explanatory Notes](../appendix-d/index.md) goes over it for a reader who
@@ -85,7 +88,7 @@ Four kinds of box appear throughout.
 - ✅ means the model was run on the test and agrees with general relativity, or with the measurement, to the
   accuracy shown.
 - ❌ means it was run and fails, with the size of the miss.
-- **not run** means exactly that. A blank is never used to mean a pass.
+- **not run** means exactly that, normally because the model has already been discounted by other failures.
 - **argued** means the result follows from equations the model is shown to obey, but no simulation ran that test.
 
 ## How models are numbered

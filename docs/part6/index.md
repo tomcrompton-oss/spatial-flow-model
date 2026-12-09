@@ -108,7 +108,7 @@ $$
 for an acceleration $a$. Empty space, to an observer who isn't in free fall, is warm.
 
 A clock held still just outside the horizon, like [clock 3](../part1/mechanics/four-clocks.md#clock-3-held-still-on-the-surface)
-of The Four Clocks, is far from free fall: space rushes past it at nearly the speed of light, and it has to push
+of The Seven Dials, is far from free fall: space rushes past it at nearly the speed of light, and it has to push
 enormously hard to stay put. It sees a strong glow. But it is also deep in the hole's potential, where clocks run slow,
 so seen from far away its glow is cooled, by the clock's rate $\sqrt{1 - r_s/r}$. The two together leave
 $GM/r^2$: in the flow model, the acceleration of space itself, $g$. At the horizon,

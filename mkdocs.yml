@@ -34,7 +34,7 @@ nav:
   - Synopsis: index.md
   - Preface:
       - About This Work: preface/about.md
-      - Why: preface/why.md
+      - Origins and Objectives: preface/why.md
       - Reading This Document: preface/reading.md
       - Using the Players and the Simulator: preface/players.md
   - The Model: model.md
@@ -44,7 +44,7 @@ nav:
           - part1/mechanics/index.md
           - Newtonian: part1/mechanics/newtonian.md
           - Special Relativistic: part1/mechanics/special-relativistic.md
-          - The Four Clocks: part1/mechanics/four-clocks.md
+          - The Seven Dials: part1/mechanics/four-clocks.md
       - The Four Tests:
           - part1/tests/index.md
           - The Gravitational Redshift of Light: part1/tests/redshift.md
@@ -106,6 +106,7 @@ nav:
           - The View Panel: appendix-a/viewers/view.md
           - The Background Panel: appendix-a/viewers/background.md
           - Replay: appendix-a/viewers/replay.md
+          - Clocks: appendix-a/viewers/clocks.md
           - Layout: appendix-a/viewers/layout.md
           - Sharing and the Player: appendix-a/viewers/sharing.md
           - The Studio: appendix-a/viewers/studio.md

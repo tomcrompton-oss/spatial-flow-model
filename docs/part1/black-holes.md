@@ -81,7 +81,7 @@ a black hole. The light cones narrow as they approach the horizon and close up a
 takes forever to get there. It looks as if the horizon is a place where time stops.
 
 The right panel shows the same lines in the flow's time: the time kept by a clock at rest far away, and by any
-clock falling in with the space from far away (clocks 1 and 2 of [The Four Clocks](mechanics/four-clocks.md); general relativity's
+clock falling in with the space from far away (clocks 1 and 2 of [The Seven Dials](mechanics/four-clocks.md); general relativity's
 Gullstrand–Painlevé time). The picture is simpler. Everything is carried inward
 with the space. Each light cone is the same cone, tipped inward by the flow, the way a boat's possible paths are
 tipped downstream:

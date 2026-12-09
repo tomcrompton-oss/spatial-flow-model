@@ -89,7 +89,8 @@ def apple(folder, say):
                  COLOURS[0] if style == 'solid' else COLOURS[1], style))
   writeViewerFiles(folder, 'newtonian_apple', made, selection=(('t', 'height'),),
                    styles=lambda colour, style='solid': {'t / height': [colour, style, colour]},
-                   preferences={'equalAspect': False, 'showBodies': False, 'showSchwarzschild': False, 'showFlow': False})
+                   preferences={'equalAspect': False, 'showBodies': False, 'showSchwarzschild': False, 'showFlow': False,
+                                'replaySpeed': '10', 'replayInTurn': True})
 
 
 def orbit(folder, say):

@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "orbits_marks.prefs.json",
+  "config": "orbits_marks.config.json"
+}
