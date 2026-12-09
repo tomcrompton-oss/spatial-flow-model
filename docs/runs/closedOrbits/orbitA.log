@@ -1,0 +1,5 @@
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+flow direction: straight in
+orbit A: from its farthest point, 20.0000 r_s, to its closest, 4.2059 r_s, and out again, three times round, three petals; the flow model (SpecialFlowCalculator, second order, momentum step, fraction 0.0002)
+backgrounds: closed.backgrounds.json
