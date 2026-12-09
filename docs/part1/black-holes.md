@@ -76,6 +76,17 @@ the space there.
 
 *Left, Schwarzschild's time: the light cones close up at the horizon, and the faller never arrives. Right, the flow's time: the cones tip inward, and the faller crosses the horizon and reaches the centre.*
 
+The player below draws the same two pictures from a simulated fall. Here the hole is at the right-hand edge, so the
+faller moves from left to right:
+
+<iframe src="../../viewer/index.html?player&state=z7VNtj9MwDP4rk_na9bqyl7t-QydOQhwCATqETtOUte4ayJIqSVvGqf_97LTbOCTEH9ikrvZTx4_tx3mCFrJZBK3EzkH2-AS20Ww8QhxfsX1VGYUfRH02Nlsl8p9x2SgV_3BGQwT__LReR1BbLCnlEzRaesjmEbjKdHfKdJCVQjkcgE_CV_e4Q128gO8kquI9Hk7g3hQIGXi5R2LO_Vc2Mm8bPCe-lxrdn-Ct-Qv4_iBUw9CY1WKtxOFLjUj0sKDMTHBrVLPXzOag5yDXKB96CY3SWbVJk3Q5naXT5GYzW0zni2mSxLlrOaiVTm7VuTpvhdxV_kTqhaZ-PYfSrE4oZJoGSL0ZZezRcf7AmaAQrqIaqRqa1Ll-Ya3pHl66306usVvp37ZoD0HtkCu0URsWG16lYnVdLKlrZ5QsIBo5pd4R6ZrIHCrMveQyaTfo2OYXRfP7EETeWdPUx1orWRSoPzIpp6fPnSx8Rdr3_bBrhE7T18t0mfAvTiI2r2-OHj-r-TydHRFKsaWBMwvvB_gKJyUJPZHamwl7vIKjau-0R9sKRXGElEaFVRtbCn0Ekf8vYQSFLEu0qHMMjfTR5YKMF-RyHS7Xoac6BI2hJSWSCGg_0A6LTH_U2m54uVwoYQfbd9L5EUaxH6zcUNlNOEpeed7P8eMgDs3QSU-SJfGKxfhNrLN4QSFSc91vWOTx0IB8JsEC0PfP" width="100%" height="520" loading="lazy" title="One fall into a black hole, against Schwarzschild's time and against the flow's time, over lines of falling space and light cones"></iframe>
+
+*Distance from the hole across, and time up. Left, Schwarzschild's time. Right, the flow's time. The thin lines are
+falling space, the small cones show which ways light can go from each point, and the dotted line is the horizon. The
+faller (blue) is the same in both, $2.5\,r_s$ from the hole at the start. On the right it crosses the horizon after
+78 s and reaches the centre after 104 s. On the left it climbs beside the horizon and never reaches it.*
+[Open full screen](../../viewer/index.html?state=z7VNtj9MwDP4rk_na9bqyl7t-QydOQhwCATqETtOUte4ayJIqSVvGqf_97LTbOCTEH9ikrvZTx4_tx3mCFrJZBK3EzkH2-AS20Ww8QhxfsX1VGYUfRH02Nlsl8p9x2SgV_3BGQwT__LReR1BbLCnlEzRaesjmEbjKdHfKdJCVQjkcgE_CV_e4Q128gO8kquI9Hk7g3hQIGXi5R2LO_Vc2Mm8bPCe-lxrdn-Ct-Qv4_iBUw9CY1WKtxOFLjUj0sKDMTHBrVLPXzOag5yDXKB96CY3SWbVJk3Q5naXT5GYzW0zni2mSxLlrOaiVTm7VuTpvhdxV_kTqhaZ-PYfSrE4oZJoGSL0ZZezRcf7AmaAQrqIaqRqa1Ll-Ya3pHl66306usVvp37ZoD0HtkCu0URsWG16lYnVdLKlrZ5QsIBo5pd4R6ZrIHCrMveQyaTfo2OYXRfP7EETeWdPUx1orWRSoPzIpp6fPnSx8Rdr3_bBrhE7T18t0mfAvTiI2r2-OHj-r-TydHRFKsaWBMwvvB_gKJyUJPZHamwl7vIKjau-0R9sKRXGElEaFVRtbCn0Ekf8vYQSFLEu0qHMMjfTR5YKMF-RyHS7Xoac6BI2hJSWSCGg_0A6LTH_U2m54uVwoYQfbd9L5EUaxH6zcUNlNOEpeed7P8eMgDs3QSU-SJfGKxfhNrLN4QSFSc91vWOTx0IB8JsEC0PfP){ target=_blank }
+
 The left panel uses Schwarzschild's time, the time of an observer holding still far away and the usual way of drawing
 a black hole. The light cones narrow as they approach the horizon and close up at it, and the falling observer (blue)
 takes forever to get there. It looks as if the horizon is a place where time stops.
@@ -112,9 +123,10 @@ every 4 minutes by its own clock, and a few more in its last moments.
 
 <iframe src="../../viewer/index.html?player&run=../runs/blackHoles/blackHoles_fall.full.json" width="100%" height="480" loading="lazy" title="Falling into a black hole"></iframe>
 
-*Distance from the hole across, time up, as in the diagram above. Blue: the traveller. Orange: its signals, climbing
-back out to the observer at $20\,r_s$. Purple: signals sent from inside the horizon. The solid line at $x = 0$ is the
-hole, and the dotted lines either side are its horizon.*
+*Distance from the hole across, time up, as in the diagram above, but with the hole at the right, so that the
+traveller falls from left to right. Blue: the traveller. Orange: its signals, climbing back out to the observer at
+$20\,r_s$. Purple: signals sent from inside the horizon. The solid line at $x = 0$ is the hole, and the dotted lines
+either side are its horizon.*
 [Open full screen](../../viewer/index.html?run=../runs/blackHoles/blackHoles_fall.full.json){ target=_blank }
 
 For the traveller, the trip is uneventful. It reaches the horizon after **2323.3 s** (38.7 minutes) on its own clock,
@@ -255,7 +267,7 @@ gravity and special relativity. The picture that comes with it is simple too:
 - an observer who falls through without noticing, because they are at rest in their space;
 - and the distant observer's slowed and frozen view, which is just the light's long climb out.
 
-*The code: studies/black_holes.py (fall, flashes and probe), checked against exact general relativity in
+*The code: studies/hole_maps.py (the fall in the player with light cones) and studies/black_holes.py (fall, flashes and probe), checked against exact general relativity in
 Gullstrand–Painlevé time; the diagrams: scripts/draw_diagrams.py.*
 
 !!! example "Going further"

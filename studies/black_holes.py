@@ -170,7 +170,7 @@ def fall(folder):
                        ['light sent straight out at t %g s from %.4f rs by the falling observer' % (t, r/RS), lines[-1]]),
                  COLOURS['inside' if inside else 'ray'], 'solid'))
   writeViewerFiles(folder, 'blackHoles_fall', made, selection=(('pos_x', 't'),), styles=X_T,
-                   preferences={'equalAspect': False, 'showBodies': True, 'showSchwarzschild': True, 'showFlow': False,
+                   preferences={'equalAspect': False, 'reverseX': True, 'showBodies': True, 'showSchwarzschild': True, 'showFlow': False,
                                 'showPathLegend': False})
   return lines
 
@@ -277,7 +277,7 @@ def probe(folder):
     made.append((write(folder, 'proberay%d' % n, CALC, rays, COLUMNS, ['light sent straight out at t %g s from %.4f rs'
                        ' by the probe (%s)' % (t, r/RS, leg), lines[-1]]), COLOURS['ray'], 'solid'))
   writeViewerFiles(folder, 'blackHoles_probe', made, selection=(('pos_x', 't'),), styles=X_T,
-                   preferences={'equalAspect': False, 'showBodies': True, 'showSchwarzschild': True, 'showFlow': False,
+                   preferences={'equalAspect': False, 'reverseX': True, 'showBodies': True, 'showSchwarzschild': True, 'showFlow': False,
                                 'showPathLegend': False})
   return lines
 

@@ -30,6 +30,7 @@ All quantities are SI: metres, seconds, kilograms, m/s.
 | --- | --- |
 | `t` | Coordinate time, s. Replay and time markers use it. |
 | `pt` or `proper_t` | Proper time, s. |
+| `ts` | Schwarzschild's time, s, for a path round one body that is not spinning. It is left empty inside the horizon. |
 | `d` | Distance travelled, m. |
 | `pos_x`, `pos_y` | Position, m. |
 | `v_x`, `v_y` | Velocity through the coordinates, m/s. |
@@ -144,6 +145,7 @@ File names are relative to the full.json.
   absolute paths out: no `path`, and `selected` is `null`.
 - `selection`: the column pairs drawn, x then y. `styles`: pair label → `[colour, line style, second colour]`, line
   style `solid`, `dashed` or `dotted`.
+- `width` (optional): the line width of the result's paths, in pixels. Left out, it is the usual 1.6.
 - `arrowV`, `arrowW` (optional, `true` or `false`): an arrow at the head of the result's path for its velocity, and
   one for its velocity through the flowing space. [Clocks](viewers/clocks.md#velocity-arrows) describes them.
 - `background`: the environment the older backgrounds are drawn for, by name; `"All environments"` for all; `null`
@@ -161,8 +163,10 @@ Keys the viewer does not know are ignored; missing keys keep the viewer's defaul
 | Key | Sets |
 | --- | --- |
 | `mode` | `xy`, or `time` (columns against time). |
-| `unit` | The distance unit: 0 raw values, 1 metres, 2 kilometres, 3 astronomical units, 4 light-seconds (the viewer shows raw values as metres). |
+| `unit` | The distance unit: 0 raw values, 1 metres, 2 kilometres, 3 astronomical units, 4 light-seconds, 5 Schwarzschild radii of the heaviest body (the viewer shows raw values as metres). |
 | `equalAspect`, `showGrid` | Equal scales on both axes; a grid. |
+| `timeColumn` | The time on the time axis in distance / time, and the time markers' time otherwise: `t`, `pt` or `ts`. |
+| `reverseX`, `reverseY` | An axis that runs the other way: x from right to left, y from top to bottom. When `reverseX` is left out, a distance / time plot has its distance reversed and an x / y plot does not. |
 | `showFlow`, `showGravity` | The background's $\mathbf u$ and $\mathbf g$ arrows. |
 | `showScalar`, `showTwist`, `showSeam` | The background's colour map, twist arcs and lines. |
 | `showBodies`, `showSchwarzschild`, `showSpin` | Bodies, horizons, and spinning bodies turning. |

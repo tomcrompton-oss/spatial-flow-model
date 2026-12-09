@@ -14,7 +14,7 @@ const G = 6.6743e-11, C = 299792458, AU = 1.495978707e11, MS = 1.989e30;
 const TIME_COLUMN = /^(t|time|pt|proper_t|tau)$/;   //columns of time: against them bodies and horizons are lines
 //columns of length, shown in the chosen unit: positions, and the added results (DERIVED) that are distances
 const LENGTH_COLUMN = /^(pos_[xyz]|[xyzr]|height|radius|range|.*\bdistance\b.*|difference in [xy]|semi-major axis)$/i;
-const UNITS = [['m', 1], ['km', 1e3], ['AU', AU], ['light-seconds', C]];
+const UNITS = [['m', 1], ['km', 1e3], ['AU', AU], ['light-seconds', C], ['rs', 0]];   //rs: a Schwarzschild radius, worked out by unitNow()
 const SPEEDS = ['0.1', '0.2', '0.5', '1', '2', '5', '10'];
 const speedName = s => '×' + s;   //×0.1 ... ×10
 const SERIES = ['#2a78d6', '#eb6834', '#1baf7a', '#8a5cd8', '#d6a21e', '#d64c7a', '#4fb3c8', '#7a7a74'];
@@ -35,7 +35,7 @@ const ALL = 'All environments', SELECTED = "Selected result's environment";
 //only what its run's prefs ask for
 const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showGravity: false, showScalar: true, showTwist: true, showSeam: true,
                showBodies: true, showSchwarzschild: true, showSpin: false, showPathLegend: true, graduateOrbits: false, showFieldKey: true, replaySpeed: '1', replayLoop: false, replayInTurn: false,
-               mode: 'xy', logX: false, logY: false, ctTime: false, reverseX: true, showYValues: !SMALL, showMarkers: false, showTimeMarks: false, timeColumn: 't',
+               mode: 'xy', logX: false, logY: false, ctTime: false, reverseX: null, reverseY: false, showYValues: !SMALL, showMarkers: false, showTimeMarks: false, timeColumn: 't',
                showContours: false, showFlowLines: false, showCones: false, showSpecialOrbits: false, showMarkNote: true, showMarkLabels: true,
                showBodyLabels: false, showPeri: false, showApo: false, apsisEvery: 1, showInfallArrows: false, showInfallRings: false,
                //the clock displays (the section on clocks, below): faces, a counter, bars ('' off, 'proper' or 'marks'), coloured paths
@@ -44,8 +44,8 @@ const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showG
                //unless that has been set in this browser (layer)
                showGlobalClock: false, infallTimed: false};
 //the columns each time option matches, by name, any case
-const TIME_OPTIONS = {t: ['t', 'time', 'coord_time'], pt: ['pt', 'tau', 'proper_time', 'proper_t']};
-const TIME_LABELS = {t: 'global time (t)', pt: 'proper time (pt)'};
+const TIME_OPTIONS = {t: ['t', 'time', 'coord_time'], pt: ['pt', 'tau', 'proper_time', 'proper_t'], ts: ['ts', 't_s', 'schwarzschild_time']};
+const TIME_LABELS = {t: 'global time (t)', pt: 'proper time (pt)', ts: 'Schwarzschild\'s time (ts)'};
 const MAX_TIME_MARKS = 5000;
 const ZOOM_STEP = 1.5, PAN_STEP = 0.2;
 const END_COLORS = ['#c2410c', '#0f766e', '#7c3aed', '#a16207'], END_LENGTH = 30;   //velocity arrows at path ends
@@ -321,7 +321,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
         chosen = config.background;
         if (config.timeInterval && !keep) state.timeInterval = String(config.timeInterval);
         const view = config.view || {};
-        if (!keep) Object.assign(state.prefs, pickPrefs({mode: view.mode, logX: view.logX, logY: view.logY, unit: view.unit}));
+        if (!keep) Object.assign(state.prefs, pickPrefs({mode: view.mode, logX: view.logX, logY: view.logY, reverseX: view.reverseX, reverseY: view.reverseY, unit: view.unit}));
       }
     } else {
       entries = source.names().filter(n => n.endsWith('.csv') && !n.startsWith('background_')).sort().map(n => ({relative: n}));
@@ -354,6 +354,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
       const result = {name: studyName(file), file, data: parseCsv(texts[i][0]), log, visible: settings.visible !== false,
                       color: SERIES[(first + i) % SERIES.length], source, ends: !!settings.ends,
                       arrowV: !!settings.arrowV, arrowW: !!settings.arrowW,   //arrows at the path's head: its velocity, and its velocity through space
+                      width: settings.width > 0 ? +settings.width : null,   //its paths' line width, in pixels (the usual, if not set)
                       tangent: {on: !!(settings.tangent ? settings.tangent.on : settings.straight), t: settings.tangent ? settings.tangent.t : null,
                                 color: settings.tangent ? settings.tangent.color : null, style: settings.tangent ? settings.tangent.style : 'dashed'}};
       //a config's apsides are each result's; here they are the markers', on for all if a config asks for them
@@ -382,7 +383,7 @@ async function loadRun(source, fullName, {add = false, keep = null} = {}) {
 
 /* the settings a result has now, as a config entry has them (for Reload, and Choose paths) */
 function resultSettings(r) {
-  return {visible: r.visible, straight: r.tangent.on, tangent: {...r.tangent}, ends: r.ends, arrowV: !!r.arrowV, arrowW: !!r.arrowW, orbitEvery: r.orbitEvery || 1,
+  return {visible: r.visible, straight: r.tangent.on, tangent: {...r.tangent}, ends: r.ends, arrowV: !!r.arrowV, arrowW: !!r.arrowW, width: r.width || null, orbitEvery: r.orbitEvery || 1,
           styles: Object.fromEntries(r.paths.map(p => [p.name, [p.color || r.color, p.style, p.color2 || null, p.mode]])),
           selection: r.selection, group: r.group,
           hiddenOrbits: (r.orbits || []).filter(o => !o.visible).map(o => o.name.split('  ')[0])};
@@ -417,7 +418,7 @@ function pickPrefs(prefs) {
   const out = {};
   for (const key of Object.keys(PREFS)) if (key in prefs && prefs[key] !== undefined) out[key] = prefs[key];
   if (typeof prefs.unit === 'number') out.unit = Math.max(0, Math.min(UNITS.length - 1, prefs.unit - 1));   //a prefs file's list starts with raw values
-  if (typeof prefs.timeColumn === 'string') out.timeColumn = /proper|pt/i.test(prefs.timeColumn) ? 'pt' : 't';   //'Global time (t)'
+  if (typeof prefs.timeColumn === 'string') out.timeColumn = /schwarzschild|^t_?s$/i.test(prefs.timeColumn) ? 'ts' : /proper|pt/i.test(prefs.timeColumn) ? 'pt' : 't';   //'Global time (t)'
   if (typeof prefs.replaySpeed === 'string') out.replaySpeed = prefs.replaySpeed.replace('×', '').replace('0.25', '0.2');
   return out;
 }
@@ -603,15 +604,25 @@ const timeMode = () => state.prefs.mode === 'time';
 let plotKey = 0;                    //bumped when what is plotted changes, so paths work their plotted values out again
 function invalidatePlot() { plotKey++; }
 
+/* the distance unit now: its name and its length in metres. rs is the Schwarzschild radius, 2GM/c^2, of the heaviest
+   body in the background shown (metres, where there is no body) */
+function unitNow() {
+  const [name, scale] = UNITS[state.prefs.unit];
+  if (scale) return [name, scale];
+  const masses = fieldEnvironments().flatMap(e => (e && e.bodies || []).map(b => b.mass)).filter(m => m > 0);
+  return masses.length ? [name, 2 * G * Math.max(...masses) / C / C] : ['m', 1];
+}
+
 /* each axis: its label, the scale that turns its values into the shown unit, whether it is logarithmic, and what it
-   holds ('position', 'distance', 'time' or 'other') */
+   holds ('position', 'distance', 'time' or 'other'). bare is its label with no unit, for an axis whose values are
+   hidden: time as ct is then just its time's name, since without values the c says nothing */
 function axes() {
-  const [unit, scale] = UNITS[state.prefs.unit], logX = !!state.prefs.logX, logY = !!state.prefs.logY;
-  const tag = (a, log) => Object.assign(a, {log, label: a.label + (log ? '  [log]' : '')});
+  const [unit, scale] = unitNow(), logX = !!state.prefs.logX, logY = !!state.prefs.logY;
+  const tag = (a, log) => Object.assign(a, {log, bare: a.bare || a.label.replace(/\s*\([^()]*\)\s*$/, ''), label: a.label + (log ? '  [log]' : '')});
   if (timeMode()) {
     const option = state.prefs.timeColumn, shown = state.results.find(r => r.visible && timeColumnOf(r, option));
     const name = shown ? timeColumnOf(shown, option) : option;
-    const time = state.prefs.ctTime ? {label: (name === 't' ? 'ct' : 'c·' + name) + ' (' + unit + ')', scale, kind: 'time'}
+    const time = state.prefs.ctTime ? {label: (name === 't' ? 'ct' : 'c·' + name) + ' (' + unit + ')', bare: name, scale, kind: 'time'}
                                     : {label: name + ' (s)', scale: 1, kind: 'time'};
     return [tag({label: 'distance from origin (' + unit + ')', scale, kind: 'distance'}, logX), tag(time, logY)];
   }
@@ -697,17 +708,23 @@ function leftMargin() {
   return 28 + 4 * Math.ceil(widest / 4);
 }
 
-/* distance runs right to left in distance / time mode with Reverse on, 0 on the right */
-const flipX = () => timeMode() && state.prefs.reverseX;
+/* either axis can be reversed: x running right to left, y running top to bottom. reverseX not set (null) is the
+   plot's usual way: distance / time has its distance reversed, 0 on the right, and an x / y plot does not */
+const flipX = () => state.prefs.reverseX == null ? timeMode() : !!state.prefs.reverseX;
+const flipY = () => !!state.prefs.reverseY;
+/* which way a step along each axis goes on screen: 1 to the right and up, -1 reversed */
+const wayX = () => flipX() ? -1 : 1, wayY = () => flipY() ? -1 : 1;
+/* with one axis reversed and not the other, the picture is a mirror image: turns go round the other way */
+const mirrored = () => flipX() !== flipY();
 
 function toScreen(x, y) {
-  const {l, t, r, b} = plotRect(), [x0, x1, y0, y1] = state.view, f = (x - x0) / (x1 - x0);
-  return [flipX() ? r - f * (r - l) : l + f * (r - l), b - (y - y0) / (y1 - y0) * (b - t)];
+  const {l, t, r, b} = plotRect(), [x0, x1, y0, y1] = state.view, f = (x - x0) / (x1 - x0), g = (y - y0) / (y1 - y0);
+  return [flipX() ? r - f * (r - l) : l + f * (r - l), flipY() ? t + g * (b - t) : b - g * (b - t)];
 }
 
 function toData(sx, sy) {
   const {l, t, r, b} = plotRect(), [x0, x1, y0, y1] = state.view, f = flipX() ? (r - sx) / (r - l) : (sx - l) / (r - l);
-  return [x0 + f * (x1 - x0), y0 + (b - sy) / (b - t) * (y1 - y0)];
+  return [x0 + f * (x1 - x0), y0 + (flipY() ? (sy - t) : (b - sy)) / (b - t) * (y1 - y0)];
 }
 
 function fit() {
@@ -751,7 +768,8 @@ function fit() {
 /* a unit as long across as up: equal aspect in x / y, time as ct in distance / time; not with a log axis */
 const aspectActive = () => (timeMode() ? state.prefs.ctTime : state.prefs.equalAspect && planeView()) && !state.prefs.logX && !state.prefs.logY;
 
-/* with the aspect on, widen whichever axis needs it so a metre is as long across as up */
+/* with the aspect on, widen whichever axis needs it so a metre is as long across as up: about its middle, but a time
+   axis from its start */
 function equalise() {
   if (!aspectActive() || !state.view) return;
   //the range that was asked for: the view as it was set, before it was last widened here. when only the plot's shape
@@ -763,7 +781,9 @@ function equalise() {
     const {l, t, r, b} = plotRect();
     let [x0, x1, y0, y1] = asked;
     const perX = (x1 - x0) / (r - l), perY = (y1 - y0) / (b - t);
-    if (perX > perY) { const half = perX * (b - t) / 2, mid = (y0 + y1) / 2; y0 = mid - half; y1 = mid + half; }
+    //a time axis is widened at its later end only, so a plot set to start at a time still starts there
+    if (perX > perY && timeMode()) y1 = y0 + perX * (b - t);
+    else if (perX > perY) { const half = perX * (b - t) / 2, mid = (y0 + y1) / 2; y0 = mid - half; y1 = mid + half; }
     else { const half = perY * (r - l) / 2, mid = (x0 + x1) / 2; x0 = mid - half; x1 = mid + half; }
     state.view = [x0, x1, y0, y1];
     const left = leftMargin();
@@ -781,10 +801,10 @@ function zoom(factor, at) {
   moved(); scheduleDraw();
 }
 
-/* pan by fractions of the view (a fraction across the screen: reversed distance moves the other way) */
+/* pan by fractions of the view (a fraction across the screen: a reversed axis moves the other way) */
 function pan(fx, fy) {
   if (!state.view) return;
-  const v = state.view, dx = (v[1] - v[0]) * fx * (flipX() ? -1 : 1), dy = (v[3] - v[2]) * fy;
+  const v = state.view, dx = (v[1] - v[0]) * fx * wayX(), dy = (v[3] - v[2]) * fy * wayY();
   state.view = [v[0] + dx, v[1] + dx, v[2] + dy, v[3] + dy];
   stopFollowing(); moved(); scheduleDraw();
 }
@@ -957,7 +977,7 @@ function draw() {
   }
   if (state.frontPath && state.frontPath.result.visible) {
     const until = drawUntil(state.frontPath.result);
-    if (until !== false) drawPath(state.frontPath.result, state.frontPath.p, until, 2.8);
+    if (until !== false) drawPath(state.frontPath.result, state.frontPath.p, until, (state.frontPath.result.width || PATH_WIDTH) + 1.2);
   }
   labelCells.clear();
   for (const result of shown) {
@@ -1020,7 +1040,7 @@ function drawAxes(grid) {
   ctx.fillText(ax.label, (l + r) / 2, b + MARGIN.bottom - 5);
   //the y axis's label at the left edge, with the values right beside it
   ctx.save(); ctx.translate(4, (t + b) / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'top';
-  ctx.fillText(ay.label, 0, 0); ctx.restore();
+  ctx.fillText(state.prefs.showYValues ? ay.label : ay.bare, 0, 0); ctx.restore();
   if (!PLAYER) {
     //the title: the file, or how many results are shown; and the time markers' note, if there is no key for it
     const shown = state.results.filter(x => x.visible);
@@ -1059,7 +1079,8 @@ function rowColour(result, p, i) {
    all of it; broken at empty rows and hidden orbits. a path with two colours goes from the first to the last through
    its orbits. with graduated orbits on, a path that goes round its body is drawn orbit by orbit: the current one (at
    the replay time, or the last) in full colour, each earlier one fainter, so the orbits' build-up shows */
-function drawPath(result, p, until = replayTime(), width = 1.6) {
+const PATH_WIDTH = 1.6;   //a path's usual line width, in pixels
+function drawPath(result, p, until = replayTime(), width = result.width || PATH_WIDTH) {
   plotted(result, p);
   const from = until !== null && state.trailStart !== null && p.t ? state.trailStart : null;
   ctx.lineWidth = width; ctx.setLineDash(DASHES[p.style] || []);
@@ -1245,7 +1266,7 @@ function drawEndArrows(result, p) {
       const ax = result.data.columns[vx][i], ay = result.data.columns[vy][i];
       if (!isFinite(ax) || !isFinite(ay)) continue;
       const [sx, sy] = toScreen(p.x[i], p.y[i]);
-      arrow(sx, sy, sx + ax / reference * END_LENGTH, sy - ay / reference * END_LENGTH);
+      arrow(sx, sy, sx + wayX() * ax / reference * END_LENGTH, sy - wayY() * ay / reference * END_LENGTH);
     }
   });
 }
@@ -1483,7 +1504,7 @@ function drawBodies(env) {
     }
     return;
   }
-  const scale = (toScreen(1, 0)[0] - toScreen(0, 0)[0]);
+  const scale = Math.abs(toScreen(1, 0)[0] - toScreen(0, 0)[0]);
   for (const body of env.bodies) {
     const [sx, sy] = toScreen(body.x, body.y);
     if (state.prefs.showSchwarzschild)
@@ -1550,7 +1571,7 @@ function paintOverlay(pane, now, dt) {
   if (falling) drawInfall(pane, c, dt);
   const turnAt = stillMotion() ? 0 : now;
   for (const {sx, sy, body} of state.spinning) {
-    const R = 10, turn = -Math.sign(body.spin) * SPIN_RATE * Math.min(1, Math.abs(body.spin)) * turnAt / 1000;
+    const R = 10, turn = -(mirrored() ? -1 : 1) * Math.sign(body.spin) * SPIN_RATE * Math.min(1, Math.abs(body.spin)) * turnAt / 1000;
     c.fillStyle = body.black ? '#111' : '#fff'; c.strokeStyle = css('--ink'); c.lineWidth = 1;
     c.beginPath(); c.arc(sx, sy, R, 0, 2 * Math.PI); c.fill(); c.stroke();
     c.strokeStyle = body.black ? '#fff' : css('--ink'); c.lineWidth = 1.6;
@@ -1559,7 +1580,7 @@ function paintOverlay(pane, now, dt) {
       c.beginPath(); c.moveTo(sx + 2.5 * Math.cos(a), sy + 2.5 * Math.sin(a)); c.lineTo(sx + (R - 2) * Math.cos(a), sy + (R - 2) * Math.sin(a)); c.stroke();
     }
     c.strokeStyle = css('--ink'); c.fillStyle = css('--ink'); c.lineWidth = 1.4;
-    twistArc(c, sx, sy, R + 5, 1.5 * Math.PI, body.spin > 0, 7);   //an arrow three quarters of the way round
+    twistArc(c, sx, sy, R + 5, 1.5 * Math.PI, (body.spin > 0) !== mirrored(), 7);   //an arrow three quarters of the way round
   }
   c.restore();
   return falling || state.spinning.length > 0;
@@ -1698,7 +1719,7 @@ function drawInfall(pane, c, dt) {
       const size = Math.hypot(u[0], u[1]), length = 9 * look.size, [sx, sy] = toScreen(p.x, p.y);
       if (!(size > 0)) continue;
       c.globalAlpha = 0.85 * Math.max(0, Math.min(1, p.age / 0.4, (p.life - p.age) / 0.4));
-      const dx = u[0] / size * length, dy = -u[1] / size * length;
+      const dx = wayX() * u[0] / size * length, dy = -wayY() * u[1] / size * length;
       overlayArrow(c, sx - dx / 2, sy - dy / 2, sx + dx / 2, sy + dy / 2);
     }
     c.globalAlpha = 1;
@@ -2123,16 +2144,36 @@ function drawTimeBackground() {
   const keys = [], t = fieldTime() ?? 0;
   if (!state.prefs.showFlowLines && !state.prefs.showCones) return keys;
   if (state.prefs.logX || state.prefs.logY) return keys;
-  if (state.prefs.timeColumn !== 't') {
-    keys.push(['transparent', 'flow lines and light cones need global time (t) on the time axis']);
+  const schwarzschild = state.prefs.timeColumn === 'ts';
+  if (state.prefs.timeColumn === 'pt') {
+    keys.push(['transparent', 'flow lines and light cones need global time (t) or Schwarzschild\'s time (ts) on the time axis']);
     return keys;
+  }
+  if (schwarzschild) {
+    const envs = fieldEnvironments();
+    if (envs.length !== 1 || envs[0].bodies.length !== 1 || envs[0].bodies[0].spin) {
+      keys.push(['transparent', 'flow lines and light cones against Schwarzschild\'s time need one body that is not spinning']);
+      return keys;
+    }
   }
   if (state.prefs.showFlowLines) {
     const every = drawFlowLinesTime(t);
-    if (every) keys.push([layer('flowLines').colour, 'flow line: space moving at u (dd/dt = u), repeated every ' + fmt(every) + ' s']);
+    if (every) keys.push([layer('flowLines').colour, schwarzschild ? 'flow line: space moving at u, in Schwarzschild\'s time, repeated every ' + fmt(every) + ' s'
+                                                                    : 'flow line: space moving at u (dd/dt = u), repeated every ' + fmt(every) + ' s']);
   }
-  if (state.prefs.showCones && drawCones(t)) keys.push([layer('cones').colour, 'light cones: the local speed of light outwards and inwards, u \u00b1 c', null, null, 'cone']);
+  if (state.prefs.showCones && drawCones(t))
+    keys.push([layer('cones').colour, schwarzschild ? 'light cones: the speed of light outwards and inwards in Schwarzschild\'s time, \u00b1(c\u00b2 \u2212 u\u00b2)/c'
+                                                    : 'light cones: the local speed of light outwards and inwards, u \u00b1 c', null, null, 'cone']);
   return keys;
+}
+
+/* a speed along the distance axis, as the time axis has it. the flow's speeds are in global time. a steady flow
+   straight in to or out of one body also has Schwarzschild's time, dts = dt + u dd / (c^2 - u^2), in which a speed V
+   is V / (1 + uV / (c^2 - u^2)): space moves at u (c^2 - u^2) / c^2 and light at +-(c^2 - u^2) / c, both slowing to
+   nothing at the horizon. inside the horizon there is no such time (NaN) */
+function axisSpeed(V, u) {
+  if (state.prefs.timeColumn !== 'ts') return V;
+  return Math.abs(u) < C ? V / (1 + u * V / (C * C - u * u)) : NaN;
 }
 
 /* u along the distance axis at distance d (at (d, 0)): the flow's x part, or NaN */
@@ -2142,11 +2183,37 @@ function uAlong(d, t) {
 }
 
 /* the flow line across the screen: space moving at u, dd/dt = u, so t(d) = integral of dd / u (the same line from
-   any start time), in runs where u keeps its sign; copies at whole multiples of a round time step, so they stay put
-   as the view pans. returns the step, or null if none was drawn */
+   any start time), in runs where u keeps its sign; copies at whole multiples of a round time step from the line
+   through the start of the first path shown, so they stay put as the view pans. returns the step, or null if none
+   was drawn */
 function drawFlowLinesTime(t) {
   const v = state.view, tf = state.prefs.ctTime ? C : 1, n = 600, d = [], u = [];
-  for (let i = 0; i <= n; i++) { const x = Math.max(v[0], 0) + (v[1] - Math.max(v[0], 0)) * i / n; d.push(x); u.push(uAlong(x, t)); }
+  const speedAt = x => { const flow = uAlong(x, t); return axisSpeed(flow, flow); };
+  let anchor = null;   //where the first path shown starts: its distance, and its time on the time axis (s)
+  for (const result of state.results.filter(r => r.visible)) {
+    const p = result.paths[0], tName = timeColumnOf(result, state.prefs.timeColumn), times = tName && result.data.columns[tName];
+    const k = p && times ? Array.from(p.x).findIndex((x, i) => isFinite(x) && isFinite(p.y[i]) && isFinite(times[i])) : -1;
+    if (k >= 0) { anchor = [Math.hypot(p.x[k], p.y[k]), times[k]]; break; }
+  }
+  for (let i = 0; i <= n; i++) { const x = Math.max(v[0], 0) + (v[1] - Math.max(v[0], 0)) * i / n; d.push(x); u.push(speedAt(x)); }
+  if (state.prefs.timeColumn === 'ts') {
+    //against Schwarzschild's time a line climbs for ever beside the horizon, its time going as the log of how close
+    //it is: more points there, each a tenth nearer the horizon than the last, out to a quarter of the view, so that
+    //the line is true and runs off the plot
+    const extra = [], reach = (v[1] - v[0]) / 4;
+    for (let i = 1; i < d.length; i++) {
+      if (isFinite(u[i]) === isFinite(u[i - 1])) continue;
+      const out = isFinite(u[i]) ? 1 : -1;   //which way is outside the horizon
+      let a = out > 0 ? d[i - 1] : d[i], b = out > 0 ? d[i] : d[i - 1];   //the horizon is between them, b outside
+      for (let k = 0; k < 40; k++) { const m = (a + b) / 2; if (isFinite(speedAt(m))) b = m; else a = m; }
+      for (let k = 0; k <= 150; k++) extra.push(b + out * reach * Math.pow(0.9, k));
+    }
+    if (extra.length) {
+      const all = [...d, ...extra.filter(x => x > d[0] && x < d[d.length - 1])].sort((p, q) => p - q);
+      d.length = 0; u.length = 0;
+      for (const x of all) { d.push(x); u.push(speedAt(x)); }
+    }
+  }
   const runs = [];
   let start = 0;
   for (let i = 1; i <= d.length; i++)
@@ -2154,7 +2221,9 @@ function drawFlowLinesTime(t) {
       if (i - start >= 2 && u.slice(start, i).every(w => isFinite(w) && w !== 0)) {
         const ts = [0];
         for (let k = start + 1; k < i; k++) ts.push(ts[ts.length - 1] + (d[k] - d[k - 1]) * (1 / u[k] + 1 / u[k - 1]) / 2);
-        runs.push([d.slice(start, i), ts]);
+        //one line goes through the start of the first path shown, so a path that moves with space lies along a line
+        const xs = d.slice(start, i), at = anchor ? interpolate(xs, ts, anchor[0]) : NaN;
+        runs.push([xs, isFinite(at) ? ts.map(x => x + anchor[1] - at) : ts]);
       }
       start = i;
     }
@@ -2187,7 +2256,7 @@ function drawFlowLinesTime(t) {
    joins their ends, like a cone's cap in perspective. whether any were drawn */
 function drawCones(t) {
   const {l, t: top, r, b} = plotRect(), v = state.view, tf = state.prefs.ctTime ? C : 1;
-  const kd = (flipX() ? -1 : 1) * (r - l) / (v[1] - v[0]), kt = (b - top) * tf / (v[3] - v[2]);   //pixels per metre, per second
+  const kd = wayX() * (r - l) / (v[1] - v[0]), kt = wayY() * (b - top) * tf / (v[3] - v[2]);   //pixels per metre, per second
   const look = layer('cones'), spacing = ARROW_SPACING / look.density, side = 2.2 * CONE_SIZE * look.size, shift = spacing * 0.25;
   ctx.strokeStyle = ctx.fillStyle = look.colour; ctx.lineWidth = look.width;
   let drawn = false;
@@ -2196,7 +2265,8 @@ function drawCones(t) {
     for (let sx = gx; sx < r; sx += spacing) {
       const [X] = toData(sx, sy), u = uAlong(X, t);
       if (!isFinite(u)) continue;
-      let [[ox, oy], [ix, iy]] = [u + C, u - C].map(speed => {
+      if (!isFinite(axisSpeed(u, u))) continue;
+      let [[ox, oy], [ix, iy]] = [axisSpeed(u + C, u), axisSpeed(u - C, u)].map(speed => {
         const dx = speed * kd, dy = -kt, n = Math.hypot(dx, dy);
         return [sx + side * dx / n, sy + side * dy / n];
       });
@@ -2458,7 +2528,7 @@ function drawTwist(sample, reference) {
       if (!v || !isFinite(v[0]) || v[0] === 0) continue;
       const sweep = 300 / 180 * Math.PI * Math.min(1, Math.abs(v[0]) / reference);
       if (sweep < Math.PI / 12) continue;
-      twistArc(ctx, sx, sy, radius, sweep, v[0] > 0, 5 * Math.max(0.6, look.size));
+      twistArc(ctx, sx, sy, radius, sweep, (v[0] > 0) !== mirrored(), 5 * Math.max(0.6, look.size));
     }
 }
 
@@ -2486,7 +2556,7 @@ function drawArrows(sample, look, reference, offset) {
       if (!v) continue;
       const size = Math.hypot(v[0], v[1]);
       if (!(size > 0)) continue;
-      const length = longest * Math.min(1, size / reference), dx = v[0] / size * length, dy = -v[1] / size * length;
+      const length = longest * Math.min(1, size / reference), dx = wayX() * v[0] / size * length, dy = -wayY() * v[1] / size * length;
       arrow(sx, sy, sx + dx, sy + dy);
     }
 }
@@ -3858,7 +3928,7 @@ function exportSvg() {
       ctx.fillStyle = body.black ? '#111' : '#fff'; ctx.strokeStyle = css('--ink'); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(sx, sy, 10, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = css('--ink'); ctx.fillStyle = css('--ink'); ctx.lineWidth = 1.4;
-      twistArc(ctx, sx, sy, 15, 1.5 * Math.PI, body.spin > 0, 7);
+      twistArc(ctx, sx, sy, 15, 1.5 * Math.PI, (body.spin > 0) !== mirrored(), 7);
     }
   } finally { ctx = real; draw(); }
   download(new Blob([svg.toString()], {type: 'image/svg+xml'}), exportName('svg'));
@@ -4263,7 +4333,7 @@ async function saveConfig(path) {
   const folder = path.split('/').slice(0, -1).join('/'), base = path.replace(/\.full\.json$/, ''), name = base.split('/').pop();
   const results = state.results.filter(r => !r.derived && r.source.url).map(r => ({relative: relativeTo(folder, new URL(r.file, r.source.url).href), ...resultSettings(r)}));
   const config = {kind: 'config', version: 1, results, selected: null, background: state.background || null, timeInterval: state.timeInterval || '',
-                  view: {mode: state.prefs.mode, logX: state.prefs.logX, logY: state.prefs.logY, unit: state.prefs.unit + 1}, studio: linked};
+                  view: {mode: state.prefs.mode, logX: state.prefs.logX, logY: state.prefs.logY, reverseX: state.prefs.reverseX, reverseY: state.prefs.reverseY, unit: state.prefs.unit + 1}, studio: linked};
   const prefs = {kind: 'preferences', version: 1, preferences: {...state.prefs, unit: state.prefs.unit + 1}};   //a prefs file's units start with raw values
   const full = {kind: 'full', version: 1, preferences: name + '.prefs.json', config: name + '.config.json'};
   try {
@@ -4743,7 +4813,7 @@ function message(text) { $('message').textContent = text; }
 //the checkboxes that are just a display option, by the option's name
 const OPTION_BOXES = ['showYValues', 'showFlow', 'showGravity', 'showScalar', 'showTwist', 'showSeam', 'showBodies', 'showSchwarzschild', 'showSpin',
                       'showGrid', 'showPathLegend', 'showPeri', 'showApo', 'showFieldKey', 'showMarkers', 'showTimeMarks', 'showContours',
-                      'showFlowLines', 'showSpecialOrbits', 'showCones', 'showMarkNote', 'showMarkLabels', 'showBodyLabels', 'reverseX',
+                      'showFlowLines', 'showSpecialOrbits', 'showCones', 'showMarkNote', 'showMarkLabels', 'showBodyLabels', 'reverseX', 'reverseY',
                       'showInfallArrows', 'showInfallRings', 'showClocks', 'showClockCounter', 'colourByClock', 'showGlobalClock'];
 //those that change what is plotted (the paths' plotted values), or the aspect
 const PLOT_BOXES = ['logX', 'logY', 'ctTime', 'equalAspect'];
@@ -4751,6 +4821,7 @@ const LEGEND_BOXES = ['showPathLegend', 'showFieldKey', 'showMarkNote', 'showMar
 
 function syncControls() {
   for (const id of [...OPTION_BOXES, ...PLOT_BOXES]) $(id).checked = !!state.prefs[id];
+  $('reverseX').checked = flipX();
   $('unit').value = state.prefs.unit;
   $('mode').value = timeMode() ? 'time' : 'xy';
   document.body.classList.toggle('time', timeMode());
@@ -4945,6 +5016,9 @@ function showDetails() {
     panel.append(slider, el('label', {className: 'row', tip: 'From ' + fmt(times.lo) + ' to ' + fmt(times.hi) + (times.rows ? ' (rows)' : ' s')}, (times.rows ? 'row ' : 't = '), entry, times.rows ? '' : ' s'));
     box.append(panel);
   }
+  const wide = el('input', {type: 'range', min: 0.5, max: 8, step: 0.5, value: r.width || PATH_WIDTH}), wideNow = el('span', {textContent: (r.width || PATH_WIDTH) + ' px'});
+  wide.oninput = () => { r.width = +wide.value === PATH_WIDTH ? null : +wide.value; wideNow.textContent = wide.value + ' px'; draw(); };
+  box.append(el('label', {className: 'slider', tip: 'How thick this result\'s paths are drawn'}, el('span', {textContent: 'line width'}), wide, wideNow));
   box.append(check('velocity arrow (v)', !!r.arrowV, v => { r.arrowV = v; draw(); }, 'An arrow at the head of the path, pointing the way it is moving and as long as its speed (x / y only). Replaying, it moves with the path'));
   box.append(check('through-space arrow (w)', !!r.arrowW, v => { r.arrowW = v; draw(); }, 'An arrow at the head of the path for its velocity through the flowing space, w = v - u: its velocity less the flow of space where it is (x / y only). Something falling with space has none'));
   if (endPairs(r).length) box.append(check('end arrows', r.ends, v => { r.ends = v; draw(); }, 'An arrow at the end of each stretch of the path for each velocity-like pair (x / y only)'));
@@ -5185,7 +5259,7 @@ function cloneState(from) {
                      fitSpan: from.fitSpan, follow: from.follow && {...from.follow}});
   st.results = from.results.map(r => {
     const settings = resultSettings(r);
-    const copy = {name: r.name, file: r.file, data: r.data, log: r.log, visible: r.visible, color: r.color, source: r.source, ends: r.ends, arrowV: r.arrowV, arrowW: r.arrowW,
+    const copy = {name: r.name, file: r.file, data: r.data, log: r.log, visible: r.visible, color: r.color, source: r.source, ends: r.ends, arrowV: r.arrowV, arrowW: r.arrowW, width: r.width,
                   tangent: {...r.tangent}, env: r.env, orbitEvery: r.orbitEvery, derived: r.derived, dots: r.dots};
     withState(st, () => { copy.paths = buildPaths(copy, settings); copy.orbits = buildOrbits(copy, settings.hiddenOrbits); });
     return copy;
@@ -5236,7 +5310,7 @@ function wirePane(pane) {
     if (state.boxZoom) { state.boxZoom[2] = e.offsetX; state.boxZoom[3] = e.offsetY; draw(); return; }
     if (!dragging || dragging.measure) return;
     const {l, t, r, b} = plotRect(), [px, py, v] = dragging;
-    const dx = (e.offsetX - px) / (r - l) * (v[1] - v[0]) * (flipX() ? -1 : 1), dy = (e.offsetY - py) / (b - t) * (v[3] - v[2]);
+    const dx = (e.offsetX - px) / (r - l) * (v[1] - v[0]) * wayX(), dy = (e.offsetY - py) / (b - t) * (v[3] - v[2]) * wayY();
     state.view = [v[0] - dx, v[1] - dx, v[2] + dy, v[3] + dy];
     stopFollowing(); moved(); scheduleDraw();
   });
@@ -5268,7 +5342,7 @@ function wirePane(pane) {
 
 function setup() {
   activate(addPane(makeState()));
-  UNITS.forEach(([name], i) => $('unit').add(new Option(name, i)));
+  UNITS.forEach(([name], i) => $('unit').add(new Option(name === 'rs' ? 'Schwarzschild radii (rs)' : name, i)));
   SPEEDS.forEach(s => { $('speed').add(new Option(speedName(s), s)); $('pSpeed').add(new Option(speedName(s), s)); });
   setupPlayer();
   if (!PLAYER) { setupTabs(); setupSplitter(); setupTreeSplit(); setupLayerSettings(); setupHelp(); }
@@ -5399,9 +5473,10 @@ const remember = (key, value) => { try { localStorage.setItem('flowViewer.' + ke
 const recall = key => { try { return localStorage.getItem('flowViewer.' + key); } catch (e) { return null; } };
 
 /* each background layer's settings, folded under its checkbox: its colour(s), and sliders for its density, size and
-   line width (and a colour map's strength), with a reset. changes draw at once, and are kept in this browser */
+   line width (and a colour map's strength), with a reset. changes draw at once, and are kept in this browser. the
+   density slider moves by ratios (log), from a tenth of the usual to twice it, so most of its length thins a layer out */
 const SETTING_SLIDERS = {
-  density: {label: 'density', min: 0.25, max: 4, step: 0.05, unit: '\u00d7', tip: {
+  density: {label: 'density', min: 0.1, max: 2, step: 0.01, log: true, unit: '\u00d7', tip: {
     u: 'How close together the arrows are', g: 'How close together the arrows are', twist: 'How close together the arcs are',
     cones: 'How close together the cones are', flowLines: 'How many flow lines: more of them closer together',
     contours: 'How many levels of |u| are drawn', scalar: 'How fine the colour map\'s cells are'}},
@@ -5446,10 +5521,12 @@ function setupLayerSettings() {
         const s = SETTING_SLIDERS[key], line = document.createElement('label'), value = document.createElement('span');
         line.className = 'slider';
         line.dataset.tip = s.tip[name] || (key === 'width' ? 'How thick the ' + spec.name + '\'s lines are' : s.label);
-        const input = Object.assign(document.createElement('input'), {type: 'range', min: s.min, max: s.max, step: s.step, value: now[key]});
-        const show = () => { value.textContent = (+input.value).toFixed(key === 'width' ? 1 : 2).replace(/\.?0+$/, '') + s.unit; };
-        input.oninput = () => { own[key] = +input.value; show(); save(); draw(); };
-        show();
+        //a log slider holds log10 of its value, and gives the value to two figures
+        const into = x => s.log ? Math.log10(Math.max(s.min, Math.min(s.max, x))) : x, from = x => s.log ? +Math.pow(10, x).toPrecision(2) : x;
+        const input = Object.assign(document.createElement('input'), {type: 'range', min: into(s.min), max: into(s.max), step: s.step, value: into(now[key])});
+        const show = x => { value.textContent = (+x).toFixed(key === 'width' ? 1 : 2).replace(/\.?0+$/, '') + s.unit; };
+        input.oninput = () => { own[key] = from(+input.value); show(own[key]); save(); draw(); };
+        show(now[key]);
         line.append(Object.assign(document.createElement('span'), {textContent: s.label}), input, value);
         panel.append(line);
       }

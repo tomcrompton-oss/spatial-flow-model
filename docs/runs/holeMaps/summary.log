@@ -1,0 +1,5 @@
+a 4e+06 solar mass hole: rs 1.181300e+10 m, rs/c 39.4039 s. each faller comes in from rest far away, is at 2.50 rs at t = 0, and is followed for 6.00 rs/c (236.42 s)
+integrator: the relativistic flow's second-order step (SpecialFlowCalculator, order 2); each step 0.001 r/c, and again at half that
+
+black: the faller moves with the space. it ends at 0.04980 rs at t 103.5465 s (exact 103.5465 s), its clock at 103.5465 s (exact 103.5465 s); at half the step it ends at 0.04991 rs at t 103.5456 s (exact 103.5456 s). it crosses the horizon at 77.5692 s, exactly
+white: the faller moves in against the outflow. at t 236.4236 s it is at 1.286556 rs (half step 1.286556 rs); exact general relativity has it there at t 236.4236 s. its clock reads 65.5038 s (exact 65.5038 s), running at 0.1253 of the white hole's time

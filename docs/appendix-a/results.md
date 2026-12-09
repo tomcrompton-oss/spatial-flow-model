@@ -24,6 +24,8 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | A probe close to a black hole and back | [Black Holes](../part1/black-holes.md) | `black_holes.py` | [explorer](../../viewer/index.html?run=../runs/blackHoles/blackHoles_probe.full.json){ target=_blank } |
 | Falling into a white hole | [White Holes](../part1/white-holes.md) | `white_holes.py` | [explorer](../../viewer/index.html?run=../runs/whiteHoles/whiteHoles_fall.full.json){ target=_blank } |
 | Flashes of light near a white hole | [White Holes](../part1/white-holes.md) | `white_holes.py` | [explorer](../../viewer/index.html?run=../runs/whiteHoles/whiteHoles_flashes.full.json){ target=_blank } |
+| A fall into a black hole, over its flow lines and light cones | [Black Holes](../part1/black-holes.md) and [White Holes](../part1/white-holes.md) | `hole_maps.py` | [explorer](../../viewer/index.html?run=../runs/holeMaps/holeMaps_black.full.json){ target=_blank } |
+| The same fall towards a white hole, over its flow lines and light cones | [White Holes](../part1/white-holes.md) | `hole_maps.py` | [explorer](../../viewer/index.html?run=../runs/holeMaps/holeMaps_white.full.json){ target=_blank } |
 | Light passing a spinning black hole | [Rotating Black Holes](../part1/rotating-black-holes.md) | `kerr_paths.py` | [explorer](../../viewer/index.html?run=../runs/kerrPaths/kerrPaths_light.full.json){ target=_blank } |
 | Orbits round a spinning black hole | [Rotating Black Holes](../part1/rotating-black-holes.md) | `kerr_paths.py` | [explorer](../../viewer/index.html?run=../runs/kerrPaths/kerrPaths_orbits.full.json){ target=_blank } |
 
