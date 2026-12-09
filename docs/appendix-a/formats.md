@@ -168,7 +168,7 @@ Keys the viewer does not know are ignored; missing keys keep the viewer's defaul
 | `showBodies`, `showSchwarzschild`, `showSpin` | Bodies, horizons, and spinning bodies turning. |
 | `showPathLegend`, `showFieldKey` | The paths' legend; the background's key. |
 | `graduateOrbits` | Each earlier orbit drawn fainter than the current one. |
-| `replaySpeed`, `replayLoop`, `replayInTurn` | The replay's speed (`"0.1"` to `"10"`), whether it loops, and whether it plays the results in turn, one after another. |
+| `replaySpeed`, `replayLoop`, `replayDelay`, `replayEndless`, `replayInTurn` | The replay's speed (`"0.1"` to `"10"`), whether it repeats, the seconds it pauses at the end before repeating (0 or 1), whether it repeats endlessly with the paths fading as they age, and whether it plays the results in turn, one after another. |
 | `showClocks`, `clockTurn`, `showGlobalClock`, `showClockCounter`, `clockBars`, `colourByClock` | The [clock displays](viewers/clocks.md): clock faces and the time of one turn, the global time clock, the own time counter, the clock bars (`"proper"` or `"marks"`), and paths coloured by clock rate. |
 | `infallTimed` | Falling space keeps time with the replay, unless that has been set in the browser's own [Background](viewers/background.md) settings. |
 | `showMarkers`, `showTimeMarks`, `showContours`, `showFlowLines` | Markers, time marks, lines of equal $|u|$ and flow lines. |

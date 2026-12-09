@@ -7,7 +7,7 @@ website's [Appendix A](docs/appendix-a/index.md).
 
 A simulation of gravity as a flow of space, as a view of general relativity. It moves particles and light through
 flowing space, and its studies compare each model with general relativity or with a measurement. The website,
-<https://tomcrompton-oss.github.io/spatial-flow-model/>, is built from `docs/` and embeds the runs.
+<https://spatialflowmodel.com/>, is built from `docs/` and embeds the runs.
 
 ## Setting up
 

@@ -34,7 +34,7 @@ const ALL = 'All environments', SELECTED = "Selected result's environment";
 //the display options (a run's prefs.json sets them); markers and time markers start off, so a page's player shows
 //only what its run's prefs ask for
 const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showGravity: false, showScalar: true, showTwist: true, showSeam: true,
-               showBodies: true, showSchwarzschild: true, showSpin: false, showPathLegend: true, graduateOrbits: false, showFieldKey: true, replaySpeed: '1', replayLoop: false, replayInTurn: false,
+               showBodies: true, showSchwarzschild: true, showSpin: false, showPathLegend: true, graduateOrbits: false, showFieldKey: true, replaySpeed: '1', replayLoop: false, replayDelay: 0, replayEndless: false, replayInTurn: false,
                mode: 'xy', logX: false, logY: false, ctTime: false, reverseX: true, showYValues: !SMALL, showMarkers: false, showTimeMarks: false, timeColumn: 't',
                showContours: false, showFlowLines: false, showCones: false, showSpecialOrbits: false, showMarkNote: true, showMarkLabels: true,
                showBodyLabels: false, showPeri: false, showApo: false, apsisEvery: 1, showInfallArrows: false, showInfallRings: false,
@@ -81,7 +81,7 @@ function layer(name) {
 }
 
 /* the replay is one clock for every view, so Play plays them all at once */
-const replay = {state: 'stopped', t: null, last: 0, mode: 'together'};   //mode 'together' or 'sequence' (in turn)
+const replay = {state: 'stopped', t: null, last: 0, mode: 'together', laps: 0};   //mode 'together' or 'sequence' (in turn); laps: times round, endless
 const sharedLayers = {};   //each background layer's changed settings (LAYERS), by layer: the same in every view
 
 /* a view's state: its results, settings and what it has worked out. the viewer can show two views side by side, each
@@ -1061,9 +1061,16 @@ function rowColour(result, p, i) {
    the replay time, or the last) in full colour, each earlier one fainter, so the orbits' build-up shows */
 function drawPath(result, p, until = replayTime(), width = 1.6) {
   plotted(result, p);
-  const from = until !== null && state.trailStart !== null && p.t ? state.trailStart : null;
+  //endless replay: each row fades with its age, from full where the replay is now to nothing one run's length earlier;
+  //once the clock has gone round, the rows after the replay time are last time round's, still fading (in FADE_STEPS)
+  const range = until !== null && p.t && endless() ? clockRange() : null, span = range ? range[1] - range[0] : 0;
+  const fadeOf = !(span > 0) ? null : i => {
+    const age = p.t[i] <= until ? until - p.t[i] : state.replay.laps > 0 ? until + span - p.t[i] : Infinity;
+    return Math.round(FADE_STEPS * (1 - age / span));
+  };
+  const from = !fadeOf && until !== null && state.trailStart !== null && p.t ? state.trailStart : null;
   ctx.lineWidth = width; ctx.setLineDash(DASHES[p.style] || []);
-  const found = p.mode === 'shade' ? pathOrbits(result, p) : null, orbit = found && found.index;
+  const found = p.mode === 'shade' && !fadeOf ? pathOrbits(result, p) : null, orbit = found && found.index;
   let current = 0;
   if (orbit) {
     current = orbit[orbit.length - 1];
@@ -1075,23 +1082,27 @@ function drawPath(result, p, until = replayTime(), width = 1.6) {
   const thin = p.px.length > THIN_ROWS ? PATH_THIN : 0;
   const begin = (c, k) => {
     if (open) ctx.stroke();
-    ctx.beginPath(); ctx.strokeStyle = colour = c; stretch = k; ctx.globalAlpha = orbit ? shade(current - k) : 1; open = true;
+    ctx.beginPath(); ctx.strokeStyle = colour = c; stretch = k; open = true;
+    ctx.globalAlpha = fadeOf ? k / FADE_STEPS : orbit ? shade(current - k) : 1;
   };
   for (let i = 0; i < p.px.length; i++) {
     if (!(isFinite(p.px[i]) && isFinite(p.py[i])) || !shownRow(result, i) || (from !== null && p.t[i] < from)) { pen = false; continue; }
-    if (until !== null && p.t && p.t[i] > until) {
-      //into the future: finish this stretch at the replay time, then skip to the next one
+    const lastTimeRound = fadeOf && state.replay.laps > 0;
+    if (until !== null && p.t && p.t[i] > until && (!lastTimeRound || (pen && last === i - 1 && p.t[i - 1] <= until))) {
+      //into the future: finish this stretch at the replay time, then skip to the next one (endless, once round: go on
+      //to draw last time round's rows, from here, fading)
       if (pen && last === i - 1) {
         const f = (until - p.t[i - 1]) / (p.t[i] - p.t[i - 1]);
         const [sx, sy] = toScreen(p.px[i - 1] + f * (p.px[i] - p.px[i - 1]), p.py[i - 1] + f * (p.py[i] - p.py[i - 1]));
         ctx.lineTo(sx, sy); dot(sx, sy, colour);
       }
       pen = false;
-      while (i + 1 < p.px.length && isFinite(p.px[i + 1])) i++;
-      continue;
+      if (!lastTimeRound) { while (i + 1 < p.px.length && isFinite(p.px[i + 1])) i++; continue; }
     }
+    const k = fadeOf ? fadeOf(i) : orbit ? orbit[i] : 0;
+    if (fadeOf && k <= 0) { pen = false; continue; }   //faded away
     const [sx, sy] = toScreen(p.px[i], p.py[i]);
-    const c = rowColour(result, p, i), k = orbit ? orbit[i] : 0;
+    const c = rowColour(result, p, i);
     //in a long path, rows closer together on screen than a pixel's fraction are left out of the line (a long run zoomed
     //out), except where the colour or the orbit changes, and the last row of each stretch
     if (thin && pen && c === colour && k === stretch && Math.abs(sx - drawnAt[0]) < thin && Math.abs(sy - drawnAt[1]) < thin
@@ -3199,12 +3210,13 @@ function canPlayInTurn() { return panes.some(p => withPane(p, () => segments().l
 
 function play(mode = 'together') {
   const rp = state.replay;
+  if (endless()) mode = 'together';   //endless keeps one clock going round; in turn has no single round to repeat
   if (rp.state === 'playing' && rp.mode === mode) return;
   if (rp.mode !== mode) { rp.mode = mode; rp.state = 'stopped'; state.prefs.replayInTurn = mode === 'sequence'; }
   const range = clockRange();
   if (!range) return;
-  if (rp.state === 'stopped' || rp.t >= range[1]) rp.t = range[0];
-  rp.state = 'playing'; rp.last = performance.now();
+  if (rp.state === 'stopped' || rp.t >= range[1]) { rp.t = range[0]; rp.laps = 0; }
+  rp.state = 'playing'; rp.last = performance.now(); rp.holdUntil = null;
   requestAnimationFrame(tick);
   showReplay();
 }
@@ -3218,23 +3230,51 @@ function tick() {
   rp.t = Math.max(range[0], rp.t + +state.prefs.replaySpeed * (range[1] - range[0]) / REPLAY_SECONDS * Math.max(0, now - rp.last) / 1000);
   rp.last = now;
   if (rp.t >= range[1]) {
-    if (state.prefs.replayLoop) rp.t = range[0];      //clear, and go round again
-    else { rp.t = range[1]; rp.state = 'paused'; }
+    const delay = state.prefs.replayLoop ? 1000 * (+state.prefs.replayDelay || 0) : 0;
+    if (endless()) { rp.t = range[0] + (rp.t - range[1]) % (range[1] - range[0] || 1); rp.laps = (rp.laps || 0) + 1; }   //round again, the old path left to fade
+    else if (!state.prefs.replayLoop) { rp.t = range[1]; rp.state = 'paused'; }
+    else if (!delay) rp.t = range[0];                                 //clear, and go round again
+    else if (rp.holdUntil == null) { rp.t = range[1]; rp.holdUntil = now + delay; }   //the whole run held for a moment
+    else if (now >= rp.holdUntil) { rp.t = range[0]; rp.holdUntil = null; }          //then round again
+    else rp.t = range[1];
   }
   showReplay();
   if (rp.state === 'playing') requestAnimationFrame(tick);
 }
 
-function stopReplay() { state.replay.state = 'stopped'; state.replay.t = null; }
+function stopReplay() { state.replay.state = 'stopped'; state.replay.t = null; state.replay.holdUntil = null; state.replay.laps = 0; }
+
+/* how the replay ends: played once, repeated at once, repeated after a pause of a second with the whole run shown, or
+   endless: the clock goes round without clearing, and each part of a path fades as it ages, gone one run after it was
+   drawn, so new path replaces old for as long as it plays */
+const REPEATS = ['once', 'repeat', 'repeatAfter', 'endless'];
+function endless() { return !!(state.prefs.replayLoop && state.prefs.replayEndless); }
+function repeatMode() { return !state.prefs.replayLoop ? 'once' : endless() ? 'endless' : +state.prefs.replayDelay > 0 ? 'repeatAfter' : 'repeat'; }
+function nextRepeat() {
+  const next = REPEATS[(REPEATS.indexOf(repeatMode()) + 1) % REPEATS.length];
+  state.prefs.replayLoop = next !== 'once';
+  state.prefs.replayDelay = next === 'repeatAfter' ? 1 : 0;
+  state.prefs.replayEndless = next === 'endless';
+  state.replay.holdUntil = null;
+  if (next === 'endless' && state.replay.mode === 'sequence') {   //endless plays the results together
+    const playing = state.replay.state === 'playing';
+    state.replay.mode = 'together'; state.prefs.replayInTurn = false; stopReplay();
+    if (playing) play('together');
+  }
+  $('loop').checked = state.prefs.replayLoop;
+  showReplay();
+}
 
 function seek(f) {
   const range = clockRange();
   if (!range) return;
   if (state.replay.state === 'stopped') state.replay.state = 'paused';
   state.replay.t = range[0] + f * (range[1] - range[0]);
+  state.replay.holdUntil = null; state.replay.laps = 0;   //moved by hand: the fade starts afresh
   showReplay();
 }
 
+const FADE_STEPS = 24;   //endless replay: the steps a path fades in, each drawn as one stroke
 const STOPPED_LABEL = 'stopped - ×1 plays the whole run in ' + REPLAY_SECONDS + ' s';
 
 /* the label for a state at a clock time: in turn, which result and the time within it */
@@ -3297,6 +3337,13 @@ const ICONS = {
   pause: '<rect class="solid" x="6.5" y="5" width="4" height="14" rx="1.2"/><rect class="solid" x="13.5" y="5" width="4" height="14" rx="1.2"/>',
   end: '<path d="M5 6.5v11L13.5 12z"/><path d="M19 5v14"/>',
   loop: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
+  //play once: to the end, and stop there
+  once: '<path d="M3.5 12h12.5"/><path d="M12 7.5l4.5 4.5-4.5 4.5"/><path d="M20.5 6v12"/>',
+  //endless: the path keeps going round, fading behind
+  endless: '<path d="M12 12c-1.9-2.6-3.5-4-5.4-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.4-4zm0 0c1.9 2.6 3.5 4 5.4 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.4-5.4 4z"/>',
+  //repeat after a second: the loop with a gap before it starts again, round "1s"
+  loopAfter: '<path d="M18.9 16a8 8 0 1 1-1.3-9.7"/><path d="M20 4v5h-5"/>' +
+             '<text x="11.6" y="14.4" text-anchor="middle" font-size="7" font-weight="700" style="fill: currentColor; stroke: none">1s</text>',
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   stack: '<rect x="4" y="4" width="16" height="7" rx="1"/><rect x="4" y="13" width="16" height="7" rx="1"/>',
@@ -3305,16 +3352,16 @@ const ICONS = {
 let drawnButtons = '';
 function showPlayer() {
   const rp = state.replay, playing = rp.state === 'playing';
-  const sequence = rp.mode === 'sequence', loop = !!state.prefs.replayLoop;
+  const sequence = rp.mode === 'sequence', repeat = repeatMode();
   const svg = name => '<svg viewBox="0 0 24 24">' + ICONS[name] + '</svg>';
-  const key = [playing, PLAYER].join();
+  const key = [playing, PLAYER, repeat].join();
   if (key !== drawnButtons) {
     drawnButtons = key;
     $('pMode').innerHTML = svg('list');
     $('pRestart').innerHTML = svg('restart');
     $('pPlay').innerHTML = svg(playing ? 'pause' : 'play');
     $('pEnd').innerHTML = svg('end');
-    $('pLoop').innerHTML = svg('loop');
+    $('pLoop').innerHTML = svg({once: 'once', repeat: 'loop', repeatAfter: 'loopAfter', endless: 'endless'}[repeat]);
     $('pFull').innerHTML = svg(PLAYER ? 'full' : 'close');
   }
   const tips = {
@@ -3323,12 +3370,15 @@ function showPlayer() {
     pRestart: 'Restart: stop, clear, and go back to the start',
     pPlay: playing ? 'Pause' : 'Play',
     pEnd: 'End: stop, and show the whole run',
-    pLoop: loop ? 'Looping: starts again at the end. Click to play once' : 'Playing once. Click to loop, starting again at the end',
+    pLoop: {once: 'Playing once, stopping at the end. Click to repeat',
+            repeat: 'Repeating: starts again at once at the end. Click to repeat after a pause of a second',
+            repeatAfter: 'Repeating after a pause of a second at the end, with the whole run shown. Click to play endlessly',
+            endless: 'Endless: the paths fade as they age and the replay keeps going round, new path replacing old. Click to play once'}[repeat],
     pFull: PLAYER ? 'Full screen: open the explorer, with every option' : 'Close the explorer'};
   for (const [id, tip] of Object.entries(tips)) { $(id).dataset.tip = tip; $(id).setAttribute('aria-label', tip); }
-  $('pMode').style.visibility = canPlayInTurn() ? '' : 'hidden';
+  $('pMode').style.visibility = canPlayInTurn() && repeat !== 'endless' ? '' : 'hidden';
   $('pMode').setAttribute('aria-pressed', String(sequence));
-  $('pLoop').setAttribute('aria-pressed', String(loop));
+  //a choice of three, not on or off: always drawn as chosen, its label saying which (so no aria-pressed)
   showTrack();
   showTime();
   if (tipFor) showTip(tipFor);
@@ -4064,7 +4114,7 @@ async function openLinked(linked) {
 //---------------------------------------------------------------- help
 
 //the manual (docs/appendix-a/viewers/): on the site, beside the viewer; anywhere else, the published site's
-const MANUAL = 'https://tomcrompton-oss.github.io/spatial-flow-model/appendix-a/viewers/';
+const MANUAL = 'https://spatialflowmodel.com/appendix-a/viewers/';
 function helpUrl(page) {
   const onSite = /\/viewer\/[^/]*$/.test(location.pathname);
   return onSite ? new URL('../appendix-a/viewers/' + page, location.href).href : MANUAL + page;
@@ -5331,7 +5381,7 @@ function setup() {
   $('addResult').onclick = openAddDialog;
   $('play').onclick = () => play('together');
   $('playInTurn').onclick = () => play('sequence');
-  $('loop').onchange = () => { state.prefs.replayLoop = $('loop').checked; };
+  $('loop').onchange = () => { state.prefs.replayLoop = $('loop').checked; if (!state.prefs.replayLoop) state.prefs.replayDelay = 0; showReplay(); };
   $('clockBars').onchange = () => { state.prefs.clockBars = $('clockBars').value; draw(); };
   $('clockTurn').onchange = () => { const v = parseFloat($('clockTurn').value); state.prefs.clockTurn = v > 0 ? String(v) : ''; $('clockTurn').value = state.prefs.clockTurn; draw(); };
   $('pause').onclick = () => { if (state.replay.state === 'playing') state.replay.state = 'paused'; showReplay(); };
@@ -5570,7 +5620,7 @@ function setupPlayer() {
   };
   $('pEnd').onclick = () => { stopReplay(); showReplay(); };
   $('pStack').onclick = toggleStack;
-  $('pLoop').onclick = () => { state.prefs.replayLoop = !state.prefs.replayLoop; $('loop').checked = state.prefs.replayLoop; showReplay(); };
+  $('pLoop').onclick = nextRepeat;
   $('pSpeed').onchange = () => { state.prefs.replaySpeed = $('pSpeed').value; $('speed').value = $('pSpeed').value; };
   const track = $('pTrack');
   track.onpointerdown = e => { track.setPointerCapture(e.pointerId); trackSeek(e); };
