@@ -7,7 +7,9 @@ The controls under the plot replay a run, drawing its paths as they went. A run 
 - **End**: stop, and show the whole run.
 - **Together or in turn**: the button on the left switches between playing the shown results together and playing
   them in turn, one after another, each drawn over the last. It appears when more than one result is shown.
-- **Loop**: start again at the end, or play once.
+- **Repeat**: the button beside End switches between three ways to finish. **Play once** (an arrow up to a bar)
+  stops at the end. **Repeat** (a looping arrow) starts again at once. **Repeat after a second** (the looping arrow
+  round "1s") holds the whole run on screen for a second, then starts again.
 - **Speed**: from ×0.1 to ×10.
 - **The track**: click or drag to go to any moment in the run. The time beside it is the replay's time. It is in
   seconds, or in microseconds (µs) or nanoseconds (ns) for a run that lasts less than a thousandth of a second.

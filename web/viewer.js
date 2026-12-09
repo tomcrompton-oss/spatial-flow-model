@@ -34,7 +34,7 @@ const ALL = 'All environments', SELECTED = "Selected result's environment";
 //the display options (a run's prefs.json sets them); markers and time markers start off, so a page's player shows
 //only what its run's prefs ask for
 const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showGravity: false, showScalar: true, showTwist: true, showSeam: true,
-               showBodies: true, showSchwarzschild: true, showSpin: false, showPathLegend: true, graduateOrbits: false, showFieldKey: true, replaySpeed: '1', replayLoop: false, replayInTurn: false,
+               showBodies: true, showSchwarzschild: true, showSpin: false, showPathLegend: true, graduateOrbits: false, showFieldKey: true, replaySpeed: '1', replayLoop: false, replayDelay: 0, replayInTurn: false,
                mode: 'xy', logX: false, logY: false, ctTime: false, reverseX: true, showYValues: !SMALL, showMarkers: false, showTimeMarks: false, timeColumn: 't',
                showContours: false, showFlowLines: false, showCones: false, showSpecialOrbits: false, showMarkNote: true, showMarkLabels: true,
                showBodyLabels: false, showPeri: false, showApo: false, apsisEvery: 1, showInfallArrows: false, showInfallRings: false,
@@ -3204,7 +3204,7 @@ function play(mode = 'together') {
   const range = clockRange();
   if (!range) return;
   if (rp.state === 'stopped' || rp.t >= range[1]) rp.t = range[0];
-  rp.state = 'playing'; rp.last = performance.now();
+  rp.state = 'playing'; rp.last = performance.now(); rp.holdUntil = null;
   requestAnimationFrame(tick);
   showReplay();
 }
@@ -3218,20 +3218,37 @@ function tick() {
   rp.t = Math.max(range[0], rp.t + +state.prefs.replaySpeed * (range[1] - range[0]) / REPLAY_SECONDS * Math.max(0, now - rp.last) / 1000);
   rp.last = now;
   if (rp.t >= range[1]) {
-    if (state.prefs.replayLoop) rp.t = range[0];      //clear, and go round again
-    else { rp.t = range[1]; rp.state = 'paused'; }
+    const delay = state.prefs.replayLoop ? 1000 * (+state.prefs.replayDelay || 0) : 0;
+    if (!state.prefs.replayLoop) { rp.t = range[1]; rp.state = 'paused'; }
+    else if (!delay) rp.t = range[0];                                 //clear, and go round again
+    else if (rp.holdUntil == null) { rp.t = range[1]; rp.holdUntil = now + delay; }   //the whole run held for a moment
+    else if (now >= rp.holdUntil) { rp.t = range[0]; rp.holdUntil = null; }          //then round again
+    else rp.t = range[1];
   }
   showReplay();
   if (rp.state === 'playing') requestAnimationFrame(tick);
 }
 
-function stopReplay() { state.replay.state = 'stopped'; state.replay.t = null; }
+function stopReplay() { state.replay.state = 'stopped'; state.replay.t = null; state.replay.holdUntil = null; }
+
+/* how the replay ends: played once, repeated at once, or repeated after a pause of a second with the whole run shown */
+const REPEATS = ['once', 'repeat', 'repeatAfter'];
+function repeatMode() { return !state.prefs.replayLoop ? 'once' : +state.prefs.replayDelay > 0 ? 'repeatAfter' : 'repeat'; }
+function nextRepeat() {
+  const next = REPEATS[(REPEATS.indexOf(repeatMode()) + 1) % REPEATS.length];
+  state.prefs.replayLoop = next !== 'once';
+  state.prefs.replayDelay = next === 'repeatAfter' ? 1 : 0;
+  state.replay.holdUntil = null;
+  $('loop').checked = state.prefs.replayLoop;
+  showReplay();
+}
 
 function seek(f) {
   const range = clockRange();
   if (!range) return;
   if (state.replay.state === 'stopped') state.replay.state = 'paused';
   state.replay.t = range[0] + f * (range[1] - range[0]);
+  state.replay.holdUntil = null;
   showReplay();
 }
 
@@ -3297,6 +3314,11 @@ const ICONS = {
   pause: '<rect class="solid" x="6.5" y="5" width="4" height="14" rx="1.2"/><rect class="solid" x="13.5" y="5" width="4" height="14" rx="1.2"/>',
   end: '<path d="M5 6.5v11L13.5 12z"/><path d="M19 5v14"/>',
   loop: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
+  //play once: to the end, and stop there
+  once: '<path d="M3.5 12h12.5"/><path d="M12 7.5l4.5 4.5-4.5 4.5"/><path d="M20.5 6v12"/>',
+  //repeat after a second: the loop with a gap before it starts again, round "1s"
+  loopAfter: '<path d="M18.9 16a8 8 0 1 1-1.3-9.7"/><path d="M20 4v5h-5"/>' +
+             '<text x="11.6" y="14.4" text-anchor="middle" font-size="7" font-weight="700" style="fill: currentColor; stroke: none">1s</text>',
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   stack: '<rect x="4" y="4" width="16" height="7" rx="1"/><rect x="4" y="13" width="16" height="7" rx="1"/>',
@@ -3305,16 +3327,16 @@ const ICONS = {
 let drawnButtons = '';
 function showPlayer() {
   const rp = state.replay, playing = rp.state === 'playing';
-  const sequence = rp.mode === 'sequence', loop = !!state.prefs.replayLoop;
+  const sequence = rp.mode === 'sequence', repeat = repeatMode(), loop = repeat !== 'once';
   const svg = name => '<svg viewBox="0 0 24 24">' + ICONS[name] + '</svg>';
-  const key = [playing, PLAYER].join();
+  const key = [playing, PLAYER, repeat].join();
   if (key !== drawnButtons) {
     drawnButtons = key;
     $('pMode').innerHTML = svg('list');
     $('pRestart').innerHTML = svg('restart');
     $('pPlay').innerHTML = svg(playing ? 'pause' : 'play');
     $('pEnd').innerHTML = svg('end');
-    $('pLoop').innerHTML = svg('loop');
+    $('pLoop').innerHTML = svg({once: 'once', repeat: 'loop', repeatAfter: 'loopAfter'}[repeat]);
     $('pFull').innerHTML = svg(PLAYER ? 'full' : 'close');
   }
   const tips = {
@@ -3323,7 +3345,9 @@ function showPlayer() {
     pRestart: 'Restart: stop, clear, and go back to the start',
     pPlay: playing ? 'Pause' : 'Play',
     pEnd: 'End: stop, and show the whole run',
-    pLoop: loop ? 'Looping: starts again at the end. Click to play once' : 'Playing once. Click to loop, starting again at the end',
+    pLoop: {once: 'Playing once, stopping at the end. Click to repeat',
+            repeat: 'Repeating: starts again at once at the end. Click to repeat after a pause of a second',
+            repeatAfter: 'Repeating after a pause of a second at the end, with the whole run shown. Click to play once'}[repeat],
     pFull: PLAYER ? 'Full screen: open the explorer, with every option' : 'Close the explorer'};
   for (const [id, tip] of Object.entries(tips)) { $(id).dataset.tip = tip; $(id).setAttribute('aria-label', tip); }
   $('pMode').style.visibility = canPlayInTurn() ? '' : 'hidden';
@@ -5331,7 +5355,7 @@ function setup() {
   $('addResult').onclick = openAddDialog;
   $('play').onclick = () => play('together');
   $('playInTurn').onclick = () => play('sequence');
-  $('loop').onchange = () => { state.prefs.replayLoop = $('loop').checked; };
+  $('loop').onchange = () => { state.prefs.replayLoop = $('loop').checked; if (!state.prefs.replayLoop) state.prefs.replayDelay = 0; showReplay(); };
   $('clockBars').onchange = () => { state.prefs.clockBars = $('clockBars').value; draw(); };
   $('clockTurn').onchange = () => { const v = parseFloat($('clockTurn').value); state.prefs.clockTurn = v > 0 ? String(v) : ''; $('clockTurn').value = state.prefs.clockTurn; draw(); };
   $('pause').onclick = () => { if (state.replay.state === 'playing') state.replay.state = 'paused'; showReplay(); };
@@ -5570,7 +5594,7 @@ function setupPlayer() {
   };
   $('pEnd').onclick = () => { stopReplay(); showReplay(); };
   $('pStack').onclick = toggleStack;
-  $('pLoop').onclick = () => { state.prefs.replayLoop = !state.prefs.replayLoop; $('loop').checked = state.prefs.replayLoop; showReplay(); };
+  $('pLoop').onclick = nextRepeat;
   $('pSpeed').onchange = () => { state.prefs.replaySpeed = $('pSpeed').value; $('speed').value = $('pSpeed').value; };
   const track = $('pTrack');
   track.onpointerdown = e => { track.setPointerCapture(e.pointerId); trackSeek(e); };
