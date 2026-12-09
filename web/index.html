@@ -261,7 +261,7 @@
                             border-color: var(--axis); background: transparent; color: var(--ink2); }
   #player .buttons button:hover { border-color: var(--ink2); color: var(--ink); }
   #player .buttons button.main:hover { color: #fff; border-color: var(--accent); filter: brightness(1.1); }
-  #player .buttons button[aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  #player .buttons button[aria-pressed="true"], #player .buttons button.choice { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
   #player .buttons button.main { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; border-color: var(--accent); }
   #player .buttons .gap { flex: 0 0 10px; }
   #player .buttons button[hidden], .menuItems button[hidden] { display: none; }
@@ -499,7 +499,7 @@
       <button id="pRestart"></button>
       <button id="pPlay" class="main"></button>
       <button id="pEnd"></button>
-      <button id="pLoop" class="toggle" aria-pressed="false"></button>
+      <button id="pLoop" class="choice"></button>
       <span class="gap"></span>
       <button id="pStack" class="toggle" aria-pressed="false" hidden></button>
       <button id="pFull"></button>

@@ -3327,7 +3327,7 @@ const ICONS = {
 let drawnButtons = '';
 function showPlayer() {
   const rp = state.replay, playing = rp.state === 'playing';
-  const sequence = rp.mode === 'sequence', repeat = repeatMode(), loop = repeat !== 'once';
+  const sequence = rp.mode === 'sequence', repeat = repeatMode();
   const svg = name => '<svg viewBox="0 0 24 24">' + ICONS[name] + '</svg>';
   const key = [playing, PLAYER, repeat].join();
   if (key !== drawnButtons) {
@@ -3352,7 +3352,7 @@ function showPlayer() {
   for (const [id, tip] of Object.entries(tips)) { $(id).dataset.tip = tip; $(id).setAttribute('aria-label', tip); }
   $('pMode').style.visibility = canPlayInTurn() ? '' : 'hidden';
   $('pMode').setAttribute('aria-pressed', String(sequence));
-  $('pLoop').setAttribute('aria-pressed', String(loop));
+  //a choice of three, not on or off: always drawn as chosen, its label saying which (so no aria-pressed)
   showTrack();
   showTime();
   if (tipFor) showTip(tipFor);
