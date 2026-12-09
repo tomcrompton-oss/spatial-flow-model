@@ -29,7 +29,7 @@ general relativity gives with the bodies moving, it is general relativity, to th
 ## The scorecard
 
 Each model on each test. The models with a letter were not kept, and
-[The Discarded Models](../appendix-b/discarded-models.md) has a page on each. The last column is models 3.2 and 3.3
+[The Discarded Models](../rabbit-holes/discarded-models.md) has a page on each. The last column is models 3.2 and 3.3
 together: one potential with its corrections.
 
 | Test | 3.A Carried pattern | 3.1 Carried space | 3.B Turning flow | 3.C Turning flow, curved | 3.2–3.3 One potential |
@@ -60,4 +60,4 @@ paths are the answer, not the question. [Part 4](../part4/bodies-moved-by-the-fl
 their orbits, and the pair as a whole, come out as general relativity says.
 
 !!! example "Going further"
-    - [The Discarded Models](../appendix-b/discarded-models.md): models 3.A, 3.B and 3.C in full.
+    - [The Discarded Models](../rabbit-holes/discarded-models.md): models 3.A, 3.B and 3.C in full.

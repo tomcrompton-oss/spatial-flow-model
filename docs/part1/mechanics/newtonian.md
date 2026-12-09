@@ -12,8 +12,8 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Newton's Gravity](../../appendix-d/newtonian-gravity.md): the pull, the potential and the escape speed, and how they differ.
-    - [Reading a Flow](../../appendix-d/reading-a-flow.md): what slope, spreading and swirl mean for a flow.
+    - [Newton's Gravity](../../explanatory-notes/newtonian-gravity.md): the pull, the potential and the escape speed, and how they differ.
+    - [Reading a Flow](../../explanatory-notes/reading-a-flow.md): what slope, spreading and swirl mean for a flow.
 
 First we look at the mechanics of flowing space using Newtonian mechanics alone. If the approach is valid, the
 results should be indistinguishable from ordinary gravity in the Newtonian limit. The approach may seem overly
@@ -163,5 +163,5 @@ step, so the error comes from the step and not from the mechanics. Its second-or
 middle's rates) is the one used for the orbit here. (`studies/newtonian_flow.py`)
 
 !!! example "Going further"
-    - [The Simulator](../../appendix-a/simulator.md): how the code takes each step.
-    - [The Step and the Geodesic](../../appendix-b/step-and-geodesic.md): when this procedure and the true path through flowing space differ.
+    - [The Simulator](../../tools/simulator.md): how the code takes each step.
+    - [The Step and the Geodesic](../../rabbit-holes/step-and-geodesic.md): when this procedure and the true path through flowing space differ.

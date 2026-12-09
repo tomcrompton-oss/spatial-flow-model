@@ -1,13 +1,13 @@
 # Working on the Spatial Flow Model
 
 This file is for AI coding tools, and for anyone else who wants the short version. The fuller account is the
-website's [Appendix A](docs/appendix-a/index.md).
+website's [Appendix D](docs/tools/index.md).
 
 ## What this is
 
 A simulation of gravity as a flow of space, as a view of general relativity. It moves particles and light through
 flowing space, and its studies compare each model with general relativity or with a measurement. The website,
-<https://tomcrompton-oss.github.io/spatial-flow-model/>, is built from `docs/` and embeds the runs.
+<https://spatialflowmodel.com/>, is built from `docs/` and embeds the runs.
 
 ## Setting up
 
@@ -48,8 +48,8 @@ before running it, because a few studies take an hour or more.
 `docs/viewer/` is a copy of `web/` made when the site is built. It is not in the repository, so edit `web/`.
 
 A run goes in a new folder each time, `logs/<study>/<study>_<date>_<time>/`. The numbers that the pages quote come
-from its `summary.log`. [File Formats](docs/appendix-a/formats.md) describes every file, and
-[Models](docs/appendix-a/models.md) says which code runs each model and which study is behind each page.
+from its `summary.log`. [File Formats](docs/tools/formats.md) describes every file, and
+[Models](docs/tools/models.md) says which code runs each model and which study is behind each page.
 
 ## Rules for studies and numbers
 

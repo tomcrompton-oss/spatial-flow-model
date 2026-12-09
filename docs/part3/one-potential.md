@@ -8,8 +8,8 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Orders of Approximation](../appendix-d/orders.md): what "to the first order beyond Newton" means.
-    - [Units, Angles and Small Numbers](../appendix-d/units.md): seconds of arc, light-seconds and "parts in 10⁸".
+    - [Orders of Approximation](../explanatory-notes/orders.md): what "to the first order beyond Newton" means.
+    - [Units, Angles and Small Numbers](../explanatory-notes/units.md): seconds of arc, light-seconds and "parts in 10⁸".
 
 [Carrying the Flow](carrying-the-flow.md) ended with two models that were not kept. The turning flow, model 3.B,
 passes Newton's gravity round the moving Earth and lunar laser ranging's Sun term. With space curved, model 3.C, it
@@ -23,7 +23,7 @@ A spinning gyroscope carried round the Sun doesn't keep pointing the same way. G
 slowly, by an amount that depends on its speed through the Sun's field: de Sitter's precession. The Earth and Moon
 together are such a gyroscope, and the Moon's orbit is its spin. Going round the Sun once a year, the Moon's orbit
 turns by 19.2 milliarcseconds (mas) a year more than Newton says. Lunar laser ranging, timing laser pulses to the Moon
-and back for fifty years, measures that to better than 1% ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)).
+and back for fifty years, measures that to better than 1% ([Williams, Turyshev and Boggs, 2004](../references/references.md#measurements)).
 
 ![The Sun with the Earth's orbit round it, and the Earth at four places a quarter of a year apart. At each, the Moon's orbit is drawn as an ellipse with its long axis marked, against a fixed direction; the axis has turned a little further at each place: de Sitter's precession, hugely exaggerated](images/desitter.svg)
 
@@ -51,7 +51,7 @@ ranging would see it at once.
 
 On 8 September 2002, Jupiter passed 3.7 arcminutes from a distant quasar, about 14 of its own radii. Radio telescopes across the
 Earth timed the quasar's signal and measured how far Jupiter bent it, including the small part that comes from
-Jupiter's motion, about 50 microarcseconds (µas), with positions good to about 10 ([Fomalont and Kopeikin, 2003](../appendix-c/references.md#measurements)).
+Jupiter's motion, about 50 microarcseconds (µas), with positions good to about 10 ([Fomalont and Kopeikin, 2003](../references/references.md#measurements)).
 
 ![A quasar far away on the left and radio telescopes on the right. Two rays travel between them: one passing close to Jupiter, which moves across at 13 km/s, bent towards it; and a reference ray passing 100 Jupiter radii out. The telescopes measure the angle between the two rays where they arrive](images/jupiterrays.svg)
 
@@ -174,6 +174,6 @@ corrections is the study's model "turning J = 0, Einstein's space") and ChiTable
 finer one was run from notes/review/scratch/moon27/lapse_kept.py).*
 
 !!! example "Going further"
-    - [Flows With Curl](../appendix-b/flows-with-curl.md): the other way out of the problem of one constant.
-    - [One Time or Many](../appendix-b/one-time-or-many.md): light past Jupiter with the two sides' times kept apart.
-    - [References: measurements](../appendix-c/references.md#measurements): lunar laser ranging, Cassini and the Jupiter experiment.
+    - [Flows With Curl](../rabbit-holes/flows-with-curl.md): the other way out of the problem of one constant.
+    - [One Time or Many](../rabbit-holes/one-time-or-many.md): light past Jupiter with the two sides' times kept apart.
+    - [References: measurements](../references/references.md#measurements): lunar laser ranging, Cassini and the Jupiter experiment.

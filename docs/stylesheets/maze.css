@@ -1,4 +1,4 @@
-/* the Rabbit Holes ratings (docs/appendix-b/index.md): boxes with road signs for icons */
+/* the Rabbit Holes ratings (docs/rabbit-holes/index.md): boxes with road signs for icons */
 :root {
   --maze-icon--dead-end: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2211%22 fill=%22%23d32f2f%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210.2%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%220.6%22/%3E%3Crect x=%225%22 y=%229.8%22 width=%2214%22 height=%224.4%22 rx=%220.4%22 fill=%22%23fff%22/%3E%3C/svg%3E');
   --maze-icon--wrong-turn: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%224.4%22 y=%224.4%22 width=%2215.2%22 height=%2215.2%22 rx=%221.6%22 transform=%22rotate%2845 12 12%29%22 fill=%22%23fdd835%22 stroke=%22%23222%22 stroke-width=%221%22/%3E%3Cpath d=%22M9.2 16.5V10.6a2.8 2.8 0 0 1 5.6 0v2.2%22 fill=%22none%22 stroke=%22%23222%22 stroke-width=%221.7%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M12.4 12.3h4.8l-2.4 3.4z%22 fill=%22%23222%22/%3E%3C/svg%3E');

@@ -1,0 +1,4 @@
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+a clock falling in from rest far away, with angular momentum 4.20 G M / c, swinging once round the hole and out
+backgrounds: threeDials.backgrounds.json

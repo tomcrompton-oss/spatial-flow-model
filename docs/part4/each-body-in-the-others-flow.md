@@ -8,7 +8,7 @@
 [One potential](../part3/one-potential.md) moves a light body, the Moon, with the space it is in. A body with a field
 of its own sits at the centre of its own flow, where that flow is infinitely fast, so the same rule gives it no
 answer. This page tries the simplest way round that, and finds that it fails. The two models here were not kept. Each
-has a page of its own in [the Rabbit Holes](../appendix-b/discarded-models.md), and this is the short account.
+has a page of its own in [the Rabbit Holes](../rabbit-holes/discarded-models.md), and this is the short account.
 
 ## Model 4.A: leave each body's own flow out
 
@@ -25,7 +25,7 @@ mathematics. And when one body is very light it is exactly Part 1's model, which
 
 One potential can't be used for this, because it is one flow for the whole plane and no part of it belongs to one
 body. So the model uses a flow built from each body's own, carried with it, with the other bodies' tides added.
-[Bodies in Each Other's Flow](../appendix-b/bodies-in-each-others-flow.md) describes that flow. It has a cost of its
+[Bodies in Each Other's Flow](../rabbit-holes/bodies-in-each-others-flow.md) describes that flow. It has a cost of its
 own: the Moon, moving in it for 90 days, turns only about half as much as it should ($k = +0.45$).
 
 ## Why it fails
@@ -34,14 +34,14 @@ It fails three tests, and each gets worse as the two masses become alike.
 
 - **A binary's orbit turning.** General relativity's orbit of two bodies doesn't close: its closest point moves round
   a little each orbit, at a rate that is the same for any two masses with the same total
-  ([Robertson, 1938](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against)).
-  Binary pulsars measure it precisely ([Kramer and others, 2021](../appendix-c/references.md#measurements)).
+  ([Robertson, 1938](../references/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against)).
+  Binary pulsars measure it precisely ([Kramer and others, 2021](../references/references.md#measurements)).
 - **The pair's centre.** A pair of bodies doesn't push itself along, so its centre stays put. A binary pulsar whose
   centre accelerated would change its observed period, which the pulsars rule out
-  ([Will, 2014](../appendix-c/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against)).
+  ([Will, 2014](../references/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against)).
 - **A pair falling.** A bound pair falls towards the Sun exactly as a single body of its mass does. A difference is
   measured by Nordtvedt's $\eta$, which is 0 in general relativity and (4.4 ± 4.5) × 10⁻⁴ from lunar laser ranging
-  ([Williams, Turyshev and Boggs, 2004](../appendix-c/references.md#measurements)).
+  ([Williams, Turyshev and Boggs, 2004](../references/references.md#measurements)).
 
 | Test | General relativity | 4.A Bodies in each other's flow | 4.B The same, space curved |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ With one body light the model is general relativity, as it has to be. At equal m
 
 **Model 4.B: the same, with space curved.** Curving space across the flow cured Part 2's failures and one of Part 3's,
 so it was tried here too. It makes every error bigger, and doubles two of them.
-[Bodies in Each Other's Flow, Curved](../appendix-b/bodies-in-each-others-flow-curved.md) has the account.
+[Bodies in Each Other's Flow, Curved](../rabbit-holes/bodies-in-each-others-flow-curved.md) has the account.
 
 ## Why: each field needs the other
 
@@ -75,6 +75,6 @@ a body moves in a flow that holds its own.
 CarriedBodies. The runs, the players and the Moon in this flow are on the two Rabbit Holes pages.*
 
 !!! example "Going further"
-    - [4.A Bodies in Each Other's Flow](../appendix-b/bodies-in-each-others-flow.md): the runs and the players.
-    - [4.B Bodies in Each Other's Flow, Curved](../appendix-b/bodies-in-each-others-flow-curved.md): the same with space curved.
-    - [Each Body Separately](../appendix-b/each-body-separately.md): a close relation that fails the same way.
+    - [4.A Bodies in Each Other's Flow](../rabbit-holes/bodies-in-each-others-flow.md): the runs and the players.
+    - [4.B Bodies in Each Other's Flow, Curved](../rabbit-holes/bodies-in-each-others-flow-curved.md): the same with space curved.
+    - [Each Body Separately](../rabbit-holes/each-body-separately.md): a close relation that fails the same way.

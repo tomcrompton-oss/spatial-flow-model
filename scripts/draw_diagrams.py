@@ -2539,7 +2539,7 @@ SEAMFLOWS = {'seamflow1': (1.0, "1. The engine's seam, half way between the bodi
              'seamflow3': (0.3, '3. A closed seam round the left body, with its tail'),
              'seamflow4': (0.1, '4. A small closed seam: nearly all the flow is the right body\'s')}
 
-# --- Appendix D, Explanatory Notes ------------------------------------------------------------------------------------
+# --- Appendix B, Explanatory Notes ------------------------------------------------------------------------------------
 
 def gravitywell():
   """Newton's potential round the Earth as a well, against distance from the centre in Earth radii: at any point the
@@ -2989,8 +2989,8 @@ PART6 = os.path.join(ROOT, 'docs', 'part6', 'images')
 PART3 = os.path.join(ROOT, 'docs', 'part3', 'images')
 PART4 = os.path.join(ROOT, 'docs', 'part4', 'images')
 PART5 = os.path.join(ROOT, 'docs', 'part5', 'images')
-SIMS = os.path.join(ROOT, 'docs', 'appendix-a', 'images')
-NOTES = os.path.join(ROOT, 'docs', 'appendix-d', 'images')
+SIMS = os.path.join(ROOT, 'docs', 'tools', 'images')
+NOTES = os.path.join(ROOT, 'docs', 'explanatory-notes', 'images')
 def onewave():
   """one body's stream as a wave. left: the flow, straight in, and the wavefronts, spheres on which S = 2 sqrt(2GMr)
   takes evenly spaced values, so their radii go as the squares of whole numbers and they crowd together towards the
@@ -3159,7 +3159,7 @@ for _name, _make in (('parcelshape', parcelshape), ('parcelvolume', parcelvolume
                      ('flowfringes', flowfringes), ('meanflow', meanflow), ('tailwave', tailwave),
                      ('onewave', onewave), ('seamorstreams', seamorstreams), ('tailtube', tailtube)):
   DIAGRAMS[_name] = _make
-  FOLDER[_name] = os.path.join(ROOT, 'docs', 'appendix-b', 'images')
+  FOLDER[_name] = os.path.join(ROOT, 'docs', 'rabbit-holes', 'images')
 
 for _name, (_e, _title) in SEAMFLOWS.items():
   DIAGRAMS[_name] = lambda e=_e, title=_title: seamflow(e, title)

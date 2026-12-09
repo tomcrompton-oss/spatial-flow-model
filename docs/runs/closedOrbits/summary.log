@@ -1,0 +1,12 @@
+two closed orbits round one solar mass (r_s = 2953.3 m), from exact GR for a Schwarzschild hole
+  orbit A: closest 4.205897 r_s, farthest 20.000000 r_s; swings on 120.000000 deg a time (engine/exact.py: 120.000000); period 4.341475 ms; closes after 3 times round (4 turns)
+  orbit B: closest 6.037180 r_s, farthest 13.599575 r_s; swings on 89.999999 deg a time (engine/exact.py: 90.000000); period 3.256106 ms; closes after 4 times round (5 turns)
+  the run: 3 T_A = 4 T_B = 13.024424 ms
+
+the flow model (SpecialFlowCalculator, second order, momentum step), each step at most a fraction of the distance to the hole; how far each ends from where it started:
+  fraction 2.0e-04, orbit A: 190516 steps; ends 0.113 m (3.84e-05 r_s) from its start; closest 4.205896 r_s (GR 4.205897)
+  fraction 2.0e-04, orbit B: 227072 steps; ends 0.020 m (6.91e-06 r_s) from its start; closest 6.037179 r_s (GR 6.037180)
+  fraction 1.0e-04, orbit A: 381031 steps; ends 0.029 m (9.69e-06 r_s) from its start; closest 4.205897 r_s (GR 4.205897)
+  fraction 1.0e-04, orbit B: 454144 steps; ends 0.005 m (1.63e-06 r_s) from its start; closest 6.037180 r_s (GR 6.037180)
+
+written for the viewer at fraction 2.0e-04 (closed.full.json), starting in the endless replay

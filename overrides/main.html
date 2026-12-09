@@ -25,6 +25,10 @@
         <span class="page-trail__step page-trail__step--here" aria-current="page">{{ here }}</span>
       </nav>
     {% endif %}
+    {#- a small link on every page to how the pages are laid out, which takes the place of a preface -#}
+    {% if page.url != 'about/reading/' %}
+      <p class="reading-hint"><a href="{{ 'about/reading/' | url }}">How to read these pages</a></p>
+    {% endif %}
   {% endif %}
   {{ super() }}
 {% endblock %}

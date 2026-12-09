@@ -107,5 +107,5 @@ not been taken to three.
 space curved); the flow for any number of bodies: engine/eikonal.py.*
 
 !!! example "Going further"
-    - [Models](../appendix-a/models.md): how the flow is built in code for two bodies and for more.
-    - [Results](../appendix-a/results.md): the three-body runs.
+    - [Models](../tools/models.md): how the flow is built in code for two bodies and for more.
+    - [Results](../tools/results.md): the three-body runs.

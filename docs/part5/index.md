@@ -8,8 +8,8 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Energy and Momentum](../appendix-d/energy-and-momentum.md): the quantities that are kept, and why.
-    - [Units, Angles and Small Numbers](../appendix-d/units.md): seconds of arc, light-seconds and "parts in 10⁸".
+    - [Energy and Momentum](../explanatory-notes/energy-and-momentum.md): the quantities that are kept, and why.
+    - [Units, Angles and Small Numbers](../explanatory-notes/units.md): seconds of arc, light-seconds and "parts in 10⁸".
 
 ## Where we are
 
@@ -72,7 +72,7 @@ The second case is harder. Written as a flow of flat space, the wave across the 
 but light that crosses it at an angle comes out wrong by up to half of the wave's effect. The reason is that this
 wave also curves space, by an amount set by how fast the flow changes along the wave, and flat space cannot hold
 that. The wave as a flow of flat space is model 5.A, and it is not kept for this wave.
-[Wave Flow in Flat Space](../appendix-b/wave-flow.md) has the account.
+[Wave Flow in Flat Space](../rabbit-holes/wave-flow.md) has the account.
 
 In the model as it now stands, though, space is curved. [Curved Space](../part2/curved-space.md) set its shape round
 the bodies in Part 2. With the same flow, the same clocks, and space curved by how the flow varies along the wave, the
@@ -153,7 +153,7 @@ so each body feels it, whatever the masses. The binary then moves by Part 4's eq
 
 | Check | Result |
 | --- | --- |
-| The Hulse–Taylor pulsar: the rate at which the orbit's period shortens | $-2.40225 \times 10^{-12}$, which is **1.0000 ± 0.0001 of general relativity's rate for this orbit**. The observed rate is 0.9983 ± 0.0016 of general relativity's ([Weisberg and Huang, 2016](../appendix-c/references.md#measurements)) |
+| The Hulse–Taylor pulsar: the rate at which the orbit's period shortens | $-2.40225 \times 10^{-12}$, which is **1.0000 ± 0.0001 of general relativity's rate for this orbit**. The observed rate is 0.9983 ± 0.0016 of general relativity's ([Weisberg and Huang, 2016](../references/references.md#measurements)) |
 | An eccentric orbit, $e = 0.6$: the energy and angular momentum lost | Within 1.5% and 2.9% of the standard formulas (Peters and Mathews) at $GM/c^2a$ = 0.001 and 0.002. These differences are the size of the first order beyond Newton |
 | Circular orbits, with $x = GM/c^2r$ from 0.001 to 0.01: how fast they shrink | Peters' rate × $(1 + kx)$, with $k$ between 1.37 and 1.48. This motion and this reaction predict 1.5 |
 
@@ -213,5 +213,5 @@ centre.*
 [The Equations Behind the Waves](equations.md) gives the detail behind the first two of these.
 
 !!! example "Going further"
-    - [5.A Wave Flow in Flat Space](../appendix-b/wave-flow.md): why a wave across the plane needs curved space.
-    - [References: gravitational waves](../appendix-c/references.md#gravitational-waves): the quadrupole formula, Peters and Mathews, and the Hulse–Taylor pulsar.
+    - [5.A Wave Flow in Flat Space](../rabbit-holes/wave-flow.md): why a wave across the plane needs curved space.
+    - [References: gravitational waves](../references/references.md#gravitational-waves): the quadrupole formula, Peters and Mathews, and the Hulse–Taylor pulsar.

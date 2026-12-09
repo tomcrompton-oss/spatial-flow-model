@@ -9,7 +9,7 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Clocks and Coordinates](../appendix-d/clocks-and-coordinates.md): whose clocks set the time, and what does not depend on the choice.
+    - [Clocks and Coordinates](../explanatory-notes/clocks-and-coordinates.md): whose clocks set the time, and what does not depend on the choice.
 
 [Potential Flow](../part2/potential-flow.md) gave each body a region of its own, and a seam where the regions meet.
 Across the seam the flow's direction jumps, and something crossing it changes reference frame, as at the

@@ -8,7 +8,7 @@
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
 
-    - [Reading a Flow](../appendix-d/reading-a-flow.md): what slope, spreading and swirl mean for a flow.
+    - [Reading a Flow](../explanatory-notes/reading-a-flow.md): what slope, spreading and swirl mean for a flow.
 
 [The Two Body Problem](two-body-problem.md) left us with a speed for space but no direction: the two bodies'
 potentials added say how fast space must flow, but nothing says which way. The [Hollow Sphere](hollow-sphere.md)
@@ -90,8 +90,8 @@ compares that with Newton's $g$ at the same point. The typical difference is 6 p
 pull, which is the rounding of the arithmetic.
 
 With the Sun held 1 AU from the Earth, space at the Earth's surface falls within 1 × 10⁻⁸ m/s² of Newton's $g$,
-which is 1 part in 10⁹ of it. The added flows of [model 2.A](../appendix-b/added-flows.md) are 74 m/s² out there,
-and the flow along $g$ of [model 2.B](../appendix-b/flow-along-g.md) is 0.54 m/s² out.
+which is 1 part in 10⁹ of it. The added flows of [model 2.A](../rabbit-holes/added-flows.md) are 74 m/s² out there,
+and the flow along $g$ of [model 2.B](../rabbit-holes/flow-along-g.md) is 0.54 m/s² out.
 
 ### Orbits round both bodies
 
@@ -122,7 +122,7 @@ test.
 
 The flow's speed comes from both potentials, so clocks held still should keep general relativity's rates. Here the
 Sun is held 1 AU from the Earth, and a clock on the Earth's equator and one in GPS orbit are compared with general
-relativity over a day, in the potential flow and with the two bodies' flows simply added as vectors ([model 2.A](../appendix-b/added-flows.md)):
+relativity over a day, in the potential flow and with the two bodies' flows simply added as vectors ([model 2.A](../rabbit-holes/added-flows.md)):
 
 <iframe src="../../viewer/index.html?player&run=../runs/multiBodyClocks/multiBody_clocks.full.json" width="100%" height="440" loading="lazy" title="Clocks on the Earth and in GPS orbit"></iframe>
 
@@ -139,7 +139,7 @@ zero.*
 Added as vectors, the two flows' cross term puts the clocks out by tens of microseconds. The error is not a steady
 gain. It depends on the angle between the two flows, so each clock runs fast and then slow as it goes round the
 Earth, and the time it keeps swings out and back. GPS would notice within
-seconds, by this site's own estimate from the timing that GPS relies on ([Ashby, 2003](../appendix-c/references.md#measurements)). The potential flow keeps them exactly.
+seconds, by this site's own estimate from the timing that GPS relies on ([Ashby, 2003](../references/references.md#measurements)). The potential flow keeps them exactly.
 
 ## Where it stops
 
@@ -151,6 +151,6 @@ same at the Earth's surface), studies/two_body_tests.py (orbits round both holes
 (clocks); the flow itself: engine/two_centre.py.*
 
 !!! example "Going further"
-    - [Two Checks on Every Model](../appendix-b/two-checks.md): how each model does on energy and on falling at $g$.
-    - [Flows With Curl](../appendix-b/flows-with-curl.md): what happens if the flow is allowed to swirl.
-    - [2.A Added Flows](../appendix-b/added-flows.md): the model the clocks are compared with.
+    - [Two Checks on Every Model](../rabbit-holes/two-checks.md): how each model does on energy and on falling at $g$.
+    - [Flows With Curl](../rabbit-holes/flows-with-curl.md): what happens if the flow is allowed to swirl.
+    - [2.A Added Flows](../rabbit-holes/added-flows.md): the model the clocks are compared with.

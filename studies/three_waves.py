@@ -1,5 +1,5 @@
 """
-the wave picture with three bodies at rest (docs/appendix-b/superposition.md, 'Three bodies'). flat space
+the wave picture with three bodies at rest (docs/rabbit-holes/superposition.md, 'Three bodies'). flat space
 
 each body's stream is the family of zero-energy newtonian paths straight out of it, through the pull of all the
 bodies (engine/eikonal.py's paths, carried on over the whole of space). each path is followed with its two

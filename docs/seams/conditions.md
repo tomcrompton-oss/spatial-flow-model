@@ -69,7 +69,7 @@ light passes.*
 Where the times disagree, the light carries the wrong moment across, and meets the body where it isn't. Where they
 agree, the light follows general relativity to a few millionths of its path. An earlier model ran into this at its
 own seams, with light past a moving Jupiter off by seconds of arc
-([One Time or Many](../appendix-b/one-time-or-many.md)). (The kilometre or so left is tens of thousands of times
+([One Time or Many](../rabbit-holes/one-time-or-many.md)). (The kilometre or so left is tens of thousands of times
 smaller than the failures. It may be the next order, and wasn't chased.)
 
 ## In other frames of reference

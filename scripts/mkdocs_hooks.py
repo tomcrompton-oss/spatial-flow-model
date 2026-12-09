@@ -3,7 +3,7 @@ MkDocs hooks for the site (mkdocs.yml: hooks), from the one table docs/javascrip
 
   the glossary   each term's description is added to every page as an abbreviation (*[term]: text), so the term shows
                  it as hover text wherever it is used in running text
-  the Symbols    the line <!-- symbols --> and <!-- terms --> on a page (docs/appendix-a/symbols.md) are replaced by
+  the Symbols    the line <!-- symbols --> and <!-- terms --> on a page (docs/tools/symbols.md) are replaced by
   page           tables of the symbols and of the terms
 
 the hover text on symbols inside equations is from the same table, attached in the browser (docs/javascripts/mathjax.js)
