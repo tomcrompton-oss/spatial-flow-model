@@ -1,0 +1,33 @@
+{
+  "kind": "config",
+  "version": 1,
+  "results": [
+    {
+      "relative": "blackfall_2026-12-09_15-45-00.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#2a78d6",
+          "solid",
+          "#2a78d6"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 4
+    }
+  ],
+  "selected": null,
+  "background": null,
+  "timeInterval": ""
+}

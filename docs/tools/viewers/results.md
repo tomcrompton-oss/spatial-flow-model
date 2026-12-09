@@ -32,6 +32,7 @@ Below the colours are:
 
 - **tangent**: the straight line along the path at a chosen moment, where the particle would go with no gravity from
   then on. The moment can be dragged to on the plot or typed in, and the line has its own colour and style;
+- **line width**: how thick the result's paths are drawn, from half a pixel to 8 pixels. The usual width is 1.6;
 - **velocity arrow (v)** and **through-space arrow (w)**: arrows at the head of the path, which move with it in a
   replay. The first is its velocity, and the second is its velocity through the flowing space.
   [Clocks](clocks.md#velocity-arrows) describes them;
@@ -46,7 +47,9 @@ The markers are under the selected result's appearance, and apply to every resul
 - **start / end markers**: an open circle where each path starts and a filled one where it ends;
 - **time markers**: dots along each path at every interval of a time column, labelled where there is room. **Markers
   use** chooses the time column (the global time t, or the particle's own time pt), and **every** sets the interval.
-  Left empty, the interval is a round one giving about ten markers, and **Auto** goes back to it;
+  Left empty, the interval is a round one giving about ten markers, and **Auto** goes back to it. In distance / time
+  the same list chooses the time on the time axis, and the markers use the other time. A run that has a column of
+  Schwarzschild's time, `ts`, can have that on the time axis too;
 - **periapsis** and **apoapsis**: an open square at each whole orbit's closest point and an open diamond at its
   farthest, where the run's log says where its orbits end. **On every** marks only every Nth orbit.
 

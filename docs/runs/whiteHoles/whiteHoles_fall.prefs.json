@@ -4,6 +4,7 @@
   "preferences": {
     "mode": "xy",
     "equalAspect": false,
+    "reverseX": true,
     "showFlow": false,
     "showTimeMarks": false,
     "showMarkers": false,

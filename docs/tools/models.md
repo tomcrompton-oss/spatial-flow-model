@@ -123,7 +123,7 @@ wave's flow at each place and time.
 | Page | Studies |
 | --- | --- |
 | The four tests | `four_tests.py`, `redshift_pulses.py`, `part1_examples.py` (the players on The Bending of Light and The Shapiro Time Delay) |
-| Black and white holes | `black_holes.py`, `white_holes.py` |
+| Black and white holes | `black_holes.py`, `white_holes.py`, `hole_maps.py` |
 | Rotating black holes | `kerr_paths.py`, `kerr_comparison.py` |
 | Potential Flow | `two_body_tests.py` (its direction on the command line: `g`, `eikonal`, `eikonal-exact`), `multi_body_clocks.py`, `flow_gravity.py`, `part2_scorecard.py` |
 | Hollow Sphere | `hollow_sphere.py`, `hollow_sphere_curved.py` |

@@ -26,8 +26,16 @@ the pointer rests on it.
 - **lines**: lines the background carries, such as the seam where the bodies' regions of flow meet.
 - **lines of equal |u|**: where space flows at the same speed, labelled in km/s.
 - **flow lines**: the paths space itself takes, out of each body against the flow. In distance / time, the flow line
-  is repeated up the time axis.
+  is repeated up the time axis, and one of the lines goes through the start of the first path shown. A path that
+  moves with space, such as a fall from rest far away, then lies exactly along that line.
 - **light cones** (distance / time): light's speed outwards and inwards at each point, $u \pm c$, drawn as a cone.
+
+Flow lines and light cones in distance / time are drawn against the global time. They can also be drawn against
+Schwarzschild's time, when a run has that time and it is on the time axis (see
+[Results](results.md)). Light then goes at $\pm(c^2 - u^2)/c$, so the cones close up at the horizon, and the flow
+lines climb beside the horizon without reaching it. Nothing is drawn inside the horizon, where there is no
+Schwarzschild's time. This works for one body that is not spinning, and the key says so for any other background.
+
 - **falling space (arrows)**: space drawn moving, as points carried by the flow $u$, each an arrow along $u$.
 - **falling space (rings)**: space drawn moving, as rings carried by $u$ into the black bodies, or out of white ones.
   New rings fade in, and rings reaching a body fade out.
@@ -44,7 +52,8 @@ and colours.
 
 The triangle beside a layer opens its settings: its colour (a colour map's two colours), and sliders for its density
 (arrows, arcs and cones closer together, more flow lines, more levels of $|u|$, finer colour-map cells), its size and
-its line width. Falling space also has a speed, and a box, **keep time with the replay**. With the box ticked, falling
+its line width. The density slider runs from a tenth of the usual density to twice it, and most of its length is
+below the usual, so that a layer is easy to thin out. Falling space also has a speed, and a box, **keep time with the replay**. With the box ticked, falling
 space moves only while a replay plays, and at the replay's own speed, so something falling with space keeps pace
 with it. While the replay is paused or stopped it stands still. Rings that keep time are laid out so that one of
 them passes through the place of the first path shown, each time the replay starts, loops or is moved. Something that

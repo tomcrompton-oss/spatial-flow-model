@@ -92,6 +92,18 @@ towards the horizon for ever:
 
 *The same fall against each hole's own time. Into the black hole, the faller crosses the horizon. Towards the white hole, its path bends up beside the horizon and never reaches it.*
 
+The player below draws the same picture from two simulated falls. Here each hole is at the right-hand edge, so the
+faller moves from left to right:
+
+<iframe src="../../viewer/index.html?player&state=z7VPbbtQwEP2V1fCaTbNhL23eEKISoggEqAhVq5U3mWwMXjuynYSlyr8z4-yFFqoiHnhAREoyczye25m5hRaySQStxM5BdnMLttEs3EAcn7F8VhmFr0V9ElZrJfIvcdkoFX92RkMEDx4tlxHUFktyeQuNlh6yaQSuMt2lMh1kpVAOB-Ct8NUVblAXd-BLiap4hbsjuDUFQgZebpEi5_4DC5m3DZ4cX0mN7kfwubkHfLoWqmFo79VircTufY1I4WEGPUOuUT5kHsoiS7VKk3Q-nqTj5GI1mY2ns3GSxLlr2aiVTq7VKRdvhdxU_hjCC03VeTalzhxRyDS1iyoxytiD4vyOPUEhXEUZUTbUl1O2wlrTXd9VPx5VY9fSv2jR7gK3wVcoozZMLTxJxeK8mFP3nFGygGgfU-oNBV1SMIcKcy85TZoEurb6Stb83wVKN9Y09SHXShYF6jcclN3TcScLXxHTfT9MFqHj9Ok8nSf8xEnE4vnFQeN3MZ2mkwNCLtbUcI7C0wC-wlFJtI6k9mbEGg8cZcRD8FJ7tK1QZEdIaVQYrH1JoY5A6eMURlDIskSLOsdQSB_91jp0lfT463W4f_SPrEMo64FeTv6vw19bB9P4kSn_cCEeJ_HnhaBMBDWiJS6SCGhC0A6jTB8qbjP8XC6UsIPsO-n8HkaxHaTc0B434Spp5WlC94cDPdRFJz2RlsQLpuMbRZ3EMzKRmvN-xjTvLw3IO6IsAH3_HQ" width="100%" height="520" loading="lazy" title="The same fall against each hole's own time, over its lines of flowing space and its light cones"></iframe>
+
+*Distance from the hole across, and time up, each in its own hole's time. Left, the black hole. Right, the white
+hole. The thin lines are flowing space, the small cones show which ways light can go from each point, and the dotted
+line is the horizon. The faller (blue) is $2.5\,r_s$ from each hole at $t = 0$. Into the black hole it crosses the
+horizon after 78 s and reaches the centre after 104 s. Towards the white hole it has only reached $1.29\,r_s$ after
+236 s.*
+[Open full screen](../../viewer/index.html?state=z7VPbbtQwEP2V1fCaTbNhL23eEKISoggEqAhVq5U3mWwMXjuynYSlyr8z4-yFFqoiHnhAREoyczye25m5hRaySQStxM5BdnMLttEs3EAcn7F8VhmFr0V9ElZrJfIvcdkoFX92RkMEDx4tlxHUFktyeQuNlh6yaQSuMt2lMh1kpVAOB-Ct8NUVblAXd-BLiap4hbsjuDUFQgZebpEi5_4DC5m3DZ4cX0mN7kfwubkHfLoWqmFo79VircTufY1I4WEGPUOuUT5kHsoiS7VKk3Q-nqTj5GI1mY2ns3GSxLlr2aiVTq7VKRdvhdxU_hjCC03VeTalzhxRyDS1iyoxytiD4vyOPUEhXEUZUTbUl1O2wlrTXd9VPx5VY9fSv2jR7gK3wVcoozZMLTxJxeK8mFP3nFGygGgfU-oNBV1SMIcKcy85TZoEurb6Stb83wVKN9Y09SHXShYF6jcclN3TcScLXxHTfT9MFqHj9Ok8nSf8xEnE4vnFQeN3MZ2mkwNCLtbUcI7C0wC-wlFJtI6k9mbEGg8cZcRD8FJ7tK1QZEdIaVQYrH1JoY5A6eMURlDIskSLOsdQSB_91jp0lfT463W4f_SPrEMo64FeTv6vw19bB9P4kSn_cCEeJ_HnhaBMBDWiJS6SCGhC0A6jTB8qbjP8XC6UsIPsO-n8HkaxHaTc0B434Spp5WlC94cDPdRFJz2RlsQLpuMbRZ3EMzKRmvN-xjTvLw3IO6IsAH3_HQ){ target=_blank }
+
 ### Light near a white hole
 
 The same flashes as on the [Black Holes](black-holes.md) page, sent by the faller at $3$, $1.5$ and $1.1\,r_s$, each
@@ -121,13 +133,13 @@ The simulation repeats the [Black Holes](black-holes.md) fall with the flow reve
 at $20\,r_s$ at $t = 0$, falling in from rest far away, and sends a light signal straight back out every 4 minutes of
 its own time, and a few more near the horizon. Black hole on the left, white hole on the right:
 
-<iframe src="../../viewer/index.html?player&state=z7ZhNj5swEIb_SjQ99GKyfAbCbQ-tWqlSq_YYRZEDk8Rdr53ahjSK8t8rQ_ajwPa23V3hE-Oxxx4eI_HqPUENeUCgZnjQkC9OoCphgwVMp1c2vlpzWtx8khwfh6sN5Xy6qTif_tRSAIGn55ZLAnuFGw35CfBXRfm13mNhIN9QrpGA3snDRy4PfyW-UbP7glsU5SV9JqBQV9w0-9gzVqEfzrwg8MJ0FYZemHhJOi10bedrptmaI-RGVXZHoyjb7h7ONFRsURi7VIqHLOSi4pxAIblUdwNtjnYnKKneYQlnAihKfV8k1ZqZDzWqY4OyWd30uJd69XtyNTGQL-BdSNOsnAEBLTkrgVz2ZmLLEZZnAho5FobZdhaLthhsS5bfVslqf9fPjpUliq_2WHtVttbiUPQYvC0kuJ5lUfy8SEKHpIskcki6SGKHpIskcUi6SGYOSRdJ6pB0kWQOSRfJ3CHpSTXfMekxcfq1z2RIwGYjZzKkYMfOZEjCzkfOZEjDvmImGU2KMntmJkMidpxMzq3vBfnCC7K572d-GEb-NCZhkgQzP4v8ILBDLwr9qe8HURzHaTQjcTMOsiDxo3k0WxJY0-LGnmXNKvjRNITlpLWr3usJipopKW4tOQKG3eJnYVDVlEMOQGAjeWN_Xd7tUg_5v10uAiXbbFChKPByyQP23WHHDLb23UPYt--envtv9l3qxa_4O3wR--51I3kR-84h6Ykfh6SnfRySnvRxSHrKxyHp2XcOSc--c0h69p1D0rfvUi_xR85kQL-OnsmAgB09kwEFO3omAxJ2pEzepi1z_0vs2zJLArQwrEbIfQKcHlE1RLeQnyypgnKq2tgcmDaXNNLbNiqkMLJqauwHw-XhCxOo7yfvwqp9MGH7u1ZKHvTjzHcmtk3ifP4D" width="100%" height="480" loading="lazy" title="Falling into a black hole and into a white hole"></iframe>
+<iframe src="../../viewer/index.html?player&state=z7ZjPb9owFMf_FeQddkmo8ztw62HTJk3atF0mVRUyyQO8ujaznTBU8b_vOaG0C-04VRWqL-H52e_5m4-RYn3vSEumUUBaDhtDpld3RDfSBVdkPL5w8cVcsOrmkxLwOJwtmBDjRYOPX0ZJEpDn566vA7LWsMC2dwR-N0xcmjVUlkxxoYGAmJXafBRq80_iG7OrL7AEWR_SGlrQBn6SqdUN7FzCNMJ2fd2es5jGeRhFYVzM4jiMszArxpVp3XzLDZ8L6EtxB6sZX64eNFgmcS_rlqLkQ5ZMJb5HQCollL4fGLt1nUjNzApqgkJQpTkUKT3n9gNK3XZou9WdxrUysz-jixF2vSLvYlaUdY7kjBK8JsG-N5dLbH6NTQ0IpMSdHDyOrpg4SY7nUqtmfa9nxesa5Fe3rTs6V-twaLaNzgsJzPMySV8WSeyRDJEkHskQSeqRDJFkHskQSe6RDJEUHskQSemRDJFMPJKjqxr1TI6Y-PvrMZOnLrDlG2eSeCZHTJ66wk7eOJPsvJiULKvq8oWZ5J7Jnsmu98EwDqNyQmlJ4zih4zSIsyzKaZnQKHLDMInpmNIoSdO0SPIg7cZRGWU0mSQ57jNn1Y3by5lX5EcnCOpRb1e9NyOQLddK3jpyKI3fwmdpQbdM4HLMLJTo7LD9u-3rce6_LldAar5YgAZZwf6Qn7DzNituobfzHsJjO-_5uVez84ownXg774yQvIqd55EkHslJO88jyTySk3aeR1J4JCftPI9k4pGctvOKMKPezvNMTtl5nkmUeCan7bw3y-Q8bZrDJ_HYpkElDFG0SJ0GRLAt6I7oEh-OVMUE031sN9zYfRrYbR9VSlrVdDXuD4OavnAJ5jB5Hzb9D5dO36XWamMeZ77j4XSJ3e4v" width="100%" height="480" loading="lazy" title="Falling into a black hole and into a white hole"></iframe>
 
-*Distance from the hole across, time up, each in its own hole's time. Blue: the traveller. Orange: its signals, back
+*Distance from the hole across, with each hole at the right, and time up, each in its own hole's time. Blue: the traveller. Orange: its signals, back
 out to the observer at $20\,r_s$. Purple (black hole only): signals from inside the horizon. Into the black hole the
 traveller crosses the horizon; into the white hole it never does, but its signals arrive at the same times. The two
 play on one clock, so pressing Play shows the signals reaching the observer together.*
-[Open full screen](../../viewer/index.html?state=z7ZhNj5swEIb_SjQ99GKyfAbCbQ-tWqlSq_YYRZEDk8Rdr53ahjSK8t8rQ_ajwPa23V3hE-Oxxx4eI_HqPUENeUCgZnjQkC9OoCphgwVMp1c2vlpzWtx8khwfh6sN5Xy6qTif_tRSAIGn55ZLAnuFGw35CfBXRfm13mNhIN9QrpGA3snDRy4PfyW-UbP7glsU5SV9JqBQV9w0-9gzVqEfzrwg8MJ0FYZemHhJOi10bedrptmaI-RGVXZHoyjb7h7ONFRsURi7VIqHLOSi4pxAIblUdwNtjnYnKKneYQlnAihKfV8k1ZqZDzWqY4OyWd30uJd69XtyNTGQL-BdSNOsnAEBLTkrgVz2ZmLLEZZnAho5FobZdhaLthhsS5bfVslqf9fPjpUliq_2WHtVttbiUPQYvC0kuJ5lUfy8SEKHpIskcki6SGKHpIskcUi6SGYOSRdJ6pB0kWQOSRfJ3CHpSTXfMekxcfq1z2RIwGYjZzKkYMfOZEjCzkfOZEjDvmImGU2KMntmJkMidpxMzq3vBfnCC7K572d-GEb-NCZhkgQzP4v8ILBDLwr9qe8HURzHaTQjcTMOsiDxo3k0WxJY0-LGnmXNKvjRNITlpLWr3usJipopKW4tOQKG3eJnYVDVlEMOQGAjeWN_Xd7tUg_5v10uAiXbbFChKPByyQP23WHHDLb23UPYt--envtv9l3qxa_4O3wR--51I3kR-84h6Ykfh6SnfRySnvRxSHrKxyHp2XcOSc--c0h69p1D0rfvUi_xR85kQL-OnsmAgB09kwEFO3omAxJ2pEzepi1z_0vs2zJLArQwrEbIfQKcHlE1RLeQnyypgnKq2tgcmDaXNNLbNiqkMLJqauwHw-XhCxOo7yfvwqp9MGH7u1ZKHvTjzHcmtk3ifP4D){ target=_blank }
+[Open full screen](../../viewer/index.html?state=z7ZjPb9owFMf_FeQddkmo8ztw62HTJk3atF0mVRUyyQO8ujaznTBU8b_vOaG0C-04VRWqL-H52e_5m4-RYn3vSEumUUBaDhtDpld3RDfSBVdkPL5w8cVcsOrmkxLwOJwtmBDjRYOPX0ZJEpDn566vA7LWsMC2dwR-N0xcmjVUlkxxoYGAmJXafBRq80_iG7OrL7AEWR_SGlrQBn6SqdUN7FzCNMJ2fd2es5jGeRhFYVzM4jiMszArxpVp3XzLDZ8L6EtxB6sZX64eNFgmcS_rlqLkQ5ZMJb5HQCollL4fGLt1nUjNzApqgkJQpTkUKT3n9gNK3XZou9WdxrUysz-jixF2vSLvYlaUdY7kjBK8JsG-N5dLbH6NTQ0IpMSdHDyOrpg4SY7nUqtmfa9nxesa5Fe3rTs6V-twaLaNzgsJzPMySV8WSeyRDJEkHskQSeqRDJFkHskQSe6RDJEUHskQSemRDJFMPJKjqxr1TI6Y-PvrMZOnLrDlG2eSeCZHTJ66wk7eOJPsvJiULKvq8oWZ5J7Jnsmu98EwDqNyQmlJ4zih4zSIsyzKaZnQKHLDMInpmNIoSdO0SPIg7cZRGWU0mSQ57jNn1Y3by5lX5EcnCOpRb1e9NyOQLddK3jpyKI3fwmdpQbdM4HLMLJTo7LD9u-3rce6_LldAar5YgAZZwf6Qn7DzNituobfzHsJjO-_5uVez84ownXg774yQvIqd55EkHslJO88jyTySk3aeR1J4JCftPI9k4pGctvOKMKPezvNMTtl5nkmUeCan7bw3y-Q8bZrDJ_HYpkElDFG0SJ0GRLAt6I7oEh-OVMUE031sN9zYfRrYbR9VSlrVdDXuD4OavnAJ5jB5Hzb9D5dO36XWamMeZ77j4XSJ3e4v){ target=_blank }
 
 | Signal sent (traveller's clock, s) | From ($r_s$) | Sent, black hole's time (s) | Sent, white hole's time (s) | Arrives at $20\,r_s$, black hole (s) | Arrives, white hole (s) |
 | --- | --- | --- | --- | --- | --- |
@@ -158,4 +170,5 @@ A white hole beside a black hole is tried in [A White Body Beside a Black Body](
 the two bodies' times cannot be made to agree where their regions meet, and paths still come out the same.
 
 *The code: studies/white_holes.py (the fall and the flashes, checked against exact general relativity in the white
-hole's time) and studies/black_holes.py; the diagrams: scripts/draw_diagrams.py.*
+hole's time), studies/black_holes.py and studies/hole_maps.py (the two falls in the player with light cones, each
+checked against exact general relativity); the diagrams: scripts/draw_diagrams.py.*

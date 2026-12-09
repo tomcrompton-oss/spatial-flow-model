@@ -168,7 +168,7 @@ def fall(folder):
                        ['light sent straight out at t %g s from %.4f rs by the falling observer' % (t, r/RS), lines[-1]]),
                  COLOURS['ray'], 'solid'))
   writeViewerFiles(folder, 'whiteHoles_fall', made, selection=(('pos_x', 't'),), styles=X_T,
-                   preferences={'equalAspect': False, 'showBodies': True, 'showSchwarzschild': True, 'showFlow': False,
+                   preferences={'equalAspect': False, 'reverseX': True, 'showBodies': True, 'showSchwarzschild': True, 'showFlow': False,
                                 'showPathLegend': False})
   return lines
 
