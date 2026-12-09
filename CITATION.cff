@@ -7,7 +7,7 @@ authors:
   - family-names: Crompton
     given-names: Tom
 repository-code: "https://github.com/tomcrompton-oss/spatial-flow-model"
-url: "https://tomcrompton-oss.github.io/spatial-flow-model/"
+url: "https://spatialflowmodel.com/"
 license: MIT
 keywords:
   - gravity

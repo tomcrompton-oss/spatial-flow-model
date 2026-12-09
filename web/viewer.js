@@ -4064,7 +4064,7 @@ async function openLinked(linked) {
 //---------------------------------------------------------------- help
 
 //the manual (docs/appendix-a/viewers/): on the site, beside the viewer; anywhere else, the published site's
-const MANUAL = 'https://tomcrompton-oss.github.io/spatial-flow-model/appendix-a/viewers/';
+const MANUAL = 'https://spatialflowmodel.com/appendix-a/viewers/';
 function helpUrl(page) {
   const onSite = /\/viewer\/[^/]*$/.test(location.pathname);
   return onSite ? new URL('../appendix-a/viewers/' + page, location.href).href : MANUAL + page;

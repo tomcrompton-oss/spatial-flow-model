@@ -4,7 +4,7 @@ Gravity as a flow of space, as a view of general relativity: a simulation that m
 flowing space (for one body the "river model", GR in Gullstrand–Painlevé coordinates), with studies that find what the
 flow has to be like to stay GR for several bodies, tested against exact GR, post-Newtonian GR and measurement.
 
-**Website, with live players of the results: https://tomcrompton-oss.github.io/spatial-flow-model/**
+**Website, with live players of the results: https://spatialflowmodel.com/**
 
 - `engine/` — the physics: the flow of space round bodies (one hole, a spinning hole, two or more bodies with the
   eikonal flow), gravitational waves, and the steps that move particles and light through it
