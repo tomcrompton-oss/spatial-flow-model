@@ -1,13 +1,14 @@
 # Dark Energy Round a Galaxy
 
 !!! open-passage "Open passage"
-    The flow round a body in dark energy, taken to the scale of galaxies. Orbits behave as general relativity says, and no orbit can be steady in the outer part of a galaxy's reach. Three further ideas were tried. The flow that starts from rest is not the flow of the galaxies round us. The space made at the seam cannot be dark matter. With two galaxies, where the outward flow should begin is not settled.
+    The flow round a body in dark energy, taken to the scale of galaxies. Orbits behave as general relativity says, and no orbit can be steady in the outer part of a galaxy's reach. Three further ideas were tried. The flow that starts from rest is not the flow of the galaxies round us. The space made at the seam cannot be dark matter. With two galaxies, the outward flow can begin at a seam that the model's rule allows, close to where pull and push balance, with one number left to choose.
 
 !!! abstract "Key points"
     - A circular orbit round a galaxy is possible only inside the zero-gravity radius, and is steady only inside 0.63 of it. For the Milky Way that is 770,000 parsecs, where one orbit would take 64 billion years.
     - The simulator's orbits in this flow agree with Newton's gravity with dark energy's push added. An oval orbit turns slowly forward, by the amount a known formula gives.
     - The galaxies near our own are moving out much faster than the flow that starts from rest. They still carry the speed that the Big Bang gave them. Shells of matter thrown out at the Big Bang and slowed by the Local Group's pull fit them well.
-    - Round two galaxies, the surface where pull and push balance is not a surface that the flow crosses squarely, which a seam in the model has to be. So the seam cannot simply be put there.
+    - Round two galaxies the outward flow cannot be the inward flow turned round. Given paths of its own, which run straight out far away, it meets the galaxies' inflow at a seam that the model's rule allows. That seam is within 7% of the surface where pull and push balance, and one number is left to choose, as it is round one body.
+    - The Milky Way and Andromeda are not at rest. Their closing speed, 109 km/s, asks for two and a half times the mass that the galaxies round them give.
     - If the space made at the seam piled up as it fell in, it would bring a twentieth of the inflow that the Milky Way's halo needs, and it would make every body grow without limit.
 
 !!! question "Explanatory notes"
@@ -35,7 +36,7 @@ There are four parts, and they come out differently.
 | --- | --- | --- |
 | Orbits | What orbits are possible near the zero-gravity radius? | The model agrees with general relativity |
 | The galaxies round us | Is the flow from rest the flow of the nearby galaxies? | No |
-| Two galaxies | Where does the outward flow begin round two bodies? | Not settled |
+| Two galaxies | Where does the outward flow begin round two bodies? | At a seam close to the surface of balance, with one number left to choose |
 | Feeding a halo | Could the space made at the seam be dark matter? | No |
 
 ## Orbits near the zero-gravity radius
@@ -155,9 +156,11 @@ Big Bang with its own energy, moves under the Group's pull and dark energy's pus
 Karachentsev's mass its shells are at rest at 0.99 million parsecs, where the galaxies are at rest at 0.96, and
 its miss is close to the galaxies' own scatter.
 
-In the flow's terms those shells are neither the seamed flow nor the flow from rest. Each has its own energy,
-and a flow whose energy differs from one distance to the next needs space that is not flat. That is outside
-the model as it stands.
+In the flow's terms those shells are neither the seamed flow nor the flow from rest. They are not the flow at
+all. They are matter that moves through it. Space flows outward at the escape speed from the mass inside, the
+shells were thrown out with less than that, and they have been moving back through space ever since. Shells with
+no weight need nothing more than that. [A Halo That Forms](forming-halo.md) gives the shells their weight, and
+finds that space can still stay flat, with the clocks running at slightly different rates from place to place.
 
 So the zero-gravity radius and the place where the galaxies are at rest are different things. The first is where
 forces balance, 1.38 million parsecs for this mass. The second is where speeds are zero today, 0.96 million
@@ -191,26 +194,98 @@ The surface is drawn out along the line through the two galaxies, 12% longer tha
 surface of true balance. A thing at rest on it feels no pull in or out, but it is still pulled sideways, round
 towards the nearer galaxy, by up to 12% of dark energy's push there.
 
-**Where a seam can go.** Round one body the seam was put on the sphere of balance. Round two that does not work,
-and the reason is in the model's rule for a seam. The flow may jump at a seam only in its part across the seam.
-Its part along the seam has to be the same on both sides. If the flow simply turned round, as it does at the
-seam round one body, the whole flow would jump, so the flow has to meet the seam squarely.
+There are only three places where a thing at rest feels no pull at all. One is between the galaxies. The other
+two are on the line through them, 1.47 million parsecs from the centre of mass beyond Andromeda and 1.49 beyond
+the Milky Way.
 
-The study works out the paths of the flow round the two galaxies with dark energy included, on a grid, and
-finds the angle at which they cross the surface of balance. They cross it at up to 23 degrees away from
-square. The surfaces that the flow does cross squarely are longer and thinner than the surface of balance. The
+**Why the flow cannot simply turn round.** Round one body the seam was put on the sphere of balance, and the
+flow turned round there: the outward flow ran along the inward flow's paths, in the opposite direction. Round
+two bodies that does not work, and the reason is in the model's rule for a seam. The flow may jump at a seam only
+in its part across the seam. Its part along the seam has to be the same on both sides. If the flow turned round
+on its own paths, the whole flow would jump, so the paths would have to meet the seam squarely.
+
+The earlier study works out the paths of the flow into the two galaxies with dark energy included, on a grid,
+and finds the angle at which they cross the surface of balance. They cross it at up to 23 degrees away from
+square. The surfaces that those paths do cross squarely are longer and thinner than the surface of balance. The
 one that passes through the point of balance beyond Andromeda is 1.03 million parsecs from the centre across
 the line through the galaxies, where the surface of balance is at 1.32.
 
-So for two bodies the place where the outward flow begins is not fixed by this page's argument. The surface
-where the forces balance and the surfaces where a seam could lie are different, by up to a quarter of the
-distance.
+**The outward flow has paths of its own.** The outward flow belongs to the universe, and not to the galaxies.
+Far away it runs straight out from the Group, whatever the two galaxies are doing, as the flow round one body
+does. So a second study treats the far universe as the model treats a body: as a place that space flows to.
+There are then three such places, the two galaxies and the far universe, and each has its own family of paths.
+The paths to the far universe are found in the same way as the paths to a galaxy. They start far out, where
+they are straight, and are worked inward.
+
+Between two flows of this kind the seam rule takes a simple form. Each flow has its own $S$, the flow's speed
+added up along its path, as on the page [Seams](../seams/index.md). The two flows agree along a surface exactly
+where their two sums differ by the same amount all over it. Each such surface is a seam that the rule allows,
+and there is one for each value of the difference.
+
+| Direction from the centre of mass | The surface of balance | A seam the rule allows |
+| --- | --- | --- |
+| Straight beyond Andromeda | 1.47 million parsecs | 1.47 million parsecs |
+| Across the line through the two galaxies | 1.32 million parsecs | 1.25 million parsecs |
+| Straight beyond the Milky Way | 1.49 million parsecs | 1.51 million parsecs |
+
+*The seam in the last column is the one that passes through the point of balance beyond Andromeda.*
+
+On this seam the flow along it is the same from the two sides to a part in a thousand of the flow's speed, which
+is as well as the grid can say. The flow does not cross the seam squarely. It is up to 12 degrees off, and
+nothing in the rule asks it to be square, now that the two sides have different paths. The seam is within 7% of
+the surface of balance everywhere. It is 22% longer along the line through the galaxies than across it, where
+the surface of balance is 12% longer.
+
+The flow's speed on the seam is between 132 and 137 km/s, and it leaves the seam on both sides, so the jump
+across it is about 270 km/s. Space is made there at 0.97 of the rate at which it is made on the seam round one
+body of the whole mass.
+
+**Which seam.** The rule allows a whole family of seams, and something else has to pick one. Round one body it
+was the same. A seam could be put at any radius, and the zero-gravity radius was chosen because the flow is
+slowest there. For the seam between two bodies the model makes the matching choice: the seam passes through the
+point of balance between them.
+
+The matching choice for the outer seam would be to pass through the point of balance beyond each galaxy. That
+is two conditions, and there is only one number to choose. For two equal galaxies both are met, by symmetry.
+For two unequal ones they are not quite met.
+
+| The heavier galaxy's share of the mass | The seam through one point misses the other by |
+| --- | --- |
+| 0.50 | nothing |
+| 0.55, the Milky Way and Andromeda | 9,000 parsecs |
+| 0.60 | 18,000 parsecs |
+| 0.70 | 37,000 parsecs |
+| 0.80 | 57,000 parsecs |
+
+For the Milky Way and Andromeda the miss is 9,000 parsecs in 1.48 million, which is 0.6%. So where the outward
+flow begins is settled to about that much, and no closer. The model's rule gives the shape of the seam. It does
+not give the last number, and the natural way of choosing it cannot be met exactly.
 
 **The seam between the two.** Each galaxy has its own region of inward flow, and the two regions meet at a
 seam, as in [The Two Body Problem](../part2/two-body-problem.md). It passes through the point of balance between the galaxies, which is
-371,000 parsecs from the Milky Way, a little less than half way. Out at the surface of balance, the seam between
-the galaxies meets it on a ring about 94 degrees round from the direction of Andromeda. Andromeda's region takes
-53% of that surface and the Milky Way's takes 47%. Dark energy moves this seam by less than half a degree.
+371,000 parsecs from the Milky Way, a little less than half way. That seam meets the outer one on a ring about
+94 degrees round from the direction of Andromeda, 1.24 million parsecs from the centre of mass. Three flows
+meet on that ring: Andromeda's, the Milky Way's and the universe's. Dark energy moves the seam between the
+galaxies by less than half a degree.
+
+**The galaxies are not at rest.** All of this holds the two galaxies still, and they are closing at 109 km/s
+([van der Marel and others](https://arxiv.org/abs/1205.6864)). That is not much less than the flow's speed at
+the outer seam. Their own motion can be worked out without the flow. Start the two together at the Big Bang,
+let them fly apart and fall back under their pull on each other and dark energy's push, and ask that they be
+780,000 parsecs apart today. This is the timing argument of Kahn and Woltjer, from 1959, with dark energy added.
+
+| Mass of the two together, in solar masses | Closing speed today | Furthest apart |
+| --- | --- | --- |
+| 1.9 × 10¹², from the galaxies round the Group | 36 km/s | 0.84 million parsecs, at 10.2 billion years |
+| 3.2 × 10¹², van der Marel and others' figure | 71 km/s | 0.94 million parsecs, at 9.1 billion years |
+| 4.9 × 10¹² | 109 km/s, as measured | 1.04 million parsecs, at 8.5 billion years |
+
+The measured closing speed asks for two and a half times the mass that the galaxies round the Group give.
+Without dark energy the same sum asks for 4.3 × 10¹² solar masses, so dark energy's push raises the answer by
+14%. This gap between two ways of weighing the Local Group is well known, and nothing here closes it.
+
+For the seam it means that the figures above are a rough guide. They are for one moment, with the galaxies
+held still, and with the smaller of the masses.
 
 ## Could the seam feed a halo?
 
@@ -267,22 +342,25 @@ that has had for ever to settle. Ours is 13.8 billion years old, and at the scal
 long. One orbit at half the zero-gravity radius takes three times as long.
 
 **Two bodies ask a question that one body hides.** Round one body, the place where forces balance, the place
-where the flow is slowest and a place where a seam can lie are all the same sphere. Round two bodies they come
-apart, and the model's rules do not yet say which one the outward flow starts from.
+where the flow is slowest and a place where a seam can lie are all the same sphere, and the outward flow is the
+inward flow turned round. Round two bodies none of that holds. The outward flow needs paths of its own. With
+them, the model's rule allows a seam close to the surface of balance, and leaves one number free. The natural
+way to fix that number can be met to 0.6% for the Milky Way and Andromeda, and not exactly.
 
 **The seam is not a source of dark matter.** The supply is too small, the halo is in the wrong place, and the
 idea needs space to be two kinds of fluid at once.
 
 ## What was not done
 
-- **Galaxies that move.** The Milky Way and Andromeda were held at rest. They are falling towards each other at
-  about 110 km/s ([van der Marel and others](https://arxiv.org/abs/1205.6864)), and the flow round moving bodies
-  with dark energy was not worked out.
+- **The flow round galaxies that move.** The two galaxies' own motion was worked out, and the flow was not
+  worked out round them as they move. The seams above are for the Milky Way and Andromeda held still.
 - **A two-body flow in the simulator.** The paths of the flow round two galaxies with dark energy were found on
-  a grid, for this page only. The simulator's own two-body flow does not include dark energy, so nothing was run
-  in it and there is no player.
-- **The shells in the flow's own form.** Shells thrown out at the Big Bang with different energies fit the
-  galaxies. Written as a flow they need space that is not flat, and that was not done.
+  a grid, for this page only. The simulator's own two-body flow does not include dark energy or a third family
+  of paths, so nothing was run in it and there is no player.
+- **A seam that moves.** The seam was found for today. [A Halo That Forms](forming-halo.md) follows the place
+  where the flow can turn round one body over the whole age of the universe. That was not done for two.
+- **Other groups.** The outward flow's paths were taken to be straight far away, as if the Local Group were
+  alone. The nearest other groups of galaxies are a few million parsecs away.
 - **Galaxies as more than points.** Every galaxy here is a single point. The Milky Way's dark halo reaches a
   good part of the way to the distances in the orbit table.
 - **Each galaxy on its own.** The 30 galaxies were set against a flow that is the same in every direction. Their
@@ -291,14 +369,20 @@ idea needs space to be two kinds of fluid at once.
 !!! example "Going further"
     - [If Space Were Dark Energy](dark-energy-space.md): the flow this page uses, and its seam.
     - [If Space Piled Up](dense-space.md): the halo that a steady inflow of space would make.
+    - [Seams](../seams/index.md): the flow's speed added up along a path, and the choice it leaves.
     - [What a Seam Means](../seams/meaning.md): why the flow may jump only across a seam.
     - [Karachentsev and others, The Hubble flow around the Local Group](https://arxiv.org/abs/0811.4610): the 30 galaxies, and the Group's mass from where they are at rest.
     - [Chernin and others](https://arxiv.org/abs/0902.3871): the zero-gravity radius of the Local Group.
 
 *The code: studies/dark_energy_runs.py, part 2, for the orbits and the player. Its runs use the model's
 second-order momentum step, with each step a thousandth of a radian of the motion, and agree with the runs at
-half that step. studies/dark_energy_checks.py, parts 3, 4 and 5, for the halo, the Local Group and the two
-galaxies. The paths of the flow round two galaxies are found by the fast marching method on a grid 10,000 parsecs
-across each square. With no dark energy that method puts the seam between the galaxies about one degree from
-where the simulator's exact two-body flow puts it, and a grid twice as fine gives the same answers to within a
-degree.*
+half that step. studies/dark_energy_checks.py, parts 3, 4 and 5, for the halo, the Local Group and the surface
+of balance round two galaxies. The paths of the flow into the two galaxies are found there by the fast marching
+method on a grid 10,000 parsecs across each square. With no dark energy that method puts the seam between the
+galaxies about one degree from where the simulator's exact two-body flow puts it, and a grid twice as fine gives
+the same answers to within a degree. studies/dark_energy_pair.py for the outward flow's own paths, the seams the
+rule allows and the two galaxies' motion. It uses the same method on a grid of 5,000 parsecs. Round one body,
+where every such seam should be a sphere, its seam is round to 1.5%, and on a grid twice as coarse the seam
+round the two galaxies moves by at most 0.5%. The table of misses uses no grid: it is made from integrals along
+the line through the galaxies. The galaxies' own motion is stepped by a fourth-order Runge–Kutta rule, and steps
+half as long give the same closing speed.*

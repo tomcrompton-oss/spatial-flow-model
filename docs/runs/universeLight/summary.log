@@ -1,0 +1,53 @@
+integrator: the engine's midpoint rule on a flow with flat space and the flow's own time (engine/metric.py), each step 0.002 of the time since the Big Bang, and each path again at half that; integrals by Gauss and Legendre's rule with 200 points
+the universe: H0 = 67.4 km/s for each megaparsec, dark energy 0.685 of the density today (Planck Collaboration 2018), the rest matter, space flat. u = H(t) x, H(t) = HL coth(3 HL t/2), HL = 1.8078e-18 /s
+
+1. light sent outward from one place and followed by the engine until today, 13.796 billion years. the reddening is how far its momentum has fallen, less 1; the distance is how far from where it started it is today
+    sent at 12.4462 billion years, when the universe was 1/1.1 of its size: the engine's reddening 0.0999999 (half the step: 0.1000000), which is -3.2e-07 from 0.1; it has reached 1.4159 billion light years (1.4159), the integral 1.4159, ratio - 1 = -4.4e-07 (-1.1e-07)
+    sent at  8.5863 billion years, when the universe was 1/1.5 of its size: the engine's reddening 0.4999992 (half the step: 0.4999998), which is -3.8e-07 from 0.5; it has reached 6.3646 billion light years (6.3646), the integral 6.3646, ratio - 1 = -3.8e-07 (-9.5e-08)
+    sent at  5.8456 billion years, when the universe was 1/2 of its size: the engine's reddening 0.9999983 (half the step: 0.9999996), which is -4.3e-07 from 1; it has reached 11.0934 billion light years (11.0934), the integral 11.0934, ratio - 1 = -3.4e-07 (-8.6e-08)
+    sent at  3.2734 billion years, when the universe was 1/3 of its size: the engine's reddening 1.9999959 (half the step: 1.9999990), which is -5.2e-07 from 2; it has reached 17.3257 billion light years (17.3257), the integral 17.3257, ratio - 1 = -3.1e-07 (-7.6e-08)
+    sent at  1.1705 billion years, when the universe was 1/6 of its size: the engine's reddening 4.9999863 (half the step: 4.9999966), which is -6.8e-07 from 5; it has reached 25.9164 billion light years (25.9164), the integral 25.9164, ratio - 1 = -2.7e-07 (-6.8e-08)
+    sent at  0.4722 billion years, when the universe was 1/11 of its size: the engine's reddening 9.9999663 (half the step: 9.9999916), which is -8.4e-07 from 10; it has reached 31.4210 billion light years (31.4210), the integral 31.4210, ratio - 1 = -2.5e-07 (-6.3e-08)
+  the reddening is the growth of the universe since the light was sent, as the standard account has it. in the flow it is the light's momentum p falling at dp/dt = -H p: the space the light crosses is spreading, and each part of the way takes a share H dt off it
+
+2. how bright a far source looks. its light is spread over a sphere whose radius is the distance the light has reached, and it is dimmed by (1 + z) twice more: each piece of light carries less, and the pieces arrive less often. so it looks as if it were at (1 + z) times that distance
+  for the same rate of expansion today, 67.4 km/s for each megaparsec, with dark energy 0.685 of the density and with matter alone:
+    reddened by 0.1: it looks 1.557 billion light years away with dark energy and 1.485 with matter alone. with dark energy it is 9.1% fainter, 0.103 magnitudes
+    reddened by 0.5: it looks 9.547 billion light years away with dark energy and 7.986 with matter alone. with dark energy it is 30.0% fainter, 0.388 magnitudes
+    reddened by 1.0: it looks 22.187 billion light years away with dark energy and 16.996 with matter alone. with dark energy it is 41.3% fainter, 0.579 magnitudes
+    reddened by 1.5: it looks 36.547 billion light years away with dark energy and 26.660 with matter alone. with dark energy it is 46.8% fainter, 0.685 magnitudes
+  the ages: 13.80 billion years with dark energy, 9.67 with matter alone (the oldest stars are about 13)
+  against the 40 binned supernovae of the Pantheon sample (Scolnic and others 2018), from z = 0.014 to 1.61. the supernovae's own brightness is not known apart from the rate of expansion, so one number is fitted for each account; the errors are the statistical ones alone. the sum of the squares of the misses over the errors would be about 39 for an account that fits:
+    matter and dark energy in Planck's shares: 55.4, typical miss 0.036 magnitudes; the misses at z = 0.014, 0.10, 0.52 and 0.95: +0.001, +0.067, +0.005, +0.037
+    matter alone: 1469.0, typical miss 0.185 magnitudes; the misses at z = 0.014, 0.10, 0.52 and 0.95: -0.210, -0.057, +0.175, +0.375
+  the share of dark energy that fits best, in steps of 0.005: 0.715 (0.705 to 0.725 for a sum 1 more than the least, 49.7). Planck's, from the sky's oldest light, is 0.685
+  set to agree at the nearest bin, the furthest, z = 1.61, is 0.60 magnitudes fainter than matter alone would have it and -0.09 from matter and dark energy, with an error of 0.07
+
+3. light from where space flows away faster than light. a source whose light reaches us today reddened by z was, when it sent the light, at 1/(1 + z) of the distance the light has since crossed, and space there was flowing away from us at H times that distance
+  the flow at the source was faster than light for every source redder than z = 1.588
+  light sent towards us from each, followed by the engine from the distance the integral gives (step 0.002 of the time since the Big Bang, and half that). it should end on us today:
+    z =  0.5: sent at  8.586 billion years from 4.243 billion light years, where space flowed away at 0.387 c. its furthest from us: 4.243 billion light years at 8.586 billion years, where the flow is 0.3867 c. it ends 4.2e-07 of its starting distance from us (half the step: 1.1e-07), reddened by 0.500000
+    z =  1.0: sent at  5.846 billion years from 5.547 billion light years, where space flowed away at 0.684 c. its furthest from us: 5.547 billion light years at 5.846 billion years, where the flow is 0.6845 c. it ends 4.4e-07 of its starting distance from us (half the step: 1.1e-07), reddened by 1.000000
+    z =  2.0: sent at  3.273 billion years from 5.775 billion light years, where space flowed away at 1.207 c. its furthest from us: 5.852 billion light years at 4.058 billion years, where the flow is 0.9998 c. it ends 5.4e-07 of its starting distance from us (half the step: 1.4e-07), reddened by 1.999999
+    z =  5.0: sent at  1.171 billion years from 4.319 billion light years, where space flowed away at 2.468 c. its furthest from us: 5.852 billion light years at 4.059 billion years, where the flow is 0.9996 c. it ends 9.9e-07 of its starting distance from us (half the step: 2.5e-07), reddened by 4.999997
+    z = 10.0: sent at  0.472 billion years from 2.856 billion light years, where space flowed away at 4.035 c. its furthest from us: 5.852 billion light years at 4.058 billion years, where the flow is 0.9999 c. it ends 1.9e-06 of its starting distance from us (half the step: 4.6e-07), reddened by 9.999992
+  light sent towards us moves at u - c: outward while the flow is faster than light. the flow at any one distance slows as the universe ages, and space carries the light out more slowly than the place where the flow is c moves out, so that place overtakes the light and the light turns towards us
+
+4. the horizons, as distances today
+  with dark energy: light has come 46.96 billion light years since the Big Bang; the flow today is c at 14.51 billion light years
+  with matter alone: light has come 28.99 billion light years since the Big Bang; the flow today is c at 14.51 billion light years
+  with dark energy, light sent today will reach us only from within 16.68 billion light years (the integral taken to 400 times the age). sources further than that are already out of reach; we see them as they were. with matter alone there is no such limit
+  in the far future the flow is steady, u = HL x, and that limit is where it is c: 17.53 billion light years
+
+5. the run to watch: distance from us across, time upward, to 27.6 billion years
+    light that reaches us today reddened by 0.5: sent at 8.586 billion years from 4.243 billion light years; furthest 4.243 billion light years; it ends 4.2e-07 of its starting distance from us
+    the source of that light, moving with space: it is 6.365 billion light years away today and 14.849 at the end (the growth in the universe's size gives 14.849, ratio - 1 = -8.8e-07)
+    light that reaches us today reddened by 1: sent at 5.846 billion years from 5.547 billion light years; furthest 5.547 billion light years; it ends 4.4e-07 of its starting distance from us
+    the source of that light, moving with space: it is 11.093 billion light years away today and 25.881 at the end (the growth in the universe's size gives 25.881, ratio - 1 = -9.1e-07)
+    light that reaches us today reddened by 2: sent at 3.273 billion years from 5.775 billion light years; furthest 5.852 billion light years; it ends 5.4e-07 of its starting distance from us
+    the source of that light, moving with space: it is 17.326 billion light years away today and 40.421 at the end (the growth in the universe's size gives 40.421, ratio - 1 = -9.1e-07)
+    light that reaches us today reddened by 5: sent at 1.171 billion years from 4.319 billion light years; furthest 5.852 billion light years; it ends 9.9e-07 of its starting distance from us
+    the source of that light, moving with space: it is 25.916 billion light years away today and 60.463 at the end (the growth in the universe's size gives 60.463, ratio - 1 = -8.9e-07)
+    light sent towards us today from 8.34 billion light years, 0.5 of the furthest that can reach us: at 25.7 billion years it is -0.04 billion light years away
+    light sent towards us today from 18.35 billion light years, 1.1 of the furthest that can reach us: at 27.6 billion years it is 21.34 billion light years away
+

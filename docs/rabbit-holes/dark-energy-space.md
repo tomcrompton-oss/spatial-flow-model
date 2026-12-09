@@ -403,17 +403,21 @@ that grows has more of it. General relativity keeps the account through dark ene
 the same lesson as in [What Is Kept for Space](space-conservation.md): the volume of space is not a thing that is
 conserved.
 
-[Dark Energy Round a Galaxy](dark-energy-galaxies.md) takes the same flow to the scale of galaxies: orbits near
+Three pages follow from this one. [Light Across the Universe](dark-energy-light.md) sends light through the
+universe's flow and sets it against the supernovae from which dark energy was found.
+[Dark Energy Round a Galaxy](dark-energy-galaxies.md) takes the flow to the scale of galaxies: orbits near
 the zero-gravity radius, the galaxies round our own, two galaxies together, and whether the space made at the
-seam could be dark matter.
+seam could be dark matter. [A Halo That Forms](forming-halo.md) lets a galaxy's halo grow in this universe.
 
 ## What was not done
 
 - **A seam that moves.** The seam here stays at one radius. Before 7.7 billion years there was no zero-gravity
-  radius to put it at, and where the seam was then, and how it moved, were not worked out.
+  radius to put it at. [A Halo That Forms](forming-halo.md) takes this up: the place where the matter round a
+  body is at rest exists at every time, and a seam can follow it outward.
 - **A body that formed.** Einstein and Straus's hole is the neatest case, with the matter outside it undisturbed.
-  A real star or galaxy pulled its matter in over time, and the matter round it is still falling. That case
-  needs space that is not flat.
+  A real star or galaxy pulled its matter in over time, and the matter round it is still falling.
+  [A Halo That Forms](forming-halo.md) works that case out. It keeps space flat, and it needs the clocks to run
+  at different rates from place to place.
 - **The horizons' temperatures were not derived.** The study measures the rate at which light peels away, and
   takes the step from that rate to a temperature from Hawking's and from Gibbons and Hawking's work.
 - **Things that move off the radius in the flow from rest.** That flow was run along a radius only, where it is

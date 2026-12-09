@@ -105,8 +105,17 @@ original question, whether space could supply the energy, is not answered. The v
 was also known already ([Prior Work](../references/prior-work.md)).
 
 The Rabbit Holes look at whether the density of space in the wave picture could have anything to do with dark matter
-or dark energy ([What the Waves Mean](../rabbit-holes/waves-meaning.md)). Those pages are speculation and they find
+or dark energy ([What the Waves Mean](../rabbit-holes/waves-meaning.md)). That page is speculation and it finds
 objections, not answers.
+
+Two groups of pages there go further, and both come out at what is already known. If space is given weight and
+allowed to stream through itself, it makes a galaxy's halo, and what works is cold dark matter in other words
+([Streams That Cross](../rabbit-holes/crossing-streams.md), [A Halo That Forms](../rabbit-holes/forming-halo.md)).
+If space is given a small density that does not thin as space spreads, the model's one rule gives the expanding
+universe with dark energy, and the simulator gives far supernovae the faintness that is measured
+([If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md),
+[Light Across the Universe](../rabbit-holes/dark-energy-light.md)). In both cases the amount is put in by hand. The
+model does not say how much dark matter a galaxy has, or why space should have the density it does.
 
 **The verdict.** A little. The picture explains something about horizons. It predicts nothing new, and no test is
 known on which it differs from general relativity.

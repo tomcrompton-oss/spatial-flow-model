@@ -82,6 +82,8 @@ So what looks new is narrower: not the framework, but what is built with it.
 - That free-fall time fails where the paths of free fall cross.
 - Several streams of dust kept at once as a sum of waves, and the focus of a stream behind a mass.
 - Hawking and Unruh radiation from a flow, and the analogy with sound in a moving fluid.
+- The expanding universe, and a body in a universe with dark energy, written as a flow in flat space, and the
+  secondary infall that builds a halo of cold dark matter.
 - That flat space cannot hold a gravitational wave travelling across it in Painlevé and Gullstrand's form.
 
 ## Other flowing-space proposals
