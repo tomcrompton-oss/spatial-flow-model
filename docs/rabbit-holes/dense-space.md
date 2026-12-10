@@ -30,13 +30,15 @@ It also found the one way to make the books balance: give space a density that r
 density, space behaves exactly like a thin cloud of dust falling from rest far away. The page left it there,
 because nothing in the model fixes the density or needs it.
 
-This page supposes that the density is real. It is the second of three pages on space as a real fluid.
+This page supposes that the density is real. It is the second of three pages on space as a real fluid, and a
+fourth mixes it with the third.
 
 | If space is a fluid that | What it keeps | Page |
 | --- | --- | --- |
 | cannot be squeezed | its volume | [If Space Could Not Be Squeezed](incompressible-space.md) |
 | can be squeezed, and piles up as it falls in | its amount, which is its volume times its density | this one |
 | keeps the same density while its volume changes | its density | [If Space Were Dark Energy](dark-energy-space.md) |
+| behaves as the second where it is dense and as the third where it is thin | its amount when squeezed, and its density when spread | [If Space Were Both](unified-fluid.md) |
 
 There are two questions. What does the density look like round a star and round a galaxy? And if the density has
 weight, so that space pulls on things as matter does, how does it compare with dark matter?
