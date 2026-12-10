@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "darkEnergyPairRuns.prefs.json",
+  "config": "darkEnergyPairRuns.config.json"
+}

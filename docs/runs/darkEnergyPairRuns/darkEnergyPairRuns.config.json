@@ -1,0 +1,153 @@
+{
+  "kind": "config",
+  "version": 1,
+  "results": [
+    {
+      "relative": "beyond_andromeda_inside_2026-12-10_08-20-29.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#2a78d6",
+          "solid",
+          "#2a78d6"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "beyond_andromeda_outside_2026-12-10_08-20-32.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#8a5cd8",
+          "solid",
+          "#8a5cd8"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "across_between_2026-12-10_08-21-01.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#eb6834",
+          "solid",
+          "#eb6834"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "across_outside_2026-12-10_08-21-04.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#1baf7a",
+          "solid",
+          "#1baf7a"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "beyond_milky_way_between_2026-12-10_08-21-08.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#d6453d",
+          "solid",
+          "#d6453d"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    },
+    {
+      "relative": "thrown_2026-12-10_08-21-10.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#d6a21e",
+          "solid",
+          "#d6a21e"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": [],
+      "width": 2
+    }
+  ],
+  "selected": null,
+  "background": null,
+  "timeInterval": ""
+}

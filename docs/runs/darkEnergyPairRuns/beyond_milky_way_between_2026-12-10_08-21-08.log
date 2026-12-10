@@ -1,0 +1,5 @@
+bodies: 2
+body 1: mass 1.700091e+42 kg (8.55e+11 MS)  x -1.323756e+22 m  y 0.000000e+00 m  black
+body 2: mass 2.077888e+42 kg (1.045e+12 MS)  x 1.083073e+22 m  y 0.000000e+00 m  black
+let go at rest beyond the Milky Way, at 1,490 kpc, inside the seam and outside the point of balance, starting in the Milky Way's region: it passes 3 Mpc after 65.654 billion years (half the step: 65.656). it crosses from the Milky Way's region into the universe's region at 13.38 billion years, at (-1495, 0) kpc. it took 7591 steps. Newton's gravity with the push H^2 r has it 0.001 kpc from where the simulator has it at that time, (-3000.1, 0.0) kpc (Newton's own steps halved move it 1.4e-09 kpc); at half the step the simulator ends 0.001 kpc from Newton's
+backgrounds: darkEnergyPairRuns.backgrounds.json

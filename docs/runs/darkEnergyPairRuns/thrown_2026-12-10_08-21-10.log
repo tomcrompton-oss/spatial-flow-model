@@ -1,0 +1,5 @@
+bodies: 2
+body 1: mass 1.700091e+42 kg (8.55e+11 MS)  x -1.323756e+22 m  y 0.000000e+00 m  black
+body 2: mass 2.077888e+42 kg (1.045e+12 MS)  x 1.083073e+22 m  y 0.000000e+00 m  black
+thrown at 250 km/s from 250 kpc to the side of the Milky Way, 60 degrees from the line towards Andromeda, starting in the Milky Way's region: it passes 3 Mpc after 14.173 billion years (half the step: 14.163). it crosses from the Milky Way's region into Andromeda's region at 2.71 billion years, at (-79, -750) kpc, then from Andromeda's region into the universe's region at 5.95 billion years, at (343, -1261) kpc. it took 2844 steps. Newton's gravity with the push H^2 r has it 0.005 kpc from where the simulator has it at that time, (1462.8, -2622.1) kpc (Newton's own steps halved move it 2.2e-11 kpc); at half the step the simulator ends 0.003 kpc from Newton's
+backgrounds: darkEnergyPairRuns.backgrounds.json

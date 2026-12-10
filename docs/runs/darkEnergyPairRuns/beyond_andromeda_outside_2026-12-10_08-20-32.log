@@ -1,0 +1,5 @@
+bodies: 2
+body 1: mass 1.700091e+42 kg (8.55e+11 MS)  x -1.323756e+22 m  y 0.000000e+00 m  black
+body 2: mass 2.077888e+42 kg (1.045e+12 MS)  x 1.083073e+22 m  y 0.000000e+00 m  black
+let go at rest beyond Andromeda, at 1.03 of the distance to the seam, starting in the universe's region: it passes 3 Mpc after 43.814 billion years (half the step: 43.816). it crosses no seam. it took 4453 steps. Newton's gravity with the push H^2 r has it 0.001 kpc from where the simulator has it at that time, (3000.5, 0.0) kpc (Newton's own steps halved move it 1.6e-11 kpc); at half the step the simulator ends 0.001 kpc from Newton's
+backgrounds: darkEnergyPairRuns.backgrounds.json
