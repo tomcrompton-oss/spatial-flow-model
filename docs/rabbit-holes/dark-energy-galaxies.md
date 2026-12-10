@@ -7,7 +7,7 @@
     - A circular orbit round a galaxy is possible only inside the zero-gravity radius, and is steady only inside 0.63 of it. For the Milky Way that is 770,000 parsecs, where one orbit would take 64 billion years.
     - The simulator's orbits in this flow agree with Newton's gravity with dark energy's push added. An oval orbit turns slowly forward, by the amount a known formula gives.
     - The galaxies near our own are moving out much faster than the flow that starts from rest. They still carry the speed that the Big Bang gave them. Shells of matter thrown out at the Big Bang and slowed by the Local Group's pull fit them well.
-    - Round two galaxies the outward flow cannot be the inward flow turned round. Given paths of its own, which run straight out far away, it meets the galaxies' inflow at a seam that the model's rule allows. That seam is within 7% of the surface where pull and push balance, and one number is left to choose, as it is round one body.
+    - Round two galaxies the outward flow cannot be the inward flow turned round. Given paths of its own, which run straight out far away, it meets the galaxies' inflow at a seam that the model's rule allows. That seam is within 7% of the surface where pull and push balance, and one number is left to choose, as it is round one body. The simulator runs bodies through this flow and across both of its seams, and they move as Newton's gravity with dark energy's push says.
     - The Milky Way and Andromeda are not at rest. Their closing speed, 109 km/s, asks for two and a half times the mass that the galaxies round them give.
     - If the space made at the seam piled up as it fell in, it would bring a twentieth of the inflow that the Milky Way's halo needs, and it would make every body grow without limit.
 
@@ -215,7 +215,9 @@ Far away it runs straight out from the Group, whatever the two galaxies are doin
 does. So a second study treats the far universe as the model treats a body: as a place that space flows to.
 There are then three such places, the two galaxies and the far universe, and each has its own family of paths.
 The paths to the far universe are found in the same way as the paths to a galaxy. They start far out, where
-they are straight, and are worked inward.
+they are straight, and are worked inward. This was done twice. The second study works all three families out on
+a grid, as the earlier study did. A third study traces each path on its own, which is closer, and the figures
+below are its figures.
 
 Between two flows of this kind the seam rule takes a simple form. Each flow has its own $S$, the flow's speed
 added up along its path, as on the page [Seams](../seams/index.md). The two flows agree along a surface exactly
@@ -226,18 +228,21 @@ and there is one for each value of the difference.
 | --- | --- | --- |
 | Straight beyond Andromeda | 1.47 million parsecs | 1.47 million parsecs |
 | Across the line through the two galaxies | 1.32 million parsecs | 1.25 million parsecs |
-| Straight beyond the Milky Way | 1.49 million parsecs | 1.51 million parsecs |
+| Straight beyond the Milky Way | 1.49 million parsecs | 1.49 million parsecs |
 
-*The seam in the last column is the one that passes through the point of balance beyond Andromeda.*
+*The seam in the last column is the one that passes through the point of balance beyond Andromeda. Beyond the
+Milky Way it is 9,000 parsecs further out than the surface of balance, which the rounding hides. The grid put it
+at 1.47, 1.25 and 1.51 million parsecs. The grid is rough close to the galaxies, and that moved its seam beyond
+the Milky Way by 14,000 parsecs.*
 
-On this seam the flow along it is the same from the two sides to a part in a thousand of the flow's speed, which
-is as well as the grid can say. The flow does not cross the seam squarely. It is up to 12 degrees off, and
-nothing in the rule asks it to be square, now that the two sides have different paths. The seam is within 7% of
-the surface of balance everywhere. It is 22% longer along the line through the galaxies than across it, where
-the surface of balance is 12% longer.
+On this seam the flow along it is the same from the two sides to a part in 70,000 of the flow's speed, where the
+grid could say only a part in a thousand. The flow does not cross the seam squarely. It is up to 12 degrees off,
+and nothing in the rule asks it to be square, now that the two sides have different paths. The seam is within 7%
+of the surface of balance everywhere. Its greatest distance from the centre, along the line through the
+galaxies, is 21% more than its least, where the surface of balance is 12% longer than it is wide.
 
 The flow's speed on the seam is between 132 and 137 km/s, and it leaves the seam on both sides, so the jump
-across it is about 270 km/s. Space is made there at 0.97 of the rate at which it is made on the seam round one
+across it is about 270 km/s. Space is made there at 0.96 of the rate at which it is made on the seam round one
 body of the whole mass.
 
 **Which seam.** The rule allows a whole family of seams, and something else has to pick one. Round one body it
@@ -264,9 +269,46 @@ not give the last number, and the natural way of choosing it cannot be met exact
 **The seam between the two.** Each galaxy has its own region of inward flow, and the two regions meet at a
 seam, as in [The Two Body Problem](../part2/two-body-problem.md). It passes through the point of balance between the galaxies, which is
 371,000 parsecs from the Milky Way, a little less than half way. That seam meets the outer one on a ring about
-94 degrees round from the direction of Andromeda, 1.24 million parsecs from the centre of mass. Three flows
+95 degrees round from the direction of Andromeda, 1.23 million parsecs from the centre of mass. Three flows
 meet on that ring: Andromeda's, the Milky Way's and the universe's. Dark energy moves the seam between the
 galaxies by less than half a degree.
+
+**In the simulator.** The traced paths give the flow's direction smoothly enough for the model's simulator, which
+the grid's did not. Space that moves with the traced flow falls at Newton's gravity with the push added, to a
+part in 3,000 or better at every one of 3,000 places tried, and to two parts in a million or better at half of
+them. So the simulator was given this flow, with its three regions and its two seams. A body that crosses either
+seam crosses it by the rule that the model uses at every seam: it keeps its energy and its momentum along the
+seam.
+
+The player shows six bodies in this flow, followed for 150 billion years. The Milky Way is on the left and
+Andromeda on the right. The closed dashed line is the outer seam, and the dashed line between the galaxies is
+the seam where their two inflows meet. The second closed line, just outside the outer seam above and below the
+galaxies, is the surface of balance. The arrows are the flow of space.
+
+<iframe src="../../viewer/index.html?player&run=../runs/darkEnergyPairRuns/darkEnergyPairRuns.full.json" width="100%" height="560" loading="lazy" title="Six bodies round two galaxies in dark energy"></iframe>
+
+*Six bodies round the Milky Way and Andromeda, held still, in the real dark energy. Press play.*
+
+| Body | How it starts | What it does |
+| --- | --- | --- |
+| Blue | At rest beyond Andromeda, at 0.97 of the distance to the seam | Falls into Andromeda, taking 33 billion years |
+| Purple | At rest beyond Andromeda, at 1.03 of the distance to the seam | Drifts away, passing 3 million parsecs after 44 billion years |
+| Orange | At rest across the line through the galaxies, 1.29 million parsecs out, which is outside the seam and inside the surface of balance | Falls inward through the outer seam after 14 billion years, passes between the galaxies after 89 billion, and goes out through the outer seam on the far side after 131 billion |
+| Green | At rest across the line, 1.36 million parsecs out, which is outside both | Drifts away, passing 3 million parsecs after 51 billion years |
+| Red | At rest beyond the Milky Way, 1.490 million parsecs out, which is inside the seam and outside the point of balance | Drifts outward through the seam after 13 billion years, and passes 3 million parsecs after 66 billion |
+| Gold | Thrown at 250 km/s from beside the Milky Way | Crosses the seam between the galaxies after 2.7 billion years and the outer seam after 6.0 billion, and passes 3 million parsecs after 14 billion |
+
+The orange and red bodies show that the seam is not the watershed. The orange body starts in space that is
+flowing outward, and it falls inward all the same. The red body starts in space that is flowing inward, and it
+drifts away. What a body at rest does is settled by the pull and the push where it is. The seam is only where the
+flow changes from one family of paths to another, and a slow body that crosses it keeps its speed and its
+direction.
+
+Each path was also worked out directly from Newton's gravity with the push $H^2r$ added. Five of the
+simulator's paths end within 5 parsecs of Newton's, after as much as 66 billion years. The orange body ends
+within 1,000 parsecs of Newton's after 150 billion years, at 1.9 million parsecs from the centre. It passes
+8,000 parsecs from the point of balance between the galaxies, where the smallest difference between two paths
+grows.
 
 **The galaxies are not at rest.** All of this holds the two galaxies still, and they are closing at 109 km/s
 ([van der Marel and others](https://arxiv.org/abs/1205.6864)). That is not much less than the flow's speed at
@@ -354,9 +396,9 @@ idea needs space to be two kinds of fluid at once.
 
 - **The flow round galaxies that move.** The two galaxies' own motion was worked out, and the flow was not
   worked out round them as they move. The seams above are for the Milky Way and Andromeda held still.
-- **A two-body flow in the simulator.** The paths of the flow round two galaxies with dark energy were found on
-  a grid, for this page only. The simulator's own two-body flow does not include dark energy or a third family
-  of paths, so nothing was run in it and there is no player.
+- **Light across the outer seam.** The traced flow round the two galaxies is part of the study that made the
+  player, and the simulator's own two-body flow still does not include dark energy. Only slow bodies were run
+  through it. Light was not sent across the outer seam.
 - **A seam that moves.** The seam was found for today. [A Halo That Forms](forming-halo.md) follows the place
   where the flow can turn round one body over the whole age of the universe. That was not done for two.
 - **Other groups.** The outward flow's paths were taken to be straight far away, as if the Local Group were
@@ -384,5 +426,13 @@ the same answers to within a degree. studies/dark_energy_pair.py for the outward
 rule allows and the two galaxies' motion. It uses the same method on a grid of 5,000 parsecs. Round one body,
 where every such seam should be a sphere, its seam is round to 1.5%, and on a grid twice as coarse the seam
 round the two galaxies moves by at most 0.5%. The table of misses uses no grid: it is made from integrals along
-the line through the galaxies. The galaxies' own motion is stepped by a fourth-order Runge–Kutta rule, and steps
+the line through the galaxies. studies/dark_energy_pair_runs.py for the traced paths, the seam in the table and
+the player. It traces 4,096 paths out of each galaxy and 4,096 inward from a circle 30 million parsecs out, by
+fourth-order Runge–Kutta steps, into tables with 100 rows for each factor of ten in distance. With tables twice
+as fine the seam moves by less than a tenth of a parsec, and with the far circle at 3 million parsecs, where the
+grid has its own, by at most 1,500 parsecs. Its bodies use the model's second-order momentum step, with each
+step a thousandth of the distance to the nearer galaxy divided by the faster of the body's speed and the flow's.
+At half that step the five paths again end within 5 parsecs of Newton's. The orange body's difference does not
+shrink steadily with the step: it is 185 parsecs at the full step and 731 at half, and with tables twice as fine
+108 and 37. The galaxies' own motion is stepped by a fourth-order Runge–Kutta rule, and steps
 half as long give the same closing speed.*

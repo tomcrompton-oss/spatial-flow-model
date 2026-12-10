@@ -150,7 +150,7 @@ wave's flow at each place and time.
 | Streams That Cross | `crossing_streams.py` |
 | If Space Were Dark Energy, Dark Energy Round a Galaxy | `dark_energy_checks.py`, `dark_energy_runs.py` |
 | Light Across the Universe | `universe_light.py` |
-| Dark Energy Round a Galaxy | `dark_energy_pair.py` |
+| Dark Energy Round a Galaxy | `dark_energy_pair.py`, `dark_energy_pair_runs.py` |
 | A Halo That Forms | `forming_halo.py` |
 | Two Flows at Once, and its pages | `flow_superposition.py`, `three_waves.py` |
 | One Time or Many | `light_two_rays.py` |
