@@ -482,8 +482,9 @@ An early reading of a solution as a flow.
 
 The sources behind the rabbit holes [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md),
 [Light Across the Universe](../rabbit-holes/dark-energy-light.md),
-[Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md) and
-[A Halo That Forms](../rabbit-holes/forming-halo.md).
+[Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md),
+[A Halo That Forms](../rabbit-holes/forming-halo.md) and
+[If Space Were Both](../rabbit-holes/unified-fluid.md).
 
 **A. Einstein and E. G. Straus, "The influence of the expansion of space on the gravitation fields surrounding the individual stars", *Reviews of Modern Physics* 17, 120–124 (1945).** [doi:10.1103/RevModPhys.17.120](https://doi.org/10.1103/RevModPhys.17.120)
 A star in an empty hole in an expanding universe. [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md).
@@ -538,6 +539,26 @@ The Milky Way's mass and the density of dark matter at the Sun. [If Space Piled 
 **J. A. Fillmore and P. Goldreich, "Self-similar gravitational collapse in an expanding universe", *The Astrophysical Journal* 281, 1–8 (1984).** [doi:10.1086/162070](https://doi.org/10.1086/162070) ·
 **E. Bertschinger, "Self-similar secondary infall and accretion in an Einstein–de Sitter universe", *The Astrophysical Journal Supplement Series* 58, 39 (1985).**
 Secondary infall: a halo built by shell after shell of matter that stops, falls back and passes through the centre. [A Halo That Forms](../rabbit-holes/forming-halo.md).
+
+**A. Yu. Kamenshchik, U. Moschella and V. Pasquier, "An alternative to quintessence", *Physics Letters B* 511, 265–268 (2001).** [arXiv:gr-qc/0103004](https://arxiv.org/abs/gr-qc/0103004) ·
+**M. C. Bento, O. Bertolami and A. A. Sen, "Generalized Chaplygin gas, accelerated expansion and dark energy–matter unification", *Physical Review D* 66, 043507 (2002).** [arXiv:gr-qc/0202064](https://arxiv.org/abs/gr-qc/0202064)
+The Chaplygin gas and its generalised form: one fluid that behaves as dust when dense and as dark energy when thin. [If Space Were Both](../rabbit-holes/unified-fluid.md).
+
+**N. Bilić, G. B. Tupper and R. D. Viollier, "Unification of dark matter and dark energy: the inhomogeneous Chaplygin gas", *Physics Letters B* 535, 17–21 (2002).** [arXiv:astro-ph/0111325](https://arxiv.org/abs/astro-ph/0111325)
+The fluid gathered into clumps, where it behaves as dark matter. [If Space Were Both](../rabbit-holes/unified-fluid.md).
+
+**H. B. Sandvik, M. Tegmark, M. Zaldarriaga and I. Waga, "The end of unified dark matter?", *Physical Review D* 69, 123524 (2004).** [arXiv:astro-ph/0212114](https://arxiv.org/abs/astro-ph/0212114)
+How the fluid's pressure stops clumps from growing, and the limit this puts on it from the pattern of galaxies. [If Space Were Both](../rabbit-holes/unified-fluid.md).
+
+**V. F. Mukhanov, H. A. Feldman and R. H. Brandenberger, "Theory of cosmological perturbations", *Physics Reports* 215, 203–333 (1992).**
+The equation for how a clump grows in a universe of one fluid with pressure. [If Space Were Both](../rabbit-holes/unified-fluid.md).
+
+**D. Clowe and others, "A direct empirical proof of the existence of dark matter", *The Astrophysical Journal* 648, L109–L113 (2006).** [arXiv:astro-ph/0608407](https://arxiv.org/abs/astro-ph/0608407)
+The Bullet Cluster: two clusters of galaxies whose dark matter passed through each other while their gas did not. [If Space Were Both](../rabbit-holes/unified-fluid.md).
+
+**L. Berezhiani and J. Khoury, "Theory of dark matter superfluidity", *Physical Review D* 92, 103510 (2015).** [arXiv:1507.01019](https://arxiv.org/abs/1507.01019) ·
+**E. P. Verlinde, "Emergent gravity and the dark universe", *SciPost Physics* 2, 016 (2017).** [arXiv:1611.02269](https://arxiv.org/abs/1611.02269)
+Two proposals that tie the acceleration at which galaxies' halos start to count to a fluid inside galaxies, or to dark energy. [If Space Piled Up](../rabbit-holes/dense-space.md), [If Space Were Both](../rabbit-holes/unified-fluid.md).
 
 ## Numerical methods
 

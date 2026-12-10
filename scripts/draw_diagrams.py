@@ -3040,6 +3040,47 @@ def tailtube():
   return W, H, shapes
 
 
+def unifiedfluid():
+  """how each fluid's density changes as a piece of it spreads, on scales of powers of ten. dust keeps its amount, so
+  its density falls as the volume grows; dark energy keeps its density; the Chaplygin gas (alpha 1, rho^2 = 1 + 1/V^2,
+  its two parts equal at V = 1) is the one when squeezed and the other when spread. marked on it, the halo at the Sun
+  (1.4 x 10^5 times the thinnest density, studies/unified_fluid.py part 3) and the universe today"""
+  W, H = 780, 450
+  x0, x1, base, top = 120, 730, 370, 70
+  lo, hi, ylo, yhi = -5.5, 2.0, -0.5, 5.5
+  P = lambda x, y: (x0 + (x1 - x0)*(x - lo)/(hi - lo), base - (base - top)*(y - ylo)/(yhi - ylo))
+  sup = {'-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵'}
+  power = lambda n: '1' if n == 0 else '10' if n == 1 else '10' + ''.join(sup[c] for c in str(n))
+  shapes = [text((x0 + x1)/2, 30, 'How the density of each fluid changes as a piece of it spreads', 'ink', 1.0, anchor='middle'),
+            line((x0, base), (x1 + 10, base), 'ink', width=0.8), line((x0, base), (x0, top - 12), 'ink', width=0.8),
+            text((x0 + x1)/2, base + 42, 'the volume of the piece', 'ink', 0.85, anchor='middle'),
+            text(x0 - 12, top - 22, 'its density, over the thinnest the fluid can be', 'ink', 0.85)]
+  for n in range(-5, 3):
+    x, _ = P(n, 0)
+    shapes += [line((x, base), (x, base + 5), 'ink', width=0.8), text(x, base + 21, power(n), 'ink', 0.8, anchor='middle')]
+  for n in range(0, 6):
+    _, y = P(0, n)
+    shapes += [line((x0 - 5, y), (x0, y), 'ink', width=0.8), text(x0 - 9, y + 4, power(n), 'ink', 0.8, anchor='end')]
+  shapes += poly([P(lo, -lo), P(-ylo, ylo)], 'faint', 1.6, dash=True)
+  shapes += poly([P(lo, 0), P(hi, 0)], 'faint', 1.6, dash=True)
+  pts = [P(lo + (hi - lo)*k/300, 0.5*math.log10(1 + 10**(-2*(lo + (hi - lo)*k/300)))) for k in range(301)]
+  shapes += poly(pts, 'u', 2.2)
+  halo = math.log10(1.41e5)
+  today = (-0.5*math.log10(1/0.685 - 1), 0.5*math.log10(1/0.685))
+  for (x, y), words, dx, dy in (((-halo, halo), "the Milky Way's halo at the Sun", 14, 4),
+                                (today, 'the universe today', 8, 20)):
+    px, py = P(x, y)
+    shapes += [ellipse(px, py, 4.5, 4.5, 'v', 0, 'v'), text(px + dx, py + dy, words, 'ink', 0.82)]
+  a, b = P(-2.6, 2.6), P(0.35, 0)
+  shapes += [text(a[0] + 12, a[1] - 14, 'squeezed, it keeps its amount, as dust does', 'ink', 0.82),
+             text(b[0] + 20, b[1] - 58, 'spread, it keeps its density,', 'ink', 0.82),
+             text(b[0] + 20, b[1] - 42, 'as dark energy does', 'ink', 0.82)]
+  ky = H - 22
+  shapes += [line((120, ky), (154, ky), 'u', width=2.2), text(162, ky + 5, 'the fluid of this page', 'ink', 0.85),
+             line((350, ky), (384, ky), 'faint', dash=True, width=1.6), text(392, ky + 5, 'dust, and dark energy, each alone', 'ink', 0.85)]
+  return W, H, shapes
+
+
 DIAGRAMS = {'seamkinds': seamkinds, 'seamclosed': seamclosed, 'wavering': wavering, 'wavedirections': wavedirections, 'spinswirl': spinswirl, 'seamwhy': seamwhy, 'seamprofile': seamprofile, 'seamlevels': seamlevels, 'seamrule': seamrule, 'seamframes': seamframes, 'seamfold': seamfold, 'ants': ants, 'vectors': vectors, 'steps': steps, 'apple': apple, 'parallel': parallel, 'regions': regions, 'carried': carried, 'passing': passing, 'redshift': redshift, 'bending': bending, 'precession': precession, 'shapiro': shapiro,
             'funnel': funnel, 'falling': falling,
             'spacefall': spacefall, 'twister': twister, 'twobodies': twobodies, 'movingbodies': movingbodies, 'pipeline': pipeline, 'classes': classes, 'midpoint': midpoint, 'onepotential': onepotential, 'squeeze': squeeze, 'selfmoving': selfmoving, 'othersflow': othersflow, 'ownspace': ownspace, 'grazing': grazing, 'desitter': desitter, 'jupiterrays': jupiterrays, 'carrying': carrying, 'peeling': peeling, 'pairs': pairs, 'dumbhole': dumbhole, 'hollowsphere': hollowsphere, 'shelloptions': shelloptions, 'potentialflow': potentialflow, 'threebodies': threebodies, 'watershed': watershed, 'stretched': stretched, 'lunarranging': lunarranging, 'jupiterlight': jupiterlight, 'bounce': bounce, 'reverse': reverse, 'outflow': outflow}
@@ -3057,7 +3098,8 @@ for _name, _make in (('gravitywell', gravitywell), ('gravitycurves', gravitycurv
 
 for _name, _make in (('parcelshape', parcelshape), ('parcelvolume', parcelvolume), ('twoflows', twoflows),
                      ('flowfringes', flowfringes), ('meanflow', meanflow), ('tailwave', tailwave),
-                     ('onewave', onewave), ('seamorstreams', seamorstreams), ('tailtube', tailtube)):
+                     ('onewave', onewave), ('seamorstreams', seamorstreams), ('tailtube', tailtube),
+                     ('unifiedfluid', unifiedfluid)):
   DIAGRAMS[_name] = _make
   FOLDER[_name] = os.path.join(ROOT, 'docs', 'rabbit-holes', 'images')
 

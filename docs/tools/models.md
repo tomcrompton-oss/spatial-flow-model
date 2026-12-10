@@ -152,6 +152,7 @@ wave's flow at each place and time.
 | Light Across the Universe | `universe_light.py` |
 | Dark Energy Round a Galaxy | `dark_energy_pair.py`, `dark_energy_pair_runs.py` |
 | A Halo That Forms | `forming_halo.py` |
+| If Space Were Both | `unified_fluid.py` |
 | Two Flows at Once, and its pages | `flow_superposition.py`, `three_waves.py` |
 | One Time or Many | `light_two_rays.py` |
 | Two Checks on Every Model | `conserved_quantities.py`, `flow_gravity.py` |

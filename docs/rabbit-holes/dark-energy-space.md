@@ -21,13 +21,15 @@
 
 ## The question
 
-This is the third of three pages on what the flow would be if space were a real fluid.
+This is the third of three pages on what the flow would be if space were a real fluid. A fourth mixes the second
+and the third.
 
 | If space is a fluid that | What it keeps | Page |
 | --- | --- | --- |
 | cannot be squeezed | its volume | [If Space Could Not Be Squeezed](incompressible-space.md) |
 | can be squeezed, and piles up as it falls in | its amount, which is its volume times its density | [If Space Piled Up](dense-space.md) |
 | keeps the same density while its volume changes | its density | this one |
+| behaves as the second where it is dense and as the third where it is thin | its amount when squeezed, and its density when spread | [If Space Were Both](unified-fluid.md) |
 
 The third kind is not like any fluid on a kitchen table. Squeeze it into half the volume and its density is
 unchanged, so half of it has gone. Let it spread into twice the volume and there is twice as much of it. The one

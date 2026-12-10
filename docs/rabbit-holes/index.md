@@ -86,6 +86,9 @@ These pages answer questions that the main text does not need to ask.
 - **[A Halo That Forms](forming-halo.md)** *Detour.* The halo of Streams That Cross, grown from a small seed over the age
   of the universe. Space stays flat, with the clocks carrying whatever does not move with the flow. The halo has
   about the Milky Way's mass, dark energy stops its growth, and it is the standard account of cold dark matter.
+- **[If Space Were Both](unified-fluid.md)** *Wrong turn.* One fluid that is dark matter where it is dense and dark
+  energy where it is thin, the Chaplygin gas. The model describes a universe made of it, and the supernovae cannot
+  tell it from ours, but its pressure stops galaxies from forming unless it is dark matter and dark energy side by side.
 - **[Two Flows at Once](superposition.md)** *Detour.* Whether space could be both bodies' flows at once, as waves are. It can,
   and nothing measurable changes: light follows general relativity's path in either stream, and with both kept no
   space is made at the seam. It is a group of eight pages, which also cover the wave's length, three bodies, how
