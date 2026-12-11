@@ -3,7 +3,8 @@
 December 2026. This is a working note, not a website page. It proposes how the model could carry the trace-free part of
 space's evolution as a field on a grid, instead of putting general relativity's quadrupole physics in by formula. It
 covers the field's equation, the grid, the boundaries that let waves leave, the checks, and the smallest first
-experiment. Nothing here has been built yet.
+experiment. The first experiment has since been built (`engine/wave_field.py`, `studies/wave_field.py`); the
+section "What the first experiment found" at the end gives its results, and two corrections it made to this design.
 
 ## Where things stand
 
@@ -43,10 +44,10 @@ each $f_m$ obeys the three-dimensional wave equation with the term $-m^2 f_m/(r^
 symmetry assumed. The orbital plane is $\theta = \pi/2$ on every grid, so the viewer can still show the field in the
 plane as $\sum_m f_m(r, \pi/2)\,e^{im\varphi}$.
 
-How many $m$ are needed:
-- For equal masses, the quadrupole wave is $m = 2$, and $m = 0$ carries its non-radiating part.
-- For unequal masses, the next order (the mass octupole and the current quadrupole) adds $m = 1$ and $m = 3$.
-- $m = 4$ enters only at the order after that.
+How many $m$ are needed depends on what is carried (next section). A Cartesian component's $m$ is its azimuthal
+number as a function, which for a tensor is not the wave's: the wave's own number is the component's $m$ plus its spin
+weight (2 for $H$ below, 0 for the trace parts). At the leading order, a binary's waves are in $H$'s $m = 0$ and the
+trace parts' $m = \pm2$. The next order, for unequal masses, adds $H$'s $m = \pm1$ and the trace parts' $m = \pm1, \pm3$.
 
 So two grids reach the leading order, and four reach the waves' next order. That next order is the open item in Part
 5 ("What is left").
@@ -60,8 +61,10 @@ it is read. Far away that is algebraic: project across the direction $\mathbf n$
 
 For a binary in the plane $z = 0$, reflection in that plane makes $\bar h_{xz}$ and $\bar h_{yz}$ zero. That leaves
 $\bar h_{xx}$, $\bar h_{xy}$, $\bar h_{yy}$ and $\bar h_{zz}$. It is simpler to carry the combinations
-$H = \bar h_{xx} - \bar h_{yy} + 2i\bar h_{xy}$, $\bar h_{xx} + \bar h_{yy}$ and $\bar h_{zz}$, because a binary turning
-at $\Omega$ puts $H$ mostly in $m = 2$ and the others mostly in $m = 0$. Each grid point carries the field and its rate,
+$H = \bar h_{xx} - \bar h_{yy} + 2i\bar h_{xy}$, $\bar h_{xx} + \bar h_{yy}$ and $\bar h_{zz}$. A binary turning
+at $\Omega$ makes $H(\mathbf x, t) = e^{2i\Omega t}H(\text{turned }\mathbf x, 0)$, so $H$'s $m$-th part goes as
+$e^{i(2-m)\Omega t}$ and radiates at $2\Omega$ in $m = 0$. The trace parts go as $e^{-im\Omega t}$ and radiate in
+$m = 2$. (This note first said the reverse, and the first experiment corrected it.) Each grid point carries the field and its rate,
 in first-order form, stepped by the method of lines (fourth-order differences in space, RK4 in time).
 
 The model's own variables are $(\gamma, K)$ in its slicing. Carrying $\bar h$ in harmonic form is a choice of gauge for
@@ -90,7 +93,8 @@ sampled on rings. That is cheap, because the source falls off as $r^{-4}$ and so
 - **Reading.** The wave is read at 5 to 10 wavelengths, so the grid reaches about 20 wavelengths, or 300–600 $a$.
 - **Angle.** $\theta$ is uniform, with 32 to 64 points from axis to axis. On the axis, $f_m \propto \sin^{|m|}\theta$
   sets the regularity condition, which is easiest to impose by extending the grid across the axis with parity
-  $(-1)^m$.
+  $(-1)^m$. (As built, the angle is held by modes instead: one $(\ell, m)$ per row of the grid. In flat space the
+  modes do not mix, so that is exact and the axis needs no care. A background that mixes them would need the points.)
 - **Time step.** The time step is set by the innermost cell: $\Delta t \approx 0.5\,\Delta r_{\min}/c$. At
   $v/c = 0.1$ that is about 3000 steps an orbit. Each grid is about $400\times64$ points with three components, so
   numpy runs a few hundred orbits in minutes.
@@ -149,7 +153,8 @@ model's reaction until then.
 
 ## The smallest first experiment
 
-**One grid ($m = 2$), one component ($H$), flat space, a Newtonian circular binary on a given path, no reaction.**
+**One component ($H$, in $m = 0$), flat space, a Newtonian circular binary on a given path, no reaction.** (As
+built, $P$ and $Z$ in $m = 2$ were carried too, because they cost little and the power needs them.)
 
 0. **Step zero, the grid alone.** Use a smooth source, a Gaussian blob of width $a/2$ whose second moment turns at
    $\Omega$, with a prescribed $\ddot Q$. Read $H$ at 5, 7 and 10 wavelengths and compare with the quadrupole formula
@@ -184,3 +189,65 @@ After that, in order:
 - **Cost of an inspiral.** Peters' check from 200 km to 60 km takes thousands of orbits at 3000 steps an orbit. Run it
   at larger $x$, or measure the flux over a few orbits at several radii and integrate Peters' equation from those
   rates.
+
+## What the first experiment found
+
+Built as `engine/wave_field.py`, the stepper, and `studies/wave_field.py`, the cases. The run is
+`logs/modelChecks/waveField_2026-12-11_20-20-03/`, with the output in `notes/review/scratch/wave_field.txt`.
+
+**What was run.**
+- **The binary:** two 1.4-solar-mass bodies on Newton's circle at $x = 0.01$ ($a = 414$ km).
+- **What is carried:** $H$ in $m = 0$ ($\ell = 0, 2, 4$), and $P$ and $Z$ in $m = 2$ ($\ell = 2, 4$).
+- **The grid:** a stretched radial grid, 0.025 $a$ near the centre and 0.75 $a$ far out (41 points a wavelength),
+  with fourth-order differences and RK4.
+- **The edge:** Sommerfeld's condition behind a sponge 4 wavelengths wide, with the edge at 16 wavelengths.
+- **The reading:** at 4 wavelengths, after 44 wave periods.
+
+**The grid.**
+- **Step zero:** a smooth source matches the exact outgoing solution to 2 × 10⁻⁴ in amplitude and 7 × 10⁻⁵ rad in
+  phase.
+- **The binary:** every mode matches the exact solution for its own projected source to 10⁻³.
+- **Convergence:** with both steps halved, H's far amplitude changes by 1 × 10⁻⁵. With the edge moved out to 24
+  wavelengths, it changes by 2 × 10⁻⁵.
+
+**Against the quadrupole formula.**
+
+| Case | H's far amplitude over the formula's | Power over the formula's |
+| --- | --- | --- |
+| Smeared bodies, $W = 0.1$ | 0.96826 | 0.93670 |
+| The same, grid halved | 0.96824 | 0.93667 |
+| $W = 0.05$ (grid halved) | 0.99083 | 0.98089 |
+| Point bodies, by Richardson's rule in $W^2$ | **0.99836** | **0.99585** |
+| Without the cross stress (the control) | 0.49907 | 0.24907 |
+| $x = 0.0025$, $W = 0.1$ | 0.96957 | 0.93985 |
+
+- **The control:** without the cross stress the wave is half and the power a quarter, as `wave_source.py` predicted.
+  So the field's own stress makes half of a circular binary's wave on the grid as well.
+- **What is left:** for point bodies, $-1.6\times10^{-3}$ in amplitude and $-4.2\times10^{-3}$ in power at $x = 0.01$.
+  It goes as $x$: the $x = 0.0025$ run shrinks it in that proportion. Taken to $x \to 0$, both come to 1.0001.
+  - The leftover is the source's size against the wavelength, an effect of the next order.
+  - With a source of Newton's order only, it is not GR's next-order correction to the wave. That needs the source to
+    the first order beyond Newton, the design's last step.
+- **$P$ and $Z$:** their far amplitudes are $3\times10^{-4}$ of H's, as the next order expects.
+- **In the orbital plane:** at 3 wavelengths, h+ has the quadrupole formula's pattern, `engine/radiation.py`'s
+  $(G/c^4r)(e\ddot Qe - \ddot Q_{zz})$, to $6\times10^{-5}$ of its size.
+
+**Two things the design had wrong.**
+1. **Which modes radiate.** It was the other way round, as corrected above: $H$ radiates in $m = 0$, the trace parts in
+   $m = 2$.
+2. **Smeared bodies.** Bodies smeared and held rigid, with no stress of their own against the other's tide, do not
+   keep the source's conservation law exactly.
+   - Their source's integral is $\frac12\ddot Q(1 - 3.1W^2)$. So the far wave depends on the smearing as $W^2$ (3% at
+     $W = 0.1$), not "not at all".
+   - Richardson's rule in $W^2$ removes it, as above.
+   - A source with each body's internal stress, or one projected straight from point bodies, would not need it.
+
+**On the boundary.** Sommerfeld's condition behind a short sponge (2 wavelengths at strength 3) reflected 3 × 10⁻³ of
+an $\ell = 2$ wave. That is enough to spoil a reading at 10⁻³. Four wavelengths at strength 10 reflect 2 × 10⁻⁴. The
+reflection of the start-up transient comes back later, so a reading has to wait for it to pass. That is why the run
+lasts 44 periods.
+
+**Next.**
+- Add $m = 0$ for P and Z (their non-radiating part) and the eccentric orbit.
+- Drive the binary by the measured flux (Peters, the pulsar).
+- Then add unequal masses ($m = \pm1, \pm3$), and the source to the first order beyond Newton.
