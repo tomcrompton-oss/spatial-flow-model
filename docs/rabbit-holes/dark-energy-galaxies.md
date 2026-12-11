@@ -19,7 +19,7 @@
 
 ## The question
 
-[If Space Were Dark Energy](dark-energy-space.md) found the flow round one body in a universe with dark energy,
+[Round a Star](../part7/round-a-star.md) found the flow round one body in a universe with dark energy,
 
 $$
 u^2 = \frac{2GM}{r} + H^2 r^2
@@ -409,7 +409,7 @@ idea needs space to be two kinds of fluid at once.
   directions on the sky, and the pull of other groups nearby, were not used.
 
 !!! example "Going further"
-    - [If Space Were Dark Energy](dark-energy-space.md): the flow this page uses, and its seam.
+    - [Round a Star](../part7/round-a-star.md): the flow this page uses, and its seam.
     - [If Space Piled Up](dense-space.md): the halo that a steady inflow of space would make.
     - [Seams](../seams/index.md): the flow's speed added up along a path, and the choice it leaves.
     - [What a Seam Means](../seams/meaning.md): why the flow may jump only across a seam.

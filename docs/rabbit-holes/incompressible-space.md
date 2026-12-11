@@ -29,7 +29,7 @@ second and the third.
 | --- | --- | --- |
 | cannot be squeezed | its volume | this one |
 | can be squeezed, and piles up as it falls in | its amount, which is its volume times its density | [If Space Piled Up](dense-space.md) |
-| keeps the same density while its volume changes | its density | [If Space Were Dark Energy](dark-energy-space.md) |
+| keeps the same density while its volume changes | its density | [The Expanding Universe](../part7/index.md) |
 | behaves as the second where it is dense and as the third where it is thin | its amount when squeezed, and its density when spread | [If Space Were Both](unified-fluid.md) |
 
 This page takes the first. Water is very nearly a fluid of this kind: the volume flowing into any region equals the

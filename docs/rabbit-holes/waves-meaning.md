@@ -212,7 +212,7 @@ The wave picture has nothing to offer for it.
 
 This is a statement about what the wave picture lacks, and not a result.
 
-The flow without the waves does better. [If Space Were Dark Energy](dark-energy-space.md) gives space a small
+The flow without the waves does better. [Part 7](../part7/index.md) gives space a small
 density that does not thin as space spreads, and the model's one rule then gives the expanding universe and dark
-energy's push. [Light Across the Universe](dark-energy-light.md) sends light through that flow and sets it
+energy's push. [Light Across the Universe](../part7/light.md) sends light through that flow and sets it
 against the supernovae from which dark energy was found. Neither page says why space should have that density.

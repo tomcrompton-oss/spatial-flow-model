@@ -54,12 +54,18 @@ Every test the kept models were run on, in the order the Parts took them.
 | Orbits with and against a body's spin | exact Kerr: 1 | ✅ 1.0000 at spin 0.1, 0.9997 at spin 0.5 | 4 |
 | A gravitational wave passing free particles and light | general relativity | ✅ to about 10⁻⁵ of the wave's effect | 5 |
 | The Hulse–Taylor pulsar's orbit shrinking | 0.9983 ± 0.0016 of general relativity's rate | ✅ 1.0000 ± 0.0001 of general relativity's rate | 5 |
+| A universe of dark energy alone, and of matter and dark energy | general relativity, exactly | ✅ exact, by algebra | 7 |
+| A star in an expanding universe, with a seam at its zero-gravity radius | general relativity, exactly, with no matter on the seam | ✅ exact, by algebra; a body's own time through the seam to better than 1 part in 10⁷ | 7 |
+| The Local Group's zero-gravity radius | 1.3 to 1.6 million parsecs, with a slightly larger density for dark energy | ✅ 1.4 to 1.8 million parsecs | 7 |
+| The reddening of far light | general relativity, exactly | ✅ to better than 1 part in 10⁶ | 7 |
+| The faintness of far supernovae (Pantheon, 40 bins) | fitted by matter and dark energy | ✅ a score of 55, where about 39 is expected; matter alone scores 1,469 | 7 |
 
 *In this table, µas stands for microarcseconds and mas for milliarcseconds. A milliarcsecond is a thousandth of an arcsecond, and a microarcsecond is a millionth of one.*
 
 Two rows need a word. The mass passing two bodies passes only with the flow's correction for a moving mass
 ([The Flow Corrected](../part2/corrected-flow.md)). Part 2's other rows are quoted without that correction, and they still pass with it ([Part 2's scorecard](../part2/conclusion.md#the-scorecard)). And the Hulse–Taylor result uses general relativity's own equations for both the motion and
-the energy loss, so it tests the simulation more than the model.
+the energy loss, so it tests the simulation more than the model. Part 7's rows put the density of dark energy in at
+its measured value, so they test the flow and the simulator, not a prediction of how much dark energy there is.
 
 ## The pages that follow
 

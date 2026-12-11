@@ -5,7 +5,7 @@
     - Some results rest on an argument and not on a run, and the radiation reaction is taken from general relativity.
     - No test is known on which the picture disagrees with general relativity.
 
-The pages of Parts 1 to 6 each say where their own model stops. This page gathers those limits in one place.
+The pages of Parts 1 to 7 each say where their own model stops. This page gathers those limits in one place.
 
 ## Tests that have not been run
 
@@ -37,6 +37,8 @@ The pages of Parts 1 to 6 each say where their own model stops. This page gather
 - **Three things have to come from outside**: special relativity, the bodies' masses, and Einstein's equation.
 - **The small corrections of models 2.3 and 3.3** were taken from general relativity's metric to the first order beyond Newton. An
   argument says they follow from the flow, and no study derives them that way.
+- **The density of dark energy in Part 7** is put in at its measured value. Nothing in the model says why space has
+  a density, or why this one.
 - **The radiation reaction of Part 5** is general relativity's. The flow carries it correctly, but does not yet
   produce it.
 - **The model's clock near a body** is taken in a simple closed form when the two-body motion is worked out. The
@@ -52,6 +54,10 @@ The pages of Parts 1 to 6 each say where their own model stops. This page gather
 - **A plane.** Every simulation is in two dimensions.
 - **Waves beyond the leading order.** The waves and the energy they carry are right at the order of the quadrupole
   formula. The next corrections to the waves are not in the model. ([Part 5](../part5/index.md#what-is-left))
+- **One body in an expanding universe.** The seam round a star in Part 7 is exact for one body. Round two galaxies
+  the outward flow needs paths of its own, with one number left to choose. A body that formed, with matter still
+  falling round it, needs the clocks to run at different rates from place to place.
+  ([Part 7's conclusion](../part7/conclusion.md#what-is-left))
 - **Quantum mechanics.** Part 6 shows the classical setting of Hawking radiation. The radiation itself is quantum
   mechanics, which the model does not include.
 
