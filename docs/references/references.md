@@ -480,36 +480,36 @@ An early reading of a solution as a flow.
 
 ## The expanding universe, dark energy and dark matter
 
-The sources behind the rabbit holes [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md),
-[Light Across the Universe](../rabbit-holes/dark-energy-light.md),
+The sources behind [Part 7](../part7/index.md) and the rabbit holes
+[Other Flows in Dark Energy](../rabbit-holes/dark-energy-space.md),
 [Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md),
 [A Halo That Forms](../rabbit-holes/forming-halo.md) and
 [If Space Were Both](../rabbit-holes/unified-fluid.md).
 
 **A. Einstein and E. G. Straus, "The influence of the expansion of space on the gravitation fields surrounding the individual stars", *Reviews of Modern Physics* 17, 120–124 (1945).** [doi:10.1103/RevModPhys.17.120](https://doi.org/10.1103/RevModPhys.17.120)
-A star in an empty hole in an expanding universe. [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md).
+A star in an empty hole in an expanding universe. [Other Flows in Dark Energy](../rabbit-holes/dark-energy-space.md).
 
 **G. E. Volovik, "Painlevé–Gullstrand coordinates for Schwarzschild–de Sitter spacetime" (2022).** [arXiv:2209.02698](https://arxiv.org/abs/2209.02698)
-The flow round a body with dark energy, its change of direction, and the flow that starts from rest. [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md).
+The flow round a body with dark energy, its change of direction, and the flow that starts from rest. [Round a Star](../part7/round-a-star.md) and [Other Flows in Dark Energy](../rabbit-holes/dark-energy-space.md).
 
 **G. W. Gibbons and S. W. Hawking, "Cosmological event horizons, thermodynamics, and particle creation", *Physical Review D* 15, 2738–2751 (1977).** [doi:10.1103/PhysRevD.15.2738](https://doi.org/10.1103/PhysRevD.15.2738)
-The temperature of the universe's horizon. [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md).
+The temperature of the universe's horizon. [Round a Star](../part7/round-a-star.md).
 
 **R. Bousso and S. W. Hawking, "Pair creation of black holes during inflation", *Physical Review D* 54, 6312–6322 (1996).** [arXiv:gr-qc/9606052](https://arxiv.org/abs/gr-qc/9606052)
-The temperatures of a hole's two horizons in dark energy, and the clock they are measured against. [If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md).
+The temperatures of a hole's two horizons in dark energy, and the clock they are measured against. [Other Flows in Dark Energy](../rabbit-holes/dark-energy-space.md).
 
 **A. G. Riess and others, "Observational evidence from supernovae for an accelerating universe and a cosmological constant", *The Astronomical Journal* 116, 1009–1038 (1998).** [arXiv:astro-ph/9805201](https://arxiv.org/abs/astro-ph/9805201) ·
 **S. Perlmutter and others, "Measurements of Ω and Λ from 42 high-redshift supernovae", *The Astrophysical Journal* 517, 565–586 (1999).** [arXiv:astro-ph/9812133](https://arxiv.org/abs/astro-ph/9812133)
-The two measurements of far supernovae from which dark energy was found. [Light Across the Universe](../rabbit-holes/dark-energy-light.md).
+The two measurements of far supernovae from which dark energy was found. [Light Across the Universe](../part7/light.md).
 
 **D. M. Scolnic and others, "The complete light-curve sample of spectroscopically confirmed SNe Ia from Pan-STARRS1 and cosmological constraints from the combined Pantheon sample", *The Astrophysical Journal* 859, 101 (2018).** [arXiv:1710.00845](https://arxiv.org/abs/1710.00845)
-The 1,048 supernovae, in 40 bins, that the flow of the expanding universe is set against. [Light Across the Universe](../rabbit-holes/dark-energy-light.md).
+The 1,048 supernovae, in 40 bins, that the flow of the expanding universe is set against. [Light Across the Universe](../part7/light.md).
 
 **Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", *Astronomy & Astrophysics* 641, A6 (2020).** [arXiv:1807.06209](https://arxiv.org/abs/1807.06209)
 The rate of expansion and dark energy's share of the density used on these pages.
 
 **T. M. Davis and C. H. Lineweaver, "Expanding confusion: common misconceptions of cosmological horizons and the superluminal expansion of the universe", *Publications of the Astronomical Society of Australia* 21, 97–109 (2004).** [arXiv:astro-ph/0310808](https://arxiv.org/abs/astro-ph/0310808)
-The horizons of the expanding universe, and light from places that recede faster than light. [Light Across the Universe](../rabbit-holes/dark-energy-light.md).
+The horizons of the expanding universe, and light from places that recede faster than light. [Light Across the Universe](../part7/light.md).
 
 **A. W. Kerr, J. C. Hauck and B. Mashhoon, "Standard clocks, orbital precession and the cosmological constant", *Classical and Quantum Gravity* 20, 2727 (2003).** [arXiv:gr-qc/0301057](https://arxiv.org/abs/gr-qc/0301057)
 The turning of an orbit by dark energy. [Dark Energy Round a Galaxy](../rabbit-holes/dark-energy-galaxies.md).

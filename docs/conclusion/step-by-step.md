@@ -1,12 +1,12 @@
 # The Model, Step by Step
 
 !!! abstract "Key points"
-    - The finished model has eleven steps, each adding one thing and keeping everything before it.
+    - The finished model has thirteen steps, each adding one thing and keeping everything before it.
     - With step 3.3 it is general relativity's whole first step beyond Newton, written in the time of clocks that fall with space.
 
 The model was built up one feature at a time, from a Newtonian flow to the flow that is general relativity for bodies
-moving each other. Parts 1 to 5 tell that story with every rule that failed along the way. Here only the steps that
-stay are listed: each adds one thing and keeps everything before it. The models that were tried and not kept have
+moving each other, and then to the expanding universe. Parts 1 to 5 and Part 7 tell that story with every rule that
+failed along the way. Here only the steps that stay are listed: each adds one thing and keeps everything before it. The models that were tried and not kept have
 letters in place of numbers, such as 2.A, and are listed in [The Discarded Models](../rabbit-holes/discarded-models.md).
 
 | No. | Model | Feature added | Where it comes from | New tests passed |
@@ -28,6 +28,8 @@ letters in place of numbers, such as 2.A, and are listed in [The Discarded Model
 | 4.2 | Spinning bodies | spin for several bodies, through 3.3's moving potentials of each body's own rotating matter | general relativity's first post-Newtonian frame dragging | orbits with and against the spin, as exact Kerr's to the first order in the spin (equatorial) |
 | **5. Waves** | | | | |
 | 5.1 | Radiation reaction | the waves' reaction put into the flow, through Bernoulli's equation | the Burke–Thorne potential; space's own evolution equation | the Hulse–Taylor pulsar's orbital decay |
+| **7. The expanding universe** | | | | |
+| 7.1 | Space with a density | space has a small density, with weight, that stays the same as space spreads | the model's space already keeps its density as its volume changes; the measured density of dark energy | Hubble's law and Friedmann's equation, a star in dark energy, the reddening of far light and the faintness of far supernovae |
 
 With step 3.3 the model is general relativity's whole first post-Newtonian metric, written in the time of observers
 falling freely with the flow. [Prior Work](../references/prior-work.md) compares each piece with the published
@@ -130,6 +132,17 @@ relativity's rate.
 
 Hawking and Unruh radiation add nothing to the model. A hole's temperature is set by how steeply the flow speeds up
 at its horizon, and [Part 6](../part6/index.md) follows that from the flow as it already is.
+
+## 7. The expanding universe
+
+**7.1 Space with a density** ([The Expanding Universe](../part7/index.md), [Round a Star](../part7/round-a-star.md),
+[Light Across the Universe](../part7/light.md)). The rule of step 1.2 is kept as it is, and space is given a small
+density, with weight, that stays the same as space spreads. Space of one density flows at $u = Hr$, with
+$H^2 = 8\pi G\rho/3$: Hubble's law and Friedmann's equation. Because the density does not thin, the flow is steady,
+and a steady flow outward pushes. Round a star the flow is $u^2 = 2GM/r + H^2r^2$, exact Schwarzschild and de
+Sitter, turned round at a seam at the zero-gravity radius with no matter needed on it. With matter as well, light
+sent through the flow is reddened by the growth of the universe to a part in a million, and far supernovae are as
+faint as the Pantheon sample measures. The density is put in at its measured value.
 
 ## Not yet run
 

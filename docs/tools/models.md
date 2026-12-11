@@ -118,6 +118,13 @@ calc = SpecialFlowCalculator([], 2, wave=PlaneWave(plus=1e-3, frequency=1.0))   
 A binary's waves (`engine/radiation.py`: `Binary`, `BinaryWave`, `OutgoingWave`) are built from its orbit and give a
 wave's flow at each place and time.
 
+## Part 7: the expanding universe
+
+| Model | Python | Parameters | Used in |
+| --- | --- | --- | --- |
+| 7.1 Space with a density, round a star | `DarkEnergyFlow`, in `studies/dark_energy_runs.py`: `SpecialFlowCalculator` with $u^2 = 2GM/r + H^2r^2$ | `mass`; `hubble`, the rate $H$; `way`: `'seam'` (the model), `'in'`, `'out'`, or `'rest'` (the flow from rest) | [Round a Star](../part7/round-a-star.md) |
+| 7.1 Space with a density, matter and dark energy | `Universe`, in `studies/universe_light.py`: a `Spacetime` moved through by `MetricCalculator` | `h0`, the rate today; `share`, dark energy's share of the density today (0 for matter alone) | [Light Across the Universe](../part7/light.md) |
+
 ## Which study runs which
 
 | Page | Studies |
@@ -139,17 +146,19 @@ wave's flow at each place and time.
 | Spinning Bodies | `frame_dragging.py` |
 | Part 5 | `grav_wave.py`, `grav_wave_curved.py`, `wave_source.py`, `flow_reaction.py`, `binary_inspiral.py`, `binary_waves.py`, `binary_outgoing.py` |
 | Part 6 | `horizon_peeling.py` |
+| The Expanding Universe | `space_as_substance.py` (part C) |
+| Round a Star | `space_as_substance.py` (part C), `dark_energy_checks.py` (parts 1 and 6), `dark_energy_runs.py` (part 1) |
+| Light Across the Universe | `dark_energy_checks.py` (part 2), `universe_light.py` |
 | What Comes From Outside | `ball_law.py`, `constraints.py`, `field_from_bodies.py` |
 | The Step and the Geodesic | `part1_examples.py` |
 | How Much Gravity Can Go in the Clocks? | `metric_checks.py` |
 | Each Body Separately | `split_bodies.py` |
 | Flows With Curl | `curl_flows.py` |
 | What Is Kept for Space | `space_conservation.py` |
-| If Space Could Not Be Squeezed, If Space Piled Up, If Space Were Dark Energy | `space_as_substance.py` |
+| If Space Could Not Be Squeezed, If Space Piled Up, Other Flows in Dark Energy | `space_as_substance.py` |
 | If Space Piled Up | `halo_inflow.py` |
 | Streams That Cross | `crossing_streams.py` |
-| If Space Were Dark Energy, Dark Energy Round a Galaxy | `dark_energy_checks.py`, `dark_energy_runs.py` |
-| Light Across the Universe | `universe_light.py` |
+| Other Flows in Dark Energy, Dark Energy Round a Galaxy | `dark_energy_checks.py`, `dark_energy_runs.py` |
 | Dark Energy Round a Galaxy | `dark_energy_pair.py`, `dark_energy_pair_runs.py` |
 | A Halo That Forms | `forming_halo.py` |
 | If Space Were Both | `unified_fluid.py` |

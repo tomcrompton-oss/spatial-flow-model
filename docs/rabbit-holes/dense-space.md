@@ -37,7 +37,7 @@ fourth mixes it with the third.
 | --- | --- | --- |
 | cannot be squeezed | its volume | [If Space Could Not Be Squeezed](incompressible-space.md) |
 | can be squeezed, and piles up as it falls in | its amount, which is its volume times its density | this one |
-| keeps the same density while its volume changes | its density | [If Space Were Dark Energy](dark-energy-space.md) |
+| keeps the same density while its volume changes | its density | [The Expanding Universe](../part7/index.md) |
 | behaves as the second where it is dense and as the third where it is thin | its amount when squeezed, and its density when spread | [If Space Were Both](unified-fluid.md) |
 
 There are two questions. What does the density look like round a star and round a galaxy? And if the density has

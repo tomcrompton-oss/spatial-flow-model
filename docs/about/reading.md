@@ -16,7 +16,7 @@ Each Part ends with a scorecard: every model in that Part against every test. So
 depths. The Key points box at the top of each page gives its result. The scorecards give a Part's result. The pages
 give the reasons.
 
-## The six Parts (and an Interlude)
+## The seven Parts (and an Interlude)
 
 | Part | The question | What it ends with |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ give the reasons.
 | [4. Bodies moving each other](../part4/bodies-moved-by-the-flow.md) | How does a body move in a flow that includes its own? | Each body moves with the space round it; spin comes for free |
 | [5. Gravitational waves](../part5/index.md) | Can flowing space carry waves, and lose energy to them? | Yes, with the energy loss taken from general relativity |
 | [6. Hawking and Unruh radiation](../part6/index.md) | What does the picture say about a horizon's glow? | Where the temperature comes from |
+| [7. The expanding universe](../part7/index.md) | What does the model's one rule say about dark energy? | The expanding universe with dark energy, exactly, with the density put in by hand |
 
 The [Conclusion](../conclusion/index.md) gathers the results into one scorecard, lists the model step by step, and says
 what is still open.

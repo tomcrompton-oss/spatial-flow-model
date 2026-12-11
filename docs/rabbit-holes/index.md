@@ -73,12 +73,10 @@ These pages answer questions that the main text does not need to ask.
   that fall in, pass the centre and climb out again. It works, and it is cold dark matter. To describe it the model
   has to slow the clocks as well as move the space: the flow carries the gravity of the mass inside, and the clocks
   that of the mass outside.
-- **[If Space Were Dark Energy](dark-energy-space.md)** *Open passage.* The flow as a fluid whose density stays the same
-  while its volume changes. The model's one rule gives Hubble's law, Friedmann's equation and dark energy's push,
-  and round a star the flow is exact general relativity, falling in near the star and flowing out beyond a seam.
-- **[Light Across the Universe](dark-energy-light.md)** *Open passage.* Light sent through the flow of the expanding
-  universe. The simulator gives far light its reddening and far supernovae their faintness, which is the measurement
-  from which dark energy was found, and shows how light reaches us from space that has always outrun it.
+- **[Other Flows in Dark Energy](dark-energy-space.md)** *Open passage.* Two flows that
+  [Part 7](../part7/index.md) left out. One is exact and smooth, with space at rest at the zero-gravity radius, and
+  it is not quite the model. The other puts a star into a universe of matter and dark energy, where the zero-gravity
+  radius appears only when the universe begins to speed up.
 - **[Dark Energy Round a Galaxy](dark-energy-galaxies.md)** *Open passage.* The same flow at the scale of galaxies. The
   orbits are right. The flow that starts from rest is not the flow of the galaxies round us, and the space made at the
   seam cannot be dark matter. Round two galaxies the outward flow begins at a seam that the model's rule allows, with

@@ -28,7 +28,7 @@ Three pages took space to be a real fluid, and each fluid kept one thing as it w
 | --- | --- | --- |
 | cannot be squeezed | its volume | [If Space Could Not Be Squeezed](incompressible-space.md) |
 | can be squeezed, and piles up as it falls in | its amount, which is its volume times its density | [If Space Piled Up](dense-space.md) |
-| keeps the same density while its volume changes | its density | [If Space Were Dark Energy](dark-energy-space.md) |
+| keeps the same density while its volume changes | its density | [The Expanding Universe](../part7/index.md) |
 | behaves as the second where it is dense and as the third where it is thin | its amount when squeezed, and its density when spread | this one |
 
 The first was a dead end. The second built a halo with flat orbit speeds, as dark matter does. The third gave the
@@ -71,7 +71,7 @@ the denser it is, the more it behaves as dust.
 
 ## The universe made of it
 
-[If Space Were Dark Energy](dark-energy-space.md) found that for space of one density everywhere, the model's rule
+[The Expanding Universe](../part7/index.md) found that for space of one density everywhere, the model's rule
 gives a flow in proportion to distance, $u = Hr$, with $H^2 = 8\pi G\rho/3$. That is Hubble's law and Friedmann's
 equation. It also found that the flow slows if the density thins and pushes outward if it does not. The study
 checks, by algebra, that this holds for any fluid of this kind. The flow's own acceleration is exactly the one
@@ -91,7 +91,7 @@ pressure today is 0.685 of $-\rho c^2$.
 | 1, the original gas | 12.04 | 8.75 | 0.83 $c$ |
 
 Each universe slows at first, as one of dust would, and then speeds up, as one of dark energy does. The model's
-engine sent light through the flow of the original gas, as [Light Across the Universe](dark-energy-light.md) did
+engine sent light through the flow of the original gas, as [Light Across the Universe](../part7/light.md) did
 for the standard account. The light's reddening came out within a part in a million of what the universe's growth
 gives, and the distance it reached within a part in a million of the exact integral.
 

@@ -155,6 +155,9 @@ None of the radiation is new: it is Hawking's and Unruh's. What flowing space ad
 why a black hole and a fluid should behave alike, and where the temperature comes from. A horizon is where the flow
 reaches the speed of the waves in it, and the temperature is set by how fast the flow speeds up as it crosses.
 
+The expanding universe has a horizon too, made the same way. [Part 7](../part7/round-a-star.md#the-far-horizons-glow)
+finds that it glows for the same reason.
+
 *The code: studies/horizon_peeling.py (light peeling off the horizon, against exact general relativity).*
 
 !!! example "Going further"

@@ -13,7 +13,7 @@ how far the model, as it stands at the end, has met each. The verdicts are a jud
 | General relativity is hard | Partly. One body becomes school physics. Several bodies still need Einstein's equation. |
 | It is hard to picture | Mostly. Nearly everything can be watched, but the picture has untidy parts. |
 | Is curved spacetime a description, or a model? | Not settled, and it cannot be settled this way. |
-| Could another view help with what is not understood? | A little, for horizons. Nothing new is predicted. |
+| Could another view help with what is not understood? | A little, for horizons and for dark energy's push. Nothing new is predicted. |
 
 ## General relativity is hard
 
@@ -108,17 +108,19 @@ The Rabbit Holes look at whether the density of space in the wave picture could 
 or dark energy ([What the Waves Mean](../rabbit-holes/waves-meaning.md)). That page is speculation and it finds
 objections, not answers.
 
-Two groups of pages there go further, and both come out at what is already known. If space is given weight and
-allowed to stream through itself, it makes a galaxy's halo, and what works is cold dark matter in other words
+A group of pages there goes further on dark matter, and comes out at what is already known. If space is given weight
+and allowed to stream through itself, it makes a galaxy's halo, and what works is cold dark matter in other words
 ([Streams That Cross](../rabbit-holes/crossing-streams.md), [A Halo That Forms](../rabbit-holes/forming-halo.md)).
-If space is given a small density that does not thin as space spreads, the model's one rule gives the expanding
-universe with dark energy, and the simulator gives far supernovae the faintness that is measured
-([If Space Were Dark Energy](../rabbit-holes/dark-energy-space.md),
-[Light Across the Universe](../rabbit-holes/dark-energy-light.md)). In both cases the amount is put in by hand. The
-model does not say how much dark matter a galaxy has, or why space should have the density it does.
+The model does not say how much dark matter a galaxy has.
 
-**The verdict.** A little. The picture explains something about horizons. It predicts nothing new, and no test is
-known on which it differs from general relativity.
+Dark energy went further, into the main text. [Part 7](../part7/index.md) gives space a small density that does not
+thin as space spreads. The model's one rule then gives the expanding universe with dark energy, and the push needs no
+pressure put in, because a density that stays the same makes the flow steady. The simulator gives far supernovae the
+faintness that is measured ([Light Across the Universe](../part7/light.md)). The density is put in by hand, at its
+measured value, and the model does not say why space should have it.
+
+**The verdict.** A little. The picture explains something about horizons, and it shows why dark energy pushes. It
+predicts nothing new, and no test is known on which it differs from general relativity.
 
 ## Taken together
 

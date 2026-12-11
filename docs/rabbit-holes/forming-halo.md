@@ -28,7 +28,7 @@ the centre and climb out again. That halo was steady. It had always been there, 
 was far heavier than the Milky Way's. The page said that a real halo grows from the inside outward as more matter
 arrives.
 
-[If Space Were Dark Energy](dark-energy-space.md) put a star in an expanding universe by Einstein and Straus's
+[Other Flows in Dark Energy](dark-energy-space.md) put a star in an expanding universe by Einstein and Straus's
 method, in an empty hole with the matter outside undisturbed. It said that a body which gathered its matter over
 time is a harder case, and that its seam had been left at one radius when it ought to move.
 
@@ -76,7 +76,7 @@ The middle statement holds the earlier pages as special cases.
 
 | The matter | $1 - v/u$ | The clocks | Where it was met |
 | --- | --- | --- | --- |
-| Moves with the flow | 0 | all run at one rate | the expanding universe, in [If Space Were Dark Energy](dark-energy-space.md) |
+| Moves with the flow | 0 | all run at one rate | the expanding universe, in [The Expanding Universe](../part7/index.md) |
 | Is at rest, on average | 1 | carry the whole weight of the matter outside | the halo of [Streams That Cross](crossing-streams.md) |
 | Moves outward, slower than the flow | between 0 and 1 | carry part of it | the shells of matter round the Local Group |
 
@@ -100,7 +100,7 @@ The matter is now followed in time. Nothing here is run in the model's simulator
 above moves by Newton's pull with dark energy's push, so the study follows the matter with those, and then reads
 off the flow and the clocks.
 
-The universe starts as on [If Space Were Dark Energy](dark-energy-space.md): matter spread evenly, all of it
+The universe starts as on [Light Across the Universe](../part7/light.md#matter-and-dark-energy-together): matter spread evenly, all of it
 flying apart at exactly the escape speed. One small extra mass, the seed, is put at one place when the universe
 is a thousandth of its size today. The study follows 80,000 thin shells of matter round the seed, each moving
 along its radius and passing freely through the others.
@@ -266,7 +266,7 @@ halo has had most of its growth already.
 
 ## A seam that moves
 
-[If Space Were Dark Energy](dark-energy-space.md) turned the flow round at the zero-gravity radius, and noted
+[Round a Star](../part7/round-a-star.md) turned the flow round at the zero-gravity radius, and noted
 that before 7.7 billion years there was no such radius to turn it at. The growing halo shows what to use
 in its place.
 
@@ -290,7 +290,7 @@ The place where pull and push balance appears later. For the universe as a whole
 7.7 billion years, and near the halo, where there is more matter, it comes later still. Once it exists it moves
 slowly inward as the matter beyond it thins. The place of rest moves outward to meet it, more and more slowly,
 and the two come together at about 1.4 million parsecs. The seam of
-[If Space Were Dark Energy](dark-energy-space.md), fixed at the zero-gravity radius, is where this moving seam
+[Round a Star](../part7/round-a-star.md), fixed at the zero-gravity radius, is where this moving seam
 ends up.
 
 The flow jumps at such a seam by twice its speed there, 276 km/s today. Whether a seam in the middle of falling
@@ -331,7 +331,7 @@ and nothing here touches it.
 - **More than one seed.** A real halo is built from many smaller ones that merge, and the Local Group has two
   large galaxies. This halo has one centre and is perfectly round.
 - **The seam inside matter.** The seam in empty space was checked against Einstein's equations on
-  [If Space Were Dark Energy](dark-energy-space.md). The seam here has matter falling through it, and that
+  [Round a Star](../part7/round-a-star.md). The seam here has matter falling through it, and that
   check was not made.
 - **The very far future.** The runs stop at 45 billion years. The shells scatter a little off one another,
   which is the calculation's doing and not nature's, and by then the scattered matter begins to spoil the
