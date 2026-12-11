@@ -78,11 +78,11 @@ CASES = {
 }
 
 
-def orbit(x):
+def orbit(x, m1=M1, m2=M2):
   """a, Omega and mu for the circle at x"""
-  M = M1 + M2
+  M = m1 + m2
   a = G*M/(C*C*x)
-  return a, math.sqrt(G*M/a**3), M1*M2/M
+  return a, math.sqrt(G*M/a**3), m1*m2/M
 
 
 def erf(z):
@@ -91,14 +91,15 @@ def erf(z):
   return 1 - t*(0.254829592 + t*(-0.284496736 + t*(1.421413741 + t*(-1.453152027 + t*1.061405429))))*np.exp(-z*z)
 
 
-def stress(X, a, Omega, W, cross=True):
-  """tau's H, P and Z at the points X (n, 3) at t = 0: the bodies at (+-a/2, 0, 0) (equal masses), moving along +-y"""
+def stress(X, a, Omega, W, cross=True, m1=M1, m2=M2):
+  """tau's H, P and Z at the points X (n, 3) at t = 0: the bodies on the x axis about their centre of mass, the first
+  at +a m2/M, moving along +y, the second at -a m1/M"""
   w = W*a
   out = np.zeros((3, len(X)), dtype=complex)
   gs = []
-  for m, sign in ((M1, 1.0), (M2, -1.0)):
-    z = np.array([sign*a*M2/(M1 + M2), 0.0, 0.0])
-    v = np.array([0.0, sign*Omega*a*M2/(M1 + M2), 0.0])
+  for m, share in ((m1, m2/(m1 + m2)), (m2, -m1/(m1 + m2))):
+    z = np.array([share*a, 0.0, 0.0])
+    v = np.array([0.0, share*Omega*a, 0.0])
     d = X - z
     r = np.sqrt(np.einsum('ij,ij->i', d, d))
     rho = m*(2*math.pi*w*w)**-1.5*np.exp(-r*r/(2*w*w))
@@ -116,7 +117,7 @@ def stress(X, a, Omega, W, cross=True):
   return out
 
 
-def sourceModes(line, a, Omega, W, cross):
+def sourceModes(line, a, Omega, W, cross, m1=M1, m2=M2):
   """tau's modes at each of the line's radii: (H's for H_MODES, P's and Z's for PZ_MODES), each (modes, points)"""
   ct, wt = np.polynomial.legendre.leggauss(N_THETA)
   theta = np.arccos(ct)
@@ -131,7 +132,7 @@ def sourceModes(line, a, Omega, W, cross):
   for i, r in enumerate(line.r):
     if r == 0 or r > SOURCE_REACH*a:
       continue
-    h, p, z = stress(r*n, a, Omega, W, cross)
+    h, p, z = stress(r*n, a, Omega, W, cross, m1, m2)
     for k, mode in enumerate(H_MODES):
       H[k, i] = np.sum(weight*h*Y[mode])
     for k, mode in enumerate(PZ_MODES):
@@ -140,22 +141,23 @@ def sourceModes(line, a, Omega, W, cross):
   return H, P, Z
 
 
-def run(name):
-  """one case: (name, its results)"""
-  opts = CASES[name]
+def run(name, opts=None):
+  """one case: (name, its results); opts in place of CASES[name] for a case of another study's"""
+  opts = CASES[name] if opts is None else opts
   x = opts['x']
-  a, Omega, mu = orbit(x)
+  m1, m2 = opts.get('m1', M1), opts.get('m2', M2)
+  a, Omega, mu = orbit(x, m1, m2)
   omega = 2*Omega
   k = omega/C
   lam = 2*math.pi/k
   fine = opts.get('fine', 1)
-  line = Line(0.025*a/fine, 0.75*a/fine, 40*fine, opts.get('edge', 16)*lam)
+  line = Line(0.025*a/fine, 0.75*a/opts.get('fineFar', fine), 40*fine, opts.get('edge', 16)*lam)
   if opts.get('smooth'):
     modes = [(0, 0), (2, 0)]
     sources = np.array([np.exp(-line.r**2/(2*(a/2)**2))*(line.r/a)**l for l, _ in modes]).astype(complex)
     freq = np.full(len(modes), omega)
   else:
-    H, P, Z = sourceModes(line, a, Omega, opts.get('W', 0.1), opts.get('cross', True))
+    H, P, Z = sourceModes(line, a, Omega, opts.get('W', 0.1), opts.get('cross', True), m1, m2)
     modes = H_MODES + PZ_MODES + PZ_MODES
     sources = np.concatenate([H, P, Z])
     freq = np.array([omega]*len(H_MODES) + [-omega]*(2*len(PZ_MODES)))

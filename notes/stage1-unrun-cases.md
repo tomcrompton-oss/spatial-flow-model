@@ -230,3 +230,31 @@ tide to second order, or one potential across the seam, would be needed to bring
 - `docs/rabbit-holes/one-time-or-many.md`: the 200,000 µas is reproduced by the corrected flow too, because the fault
   is the carried flow's time, not its corrections. One sentence could say so.
 - `docs/tools/models.md`: the three new studies under the models they run.
+
+## What sets the motion and the clocks in these runs
+
+The model's chain runs from the potential to the flow, from the flow to the motion, and from both to the clocks:
+- The potential $\phi$ comes from Bernoulli's equation.
+- It gives the flow, $\mathbf u = \nabla\phi$.
+- The flow moves bodies and light by Hamilton's equations, $H = Nc\sqrt{c^2 + |\mathbf p|^2} + \mathbf u\cdot\mathbf p$.
+- Proper time runs at the rate that $H$ sets: through the speed relative to the flow, and through the lapse $N$.
+
+How far each run keeps to it:
+
+- **The rings, in `binary_through_flow.py` (both routes), `falling_pair.py` part 1 and `eccentric_moon.py`.**
+  - The test particles and the Moon are moved by the engine's Hamiltonian (`MetricCalculator`), in a spacetime whose
+    flow and time come from the flow's potential: each body's river, the tide, and the Bernoulli number's integral.
+  - Their clocks advance by `Spacetime.rate`.
+  - The corrections to $\gamma$, $\mathbf u$ and $N$ are general relativity's first post-Newtonian terms. They are
+    written in the flow's time and not derived from the flow, as in model 3.3.
+  - The lapse $N$ is not 1 at that order. The term that takes it into the flow (`chi`, `ChiTable`) is built only for
+    circles. So off circles, part of the clocks' first post-Newtonian rate comes from GR's lapse, not from the flow
+    alone.
+- **The stepped binary in `binary_through_flow.py`.** The bodies are stepped with the accelerations the rings read,
+  so they are moved by the flow in that sense.
+- **The fall in `falling_pair.py` part 2.** It was stepped with EIH's equations, not through the flow. Only the rule
+  that gives those equations was run through the flow, in part 1.
+- **The light in `eccentric_light.py`.** The rays are moved by the same Hamiltonian, in the same spacetime.
+- **The wave grid (`wave_field.py`).** It carries GR's wave equation in harmonic form, and the flow drops out of its
+  trace-free part. The grid sets only the strength of the reaction. The reaction itself rides in the flow's potential,
+  as in `wave_field_inspiral.py`.

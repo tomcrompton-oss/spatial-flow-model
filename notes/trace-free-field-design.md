@@ -251,3 +251,44 @@ lasts 44 periods.
 - Add $m = 0$ for P and Z (their non-radiating part) and the eccentric orbit.
 - Drive the binary by the measured flux (Peters, the pulsar).
 - Then add unequal masses ($m = \pm1, \pm3$), and the source to the first order beyond Newton.
+
+## The second experiment: the binary driven through the flow at the grid's strength
+
+Built as `studies/wave_field_inspiral.py`. The run is `logs/modelChecks/waveFieldInspiral_2026-12-11_20-51-40/`, with
+the output in `notes/review/scratch/wave_field_inspiral.txt`.
+
+**The chain.** Every link is the model's own:
+1. **The potential.** The heavy body's river, plus the reaction's change $d\phi$. That comes from Bernoulli's
+   equation $\partial_t d\phi + \mathbf u\cdot\nabla d\phi = -\kappa\Phi_{RR}$, where $\Phi_{RR}$ is Burke and
+   Thorne's potential (`ReactionFlow`).
+2. **The flow.** $\mathbf u + \nabla d\phi$.
+3. **The movement.** The model's own momentum step, $d\mathbf x/dt = \mathbf u + \mathbf w$ and
+   $d\mathbf p/dt = -\nabla(\mathbf u\cdot\mathbf p)$.
+4. **The clock.** $1/\gamma(w)$: the body's speed through its space.
+
+The only new piece is $\kappa$. It is the power the wave grid measures for a binary of the same masses at the same
+separation, over the quadrupole formula's. So the reaction comes in at the strength of the waves the grid carries, not
+at a formula's. The grid used a radial step of 0.00625 $a$ near the centre, as the heavy body at 0.09 $a$ needs, with
+point bodies by Richardson's rule in the smearing.
+
+**The run.** A 1-solar-mass body round a 10-solar-mass one, at `flow_reaction.py`'s two radii, for 60 orbits at 8000
+steps an orbit. Each rate is taken less a control run without the reaction.
+
+| $GM/c^2r$ | $\kappa$ | $dr/dt$ over $\kappa\times$ Peters, less 1 | $dE/dt$ over $-\kappa\times$ quadrupole power, less 1 | Clock against GR's $\sqrt{1-3GM/c^2r}$ |
+| --- | --- | --- | --- | --- |
+| 0.004 | 0.99625 | $1.3\times10^{-2}$ | $6.0\times10^{-3}$ | $8\times10^{-9}$ |
+| 0.002 | 0.99801 | $6.2\times10^{-3}$ | $3.0\times10^{-3}$ | $9\times10^{-10}$ |
+
+- **The rates.** Both differences halve with $GM/c^2r$. They are the first-post-Newtonian gap between GR's orbit
+  energy and a leading-order reaction, which `flow_reaction.py` found too. The orbit loses energy at the rate the
+  grid's waves carry it away, to that order.
+- **$\kappa$.** $1 - \kappa$ also halves with $GM/c^2r$. It is the Newtonian source's finite size, not GR's next
+  order.
+- **The clock.** The body's clock, set by its speed through the flow, keeps GR's rate for a circular orbit to $10^{-8}$
+  orbit by orbit while the orbit shrinks.
+
+**Not done here.**
+- **The reaction is not read from the grid's field at the bodies.** The grid sets its strength only, by energy
+  balance.
+- **The pulsar.** It has comparable masses. The flow's reaction is run here in the light-body form `flow_reaction.py`
+  uses, so the pulsar stays with `binary_inspiral.py`'s EIH motion.
