@@ -254,6 +254,47 @@ flow's gradient there. [Part 6](../part6/index.md).
 **J. R. Muñoz de Nova, K. Golubkov, V. I. Kolobov and J. Steinhauer, "Observation of thermal Hawking radiation and its temperature in an analogue black hole", *Nature* 569, 688–691 (2019).** [doi:10.1038/s41586-019-1241-0](https://doi.org/10.1038/s41586-019-1241-0)
 Thermal sound from a sonic horizon in an ultracold gas. [Part 6](../part6/index.md).
 
+## White holes and inner horizons
+
+**D. M. Eardley, "Death of white holes in the early universe", *Physical Review Letters* 33, 442–444 (1974).**
+[doi:10.1103/PhysRevLett.33.442](https://doi.org/10.1103/PhysRevLett.33.442)
+Matter falling towards a white hole piles up at its horizon and turns it into a black hole.
+[A White Hole's Horizon](../rabbit-holes/white-horizon.md).
+
+**C. Barrabès, P. R. Brady and E. Poisson, "Death of white holes", *Physical Review D* 47, 2383–2387 (1993).**
+[doi:10.1103/PhysRevD.47.2383](https://doi.org/10.1103/PhysRevD.47.2383)
+Eardley's result revisited: the white hole dies by the gravity of the matter that falls towards it, rather than by
+the blueshift alone. [A White Hole's Horizon](../rabbit-holes/white-horizon.md).
+
+**Ya. B. Zel'dovich, I. D. Novikov and A. A. Starobinskii, "Quantum effects in white holes", *Soviet Physics JETP*
+39, 933–939 (1974).** [JETP](http://www.jetp.ras.ru/cgi-bin/e/index/e/39/6/p933?a=list)
+The energy of quantum fields grows without limit at a white hole's horizon.
+[A White Hole's Horizon](../rabbit-holes/white-horizon.md).
+
+**R. M. Wald and S. Ramaswamy, "Particle production by white holes", *Physical Review D* 21, 2736–2741 (1980).**
+[doi:10.1103/PhysRevD.21.2736](https://doi.org/10.1103/PhysRevD.21.2736)
+A white hole whose horizon comes to an end sends an infinite flux of particles to great distances.
+[A White Hole's Horizon](../rabbit-holes/white-horizon.md).
+
+**S. W. Hawking, "Black holes and thermodynamics", *Physical Review D* 13, 191–197 (1976).**
+[doi:10.1103/PhysRevD.13.191](https://doi.org/10.1103/PhysRevD.13.191)
+A black hole in a box with its own radiation, and why, in that balance, a black hole and a white hole cannot be told
+apart. [A White Hole's Horizon](../rabbit-holes/white-horizon.md).
+
+**S. Weinfurtner, E. W. Tedford, M. C. J. Penrice, W. G. Unruh and G. A. Lawrence, "Measurement of stimulated
+Hawking emission in an analogue system", *Physical Review Letters* 106, 021302 (2011)** ·
+**L.-P. Euvé, F. Michel, R. Parentani, T. G. Philbin and G. Rousseaux, "Observation of noise correlated by the
+Hawking effect in a water tank", *Physical Review Letters* 117, 121301 (2016).**
+[doi:10.1103/PhysRevLett.106.021302](https://doi.org/10.1103/PhysRevLett.106.021302) ·
+[arXiv:1511.08145](https://arxiv.org/abs/1511.08145)
+Water flowing against waves in a tank makes a white hole's horizon for them. The waves are converted into pairs at a
+rate set by the flow's gradient there. [A White Hole's Horizon](../rabbit-holes/white-horizon.md).
+
+**E. Poisson and W. Israel, "Internal structure of black holes", *Physical Review D* 41, 1796–1809 (1990).**
+[doi:10.1103/PhysRevD.41.1796](https://doi.org/10.1103/PhysRevD.41.1796)
+Mass inflation: what falls into a spinning or charged black hole piles up at its inner horizon, where its energy
+grows without limit. [A White Hole's Horizon](../rabbit-holes/white-horizon.md).
+
 ## Where the model's rules come from
 
 **J. C. Baez and E. F. Bunn, "The meaning of Einstein's equation", *American Journal of Physics* 73, 644–652

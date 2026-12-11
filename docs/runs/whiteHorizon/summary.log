@@ -1,0 +1,38 @@
+light: sent straight in towards a white hole of one solar mass (rs 2953 m, rs/c 9.851e-06 s); expected rate -c/(2 rs) = -0.5 c/rs. the flow model, SpecialFlowCalculator (momentum step, second order), each step 0.0002 of the distance to the horizon (at most 0.0004 rs/c), followed to 1e-09 rs from it
+  from 3.0 rs (outside): ln|r - rs| changes at -0.499990 c/rs within 0.001 rs of the horizon (at half the step -0.499990); its time against exact GR at most 1.7e-07 rs/c, to 1e-6 rs out (31.9 rs/c)
+  from 2.0 rs (outside): ln|r - rs| changes at -0.499990 c/rs within 0.001 rs of the horizon (at half the step -0.499990); its time against exact GR at most 1.7e-07 rs/c, to 1e-6 rs out (29.1 rs/c)
+  from 1.5 rs (outside): ln|r - rs| changes at -0.499990 c/rs within 0.001 rs of the horizon (at half the step -0.499990); its time against exact GR at most 1.6e-07 rs/c, to 1e-6 rs out (27.0 rs/c)
+  from 0.9 rs (inside): ln|r - rs| changes at -0.500010 c/rs within 0.001 rs of the horizon (at half the step -0.500010); within 1e-09 rs of the horizon after 36.69 rs/c
+  from 0.6 rs (inside): ln|r - rs| changes at -0.500010 c/rs within 0.001 rs of the horizon (at half the step -0.500010); within 1e-09 rs of the horizon after 39.00 rs/c
+  from 0.3 rs (inside): ln|r - rs| changes at -0.500010 c/rs within 0.001 rs of the horizon (at half the step -0.500010); within 1e-09 rs of the horizon after 39.64 rs/c
+
+squeeze: two rays sent straight in from 3 rs, 0.01 rs/c apart; the gap between them in the flowing space, and how much shorter it is than at t = 1 rs/c, against e^(0.5 (t - 1))
+  t =    1 rs/c: gap 3.7987e-03 rs,          1 times shorter (e^(0.5 (t - 1)) = 1)
+  t =    5 rs/c: gap 1.7761e-03 rs,      2.139 times shorter (e^(0.5 (t - 1)) = 7.389)
+  t =   10 rs/c: gap 2.5814e-04 rs,      14.72 times shorter (e^(0.5 (t - 1)) = 90.02)
+  t =   15 rs/c: gap 2.2786e-05 rs,      166.7 times shorter (e^(0.5 (t - 1)) = 1097)
+  t =   20 rs/c: gap 1.8822e-06 rs,       2018 times shorter (e^(0.5 (t - 1)) = 1.336e+04)
+  t =   25 rs/c: gap 1.5458e-07 rs,  2.457e+04 times shorter (e^(0.5 (t - 1)) = 1.628e+05)
+  t =   30 rs/c: gap 1.2689e-08 rs,  2.994e+05 times shorter (e^(0.5 (t - 1)) = 1.983e+06)
+
+spin: a white hole of 4e+06 solar masses, spin 0.9 (r+ = 1.435890 M; the equatorial ergosurface, where the river reaches c, at 2 M). light from 10000 M past it, its bend against exact Kerr's - 1; positive b0 goes against the spin. adaptive steps, fraction 0.0003
+  the river                                         b0 = 30        -30         12        -12
+  black, the velocity step (Rotating Black Holes)  -1.26e-05  -1.31e-05  -2.14e-05  -2.11e-05
+  white: alpha kept, twist reversed               +8.77e-06  +9.15e-06  +7.77e-07  +7.18e-06
+  white: alpha kept, twist kept                   -6.01e-02  +6.41e-02  -2.20e-01  +2.97e-01
+  white: alpha reversed, twist kept               -6.81e-02  +7.30e-02  -2.20e-01  +2.81e-01
+  white: alpha reversed, twist reversed           -8.37e-03  +8.51e-03  +1.17e-02  -5.77e-04
+  white: alpha kept, no twist                     -3.06e-02  +3.15e-02  -1.22e-01  +1.31e-01
+  white: alpha kept, the momentum step            +1.38e-06  +1.17e-06  +1.65e-07  +1.23e-07
+  white: alpha kept, twist reversed, half the step  +5.08e-06  +5.16e-06  +4.93e-07  +3.67e-06
+  white: alpha kept, the momentum step, half the step  +1.39e-06  +1.18e-06  +2.09e-07  +1.57e-07
+  the time reverse alone (alpha reversed, twist kept) against exact Kerr of spin -0.9  +9.15e-06  +8.77e-06  +7.18e-06  +7.77e-07
+  light sent straight in from 6 M (the momentum step): r after 100, 200 and 400 M/c: 1.435891, 1.435890, 1.435890 M
+
+inner: inside a black hole of spin 0.9 (the momentum step, adaptive): r+ = 1.435890 M, r- = 0.564110 M, kappa- = 0.386352 c/M (kappa+ = 0.151784). light with b = a sent out; ln|r - r-| fitted while 1e-4 to 1e-2 M from r-
+  fraction 0.0005   from 1.0 M (between the horizons): r at 40 M/c 0.564110 M; ln|r - r-| changes at -0.38487 c/M (/ -kappa- - 1: -3.8e-03)
+  fraction 0.0005   from 0.4 M (inside r-): r at 40 M/c 0.564110 M; ln|r - r-| changes at -0.38782 c/M (/ -kappa- - 1: +3.8e-03)
+  fraction 0.00025  from 1.0 M (between the horizons): r at 40 M/c 0.564110 M; ln|r - r-| changes at -0.38486 c/M (/ -kappa- - 1: -3.8e-03)
+  fraction 0.00025  from 0.4 M (inside r-): r at 40 M/c 0.564110 M; ln|r - r-| changes at -0.38783 c/M (/ -kappa- - 1: +3.8e-03)
+  fraction 0.000125 from 1.0 M (between the horizons): r at 40 M/c 0.564110 M; ln|r - r-| changes at -0.38486 c/M (/ -kappa- - 1: -3.9e-03)
+  fraction 0.000125 from 0.4 M (inside r-): r at 40 M/c 0.564110 M; ln|r - r-| changes at -0.38783 c/M (/ -kappa- - 1: +3.8e-03)

@@ -1341,6 +1341,54 @@ def peeling():
   return W, H, shapes
 
 
+def gathering():
+  """light sent in near a white hole's horizon, in the white hole's time (exact general relativity), the mirror of
+  peeling: space flows out (faint); light sent in from outside creeps towards the horizon, its distance from it
+  shrinking tenfold every 4.6 rs/c; light sent in from inside is carried out towards it in the same way"""
+  W, H = 760, 440
+  PX, PT, X0, Y0 = 330, 17, 60, 390          #pixels per rs, per rs/c; r = 0.8 rs at X0; t = 0 at Y0
+  P = lambda r, t: (X0 + (r - 0.8)*PX, Y0 - t*PT)
+  RMAX, TMAX = 2.1, 21
+  F = lambda r: (lambda s: s*s/2 + s + math.log(abs(s - 1)))(math.sqrt(r))
+  shapes = [arrow(P(0.8, 0), P(RMAX + 0.04, 0), 'ink', 1.0), arrow(P(0.8, 0), P(0.8, TMAX + 0.6), 'ink', 1.0),
+            text(*P(RMAX + 0.04, -2.6), 'r (rₛ)', 'ink', 0.9, anchor='end'), text(P(0.8, 0)[0] - 8, P(0, TMAX)[1], 't (rₛ/c)', 'ink', 0.9, anchor='end')]
+  for r in (1.0, 1.5, 2.0):
+    shapes += [line(P(r, 0), P(r, -0.35), 'ink', width=0.8), text(P(r, 0)[0], P(r, -1.4)[1], '%g' % r, 'ink', 0.8, anchor='middle')]
+  for t in (5, 10, 15, 20):
+    shapes += [line(P(0.8, t), (P(0.8, t)[0] - 6, P(0.8, t)[1]), 'ink', width=0.8), text(P(0.8, t)[0] - 10, P(0.8, t)[1] + 4, '%d' % t, 'ink', 0.8, anchor='end')]
+  #space flowing out: r^1.5 = 1.5 (t - c0)
+  for c0 in range(-40, 21, 3):
+    pts = []
+    for k in range(200):
+      r = 0.8 + (RMAX - 0.8)*k/199
+      t = c0 + (2/3)*r**1.5
+      if 0 <= t <= TMAX:
+        pts.append(P(r, t))
+    if len(pts) > 1:
+      shapes += poly(pts, 'faint', 0.8)
+  shapes += [line(P(1, 0), P(1, TMAX), 'ink', dash=True, width=1.2), text(P(1, TMAX)[0] + 6, P(1, TMAX)[1] + 4, 'horizon', 'ink', 0.85)]
+  #light sent in, exact: t = 2[F(r0) - F(r)], from outside and from inside
+  for r0, colour in ((2.1, 'v'), (1.8, 'v'), (1.5, 'v'), (1.25, 'v'), (0.8, 'u'), (0.9, 'u')):
+    pts = []
+    for k in range(400):
+      r = r0 + (1 - r0)*(1 - 10**(-7*k/399))
+      t = 2*(F(r0) - F(r))
+      if t <= TMAX:
+        pts.append(P(r, t))
+    shapes += poly(pts, colour, 1.5)
+  x0 = 545
+  shapes += [line((x0, 90), (x0 + 30, 90), 'v', width=1.5), text(x0 + 38, 86, 'light sent in from', 'ink', 0.85),
+             text(x0 + 38, 104, 'outside', 'ink', 0.85),
+             line((x0, 140), (x0 + 30, 140), 'u', width=1.5), text(x0 + 38, 136, 'light sent in from', 'ink', 0.85),
+             text(x0 + 38, 154, 'inside: carried out', 'ink', 0.85),
+             line((x0, 190), (x0 + 30, 190), 'faint', width=0.8), text(x0 + 38, 195, 'space flowing out', 'ink', 0.85),
+             text(x0, 250, 'Near the horizon, light\'s', 'ink', 0.85), text(x0, 268, 'distance from it shrinks', 'ink', 0.85),
+             text(x0, 286, 'by a factor of e every', 'ink', 0.85), text(x0, 304, '2 rₛ/c, from both sides:', 'ink', 0.85),
+             text(x0, 322, 'the same rate at which', 'ink', 0.85), text(x0, 340, 'light peels off a black', 'ink', 0.85),
+             text(x0, 358, 'hole\'s horizon.', 'ink', 0.85)]
+  return W, H, shapes
+
+
 def pairs():
   """where the radiation's energy comes from: a pair from the vacuum's fluctuations at the horizon, one escaping with
   positive energy, its partner carried in with negative energy (as measured far away), so the hole's mass falls"""
@@ -3099,7 +3147,7 @@ for _name, _make in (('gravitywell', gravitywell), ('gravitycurves', gravitycurv
 for _name, _make in (('parcelshape', parcelshape), ('parcelvolume', parcelvolume), ('twoflows', twoflows),
                      ('flowfringes', flowfringes), ('meanflow', meanflow), ('tailwave', tailwave),
                      ('onewave', onewave), ('seamorstreams', seamorstreams), ('tailtube', tailtube),
-                     ('unifiedfluid', unifiedfluid)):
+                     ('unifiedfluid', unifiedfluid), ('gathering', gathering)):
   DIAGRAMS[_name] = _make
   FOLDER[_name] = os.path.join(ROOT, 'docs', 'rabbit-holes', 'images')
 

@@ -161,8 +161,8 @@ either hole.
 | --- | --- |
 | $\boldsymbol\alpha$ kept, twist reversed (the prediction) | $+0.8$ to $+9\times10^{-6}$; it halves with the step, as the engine's error does (black river: $-1.3$ to $-2.1\times10^{-5}$) |
 | $\boldsymbol\alpha$ kept, twist kept | $\pm6\%$ to $\pm30\%$ |
-| $\boldsymbol\alpha$ reversed, twist kept | $\pm7\%$ to $\pm28\%$ |
-| $\boldsymbol\alpha$ reversed, twist reversed | up to $1.2\%$: a hole of the opposite spin |
+| $\boldsymbol\alpha$ reversed, twist kept | $\pm7\%$ to $\pm28\%$; but against exact Kerr of the *opposite* spin, $9\times10^{-6}$: it is the plain time reverse, a white hole spinning the other way (checked later, in studies/white_horizon.py) |
+| $\boldsymbol\alpha$ reversed, twist reversed | up to $1.2\%$ |
 | $\boldsymbol\alpha$ kept, no twist | $\pm3\%$ to $\pm13\%$ |
 
 - **The prediction is the only combination that works.** A rotating white hole in the river model is the Kerr river
