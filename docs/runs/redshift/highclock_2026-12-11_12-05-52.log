@@ -1,0 +1,4 @@
+bodies: 1
+body 1: mass 2.783774e+30 kg (1.4 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+a clock held still high above, 240000 m from the centre: its clock at 0.991349 of the flow's time
+backgrounds: redshift_ground.backgrounds.json

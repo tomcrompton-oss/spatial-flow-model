@@ -23,7 +23,8 @@ GP less Schwarzschild time): the fall is at T = tau - 2 (f(r) - f(START)) after 
 out climbs at dr/dT = c(1 + sqrt(rs/r))
 
 writes logs/whiteHoles/whiteHoles_<datetime>/: a csv and log for each path, whiteHoles_fall.full.json and
-whiteHoles_flashes.full.json (with the outflow as its backgrounds file), and summary.log
+whiteHoles_flashes.full.json (each with the outflow as its backgrounds file), and summary.log. the fall's player
+colours the traveller's path by its clock's rate; the light's csvs have no pt column, since light keeps no time
 
 settings: SIGNAL_EVERY=<seconds> sets the traveller's signal interval (75 by default, as in the Black Holes study)
 
@@ -54,6 +55,7 @@ EVERY = 20               #steps between csv rows
 COLOURS = {'object': '#2a78d6', 'ray': '#eb6834'}
 CALC = SpecialFlowCalculator([Body(MASS, black=False)], 2)
 COLUMNS = ['t', 'pt', 'pos_x', 'pos_y', 'v_x', 'v_y']
+RAY_COLUMNS = ['t', 'pos_x', 'pos_y', 'v_x', 'v_y']   #light keeps no time of its own, so its csvs have no pt: no clock
 X_T = lambda colour, style='solid': {'pos_x / t': [colour, style, colour]}
 DESCRIPTION = ('Space flowing out of a white hole of 4.30 million solar masses at the escape speed, u = sqrt(2GM/r): at'
                ' the speed of light at the Schwarzschild radius (1.270e10 m), slower further out. It slows as it goes,'
@@ -92,6 +94,9 @@ def blackLightTime(r0, r1):
 def row(p):
   return (p.t, p.pt, *p.pos, *p.v)
 
+def rayRow(p):
+  return (p.t, *p.pos, *p.v)
+
 def dtAt(p):
   return STEP*np.linalg.norm(p.pos)/C
 
@@ -100,7 +105,7 @@ def ray(t, pos, w, duration=None):
   p = Particle()
   p.pos, p.t = pos.copy(), t
   CALC.initPW(p, w)
-  rows, steps, end = [row(p)], 0, None if duration is None else t + duration
+  rows, steps, end = [rayRow(p)], 0, None if duration is None else t + duration
   while True:
     r = np.linalg.norm(p.pos)
     if (end is None and r >= START) or (end is not None and p.t >= end - 1e-9):
@@ -111,9 +116,9 @@ def ray(t, pos, w, duration=None):
     CALC.move(p, dt)
     steps += 1
     if steps % EVERY == 0:
-      rows.append(row(p))
+      rows.append(rayRow(p))
   if rows[-1][0] != p.t:
-    rows.append(row(p))
+    rows.append(rayRow(p))
   return rows, p.t, np.linalg.norm(p.pos)
 
 def falling(p, until, emitAt, onEmit, rows):
@@ -168,12 +173,14 @@ def fall(folder):
     lines.append('  %-3d %10.3f %10.5f %10.5f %10.3f %10.3f %12.3f %12.3f %12.3f %10s %12.2e' % (n, pt, r/RS, exactR/RS,
                  t, exactT, end, exact, black, gap, (end - t)/(exact - exactT) - 1))
     last = end
-    made.append((write(folder, 'fallray%d' % n, CALC, rays, COLUMNS,
+    made.append((write(folder, 'fallray%d' % n, CALC, rays, RAY_COLUMNS,
                        ['light sent straight out at t %g s from %.4f rs by the falling observer' % (t, r/RS), lines[-1]]),
                  COLOURS['ray'], 'solid'))
-  writeViewerFiles(folder, 'whiteHoles_fall', made, selection=(('pos_x', 't'),), styles=X_T,
+  #the traveller's path coloured by its clock's rate, which falls towards 0 as it creeps towards the horizon
+  writeViewerFiles(folder, 'whiteHoles_fall', made, selection=(('pos_x', 't'),), styles=X_T, frames=CALC,
+                   background=('the flow out of the hole', DESCRIPTION),
                    preferences={'equalAspect': False, 'reverseX': True, 'showBodies': True, 'showSchwarzschild': True, 'showFlow': False,
-                                'showPathLegend': True, 'legendBox': 'closed', 'groupLegend': True})
+                                'showPathLegend': True, 'legendBox': 'closed', 'groupLegend': True, 'colourByClock': True})
   return lines
 
 
@@ -200,7 +207,7 @@ def flashes(folder):
       a = 2*math.pi*k/12
       rays, end, rEnd = ray(t, pos, C*np.array([math.cos(a), math.sin(a)]), duration=span)
       outward += rEnd > r
-      made.append((write(folder, 'flash%d_%02d' % (n, k), CALC, rays, COLUMNS,
+      made.append((write(folder, 'flash%d_%02d' % (n, k), CALC, rays, RAY_COLUMNS,
                          ['light from %.2f rs at t %g s, at %d degrees' % (r/RS, t, 30*k)]), COLOURS['ray'], 'solid'))
     lines.append('flash at %.2f rs (space flowing out at %.3fc): %d of 12 rays further out after %.2f s' %
                  (r/RS, math.sqrt(RS/r), outward, span))

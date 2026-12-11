@@ -1,0 +1,4 @@
+bodies: 1
+body 1: mass 1.988410e+30 kg (1 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the same pulse in flat space: at c from x = -150 rs to +60 rs and back, 0.002069 s each way
+backgrounds: part1_radar.backgrounds.json

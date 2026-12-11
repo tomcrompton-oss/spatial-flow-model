@@ -90,8 +90,9 @@ failures are part of the story. The caption under each player says which model i
 
 - **Fall into a black hole.** [Black Holes](../part1/black-holes.md) has a player of a traveller who falls in and
   sends signals back. Replay it slowly, and watch each signal take longer to climb out than the last.
-- **Bend light past the Sun.** [The Bending of Light](../part1/tests/bending.md) has a player of light passing the Sun.
-  Open it full screen and zoom in on the Sun to see the bend, which is far too small to see at full scale.
+- **Bend light past a black hole.** [The Bending of Light](../part1/tests/bending.md) has a player of light passing a
+  black hole of one solar mass. Open it full screen and compare how much the nearest rays bend in the flow model and
+  under Newtonian gravity.
 - **Watch two stars spiral together.** [Part 5](../part5/index.md) has a binary losing energy to gravitational waves, beside
   a ring of free particles stretched by the waves it sends out.
 

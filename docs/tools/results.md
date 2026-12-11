@@ -11,6 +11,7 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | Run | Page | Study | Open |
 | --- | --- | --- | --- |
 | A stone falling to the Earth | [Synopsis](../synopsis.md) and [Hypothesis](../part1/hypothesis.md) | a sim, run by `run_study.py` | [explorer](../../viewer/index.html?run=../runs/spacefall/spacefall_stone.full.json){ target=_blank } |
+| A clock on the ground and one high above a neutron star, in both pictures | [Synopsis](../synopsis.md) and [Hypothesis](../part1/hypothesis.md) | `redshift_pulses.py` | [explorer](../../viewer/index.html?run=../runs/redshift/redshift_ground.full.json){ target=_blank } |
 | Newton's apple | [Newtonian](../part1/mechanics/newtonian.md) | `newtonian_flow.py` | [explorer](../../viewer/index.html?run=../runs/newtonianFlow/newtonian_apple.full.json){ target=_blank } |
 | An orbit of the Earth | [Newtonian](../part1/mechanics/newtonian.md) | `newtonian_flow.py` | [explorer](../../viewer/index.html?run=../runs/newtonianFlow/newtonian_orbit.full.json){ target=_blank } |
 | Three clocks round a black hole: held still, orbiting, and falling in and out | the [landing page](../index.html) | `three_dials.py` | [explorer](../../viewer/index.html?run=../runs/threeDials/threeDials.full.json){ target=_blank } |
@@ -21,6 +22,7 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | Mercury's perihelion over a century | [The Precession of Mercury](../part1/tests/precession.md) | `four_tests.py` | [explorer](../../viewer/index.html?run=../runs/mercuryCentury/mercuryCentury.full.json){ target=_blank } |
 | A precessing orbit | [The Precession of Mercury](../part1/tests/precession.md) | `four_tests.py` | [explorer](../../viewer/index.html?run=../runs/strongOrbit/orbit.full.json){ target=_blank } |
 | A radar echo past a black hole | [The Shapiro Time Delay](../part1/tests/shapiro.md) | `part1_examples.py` | [explorer](../../viewer/index.html?run=../runs/part1/part1_radar.full.json){ target=_blank } |
+| Light crossing three regions of space, by each rule | [Special Relativistic](../part1/mechanics/special-relativistic.md) | `part1_examples.py` | [explorer](../../viewer/index.html?run=../runs/part1/part1_crossing.full.json){ target=_blank } |
 | Falling into a black hole | [Black Holes](../part1/black-holes.md) | `black_holes.py` | [explorer](../../viewer/index.html?run=../runs/blackHoles/blackHoles_fall.full.json){ target=_blank } |
 | Flashes of light falling into a black hole | [Black Holes](../part1/black-holes.md) | `black_holes.py` | [explorer](../../viewer/index.html?run=../runs/blackHoles/blackHoles_flashes.full.json){ target=_blank } |
 | A probe close to a black hole and back | [Black Holes](../part1/black-holes.md) | `black_holes.py` | [explorer](../../viewer/index.html?run=../runs/blackHoles/blackHoles_probe.full.json){ target=_blank } |

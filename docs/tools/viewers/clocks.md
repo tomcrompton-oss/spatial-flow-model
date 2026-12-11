@@ -116,6 +116,13 @@ time it swings in close to the hole, and back to green as it climbs away.*
 With this option on, a path's own colour is still shown in the legend, on the rim of its clock face and beside its
 bar.
 
+With this option and clock faces both on, each clock face is filled in the same way as its path. As the hand turns,
+each part of the face it sweeps takes the colour of the clock's rate at that moment, and keeps it. A clock whose rate
+changes therefore shows its history on its face. [Black Holes](../../part1/black-holes.md#there-and-back-again) has
+an example, a probe that falls in, holds still and climbs back out. Its face fills green, then orange, then red
+shading back to green. A clock runs slowly where its rate is low, so its hand moves slowly there too, and a short
+stretch at a low rate takes up only a little of the face.
+
 ## All together
 
 <iframe src="../../../viewer/index.html?player&run=../runs/clocks/orbits_all.full.json" width="100%" height="600" loading="lazy" title="Three bodies round a black hole, with every clock display on"></iframe>
@@ -190,6 +197,7 @@ A study can set the same options for a player in its run's [preferences](../form
 | `showClockCounter` | The own time counter. |
 | `clockBars` | The clock bars: `"proper"` for bars by own time, `"marks"` for bars with marks, and empty for none. |
 | `colourByClock` | Paths coloured by clock rate. |
+| `showClockRates` | Whether the key gives the slowest and fastest rates of the coloured paths (the usual), or only says that red is the slowest and green the fastest. |
 
 A run's preferences can also set `infallTimed`, which has [falling space](background.md) keep time with the replay.
 The two arrows are set for each result in the run's config, as `arrowV` and `arrowW`.

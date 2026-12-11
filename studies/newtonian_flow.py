@@ -10,12 +10,15 @@ in the flow, u2 - u3, added as plain vectors. the flow is Part 1's, straight in 
           three times round: the flow procedure (solid, its second-order form, steps of 0.5 s) against Newtonian
           gravity (dashed); the page's claim is that the procedure is Newton's gravity for any w, not only for a
           straight drop. the first-order form at 0.1 and 0.05 s shows its error: perigee creeps out, by half as much
-          at half the step
+          at half the step. for the player, which loops endlessly, the first orbit of each, both solid; the
+          Newtonian satellite starts half an orbit apart, at perigee, so that the two are seen apart; each shows its
+          v arrow, and the flowing-space one its w arrow
 
 writes logs/newtonianFlow/newtonianFlow_<datetime>/: summary.log, and csvs and viewer files for both examples
 
 run: python3 studies/newtonian_flow.py      (a minute or so; then: python3 scripts/publish_run.py logs/newtonianFlow/newtonianFlow_<datetime>)
 """
+import json
 import math
 import os
 import sys
@@ -102,13 +105,17 @@ def orbit(folder, say):
   say('an orbit of the Earth from apogee 20,000 km at %.2f m/s (the Newtonian ellipse: perigee 7,000 km, period %.2f s),'
       ' three times round' % (speed, period))
 
-  def run(calc, dt, every=None):
+  speedP = math.sqrt(GM*(2/rp - 1/a))
+
+  def run(calc, dt, every=None, perigee=False):
+    """from apogee, or (perigee) from perigee: the same ellipse, half an orbit apart"""
     p = Particle()
-    p.pos = np.array([ra, 0.0])
+    p.pos = np.array([-rp, 0.0]) if perigee else np.array([ra, 0.0])
+    v = np.array([0.0, -speedP]) if perigee else np.array([0.0, speed])
     if isinstance(calc, NewtonianFlow):
-      calc.initPV(p, np.array([0.0, speed]))
+      calc.initPV(p, v)
     else:
-      p.v = np.array([0.0, speed])
+      p.v = v
     rs = []
     rows = follow(calc, p, lambda p: rs.append(np.linalg.norm(p.pos)) or p.t >= 3*period, lambda p: dt, every=every or 1)
     r = np.array(rs)
@@ -119,22 +126,46 @@ def orbit(folder, say):
     rows, peri = run(NewtonianFlow(EARTH, 1), dt)
     say('the procedure, first order, steps of %g s: perigees %s km' % (dt, ', '.join('%.4f' % (x/1e3) for x in peri)))
   made = []
-  for name, calc, dt, style in (('orbit_flow', NewtonianFlow(EARTH, 2), 0.5, 'solid'),
-                                ('orbit_newton', NewtonianCalculator(EARTH), 0.05, 'dashed')):
-    rows, peri = run(calc, dt, int(20/dt))
-    say('%s (steps of %g s): perigees %s km' % (calc.describe() if style == 'solid' else 'Newtonian gravity', dt,
+  #for the player the Newtonian satellite starts half an orbit apart, at perigee, so that the two satellites and their
+  #arrows are seen apart: one at the far end while the other is at the closest approach
+  #both paths solid; the player, which plays round endlessly, shows the first orbit of each (the three are checked here)
+  for name, calc, dt, flow in (('orbit_flow', NewtonianFlow(EARTH, 2), 0.5, True),
+                               ('orbit_newton', NewtonianCalculator(EARTH), 0.05, False)):
+    rows, peri = run(calc, dt, int(20/dt), perigee=not flow)
+    say('%s (steps of %g s): perigees %s km' % (calc.describe() if flow else 'Newtonian gravity', dt,
         ', '.join('%.4f' % (x/1e3) for x in peri)))
-    made.append((write(folder, name, calc, rows, ['t', 'pos_x', 'pos_y', 'v_x', 'v_y'],
-                       ['an Earth orbit from apogee 20,000 km, perigee 7,000 km: %s'
-                        % (calc.describe() if style == 'solid' else 'Newtonian gravity')]),
-                  COLOURS[0] if style == 'solid' else COLOURS[1], style))
+    shown = [row for row in rows if row[0] <= period]
+    if shown[-1][0] < period:
+      shown.append(rows[len(shown)])   #the first row past one orbit, so that the path closes
+    made.append((write(folder, name, calc, shown, ['t', 'pos_x', 'pos_y', 'v_x', 'v_y'],
+                       ['one orbit of the Earth, apogee 20,000 km, perigee 7,000 km, from %s: %s'
+                        % ('apogee' if flow else 'perigee', calc.describe() if flow else 'Newtonian gravity')]),
+                  COLOURS[0] if flow else COLOURS[1], 'solid'))
   calc = NewtonianFlow(EARTH)
   p = Particle()
   p.pos = np.array([ra, 0.0])
   calc.initPV(p, np.array([0.0, speed]))
   say('at apogee: v = (%.1f, %.1f) m/s, u = (%.1f, %.1f) m/s, w = (%.1f, %.1f) m/s' % (*p.v, *p.u, *p.w))
-  writeViewerFiles(folder, 'newtonian_orbit', made, preferences={'showFlow': True, 'showSchwarzschild': False},
-                   frames=NewtonianFlow(EARTH))
+  for at, v in (('apogee', (0.0, speed)), ('perigee', (0.0, -speedP))):
+    p = Particle()
+    p.pos = np.array([ra, 0.0]) if at == 'apogee' else np.array([-rp, 0.0])
+    calc.initPV(p, np.array(v))
+    say('  %s: |v| %.1f m/s, |u| %.1f m/s, |w| %.1f m/s, w %.1f degrees out from the orbit\'s direction'
+        % (at, np.linalg.norm(p.v), np.linalg.norm(p.u), np.linalg.norm(p.w),
+           math.degrees(math.atan2(abs(np.dot(p.w, p.pos))/np.linalg.norm(p.pos), np.dot(p.w, p.v)/np.linalg.norm(p.v)))))
+  #each satellite with its velocity (v) at its head, and the flowing-space one its velocity through space (w) too: the
+  #Newtonian one does not move through falling space. played round endlessly
+  writeViewerFiles(folder, 'newtonian_orbit', made, entry={'arrowV': True},
+                   preferences={'showFlow': True, 'showSchwarzschild': False, 'replayLoop': True, 'replayEndless': True,
+                                'keyBox': 'closed'},
+                   frames=NewtonianFlow(EARTH), background=('the flow into the Earth', 'Space flowing in towards the'
+                   ' Earth at the escape speed, u = sqrt(2GM/r), as Part 1\'s Newtonian procedure has it.'))
+  path = os.path.join(folder, 'newtonian_orbit.config.json')
+  with open(path) as f:
+    config = json.load(f)
+  config['results'][0]['arrowW'] = True
+  with open(path, 'w') as f:
+    json.dump(config, f, indent=2)
 
 
 def main():

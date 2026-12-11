@@ -1,0 +1,5 @@
+bodies: 1
+body 1: mass 8.550163e+36 kg (4.3e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+light sent straight out at t 779.752 s from 12.1748 rs by the probe (down)
+  4   down      779.8    779.75    779.75   12.17477   12.17477     1057.06     1057.06    270.51   2.89e-08
+backgrounds: blackHoles_probe.backgrounds.json
