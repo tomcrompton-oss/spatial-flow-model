@@ -842,8 +842,9 @@ def calculatorName(text):
   for old, name in OLD_NAMES.items():
     if old in text:
       return name
-  if 'SpecialFlowCalculator' in text and 'momentum step' in text:
-    return 'SpecialFlowCalculator, momentum step'
+  for kind in ('KerrFlowCalculator', 'SpecialFlowCalculator'):
+    if kind in text and 'momentum step' in text:
+      return kind + ', momentum step'
   for kind in ('KerrFlowCalculator', 'SpecialFlowCalculator'):
     if kind in text:
       return kind + (', first order' if 'order 1' in text else ', second order')
@@ -861,5 +862,6 @@ def makeCalculator(name, bodies):
 
 #the rotating hole's calculator, in its own module (engine/kerr.py) - added here so it can be made by name
 from engine.kerr import KerrFlowCalculator
-CALCULATORS['KerrFlowCalculator, second order'] = (KerrFlowCalculator, {'order': 2})
+CALCULATORS['KerrFlowCalculator, momentum step'] = (KerrFlowCalculator, {'step': 'momentum'})
+CALCULATORS['KerrFlowCalculator, second order'] = (KerrFlowCalculator, {'order': 2, 'step': 'velocity'})
 CALCULATORS['KerrFlowCalculator, first order'] = (KerrFlowCalculator, {'order': 1})
