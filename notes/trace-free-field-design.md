@@ -295,8 +295,9 @@ steps an orbit. Each rate is taken less a control run without the reaction.
 
 ## The third experiment: the reaction read from the field at the bodies
 
-Built as `studies/wave_field_reaction.py`. The run is `logs/modelChecks/waveFieldReaction_2026-12-11_21-55-22/`, with
-the output in `notes/review/scratch/wave_field_reaction.txt`.
+Built as `studies/wave_field_reaction.py`. The run is `logs/modelChecks/waveFieldReaction_2026-12-12_02-16-01/`, with
+the output in `notes/review/scratch/wave_field_reaction.txt`. The grid's step stays under $0.0085a$ out to the light
+body, and the far amplitudes are read after 20 periods (see "Two grid problems found" below).
 
 **What pulls.** The part of a linear field that does work on its source is half the retarded field less the advanced.
 For each mode this is $C\,j_\ell(kr)$, a standing wave that is regular at the centre. $C$ is the outgoing amplitude that
@@ -325,21 +326,27 @@ conservation law.
 
 | $GM/c^2r$ | Potential over Burke–Thorne | Far power over quadrupole ($\kappa$) | $dE/dt$ over far power, less 1 | $dr/dt$ over Peters, less 1 | Clock |
 | --- | --- | --- | --- | --- | --- |
-| 0.004 | $0.99858 + 0.0030i$ | 0.99625 | $8.4\times10^{-3}$ | $1.17\times10^{-2}$ | $8\times10^{-9}$ |
-| 0.002 | $0.99956 + 0.0030i$ | 0.99801 | $4.6\times10^{-3}$ | $5.8\times10^{-3}$ | $9\times10^{-10}$ |
+| 0.004 | 0.997771 | 0.996256 | $7.6\times10^{-3}$ | $1.09\times10^{-2}$ | $8\times10^{-9}$ |
+| 0.002 | 0.998883 | 0.998010 | $3.9\times10^{-3}$ | $5.1\times10^{-3}$ | $9\times10^{-10}$ |
 
 - **Energy balance holds at the leading order.** The orbit loses energy at the rate the far waves carry it off. The gap
-  roughly halves with $GM/c^2r$, as a first-post-Newtonian gap should. The rates change by less than $10^{-5}$ between
-  8000 and 4000 steps an orbit.
-- **Each part matches its formula.** On the grid each of $A$, $B$ and $D$ is within $2\times10^{-3}$ of its point-body
-  formula.
-- **The phase is the grid's.** The potential's phase of $3\times10^{-3}$ rad comes from $B$'s $-1.8\times10^{-3}$, and
-  the exact outgoing solution for the same source has none. A phase does no work on average.
+  halves when $GM/c^2r$ halves (7.6 to 3.9 parts in a thousand), as a first-post-Newtonian gap should. The rates
+  change by less than $10^{-5}$ between 8000 and 4000 steps an orbit.
+- **What is left of the source is of the order beyond.** $1 - \text{potential}$ (2.2 and 1.1 parts in a thousand) and
+  $1 - \kappa$ (3.7 and 2.0) both halve with $GM/c^2r$. They are the leading-order source's own size against the
+  wavelength, which belongs with the order the model and the source do not yet keep.
+- **Each part matches its formula** to within $1.7\times10^{-3}$, and the grid matches the exact outgoing solution for
+  the same source to $2\times10^{-6}$ in every part. The potential's phase is $6\times10^{-7}$ rad.
 
-**The limit.** The grid and the exact outgoing solution for the same source differ by about 0.5% in each part. The
-light body sits where the radial step is $0.056a$, about one point across its smallest smearing ($0.05a$). That limits
-the third decimal of both the potential and $\kappa$ (the previous experiment's κ too). The next run should keep the
-step near $0.006a$ out past the light body.
+**Two grid problems found.**
+- **The light body was under-resolved.** With the step widening over 160 points from the centre, the light body sat
+  where the step was $0.056a$, about one point across its narrowest smearing. With 2400 points the step there is
+  $0.0085a$. At 1200 and 2400 points the exact solution's parts agree to six figures, and the grid moves toward them.
+  The previous experiment's $\kappa$ is unchanged to $10^{-6}$.
+- **The sponge's reflection turned the $\ell = 1$ far reading.** The sponge's reflection comes back to the reading
+  radius after 22 periods. From then on, $V$'s far reading turned by $1.8\times10^{-3}$ rad in three steps, 8 periods
+  apart. The field at the bodies did not change ($10^{-5}$ throughout). The other parts were hardly affected. Reading at
+  20 periods, before the reflection, removes it.
 
 **Not done.**
 - **The standing wave's next term.** The potential uses only the standing wave's first term in $kr$.

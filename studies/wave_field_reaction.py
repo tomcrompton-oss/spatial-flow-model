@@ -36,7 +36,8 @@ H's, P's and Z's l = 2 and 4 modes (wave_field.py power), which are other parts 
 they agree only because the field keeps its source's conservation law
 
 the binary: 10 and 1 solar masses, at GM/c^2 r = 0.004 and 0.002 (wave_field_inspiral.py's), the grid's steps
-0.00625 a near the centre and 0.75 a far out, point bodies by Richardson's rule from W = 0.1 and 0.05. the grid gives
+0.00625 a near the centre, under 0.0085 a out to the light body, and 0.75 a far out, point bodies by Richardson's rule
+from W = 0.1 and 0.05. the grid gives
 the reaction potential as a multiple rho of Burke and Thorne's for that binary: a complex number, its size and its phase
 (a phase moves part of the potential into step with the orbit's position, where it does no work). the orbit is moved
 as in wave_field_inspiral.py (the light body round the heavy one, held at the origin, the potential's turning locked
@@ -49,7 +50,8 @@ its turning following the body (the orbit shrinks 0.05% over the run)
 
 writes logs/modelChecks/waveFieldReaction_<datetime>/summary.log, parts.csv and orbits_r<km>_<steps>.csv
 
-run: python3 studies/wave_field_reaction.py     (the grid's four runs: about an hour on 4 cores)
+run: python3 studies/wave_field_reaction.py     (the grid's four runs: about an hour and a quarter on 4 cores)
+     WAVE_INNER=1200 python3 studies/wave_field_reaction.py     (a coarser grid, to see the grid converge)
 """
 import csv
 import math
@@ -68,6 +70,11 @@ import wave_field_inspiral as WI
 from flow_reaction import M, m, RADII, STEPS
 
 FINE = 4
+PERIODS = int(os.environ.get('WAVE_PERIODS', 20))   #read before the sponge's first reflection comes back to the
+#reading radius (22 periods): after it, V's far reading turns by 1.8e-3 rad in three steps, while the field at the
+#bodies does not change (notes/trace-free-field-design.md)
+INNER = int(os.environ.get('WAVE_INNER', 2400))   #the grid points over which its step widens from the centre's:
+#2400 keeps it under 0.0085 a out to the light body (0.91 a), 160 lets it reach 0.056 a there
 SMEARINGS = (0.1, 0.05)
 PULL = [(2, 2), (1, -1)]           #S's and V's modes; their waves go as e^{-i omega t} and e^{+i omega t}
 
@@ -104,7 +111,7 @@ def grid(job):
   """the wave grid for the binary at r0 with smearing W: (r0, W, its rows)"""
   r0, W = job
   x = G*(M + m)/(C*C*r0)
-  _, res = WF.run('reaction', dict(x=x, m1=M, m2=m, fine=FINE, fineFar=1, W=W, extra=matter))
+  _, res = WF.run('reaction', dict(x=x, m1=M, m2=m, fine=FINE, fineFar=1, inner=INNER, run=PERIODS, W=W, extra=matter))
   return r0, W, res
 
 
@@ -134,6 +141,15 @@ def parts(res, which=2):
                                                           BT=G/(5*C**5)*0.5*(1j*w)**5*q)
 
 
+def lightStep():
+  """the grid's step at the light body, in units of the separation"""
+  from engine.wave_field import Line
+  x = G*(M + m)/(C*C*RADII[0])
+  line = Line(0.025/FINE, 0.75, INNER, 10.0)
+  i = int(np.searchsorted(line.r, M/(M + m)))
+  return line.r[i + 1] - line.r[i]
+
+
 def main():
   folder = os.path.join(LOG_DIR, 'modelChecks', 'waveFieldReaction_' + datetime.now().strftime('%Y-%m-%d_%H-%M-%S'))
   os.makedirs(folder, exist_ok=True)
@@ -143,10 +159,11 @@ def main():
   rich = lambda f, g: (4*g - f)/3
   lines = ['the radiation reaction read from the wave grid\'s field at the bodies, for a %g solar-mass body round a %g'
            ' solar-mass one, and the orbit it drives through the model\'s flow' % (m/MS, M/MS),
-           'integrators: the wave grid as studies/wave_field.py (RK4; steps 0.00625 a near the centre, 0.75 a far out,'
+           'integrators: the wave grid as studies/wave_field.py (RK4; steps 0.00625 a near the centre, widening over %d'
+           ' points (%.4f a at the light body) to 0.75 a far out,'
            ' read at %d wavelengths after %d periods), point bodies by Richardson\'s rule from W = %g and %g; the orbit'
            ' by the momentum step (the midpoint rule), %d and %d steps an orbit, 60 orbits'
-           % (WF.READ, WF.RUN, *SMEARINGS, STEPS, STEPS//2), '',
+           % (INNER, lightStep(), WF.READ, PERIODS, *SMEARINGS, STEPS, STEPS//2), '',
            'THE FIELD AT THE BODIES: each part over its point-body formula (harmonic form; grid, and the exact outgoing'
            ' solution for the same source)']
   rho, kappa, table = {}, {}, []

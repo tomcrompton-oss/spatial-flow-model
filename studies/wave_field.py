@@ -151,7 +151,7 @@ def run(name, opts=None):
   k = omega/C
   lam = 2*math.pi/k
   fine = opts.get('fine', 1)
-  line = Line(0.025*a/fine, 0.75*a/opts.get('fineFar', fine), 40*fine, opts.get('edge', 16)*lam)
+  line = Line(0.025*a/fine, 0.75*a/opts.get('fineFar', fine), opts.get('inner', 40*fine), opts.get('edge', 16)*lam)
   if opts.get('smooth'):
     modes = [(0, 0), (2, 0)]
     sources = np.array([np.exp(-line.r**2/(2*(a/2)**2))*(line.r/a)**l for l, _ in modes]).astype(complex)
@@ -169,7 +169,7 @@ def run(name, opts=None):
   ramp = lambda t: 1.0 if t > RAMP*lam/C else math.sin(math.pi*t*C/(2*RAMP*lam))**2
   field = WaveField(line, modes, lambda t: sources*np.exp(1j*freq*t)[:, None]*ramp(t), 4*lam)
   dt = 0.4*line.hIn/C
-  end = RUN*lam/C
+  end = opts.get('run', RUN)*lam/C
   r = READ*lam
   reads = []
   while field.t < end:
