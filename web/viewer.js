@@ -52,6 +52,8 @@ const PREFS = {unit: 0, equalAspect: true, showGrid: true, showFlow: true, showG
                showBodyLabels: false, showPeri: false, showApo: false, apsisEvery: 1, showInfallArrows: false, showInfallRings: false,
                //the clock displays (the section on clocks, below): faces, a counter, bars ('' off, 'proper' or 'marks'), coloured paths
                showClocks: false, showClockCounter: false, clockBars: '', colourByClock: false, clockTurn: '',
+               //whether the key gives the slowest and fastest rates of the coloured paths, or only says which colour is which
+               showClockRates: true,
                //a clock for the global time on the plot's top edge, and falling space keeping time with the replay
                //unless that has been set in this browser (layer)
                showGlobalClock: false, infallTimed: false, clockTrail: false,
@@ -76,8 +78,8 @@ let PATH_THIN = 0.35, THIN_ROWS = 20000;
    hex), and density, size and line width as factors of the usual (density: arrows, arcs and cones closer together,
    more flow lines, more levels of |u|, finer colour-map cells). kept in this browser, not in the run's files */
 const LAYERS = {
-  u: {box: 'showFlow', name: 'u arrows', defaults: {colour: '--muted', density: 1, size: 1, width: 1}},
-  g: {box: 'showGravity', name: 'g arrows', defaults: {colour: '--g-arrow', density: 1, size: 1, width: 1}},
+  u: {box: 'showFlow', name: 'u arrows', defaults: {colour: '--muted', density: 1, size: 1, width: 1, edges: false}},
+  g: {box: 'showGravity', name: 'g arrows', defaults: {colour: '--g-arrow', density: 1, size: 1, width: 1, edges: false}},
   scalar: {box: 'showScalar', name: 'colour map', defaults: {plus: '#d6452a', minus: '#2a6fd6', density: 1, strength: 1}},
   twist: {box: 'showTwist', name: 'twist arcs', defaults: {colour: '#0f766e', density: 1, size: 1, width: 1}},
   seam: {box: 'showSeam', name: 'lines', defaults: {colour: '--ink', width: 1.5}},
@@ -1469,7 +1471,7 @@ function syncAvailable() {
        !planeView() ? 'falling space is drawn only in the x / y view' : 'no flow of space (u) for ' + which],
       ['showInfallRings', planeView() && (background ? has('u') : true) && envs.some(e => e.bodies.length),
        !planeView() ? 'falling space is drawn only in the x / y view' : 'no bodies, or no flow of space, for ' + which],
-      ...['showClocks', 'showGlobalClock', 'clockTurn', 'showClockCounter', 'clockBars', 'colourByClock'].map(id =>
+      ...['showClocks', 'showGlobalClock', 'clockTurn', 'showClockCounter', 'clockBars', 'colourByClock', 'showClockRates'].map(id =>
         [id, clocked, 'none of the shown results has its own time (a pt column)'])]) {
     const box = $(id), label = box.parentElement;
     if (box.disabled === !ok) continue;
@@ -1574,13 +1576,16 @@ function drawBodies(env) {
 const SPIN_RATE = 2.5;
 const REDUCED_MOTION = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : {matches: false};
 const stillMotion = () => REDUCED_MOTION.matches;
+//with a run to replay, what moves on its own moves only while the replay plays, and holds still when it is paused or
+//stopped; with nothing to replay (a background on its own), it always moves
+const motionHeld = () => replay.state !== 'playing' && clockRange() !== null;
 
 /* after each draw of a view: start its overlay's animation, or (nothing moving, or reduced motion) paint it once */
 function drawSpinning() {
   const pane = currentPane();
   if (!pane) return;
   const moving = state.spinning.length > 0 || infallShown();
-  if (moving && !stillMotion()) {
+  if (moving && !stillMotion() && !motionHeld()) {
     if (pane.frame == null) { pane.last = performance.now(); pane.frame = requestAnimationFrame(now => animate(pane, now)); }
     return;
   }
@@ -1594,7 +1599,7 @@ function animate(pane, now) {
   const dt = Math.min(0.1, Math.max(0, now - pane.last) / 1000);
   pane.last = now;
   const moving = withPane(pane, () => paintOverlay(pane, now, dt));
-  if (moving && !stillMotion()) pane.frame = requestAnimationFrame(t => animate(pane, t));
+  if (moving && !stillMotion() && !motionHeld()) pane.frame = requestAnimationFrame(t => animate(pane, t));
 }
 
 /* the overlay at a moment, dt seconds after the last: whether anything on it moves */
@@ -2586,7 +2591,8 @@ function twistArc(c, sx, sy, radius, sweep, anticlockwise, head) {
   c.closePath(); c.fill();
 }
 
-/* look: the layer's colour, density (arrows closer together), size (a full arrow longer) and line width */
+/* look: the layer's colour, density (arrows closer together), size (a full arrow longer), line width, and edges (leave
+   out any arrow that would cross a jump in the field) */
 function drawArrows(sample, look, reference, offset) {
   const spacing = ARROW_SPACING / look.density;
   const {l, t: top, r, b} = plotRect(), longest = spacing * 0.8 * look.size, shift = spacing * (0.5 + offset);
@@ -2599,8 +2605,16 @@ function drawArrows(sample, look, reference, offset) {
       const size = Math.hypot(v[0], v[1]);
       if (!(size > 0)) continue;
       const length = longest * Math.min(1, size / reference), dx = wayX() * v[0] / size * length, dy = -wayY() * v[1] / size * length;
+      if (look.edges && !sameFlow(v, sample(...toData(sx + dx, sy + dy)))) continue;   //it would cross a jump in the field
       arrow(sx, sy, sx + dx, sy + dy);
     }
+}
+
+/* whether the field at an arrow's tip, w, is near enough its value at the tail, v (within half of |v|), for the arrow
+   to be drawn: an arrow is left out where it would cross a jump in the field, such as the edge between two regions of
+   space flowing differently, wherever the screen's arrow grid happens to fall */
+function sameFlow(v, w) {
+  return !!w && Math.hypot(w[0] - v[0], w[1] - v[1]) <= 0.5 * Math.hypot(v[0], v[1]);
 }
 
 function arrow(x0, y0, x1, y1) {
@@ -3069,7 +3083,9 @@ function drawClocks(clocks) {
     if (h.result.arrowV) headArrow(h.sx, h.sy, m[0], m[1], top, from, both ? -3 : 0, h.rim, 'v');
   }
   for (const h of heads.filter(h => h.k)) {
-    if (faces) clockFace(h.sx, h.sy, Math.max(0, (h.k.own - h.k.c.p0) / turn), h.k.colour, h.rim, !(h.k.rate > 0));
+    //with the paths coloured by clock rate, the face's sweep is coloured the same way, moment by moment
+    const history = state.prefs.colourByClock && h.k.c.colours ? {c: h.k.c, turn} : null;
+    if (faces) clockFace(h.sx, h.sy, Math.max(0, (h.k.own - h.k.c.p0) / turn), h.k.colour, h.rim, !(h.k.rate > 0), history);
     if (counter) {
       //the path's own time, beside its head: on the right, or on the left where the right has no room
       const text = clockText(h.k.own), gap = faces ? R + 5 : 8;
@@ -3091,9 +3107,34 @@ function headArrowKeys() {
   return keys;
 }
 
+/* the part of a clock face swept between turns a and b (turns counted from the clock's start), each stretch in the
+   colour of the clock's rate when the hand passed it (history: the clock and the time of one turn), at the alpha set.
+   rows of one colour are drawn as one wedge */
+function sweptByRate(sx, sy, a, b, history) {
+  const {c, turn} = history, R = CLOCK_RADIUS, top = -Math.PI / 2, base = Math.floor(a + 1e-9);
+  const angle = v => top + 2 * Math.PI * (v - base), from = c.p0 + a * turn, to = c.p0 + b * turn;
+  let i = 0;
+  while (i < c.pt.length - 1 && !(c.pt[i + 1] > from)) i++;
+  let start = a, colour = c.colours[i];
+  const wedge = (v0, v1, fill) => {
+    if (!(v1 > v0) || !fill) return;
+    ctx.fillStyle = fill;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.arc(sx, sy, R, angle(v0) - 0.004, angle(v1)); ctx.closePath(); ctx.fill();   //a hair's overlap: no seams
+  };
+  for (; i < c.pt.length - 1 && c.pt[i] < to; i++) {
+    const next = c.colours[i + 1];
+    if (next === colour) continue;
+    const at = Math.min(b, (c.pt[i + 1] - c.p0) / turn);
+    wedge(start, at, colour);
+    start = at; colour = next;
+  }
+  wedge(start, b, colour);
+}
+
 /* a clock face at (sx, sy), turned through turns: what its hand has swept in colour, its rim in rim. a stopped
-   clock, which never sweeps anything, has its whole face faintly in its colour */
-function clockFace(sx, sy, turns, colour, rim, stopped) {
+   clock, which never sweeps anything, has its whole face faintly in its colour. with a history (sweptByRate), what
+   the hand has swept is coloured by the clock's rate when it passed, not by its rate now */
+function clockFace(sx, sy, turns, colour, rim, stopped, history = null) {
   const R = CLOCK_RADIUS, top = -Math.PI / 2;
   const whole = Math.floor(turns + 1e-9), part = Math.max(0, turns - whole), angle = 2 * Math.PI * part;
   ctx.setLineDash([]);
@@ -3111,10 +3152,15 @@ function clockFace(sx, sy, turns, colour, rim, stopped) {
   }
   //what the hand has swept: the turns it has finished faintly (a turn just finished in full), this turn's part in full
   else if (stopped) { ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
-  if (!state.prefs.clockTrail && whole >= 1) { ctx.globalAlpha = part < 1e-9 ? 0.85 : 0.3; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
+  if (!state.prefs.clockTrail && whole >= 1) {
+    ctx.globalAlpha = part < 1e-9 ? 0.85 : 0.3;
+    if (history && !stopped) sweptByRate(sx, sy, whole - 1, whole, history);
+    else { ctx.beginPath(); ctx.arc(sx, sy, R, 0, 2 * Math.PI); ctx.fill(); }
+  }
   if (!state.prefs.clockTrail && part >= 1e-9) {
     ctx.globalAlpha = 0.85;
-    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - R); ctx.arc(sx, sy, R, top, top + angle); ctx.closePath(); ctx.fill();
+    if (history && !stopped) sweptByRate(sx, sy, whole, turns, history);
+    else { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - R); ctx.arc(sx, sy, R, top, top + angle); ctx.closePath(); ctx.fill(); }
   }
   ctx.globalAlpha = 1;
   //the hours' marks, the rim, and the hand
@@ -3270,7 +3316,8 @@ function clockKeys() {
   if (prefs.showClockCounter) keys.push(['transparent', 'the number at each path: its own time (pt)']);
   if (prefs.clockBars === 'marks') keys.push([css('--ink'), 'a mark on a bar: every ' + clockText(clockMarkStep()) + ' of own time', null, null, 'tick']);
   if (prefs.colourByClock && state.clockRates)
-    keys.push([CLOCK_MIDDLE, 'clock rate along the paths: ' + rateText(state.clockRates[0]) + ' (red) to ' + rateText(state.clockRates[1]) + ' (green)', null, null, 'ramp']);
+    keys.push([CLOCK_MIDDLE, prefs.showClockRates ? 'clock rate along the paths: ' + rateText(state.clockRates[0]) + ' (red) to ' + rateText(state.clockRates[1]) + ' (green)'
+                                              : 'clock rate along the paths: slowest (red) to fastest (green)', null, null, 'ramp']);
   return keys;
 }
 
@@ -4945,7 +4992,7 @@ function message(text) { $('message').textContent = text; }
 const OPTION_BOXES = ['showYValues', 'showFlow', 'showGravity', 'showScalar', 'showTwist', 'showSeam', 'showBodies', 'showSchwarzschild', 'showSpin',
                       'showGrid', 'showPathLegend', 'groupLegend', 'showPeri', 'showApo', 'showFieldKey', 'showMarkers', 'showTimeMarks', 'showContours',
                       'showFlowLines', 'showSpecialOrbits', 'showCones', 'showMarkNote', 'showMarkLabels', 'showBodyLabels', 'reverseX', 'reverseY',
-                      'showInfallArrows', 'showInfallRings', 'showClocks', 'showClockCounter', 'colourByClock', 'showGlobalClock'];
+                      'showInfallArrows', 'showInfallRings', 'showClocks', 'showClockCounter', 'colourByClock', 'showClockRates', 'showGlobalClock'];
 //those that change what is plotted (the paths' plotted values), or the aspect
 const PLOT_BOXES = ['logX', 'logY', 'ctTime', 'equalAspect'];
 const LEGEND_BOXES = ['showPathLegend', 'showFieldKey', 'showMarkNote', 'showMarkLabels', 'showBodyLabels'];
@@ -5629,7 +5676,8 @@ const SETTING_SLIDERS = {
     infallArrows: 'How fast the points move: the picture\'s speed, not the real one', infallRings: 'How fast the rings fall: the picture\'s speed, not the real one'}},
 };
 const SETTING_CHECKS = {
-  timed: {label: 'keep time with the replay', tip: 'Falling space moves only while a replay plays, at the replay\'s own speed, so something falling with space keeps pace with it'}};
+  timed: {label: 'keep time with the replay', tip: 'Falling space moves only while a replay plays, at the replay\'s own speed, so something falling with space keeps pace with it'},
+  edges: {label: 'keep off edges', tip: 'Leave out any arrow that would cross a sudden change in the field, such as the edge between two regions of space flowing differently, whatever the screen\'s size'}};
 const COLOUR_NAMES = {colour: 'colour', plus: 'positive', minus: 'negative'};
 function setupLayerSettings() {
   try { Object.assign(sharedLayers, JSON.parse(recall('layers') || '{}') || {}); } catch (e) { /* none kept */ }

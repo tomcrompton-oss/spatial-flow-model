@@ -48,7 +48,10 @@ largest for the densest bodies, so the player shows a neutron star: 1.4 solar ma
 *Distance from the star's centre across, the flow's time up. Blue: the emitter, held still on the surface. Grey: the
 receiver, 240 km out. Orange: a pulse sent every 0.1 ms of the emitter's clock. Each pulse takes the same time to
 climb, 0.986 ms, so they arrive as far apart as they were sent: 0.1235 ms of the flow's time. The emitter's clock
-counts 0.1 ms of that, the receiver's 0.1224 ms.*
+counts 0.1 ms of that, the receiver's 0.1224 ms. Each of the two carries a clock, whose face turns once in 0.1 ms of
+its own time. The emitter's hand comes round once for each pulse it sends, while between one arrival and the next the
+receiver's hand goes 1.22 times round. The emitter's clock is red because it is the slower of the two, and the
+receiver's is green.*
 [Open full screen](../../../viewer/index.html?run=../runs/redshift/redshift_star.full.json){ target=_blank }
 
 The same simulation for a white dwarf and for the Sun, each received at the Earth's distance, 1 AU:

@@ -13,6 +13,9 @@
     "reverseX": true,
     "showSchwarzschild": true,
     "legendBox": "closed",
-    "groupLegend": true
+    "keyBox": "closed",
+    "groupLegend": true,
+    "unit": 5,
+    "showClocks": true
   }
 }

@@ -1,0 +1,5 @@
+bodies: 1
+body 1: mass 8.550163e+36 kg (4.3e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  white
+light sent straight out at t 684.868 s from 13.3624 rs by the falling observer
+  8      600.000   13.36244   13.36244    684.868    684.868      807.444      807.444      807.444    102.901    -3.90e-09
+backgrounds: whiteHoles_fall.backgrounds.json

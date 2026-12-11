@@ -59,6 +59,15 @@ forwards, the way the light is going, at $0.5c$. The third flows backwards at $0
 
 *Light crossing three regions of space. With the relativistic rule it moves at c through each region's own space, so from outside it is seen at c, then 1.5c, then 0.5c.*
 
+<iframe src="../../../viewer/index.html?player&state=z7VXPr9MwDP5XJnPg0nbrfnRrbzwJJAQSSE-Cw9M0ZY23hpclI0nblWn_O062lfcOSAgkDoPL5tjOZ_uz4x6hgSKNoBHYWigejmBq5YUHSJKhl4d7Zlx6_l2VRlsr1DbZ1FImX6xWEMFPTcslGQ1uCO8IttLtR-aq97hFxaFwpsYIHrG70wcooJTaIic07_dGoOTvsINiw6Qlt1oJB8XkbL3TXKDtbV51X1YtM99sWQnJe8tOcyToQ0ew-LVm8pXdY-musUMkqdvz-RSBQVtLF7K9VrNS2DqtBFOr8Wicxek4TtNVOolHaTzLk9I23rsRVqwl9sDOMLGtXJ-IY4qKdt6VaOm1UCjiKoJSS22uB-s6jwSc2YoIobSIrh_VMmN0--n58XN_1GYt3OsGTRe6GrBCPXvtmwovcJ0tJlNPs5aC6L7EpEop6JKCWZREkfBp0gzQtdXBt5j-u9DPrdH1_pprJThH9cEH9fBkbgV3FXWKkHoKDUrmBHHkRHkbLI7ZfMGzv8AiQa1Z-ejd_ZuB-4CLfHAe1Zd2gKoRRqudJ4bIEDt8qxyahklyJ81GyzDilxQv9_2D-_UJj4CLzQYNqhIvGfp9QRJ55LPFNE-TLMpn-WQyW2QzkuPpPM-yeT4ZJ4voiUzc_Bsb5snN84oJipvfMavDYDhwf7Jp3P8t85zH39w17hb2zIlyZFRbQySPIpCsQxMoqsP7oVbU1AuI413twtNGvvU3w_f8dPoO" width="100%" height="520" loading="lazy" title="Light crossing three regions of space, by the Newtonian rule and the relativistic rule"></iframe>
+
+*The same crossing, simulated. Left, two pulses of light side by side, crossing the three regions from left to right:
+orange by the Newtonian rule and blue by the relativistic rule. The grey arrows are the flow of space in each region,
+and the dashed lines are the regions' edges. Right, each pulse's distance against time, so the slope is its speed seen
+from outside. The orange pulse crosses each region in 1 s, 3 s in all. The blue pulse crosses them in 1 s, 0.667 s and
+2 s, 3.667 s in all, as in the table below.*
+[Open full screen](../../../viewer/index.html?state=z7VXPr9MwDP5XJnPg0nbrfnRrbzwJJAQSSE-Cw9M0ZY23hpclI0nblWn_O062lfcOSAgkDoPL5tjOZ_uz4x6hgSKNoBHYWigejmBq5YUHSJKhl4d7Zlx6_l2VRlsr1DbZ1FImX6xWEMFPTcslGQ1uCO8IttLtR-aq97hFxaFwpsYIHrG70wcooJTaIic07_dGoOTvsINiw6Qlt1oJB8XkbL3TXKDtbV51X1YtM99sWQnJe8tOcyToQ0ew-LVm8pXdY-musUMkqdvz-RSBQVtLF7K9VrNS2DqtBFOr8Wicxek4TtNVOolHaTzLk9I23rsRVqwl9sDOMLGtXJ-IY4qKdt6VaOm1UCjiKoJSS22uB-s6jwSc2YoIobSIrh_VMmN0--n58XN_1GYt3OsGTRe6GrBCPXvtmwovcJ0tJlNPs5aC6L7EpEop6JKCWZREkfBp0gzQtdXBt5j-u9DPrdH1_pprJThH9cEH9fBkbgV3FXWKkHoKDUrmBHHkRHkbLI7ZfMGzv8AiQa1Z-ejd_ZuB-4CLfHAe1Zd2gKoRRqudJ4bIEDt8qxyahklyJ81GyzDilxQv9_2D-_UJj4CLzQYNqhIvGfp9QRJ55LPFNE-TLMpn-WQyW2QzkuPpPM-yeT4ZJ4voiUzc_Bsb5snN84oJipvfMavDYDhwf7Jp3P8t85zH39w17hb2zIlyZFRbQySPIpCsQxMoqsP7oVbU1AuI413twtNGvvU3w_f8dPoO){ target=_blank }
+
 | | Still | Flowing forwards at 0.5c | Flowing backwards at 0.5c |
 | --- | --- | --- | --- |
 | **Newtonian rule:** speed through space | $c$ | $0.5c$ | $1.5c$ |
@@ -101,6 +110,9 @@ where it is.
 For the flow round a body, this extra turn comes out the same size as Newton's fall. So light is bent twice as much
 as Newton's gravity says. [The Bending of Light](../tests/bending.md) runs it: the Newtonian rule gives half the
 measured bending, and the relativistic rule gives all of it.
+
+*The code: studies/part1_examples.py (crossing: light crossing the three regions by each rule, at steps of 1 × 10⁻⁴ s
+and half that).*
 
 !!! example "Going further"
     - [The Simulator](../../tools/simulator.md): the step with special relativity in it.

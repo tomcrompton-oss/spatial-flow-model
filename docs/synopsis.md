@@ -30,11 +30,25 @@ to the Earth, then the clock held still on the ground is not really still. Space
 moving up through its space at the escape speed. Special relativity says a moving clock runs slow. The amount it
 predicts for that speed is exactly the amount by which general relativity says a clock on the ground runs slow.
 
-![Two pictures of a clock on the ground and a clock at rest far away. In both, the clock on the ground shows an earlier hour. On the left, general relativity: nothing moves, and the clock on the ground is lower in the gravitational potential, so it runs slow. On the right, spatial flow: space is at rest far away and falls in lower down, past the clock on the ground, so that clock is moving up through its space at the escape speed, and it runs slow by the same amount.](part1/images/groundclock.svg)
+On the Earth the effect is tiny: a clock on the ground runs slow by less than a billionth, far too little to see on a
+clock face. So the player below uses a neutron star instead, a star with the mass of 1.4 Suns packed into a ball 24 km
+across, where space falls past the surface at 0.59 times the speed of light.
 
-*Two pictures of the same slow clock. In general relativity's usual picture, the clock on the ground runs slow because
-it sits deep in the Earth's gravity. In the flow picture, it runs slow because it is moving through the space that
-falls past it.*
+<iframe src="../viewer/index.html?player&state=z7VTfb9MwEP5XpuOBlyRLorVAHjeBNDEJxBB7mKrKjS-NqWtHtpMuVP3fOTtpRIUmIQQPoL4k5_P9-O7z3e2hgyKLoBO4s1A87sG0yguPkCSXXr40yG0tKjcJy7XRreJJ1UqZfLVaQQTP3y0WETQGKwq6B1vr3X1Z75j5ZstaSA5FxaTFKNx8ZK6-wzWqU_U7qXenCoGSv8d-Um6wv9ZPUEAptUUe8DSS9XdaN1A4046ON1KXG_uT5oYgOzRHfauEC6R4g2vNBU4upTf_3BpFudIkTTOIxpqYZGOAg89uW-lCxQMfwW-Zp_k8zvI4y5b0TWfxLE9K23mzTlixkjhBc4aJde2mCh1TxIvzpsTppIVCEdGES0ttjgfreh8JOLM1kUF4iFE7OTFj9O7L6fFhOmqzEu5th6YfKPCxQiGN9m0BL3L26jWf-7q1FET1mFOoNSVdUDKLEksnPEzqInJbPpG1__ehGTwjzRFrLThH9cEn9eG9f02F_0d8zfJZdoV_ja_DMLskx2_maUpNGR3_cX41CPl8ECjYipWboSWp4PuQGfnF0K8v7QWqThittp46okts8dZPRsckmZOm0jIM41jE6E93v9LmEXBRVWhQlTg-9nnd_Na6uVWERH6iHjqJftxCAeY_uoaGxOct9GfpOi-h55cQAWJUekfkpxHQGKMJ3Ikfh2wfHqul14I43rYuTD2RYIUjzvNkdjgcvgM" width="100%" height="560" loading="lazy" title="A clock on the ground and a clock high above a neutron star, in general relativity's picture and in the flow picture"></iframe>
+
+*A neutron star at the bottom, with a clock on the ground and a clock held high above it, 240 km from the star's
+centre. Left, general relativity's picture, with the gravitational potential in blue. Right, the flow picture, with
+space falling in as grey rings.*
+[Open full screen](../viewer/index.html?state=z7VTfb9MwEP5XpuOBlyRLorVAHjeBNDEJxBB7mKrKjS-NqWtHtpMuVP3fOTtpRIUmIQQPoL4k5_P9-O7z3e2hgyKLoBO4s1A87sG0yguPkCSXXr40yG0tKjcJy7XRreJJ1UqZfLVaQQTP3y0WETQGKwq6B1vr3X1Z75j5ZstaSA5FxaTFKNx8ZK6-wzWqU_U7qXenCoGSv8d-Um6wv9ZPUEAptUUe8DSS9XdaN1A4046ON1KXG_uT5oYgOzRHfauEC6R4g2vNBU4upTf_3BpFudIkTTOIxpqYZGOAg89uW-lCxQMfwW-Zp_k8zvI4y5b0TWfxLE9K23mzTlixkjhBc4aJde2mCh1TxIvzpsTppIVCEdGES0ttjgfreh8JOLM1kUF4iFE7OTFj9O7L6fFhOmqzEu5th6YfKPCxQiGN9m0BL3L26jWf-7q1FET1mFOoNSVdUDKLEksnPEzqInJbPpG1__ehGTwjzRFrLThH9cEn9eG9f02F_0d8zfJZdoV_ja_DMLskx2_maUpNGR3_cX41CPl8ECjYipWboSWp4PuQGfnF0K8v7QWqThittp46okts8dZPRsckmZOm0jIM41jE6E93v9LmEXBRVWhQlTg-9nnd_Na6uVWERH6iHjqJftxCAeY_uoaGxOct9GfpOi-h55cQAWJUekfkpxHQGKMJ3Ikfh2wfHqul14I43rYuTD2RYIUjzvNkdjgcvgM){ target=_blank }
+
+<table>
+<thead><tr><th>General relativity</th><th>Spatial flow</th></tr></thead>
+<tbody>
+<tr><td>Deep in the gravitational potential, so it runs slow: <span class="arithmatex">\(\text{rate} = \sqrt{1 - 2GM/rc^2}\)</span></td>
+<td>Stationary relative to the ground, but moving upwards through falling space, so it runs slow: <span class="arithmatex">\(\text{rate} = \sqrt{1 - v_e^2/c^2}\)</span></td></tr>
+<tr><td colspan="2" style="text-align: center">The escape speed gives <span class="arithmatex">\(v_e^2 = 2GM/r\)</span>, so the two rates are exactly the same.</td></tr>
+</tbody>
+</table>
 
 This site takes that seriously. It asks: if space really flows, and things in it obey nothing more than Newton's
 mechanics and special relativity, how much of gravity comes out right?
@@ -58,6 +72,19 @@ different picture.
 Each step of the Spatial Flow Model, from a simple version of Newtonian gravity to one that matches general
 relativity, is explained and simulated, showing where it works and where it doesn't. The final model that is
 developed is called **the full model**.
+
+Part by Part, the document asks and answers these questions:
+
+| Part | The question | What it ends with |
+| --- | --- | --- |
+| [1. One body](part1/hypothesis.md) | Does flowing space give gravity round a single body? | Yes, exactly: the four classical tests, black holes and spinning holes |
+| [2. Several bodies at rest](part2/two-body-problem.md) | How do two bodies' flows combine? | A flow with no swirl, with space stretched across it |
+| *[Interlude. Seams](seams/index.md)* | *What is the seam where two bodies' flows meet?* | *A feature of how the clocks are set, which no measurement could find* |
+| [3. Moving bodies on given paths](part3/dynamic-models.md) | What flow does a moving body carry? | One potential for all the bodies, with small corrections |
+| [4. Bodies moving each other](part4/bodies-moved-by-the-flow.md) | How does a body move in a flow that includes its own? | Each body moves with the space round it; spin comes for free |
+| [5. Gravitational waves](part5/index.md) | Can flowing space carry waves, and lose energy to them? | Yes, with the energy loss taken from general relativity |
+| [6. Hawking and Unruh radiation](part6/index.md) | What does the picture say about a horizon's glow? | Where the temperature comes from |
+| [Conclusion](conclusion/index.md) | How much of gravity follows from flowing space? | All of it that was tested: a picture of general relativity, not a rival to it |
 
 <iframe src="../viewer/index.html?player&run=../runs/binaryOutgoing/binaryOutgoing.full.json" width="100%" height="560" loading="lazy" title="Two stars circling each other, and their gravitational waves travelling outward"></iframe>
 
@@ -96,3 +123,6 @@ replay. Each player can be opened full screen in the explorer, where you can cha
 [Using the Players and the Simulator](about/players.md) is a short guide to both. If you want to go further, you
 can download the simulator's code from the [repository](https://github.com/tomcrompton-oss/spatial-flow-model) and
 run simulations of your own, as [Running Your Own Simulations](tools/running-your-own.md) explains.
+
+*The code: studies/redshift_pulses.py (the two clocks near the neutron star, from the same run as the
+[Gravitational Redshift](part1/tests/redshift.md) page's player).*

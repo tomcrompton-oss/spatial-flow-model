@@ -1,0 +1,4 @@
+bodies: 0
+light along +x across three regions a light-second wide (still, flowing +0.5c, flowing -0.5c), the change in the flow added relativistically
+crossing_relativistic, steps of 5e-05 s: crosses the three regions in 1.0000, 0.6667, 1.9999 s (seen from outside at 1.0000, 1.5000, 0.5000 c), 3.6666 s in all; moving through its space at 1.0000c at the end
+backgrounds: part1_crossing.backgrounds.json

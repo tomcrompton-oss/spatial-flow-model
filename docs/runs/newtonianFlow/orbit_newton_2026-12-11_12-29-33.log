@@ -1,0 +1,4 @@
+bodies: 1
+body 1: mass 5.972000e+24 kg (3.0034e-06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+one orbit of the Earth, apogee 20,000 km, perigee 7,000 km, from perigee: Newtonian gravity
+backgrounds: newtonian_orbit.backgrounds.json

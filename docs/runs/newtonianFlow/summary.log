@@ -13,3 +13,5 @@ the procedure, first order, steps of 0.05 s: perigees 7000.6858, 7002.6737, 7004
 Part 1's Newtonian flow procedure (order 2, plain addition) (steps of 0.5 s): perigees 7000.0014, 7000.0030, 7000.0047 km
 Newtonian gravity (steps of 0.05 s): perigees 7000.0000, 7000.0000, 7000.0000 km
 at apogee: v = (0.0, 3214.6) m/s, u = (-6313.4, 0.0) m/s, w = (6313.4, 3214.6) m/s
+  apogee: |v| 3214.6 m/s, |u| 6313.4 m/s, |w| 7084.7 m/s, w 63.0 degrees out from the orbit's direction
+  perigee: |v| 9184.6 m/s, |u| 10671.6 m/s, |w| 14079.8 m/s, w 49.3 degrees out from the orbit's direction

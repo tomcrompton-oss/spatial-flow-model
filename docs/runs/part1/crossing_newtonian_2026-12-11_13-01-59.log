@@ -1,0 +1,4 @@
+bodies: 0
+light along +x across three regions a light-second wide (still, flowing +0.5c, flowing -0.5c), the change in the flow added as plain vectors
+crossing_newtonian, steps of 5e-05 s: crosses the three regions in 1.0000, 1.0000, 1.0000 s (seen from outside at 1.0000, 1.0000, 1.0000 c), 3.0000 s in all; moving through its space at 1.0000c at the end
+backgrounds: part1_crossing.backgrounds.json

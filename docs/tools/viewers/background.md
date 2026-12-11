@@ -57,7 +57,13 @@ below the usual, so that a layer is easy to thin out. Falling space also has a s
 space moves only while a replay plays, and at the replay's own speed, so something falling with space keeps pace
 with it. While the replay is paused or stopped it stands still. Rings that keep time are laid out so that one of
 them passes through the place of the first path shown, each time the replay starts, loops or is moved. Something that
-falls with space is then seen riding its ring all the way down. **Reset** puts a layer back as it was. These settings are kept in your
+falls with space is then seen riding its ring all the way down.
+
+The $u$ and $g$ arrows also have a box, **keep off edges**. The arrows sit on a grid measured in pixels on the screen,
+so where they fall depends on the size of the window and the zoom. With the box ticked, an arrow is left out wherever
+the field at its tip differs from the field at its tail by more than half, so no arrow crosses a sudden change in
+the field, such as the edge between two regions of space flowing differently. It is off unless a link turns it on,
+because close to a body it also leaves out some arrows pointing straight at it. **Reset** puts a layer back as it was. These settings are kept in your
 browser, not in the run's files, and are the same in both views. The one exception is that a run's files can ask for
 falling space to keep time with the replay, which holds until you set the box yourself.
 
@@ -70,7 +76,7 @@ falling space to keep time with the replay, which holds until you set the box yo
   against it.
 - **spinning bodies**: spinning bodies drawn turning the way they spin, though not at their real speed.
 
-Where the browser asks for less motion, spinning bodies and falling space are drawn still, and the legends don't
+When a run is shown, spinning bodies and falling space move only while the replay plays, and they hold still when it is paused or stopped. With a background on its own they keep moving. Where the browser asks for less motion, spinning bodies and falling space are drawn still, and the legends don't
 slide.
 
 ## Older runs

@@ -13,6 +13,7 @@
     "reverseX": true,
     "showSchwarzschild": true,
     "legendBox": "closed",
-    "groupLegend": true
+    "groupLegend": true,
+    "colourByClock": true
   }
 }

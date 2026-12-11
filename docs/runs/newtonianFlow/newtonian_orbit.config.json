@@ -3,7 +3,7 @@
   "version": 1,
   "results": [
     {
-      "relative": "orbit_flow_2026-11-23_14-12-21.csv",
+      "relative": "orbit_flow_2026-12-11_12-29-29.csv",
       "visible": true,
       "straight": false,
       "ends": false,
@@ -23,10 +23,12 @@
         ]
       ],
       "group": null,
-      "hiddenOrbits": []
+      "hiddenOrbits": [],
+      "arrowV": true,
+      "arrowW": true
     },
     {
-      "relative": "orbit_newton_2026-11-23_14-12-24.csv",
+      "relative": "orbit_newton_2026-12-11_12-29-33.csv",
       "visible": true,
       "straight": false,
       "ends": false,
@@ -35,7 +37,7 @@
       "styles": {
         "pos": [
           "#eb6834",
-          "dashed",
+          "solid",
           "#eb6834"
         ]
       },
@@ -46,7 +48,8 @@
         ]
       ],
       "group": null,
-      "hiddenOrbits": []
+      "hiddenOrbits": [],
+      "arrowV": true
     }
   ],
   "selected": null,

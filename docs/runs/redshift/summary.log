@@ -1,6 +1,7 @@
 neutron star: 2.784e+30 kg, rs 4134.55 m; emitter at 12000 m (2.902 rs), clock 0.809601220; receiver at 240000 m, clock 0.991348933
   pulses every 0.0001 s of the emitter's clock = 0.0001235176 s of the flow's time; they arrive every 0.0001235176 s of the flow's time (spread 3.9e-18 s), = 0.000122449041 s of the receiver's clock
   each takes 0.000985509656 s to climb (exact 0.000985509655 s); received / emitted frequency 0.816666254537, exact 0.816666254537, ratio - 1 -1.4e-15; redshift z = 2.244904e-01
+  the Synopsis's clocks, for 0.0026 s of the flow's time: the surface clock reads 0.00210496 s, the far clock 0.00257751 s
 
 white dwarf: 1.988e+30 kg, rs 2953.25 m; emitter at 6e+06 m (2032 rs), clock 0.999753866; receiver at 1.49598e+11 m, clock 0.999999990
   pulses every 1 s of the emitter's clock = 1.0002462 s of the flow's time; they arrive every 1.0002462 s of the flow's time (spread 2.3e-13 s), = 1.00024619 s of the receiver's clock

@@ -76,14 +76,16 @@ measured.
 
 **Test passed.**
 
-<iframe src="../../../viewer/index.html?player&run=../runs/part1/part1_radar.full.json" width="100%" height="480" loading="lazy" title="A radar echo past a black hole"></iframe>
+<iframe src="../../../viewer/index.html?player&state=z5ZVRb9owEMe_Cro97CUJSaDA8tZKm1Rt0iZV2h4qhEx8IV6NzWwnkCG--84mIFpVe9j20o4HsH13f9_9bB97aKHIImgFbi0U93swjfKDe0iSoR8PN8y47Pi9MIwzk1SNlMl3qxVE8Pz6fE4WgxUp7cHWevuFufoTrlBxKJxpMIIH7G70DgoopbbIScr7fRAo-UfsoKiYtOTWKOGgGPdWqbdny1pzpPBdR6H4o2Hy2m6wdCd973-juUB7uXJX1ltmftqyFpJfGm4VycprY_S2DzhEYNA20oUiQoWLPM0ncZbHWbbIRnGaxVezpLStd2iFFUuJZ01nmFjV7pyuY4rKd96VAJ1XoVBELYJSS21OE-s6rwSc2ZrQUCYEzp6DmM_y6-Ppt_NUm6Vw71s0XTjZoBVK2Gh_sPAGOcvS1APXUhD4fk-hVrTpnDazKAmk8GnSPaCwxc6fNP124WRXRjebU6614BzVZ7-pl_fxgVUlmXuG17uXx2tWzpazKyLQy_9rYCSwZOWDd_LPA-6CGvLB8fq9tQNUrTBarT0PYiDWeKscmpZJcqeVSsvwMvrE-niy_f7WUkWiqtCgKjGkcuwDNIrH0_xqNE7GUZ5OpqNRMktPnzyK89Ekn0yTPDoNiMFraBy9_bJzXCw9aR3B8hp7xGI3GA7c33QK9591iQtif9or3IvqEwfKlVERLeFMI5CsQxNgiEf_ovvAv6EDgDheNy48VqrJCucpHg6HXw" width="100%" height="520" loading="lazy" title="A radar echo past a black hole"></iframe>
 
 *A radar echo past a one-solar-mass hole: from an "Earth" 150 Schwarzschild radii on one side, passing 15 from the
-hole, to a mirror 60 on the other side, and back. The plot shows distance along the line against time. Out takes 2.032 ms, back
-2.220 ms (2.069 ms each way in flat space). The legs differ by 189 µs, of which 176 µs is the clock offset between the
-two ends; the rest comes from the light taking slightly different paths out and back. The round trip is 113 µs longer
-than in flat space: the Shapiro delay, close to the weak-field estimate of about 100 µs even this near the hole.*
-[Open full screen](../../../viewer/index.html?run=../runs/part1/part1_radar.full.json){ target=_blank }
+hole, to a mirror 60 on the other side, and back. Left, where the pulse goes, with space falling into the hole as grey
+arrows. Right, its distance along the line against time. The orange pulse is the flow model's. The grey dashed pulse
+is the same pulse in flat space, at $c$ both ways, for comparison. Out takes 2.031 ms, back 2.220 ms (2.069 ms each
+way in flat space). The legs differ by 189 µs, of which 176 µs is the clock offset between the two ends; the rest
+comes from the light taking slightly different paths out and back. The round trip is 113 µs longer than in flat
+space: the Shapiro delay, close to the weak-field estimate of about 100 µs even this near the hole.*
+[Open full screen](../../../viewer/index.html?state=z5ZVRb9owEMe_Cro97CUJSaDA8tZKm1Rt0iZV2h4qhEx8IV6NzWwnkCG--84mIFpVe9j20o4HsH13f9_9bB97aKHIImgFbi0U93swjfKDe0iSoR8PN8y47Pi9MIwzk1SNlMl3qxVE8Pz6fE4WgxUp7cHWevuFufoTrlBxKJxpMIIH7G70DgoopbbIScr7fRAo-UfsoKiYtOTWKOGgGPdWqbdny1pzpPBdR6H4o2Hy2m6wdCd973-juUB7uXJX1ltmftqyFpJfGm4VycprY_S2DzhEYNA20oUiQoWLPM0ncZbHWbbIRnGaxVezpLStd2iFFUuJZ01nmFjV7pyuY4rKd96VAJ1XoVBELYJSS21OE-s6rwSc2ZrQUCYEzp6DmM_y6-Ppt_NUm6Vw71s0XTjZoBVK2Gh_sPAGOcvS1APXUhD4fk-hVrTpnDazKAmk8GnSPaCwxc6fNP124WRXRjebU6614BzVZ7-pl_fxgVUlmXuG17uXx2tWzpazKyLQy_9rYCSwZOWDd_LPA-6CGvLB8fq9tQNUrTBarT0PYiDWeKscmpZJcqeVSsvwMvrE-niy_f7WUkWiqtCgKjGkcuwDNIrH0_xqNE7GUZ5OpqNRMktPnzyK89Ekn0yTPDoNiMFraBy9_bJzXCw9aR3B8hp7xGI3GA7c33QK9591iQtif9or3IvqEwfKlVERLeFMI5CsQxNgiEf_ovvAv6EDgDheNy48VqrJCucpHg6HXw){ target=_blank }
 
 *The code: studies/four_tests.py (shapiro), against exact general relativity in engine/exact.py.*
 

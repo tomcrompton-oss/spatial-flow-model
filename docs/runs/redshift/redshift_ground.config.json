@@ -1,0 +1,64 @@
+{
+  "kind": "config",
+  "version": 1,
+  "results": [
+    {
+      "relative": "groundclock_2026-12-11_12-05-52.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#2a78d6",
+          "solid",
+          "#2a78d6"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    },
+    {
+      "relative": "highclock_2026-12-11_12-05-52.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "pos": [
+          "#52514e",
+          "solid",
+          "#52514e"
+        ]
+      },
+      "selection": [
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    }
+  ],
+  "selected": null,
+  "background": null,
+  "timeInterval": "",
+  "view": {
+    "mode": "xy",
+    "range": [
+      -96000.0,
+      96000.0,
+      -24000.0,
+      264000.0
+    ]
+  }
+}

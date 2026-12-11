@@ -1,0 +1,5 @@
+bodies: 1
+body 1: mass 8.550163e+36 kg (4.3e+06 MS)  x 0.000000e+00 m  y 0.000000e+00 m  black
+the observer who stays put at 17 rs, held still against the flow
+observer: held at 17 rs from t = 0 to the last arrival, 3352.304 s; its clock really at 0.97014, reading 3252.213 s there (100.1 s behind the flow's time), but drawn as keeping the flow's time
+backgrounds: blackHoles_fall.backgrounds.json
