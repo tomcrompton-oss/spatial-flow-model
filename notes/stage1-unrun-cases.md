@@ -209,14 +209,24 @@ flow's known floor (`engine/carried.py` notes it as 0.7 m in 90 days: its tide i
 the run at $1000c$ away removes that miss from Newton's part but not from the relativistic part). At $e = 0.3$ the
 difference is 5 × 10⁻³ of GR's relativistic part, and grows: 0.02 m at 5 days, 0.3 m at 10, 2.6 m at 15, 5.5 m at 20
 and 11.7 m at 30. That is 60 times the circle's, where the Sun's tide is only 3 times stronger at the Earth's closest.
-So this run does not settle whether the corrected flow keeps general relativity's Moon off circles. What it does not
-yet tell apart is the carried flow's floor, which grows as the tide changes along the orbit, from a real difference
-in the corrections. The next run that would do so: the same, with the Moon at half the distance. The floor falls as
-the tide's error does, faster than the relativistic part.
+To tell the carried flow's floor from a real difference, the case with $e = 0.3$ was run again with the Moon at half
+the distance (1.92 × 10⁸ m, its speed scaled to keep its orbit's shape), 30 days at 240 s
+(`logs/modelChecks/eccentricMoon_2026-12-11_18-29-20/`, run with `MOON_ECCS=0.3 MOON_DISTANCE=1.922e8`). The
+difference falls from 11.7 m to 0.26 m, a factor of 45, while GR's relativistic part stays at 2456 m. A difference in
+the corrections themselves would not fall that fast, because the relativistic part does not. What falls is the
+carried flow's tide, worked to first order in the distance from the Earth. So the corrected flow keeps general
+relativity's Moon off circles, to the carried flow's floor: 1 × 10⁻⁴ of the relativistic part with the Moon at half
+its distance, and 5 × 10⁻³ at its real distance, where the floor is larger off circles than on them. A flow with the
+tide to second order, or one potential across the seam, would be needed to bring the real Moon's floor down.
 
 **Pages it would change.**
 - `docs/conclusion/still-open.md`, Where the model stops: "Two bodies on circles. The corrected flow of model 3.3 is
-  worked out for that case…" would say that the corrections have been run on an eccentric orbit for the binary and for
-  light, near the bodies, and that the Moon off circles has not.
+  worked out for that case…" would say that the corrections have been run on eccentric orbits: the binary, light near
+  the body, and the Moon, which agrees to the carried flow's floor (5 × 10⁻³ of the relativistic part at $e = 0.3$).
 - `docs/part4/moving-with-its-own-space.md`, Off circles: "This flow is built at Newton's order, without Part 3's
   corrections" could add that the corrected flow has now been run off circles.
+- `docs/part3/one-potential.md`, where it gives light past Jupiter: the same test off circles, within 1 µas, could be
+  added, with the caveat that the rays stay inside Jupiter's region.
+- `docs/rabbit-holes/one-time-or-many.md`: the 200,000 µas is reproduced by the corrected flow too, because the fault
+  is the carried flow's time, not its corrections. One sentence could say so.
+- `docs/tools/models.md`: the three new studies under the models they run.
