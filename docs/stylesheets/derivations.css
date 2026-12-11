@@ -1,0 +1,55 @@
+/* Derivations: working that can be folded away (a ??? derivation box, pymdownx.details), and the switch that
+   opens or shuts every one of them (javascripts/derivations.js). */
+
+:root {
+  --derivation-colour: #6a1b9a;
+  --derivation-icon: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M18 4H6v2l6.5 6L6 18v2h12v-3h-7l5-5-5-5h7z%22/%3E%3C/svg%3E');
+}
+
+.md-typeset details.derivation { border-color: var(--derivation-colour); }
+.md-typeset .derivation > summary { background-color: rgba(106, 27, 154, 0.08); }
+.md-typeset .derivation > summary::before {
+  background-color: var(--derivation-colour);
+  -webkit-mask-image: var(--derivation-icon); mask-image: var(--derivation-icon);
+}
+
+/* in place of the theme's arrow, each box's title carries a small switch like the Derivations switch: grey and to
+   the left when the box is shut, purple and to the right when it is open */
+.md-typeset details.derivation > summary { padding-right: 3rem; }
+.md-typeset details.derivation > summary::after {
+  top: 50%; right: 0.8rem; width: 1.8rem; height: 1rem; border-radius: 0.5rem;
+  -webkit-mask-image: none; mask-image: none; transform: translateY(-50%);
+  background: radial-gradient(circle, #fff 0.37rem, transparent 0.41rem) no-repeat 0.1rem center / 0.8rem 0.8rem,
+              var(--md-default-fg-color--lighter);
+  transition: background-position 0.15s, background-color 0.15s;
+}
+.md-typeset details.derivation[open] > summary::after {
+  transform: translateY(-50%);
+  background: radial-gradient(circle, #fff 0.37rem, transparent 0.41rem) no-repeat 0.9rem center / 0.8rem 0.8rem,
+              var(--derivation-colour);
+}
+
+/* the Derivations switch, in the page's corner at the right of its title (javascripts/derivations.js) */
+.md-typeset .derivation-switch {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0; border: 0; background: none;
+  font: inherit; font-size: 0.64rem; line-height: 1.4; color: var(--md-default-fg-color--light); cursor: pointer;
+}
+.md-typeset .derivation-switch:hover { color: var(--md-accent-fg-color); }
+.md-typeset .derivation-switch__track {
+  position: relative; flex: none; width: 1.8rem; height: 1rem; border-radius: 0.5rem;
+  background: var(--md-default-fg-color--lighter); transition: background-color 0.15s;
+}
+.md-typeset .derivation-switch__track::after {
+  content: ""; position: absolute; top: 0.1rem; left: 0.1rem; width: 0.8rem; height: 0.8rem; border-radius: 50%;
+  background: #fff; box-shadow: 0 0.05rem 0.15rem rgba(0, 0, 0, 0.3); transition: transform 0.15s;
+}
+.md-typeset .derivation-switch[aria-checked="true"] .derivation-switch__track { background: var(--derivation-colour); }
+.md-typeset .derivation-switch[aria-checked="true"] .derivation-switch__track::after { transform: translateX(0.8rem); }
+.md-typeset .derivation-switch:focus-visible { outline: 0.1rem solid var(--md-accent-fg-color); outline-offset: 0.15rem; }
+[data-md-color-scheme="slate"] { --derivation-colour: #ce93d8; }
+
+/* print every derivation open */
+@media print {
+  .md-typeset details.derivation > :not(summary) { display: block !important; }
+  .md-typeset .derivation-switch { display: none; }
+}

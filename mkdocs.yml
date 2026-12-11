@@ -79,7 +79,6 @@ nav:
       - Conclusion: part4/conclusion.md
   - Part 5 – Gravitational Waves:
       - part5/index.md
-      - The Equations Behind the Waves: part5/equations.md
   - Part 6 – Hawking and Unruh Radiation: part6/index.md
   - Part 7 – The Expanding Universe:
       - part7/index.md
@@ -179,6 +178,7 @@ markdown_extensions:
   - tables
   - toc: {permalink: true}
   - pymdownx.arithmatex: {generic: true}
+  - pymdownx.details
   - pymdownx.highlight
   - pymdownx.superfences
 
@@ -200,7 +200,9 @@ extra_css:
   - stylesheets/page-trail.css
   - stylesheets/sidebars.css
   - stylesheets/navigation.css
+  - stylesheets/derivations.css
 
 extra_javascript:
   - javascripts/mathjax.js
+  - javascripts/derivations.js
   - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js

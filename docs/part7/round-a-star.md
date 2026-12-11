@@ -79,7 +79,29 @@ The first question is whether Einstein's equations allow it. A sudden change acr
 something on the surface to cause it, a thin shell of matter. The test is to look at the surface from each side and
 compare two things: its own geometry, and the way it bends within spacetime. If both agree, no shell is needed. The
 study makes that comparison by algebra, for a sphere of any radius, with the inward flow on one side and the
-outward flow on the other. Both agree exactly.
+outward flow on the other. Both agree exactly. The reason is short, and the box gives it.
+
+??? derivation "Why the seam needs no shell"
+    Model 7.1's flow round a star has the speed $u$ given by $u^2 = 2GM/r + H^2r^2$. It is inward on one side of the
+    seam and outward on the other. Flowing space, either way, has the interval
+
+    $$
+    ds^2 = -c^2\,dT^2 + \left(dr \pm u\,dT\right)^2 + r^2\,d\Omega^2
+    $$
+
+    with the plus sign for the inward flow and the minus sign for the outward one, and $T$ the flow's time, kept by
+    clocks moving with space. Changing to the time $t$ of clocks held still, with $dT = dt \pm u\,dr/(c^2 - u^2)$, turns
+    either one into
+
+    $$
+    ds^2 = -\left(1 - \frac{u^2}{c^2}\right)c^2\,dt^2 + \frac{dr^2}{1 - u^2/c^2} + r^2\,d\Omega^2
+    $$
+
+    This is the same on both sides, and it is general relativity's solution for a star in dark energy, the
+    Schwarzschild–de Sitter spacetime. So the two flows are one spacetime, and the sphere of the seam is one surface in
+    it. Its own geometry, and the way it bends, cannot differ from one side to the other. All that changes is which
+    clocks are used, which is the jump in time at the seam. The change of time needs $u$ less than $c$, which holds at
+    the zero-gravity radius and far beyond it.
 
 So the seam costs nothing. The inward flow and the outward flow are two descriptions of the same empty spacetime,
 and what changes at the seam is only whose clocks are used. It is the

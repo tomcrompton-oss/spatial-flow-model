@@ -61,6 +61,45 @@ Painlevé each noticed that Schwarzschild's solution of Einstein's equations can
 inward at the escape speed. Hamilton and Lisle's river model, on the [rotating black holes](rotating-black-holes.md)
 page, is the same picture.
 
+The two are the same spacetime, and not only alike. Changing whose clocks keep the time turns the one into the
+other exactly, as the box shows.
+
+??? derivation "Why flowing space is Schwarzschild's spacetime"
+    Space flowing inward at $u = \sqrt{2GM/r}$, with special relativity holding in the space round each point, has
+    the interval
+
+    $$
+    ds^2 = -c^2\,dT^2 + \left(dr + u\,dT\right)^2 + r^2\,d\Omega^2
+    $$
+
+    where $T$ is the flow's time, kept by clocks falling with space, $d\Omega$ is a step in direction, and $dr + u\,dT$ is a
+    step outward measured against the falling space. Multiplying out,
+
+    $$
+    ds^2 = -\left(c^2 - u^2\right)dT^2 + 2u\,dr\,dT + dr^2 + r^2\,d\Omega^2
+    $$
+
+    The middle term mixes space and time. To remove it, change to the time $t$ of clocks held still, with
+
+    $$
+    dT = dt + \frac{u\,dr}{c^2 - u^2}
+    $$
+
+    Putting this in, the mixed terms cancel and
+
+    $$
+    ds^2 = -\left(c^2 - u^2\right)dt^2 + \frac{c^2\,dr^2}{c^2 - u^2} + r^2\,d\Omega^2
+    $$
+
+    With $u^2 = 2GM/r$ this is
+
+    $$
+    ds^2 = -\left(1 - \frac{2GM}{rc^2}\right)c^2\,dt^2 + \frac{dr^2}{1 - 2GM/rc^2} + r^2\,d\Omega^2
+    $$
+
+    which is Schwarzschild's solution of Einstein's equations. Adding up the change of time from far away gives the
+    difference between the two clocks that [The Shapiro Time Delay](tests/shapiro.md) uses.
+
 But we have come at it from the other side. Gullstrand–Painlevé coordinates start from general relativity, with its
 curved spacetime and field equations, and pick out one special way of writing its solution for a single body. We
 started from Newton and special relativity, with one physical idea added, and arrived at the same place. The flowing

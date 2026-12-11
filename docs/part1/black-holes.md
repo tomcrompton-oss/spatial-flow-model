@@ -141,38 +141,23 @@ For the traveller, the trip is uneventful. It reaches the horizon after **1951.1
 and the centre **28.2 s** later. With w = 0 throughout, its clock keeps the flow's time exactly. The observer sees
 something quite different:
 
-| Signal sent (traveller's clock, s) | Sent from ($r_s$) | Arrives at $17\,r_s$ (s) | Exact general relativity (s) | Gap since the last (s) |
+| Signal sent (traveller's clock, s) | Sent from ($r_s$) | Arrives at $17\,r_s$ (s) | Exact general relativity (s) | Gap since the signal before (s) |
 | --- | --- | --- | --- | --- |
 | 75 | 16.57 | 99.22 | 99.22 |  |
 | 150 | 16.13 | 198.86 | 198.86 | 99.6 |
-| 225 | 15.69 | 298.96 | 298.96 | 100.1 |
-| 300 | 15.24 | 399.54 | 399.54 | 100.6 |
-| 375 | 14.78 | 500.64 | 500.64 | 101.1 |
-| 450 | 14.31 | 602.29 | 602.29 | 101.7 |
-| 525 | 13.84 | 704.54 | 704.54 | 102.3 |
-| 600 | 13.36 | 807.44 | 807.44 | 102.9 |
-| 675 | 12.87 | 911.05 | 911.05 | 103.6 |
+| ⋮ | ⋮ | ⋮ | ⋮ | ⋮ |
 | 750 | 12.38 | 1015.43 | 1015.43 | 104.4 |
-| 825 | 11.87 | 1120.65 | 1120.65 | 105.2 |
-| 900 | 11.35 | 1226.82 | 1226.82 | 106.2 |
-| 975 | 10.82 | 1334.02 | 1334.02 | 107.2 |
-| 1050 | 10.27 | 1442.40 | 1442.40 | 108.4 |
-| 1125 | 9.71 | 1552.12 | 1552.12 | 109.7 |
-| 1200 | 9.13 | 1663.37 | 1663.37 | 111.2 |
-| 1275 | 8.54 | 1776.40 | 1776.40 | 113.0 |
-| 1350 | 7.92 | 1891.54 | 1891.54 | 115.1 |
-| 1425 | 7.28 | 2009.25 | 2009.25 | 117.7 |
-| 1500 | 6.61 | 2130.15 | 2130.15 | 120.9 |
-| 1575 | 5.90 | 2255.17 | 2255.17 | 125.0 |
+| ⋮ | ⋮ | ⋮ | ⋮ | ⋮ |
 | 1650 | 5.14 | 2385.79 | 2385.79 | 130.6 |
 | 1725 | 4.33 | 2524.65 | 2524.65 | 138.9 |
 | 1800 | 3.43 | 2677.27 | 2677.27 | 152.6 |
 | 1875 | 2.39 | 2859.87 | 2859.87 | 182.6 |
 | 1950 | 1.03 | 3352.30 | 3352.30 | 492.4 |
 
-*(Times are the flow's time. The observer's own clock, holding still at $17\,r_s$, runs at 0.970 of it. An observer
-further out sees the same gaps, a constant time later. The simulation agrees with exact general relativity on every signal to within a
-ten-thousandth of a second.)*
+*(8 of the 26 signals. Times are the flow's time. The observer's own clock, holding still at $17\,r_s$, runs at 0.970
+of it. An observer further out sees the same gaps, a constant time later. The simulation agrees with exact general
+relativity on all 26 signals to within a ten-thousandth of a second, and the full run opens in the explorer from the
+player above.)*
 
 The signals are sent every 75 seconds, but they arrive further and further apart, from 100 seconds to 183. Each one
 starts deeper in the well, where the flow is faster, so it climbs out more slowly. The first takes 24 seconds to

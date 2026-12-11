@@ -51,8 +51,9 @@ clearly marked and can be skipped.
 ## What you need to know
 
 School physics is enough for most pages: speed, acceleration, Newton's law of gravity, and the idea from special
-relativity that a moving clock runs slow. A few pages use vector calculus or more advanced maths, but those pages open
-with a Reader's note that says what can be skipped. Some knowledge of the concepts of general relativity (time
+relativity that a moving clock runs slow. Where a page works something out with vector calculus or more advanced
+maths, the working is in a derivation box that stays shut unless you open it (see [The boxes](#the-boxes) below).
+A few pages are mathematical throughout, and they open with a Reader's note that says what can be skipped. Some knowledge of the concepts of general relativity (time
 dilation, curved spacetime) is also useful.
 
 The document starts slowly and gets harder, by necessity, as it goes on.
@@ -70,7 +71,7 @@ Symbols and terms are explained where they first appear, and hovering over one o
 
 ## The boxes
 
-Four kinds of box appear throughout.
+Five kinds of box appear throughout.
 
 !!! note "Reader's note"
     How to read the page: what it needs, and whether it can be skipped.
@@ -83,6 +84,16 @@ Four kinds of box appear throughout.
 
 !!! example "Going further"
     Where to look next: the Rabbit Holes, the simulations behind the page, and outside reading.
+
+??? derivation "Derivation"
+    The working behind a result: the steps that get from one equation to the next. The result itself is always
+    stated outside the box, in words and usually as an equation, so the page reads in full with every box shut.
+
+Derivation boxes start shut. Click a box's title to open or shut that one box. A page that has any derivation
+boxes also has a **Show Derivations** switch at the top right, under "How to read these pages". Turning it on opens
+every derivation box on the page, and it stays on for every page you visit afterwards, until you turn it off. This
+page has one derivation box, above, so its switch is there to try. When a page is printed, every box is printed
+open.
 
 ## Reading the scorecards
 

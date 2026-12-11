@@ -25,10 +25,14 @@
         <span class="page-trail__step page-trail__step--here" aria-current="page">{{ here }}</span>
       </nav>
     {% endif %}
-    {#- a small link on every page to how the pages are laid out, which takes the place of a preface -#}
-    {% if page.url != 'about/reading/' %}
-      <p class="reading-hint"><a href="{{ 'about/reading/' | url }}">How to read these pages</a></p>
-    {% endif %}
+    {#- the page's corner, at the right of its title: a small link on every page to how the pages are laid out, which
+        takes the place of a preface, and below it, on a page with derivations, the switch that opens or shuts them
+        (docs/javascripts/derivations.js puts the switch in) -#}
+    <div class="page-corner">
+      {% if page.url != 'about/reading/' %}
+        <p class="reading-hint"><a href="{{ 'about/reading/' | url }}">How to read these pages</a></p>
+      {% endif %}
+    </div>
   {% endif %}
   {{ super() }}
 {% endblock %}
