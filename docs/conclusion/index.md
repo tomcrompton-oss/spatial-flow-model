@@ -39,7 +39,7 @@ Every test the kept models were run on, in the order the Parts took them.
 | Mercury's perihelion | 43″ a century | ✅ 43.01″, within 0.01% | 1 |
 | Radar delayed past the Sun | general relativity, exactly | ✅ agrees to 5 parts in 10⁸ | 1 |
 | Signals from a traveller falling into a black hole | general relativity, exactly | ✅ agree to the hundredth of a second shown | 1 |
-| Light and orbits round a spinning black hole | exact Kerr | ✅ light to 2 parts in 10⁵, orbits to 2 in 10⁴ | 1 |
+| Light and orbits round a spinning black hole | exact Kerr | ✅ light to 1 part in 10⁵, orbits to 1 in 10⁷ | 1 |
 | Space falls at Newton's $g$ round several bodies | Newton | ✅ | 2 |
 | Clocks on the Earth and in GPS orbit | general relativity | ✅ | 2 |
 | Lunar laser ranging, the term that follows the Sun | (2.8 ± 4.1) mm | ✅ 0.0 mm | 2 |

@@ -7,7 +7,7 @@
 
 !!! abstract "Key points"
     - Round a spinning black hole space twists as it falls in. This is Hamilton and Lisle's river model.
-    - Light and orbits in the hole's equator match exact general relativity (Kerr) to 2 parts in 10⁵ and 2 parts in 10⁴.
+    - Light and orbits in the hole's equator match exact general relativity (Kerr) to 1 part in 10⁵ and 1 part in 10⁷.
 
 ## The river model
 
@@ -62,10 +62,12 @@ exact Kerr (distances in $r_s = 2GM/c^2$, the Schwarzschild radius of a hole of 
 | --- | --- | --- | --- |
 | Light passing at 6 $r_s$: bend | 23.4° | 30.5° | 26.4° |
 | An orbit from 20 $r_s$: its closest point moves on, each orbit | 37° | 74° | about 50° |
-| The model against exact Kerr | 2 parts in 10⁵ (light), 2 in 10⁴ (orbits) | the same | |
+| The model against exact Kerr | 1 part in 10⁵ (light), 1 in 10⁷ (orbits) | the same | |
 
-The two figures in the last row are the simulation's step error, not a difference between the model and Kerr. They
-shrink in proportion to the step.
+Neither figure in the last row is a difference between the model and Kerr. The light starts and ends 5,000 $r_s$
+from the hole, while exact Kerr's bend is for light that comes from, and goes back to, very far away. Started further
+out, the light agrees more closely. The orbits' figure is the simulation's step error, which falls to a quarter each
+time the step is halved.
 
 Leave the twist out and the results are wrong: light bends a few per cent too much or too little, and the orbit
 against the spin falls into the hole.
@@ -105,7 +107,8 @@ The twist is built for one hole at rest. When several bodies move each other, sp
 the flow from the body's own rotating matter, and gives the same frame dragging: see
 [Spinning Bodies](../part4/spinning-bodies.md) in Part 4.
 
-*The code: studies/kerr_paths.py (the players) and studies/kerr_comparison.py (the comparison with exact Kerr).*
+*The code: studies/kerr_paths.py (the players), studies/kerr_comparison.py (the comparison with exact Kerr) and
+studies/kerr_momentum_step.py (how the step error falls as the step is halved).*
 
 !!! example "Going further"
     - [References: rotating holes](../references/references.md#rotating-holes): Hamilton and Lisle's paper and Kerr's solution.
