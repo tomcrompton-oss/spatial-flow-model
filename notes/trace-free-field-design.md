@@ -351,4 +351,109 @@ conservation law.
 **Not done.**
 - **The standing wave's next term.** The potential uses only the standing wave's first term in $kr$.
 - **The shrinking orbit.** The field is read for the orbit at its start, and its turning follows the body.
-- **The pulsar.** It still needs both bodies moved through the flow.
+- **The pulsar.** Done in the next experiment, with both bodies moved by the model's motion (EIH).
+
+## The fourth experiment: an eccentric orbit and the pulsar
+
+Built as `studies/wave_field_eccentric.py`. The run is `logs/modelChecks/waveFieldEccentric_2026-12-12_08-13-27/`, with
+the output in `notes/review/scratch/wave_field_eccentric.txt`. The convergence run is `..._09-05-50`, with its output in
+`notes/review/scratch/wave_field_eccentric_converge.txt`.
+
+**What an eccentric orbit adds.**
+- **Every harmonic.** A circle's field turns rigidly at twice the orbit's frequency. An eccentric orbit's field repeats
+  each orbit but changes shape on the way round, so it has every multiple $n\Omega$ of the orbital frequency.
+- **The trace.** An eccentric pair's distance changes, so the trace of its second moment, $I_{xx} + I_{yy} = \mu r^2$,
+  changes too. The field then has parts that a circle leaves still: the $m = 0$ modes, and $P$'s and $Z$'s monopoles.
+
+**The grid, one harmonic at a time.** The source repeats every orbit, so it is a sum of harmonics, and each harmonic of
+the field obeys the wave equation at its own frequency. `engine/wave_field.py` `harmonicField` solves that equation on
+the same stretched radius, with the same fourth-order differences as the stepped grid, for each frequency at once. At
+the edge the outgoing wave is imposed exactly, so nothing reflects and the edge can sit just past the source.
+
+Stepping in time cannot reach the pulsar. Its orbit is about a thousand times smaller than its wavelength, so a time
+step small enough for the bodies would be about a millionth of a wave period. Each harmonic is checked against the
+exact outgoing solution, as the stepped grid was. They agree to $10^{-8}$ of the largest mode in every mode and
+harmonic.
+
+**The source.** It is `wave_field.py`'s smeared bodies and cross stress, with the bodies on Newton's ellipse. It is
+sampled at 128 times round the orbit and split into harmonics up to $n = 40$. Point bodies come from Richardson's rule
+applied to the field itself. The field is linear in the source, whereas the energy is quadratic in it, so applying the
+rule to energies left a residual of $10^{-2}$ at $e = 0.6$.
+
+**Only the trace-free parts pull.** The trace of $I$ also enters $a$, $b$ and $d$. At this order, though, GR also has
+the products of those trace parts with Newton's potential, and a linear field does not hold them. Without those
+products, the trace parts would do work over an orbit that GR's binary does not lose. By my expansion of the retarded
+field this is $-(G/6c^5)\langle(I_{xx}+I_{yy})'''^2\rangle$; I have not checked it numerically. Together with the
+products, the trace parts amount to a uniform stretch of space and a shift of time, which a change of coordinates
+removes. The trace-free parts carry the waves (only they reach far away), and they are what is read here. From them
+the potential is exactly Burke and Thorne's for point bodies, on any orbit.
+
+**The balance on the ellipse.** The work and torque that the field's potential does on the two bodies over an orbit
+are compared with the energy and angular momentum that the grid's waves carry off.
+
+| Orbit | $GM/c^2a$ | Waves' energy over Peters–Mathews | Waves' angular momentum over Peters–Mathews | Work over the waves' energy, less 1 | Torque over the waves' angular momentum, less 1 | Potential over Burke–Thorne |
+| --- | --- | --- | --- | --- | --- | --- |
+| circle | 0.002 | 0.999157 | 0.999157 | $3.3\times10^{-4}$ | $3.3\times10^{-4}$ | 0.999482 |
+| $e = 0.6$ | 0.002 | 0.997741 | 0.998128 | $6.9\times10^{-4}$ | $6.0\times10^{-4}$ | 0.997120 |
+| $e = 0.6$ | 0.001 | 0.998862 | 0.999057 | $3.5\times10^{-4}$ | $3.0\times10^{-4}$ | 0.998554 |
+| PSR B1913+16 | $2.1\times10^{-6}$ | 0.999997 | 0.999997 | $1\times10^{-6}$ | $1\times10^{-6}$ | 0.999997 |
+
+(The orbits at 0.002 and 0.001 are two 1.4-solar-mass bodies. The pulsar's masses are 1.438 and 1.390 solar masses.
+The waves are taken from $\ell = 0$ and 2. The potential column is the best single multiple through the orbit.)
+
+- **Energy and angular momentum balance at the leading order, on an ellipse.** For the pulsar, the field at the bodies
+  removes what the waves carry off to $10^{-6}$. The waves match Peters and Mathews to $3\times10^{-6}$.
+- **What is left halves with $GM/c^2a$.** At $e = 0.6$, every gap halves between 0.002 and 0.001. These gaps are the
+  Newtonian source's size against the wavelength, which grows with the harmonic, so they are larger than on the circle.
+  They belong to the next order, which the source does not yet keep.
+- **Each part matches its formula** for the pulsar to $1.4\times10^{-6}$ ($a$), $2\times10^{-7}$ ($b$) and
+  $9\times10^{-7}$ ($d$), as root mean squares through the orbit. At $e = 0.6$ and $GM/c^2a = 0.002$ they match to
+  $1.2\times10^{-3}$, $1.8\times10^{-4}$ and $7\times10^{-4}$. The potential adds the three parts with weights
+  $+\tfrac16$, $-\tfrac53$ and $+\tfrac52$, which magnify their errors, so it is off by $3\times10^{-3}$.
+
+**The orbit.** Both bodies are moved by the model's motion, EIH: `binary_through_flow.py` stepped a binary through the
+flow and found EIH. Each body is pulled by the field's potential at itself. `binary_inspiral.py` argues this from
+Bernoulli's equation: it holds for the J = 0 flow, so a body moving with its space feels $-\nabla\Phi$ where it is,
+whatever the masses. The bodies are not stepped through the flow one by one here. For the pulsar the reaction is
+$10^{-12}$ of the orbit's energy per orbit, far below what that method can resolve.
+
+The orbit starts at the ellipse's periastron, with the speed that brings it to the ellipse's apastron. The field
+follows it: the field's time is stretched to the EIH orbit's period, and the field turns with the orbit's periastron
+($0.059$ rad an orbit at $GM/c^2a = 0.002$). The work and torque are averaged over one orbit and compared with
+Peters–Mathews for the ellipse.
+
+| Orbit | Work over Peters–Mathews | Torque over Peters–Mathews | Burke–Thorne from the orbit's own state (`binary_inspiral.py`): work, torque |
+| --- | --- | --- | --- |
+| circle, 0.002 | 0.996729 | 0.999518 | 0.983445, 0.986197 |
+| $e = 0.6$, 0.002 | 0.994274 | 0.999809 | 0.971147, 0.979782 |
+| $e = 0.6$, 0.001 | 0.997428 | 1.000190 | 0.985327, 0.989768 |
+| pulsar | 0.999994 | 1.000000 | 0.999968, 0.999979 |
+
+- **The gaps halve with $GM/c^2a$.** They come from EIH's velocities, which are not Newton's at first post-Newtonian
+  order.
+- **The field's pull is closer to Peters–Mathews than Burke–Thorne's along the same orbit.** The field is the
+  ellipse's own field, whereas Burke–Thorne is formed from EIH's state.
+- **The step has converged.** At half the steps an orbit, the results agree to $10^{-6}$.
+
+**The pulsar.** The period's rate is $dP/dt = -\tfrac32 (P/E)\,dE/dt$, with the EIH orbit's own period of 27907.242 s.
+- From the field it is $-2.40211\times10^{-12}$, which is **1.000019 of GR's** (Peters–Mathews for this orbit,
+  $-2.40206\times10^{-12}$).
+- Burke–Thorne along the same orbit gives $-2.40205\times10^{-12}$.
+- The observed rate is $0.9983 \pm 0.0016$ of GR's (Weisberg and Huang 2016), so the field's rate agrees with it as
+  GR's does.
+- The website quotes $-2.40225\times10^{-12}$ from `binary_inspiral.py`. That is GR's rate for that study's orbit,
+  whose period differs slightly because it starts with Newton's speed.
+
+**Convergence.**
+- **The source's numerical settings.** With a radial step of $0.003a$ (in place of $0.004a$), 192 samples and 56
+  harmonics, every balance, flux and orbit figure is the same to six figures.
+  - The only change is in the parts' root mean square for the pulsar. The highest harmonics ($n > 40$) are $10^{-7}$
+    of the peak and are lost in rounding, and the potential's $n^5$ weighting makes their noise show. They do no work.
+- **Smearing.** The two Richardson pairs (W = 0.1 and 0.05, then 0.05 and 0.025) differ by $8\times10^{-4}$ in the
+  pulsar's work, with the finer pair within $3\times10^{-6}$ of Peters–Mathews. The finer pair is quoted.
+
+**Not done.**
+- **The standing wave's next term, and the source beyond Newton.** Both belong to the waves' next order.
+- **The shrinking orbit over many orbits.** The field is read for the starting ellipse.
+- **Stepping each body through the flow with the reaction in it.** As explained above, that method cannot resolve a
+  reaction of $10^{-12}$ an orbit.

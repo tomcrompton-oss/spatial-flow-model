@@ -205,6 +205,47 @@ class _Tail:
     self.dr = line.dr[i:]
 
 
+def harmonicField(l, k, line, sigmas):
+  """
+  the field of one harmonic of a repeating source: each sigma (sampled on the line) times e^{i omega t}, omega = k c
+  of either sign, and u = r f the solution of the wave equation at that frequency,
+
+    u'' - l (l + 1) u/r^2 + k^2 u = -4 pi r sigma,
+
+  by the same differences of fourth order in s as WaveField, solved at once (no stepping in time). at the centre u is
+  odd in r for l even and even for l odd (u ~ r^(l+1)); at the edge, where the source has ended, u is the outgoing
+  wave r h_l(kr) times a constant, exactly (outgoing), so nothing is reflected and the edge can be just beyond the
+  source. returns f_lm at each point of the line, (len(sigmas), points)
+  """
+  sigmas = np.atleast_2d(np.asarray(sigmas, dtype=complex))
+  n = len(line) - 1                        #unknowns u_1 .. u_n; u_0 = 0
+  r, dr, d2r = line.r, line.dr, line.d2r
+  rs = lambda s: line.hOut*s - (line.hOut - line.hIn)*line.nIn*math.tanh(s/line.nIn)
+  g = lambda rr: rr*outgoing(l, k, rr)
+  ghost = [g(rs(line.s[-1] + q))/g(r[-1]) for q in (1, 2)]
+  parity = (-1)**(l + 1)
+  d2 = np.array([-1, 16, -30, 16, -1])/12
+  d1 = np.array([1, -8, 0, 8, -1])/12
+  A = np.zeros((n, n), dtype=complex)
+  for i in range(1, n + 1):
+    row = d2/dr[i]**2 - d2r[i]/dr[i]**3*d1
+    row[2] += k*k - l*(l + 1)/r[i]**2
+    for j, c in zip(range(i - 2, i + 3), row):
+      if j == 0:
+        continue
+      if j < 0:
+        A[i - 1, -j - 1] += parity*c
+      elif j > n:
+        A[i - 1, n - 1] += ghost[j - n - 1]*c
+      else:
+        A[i - 1, j - 1] += c
+  b = (-4*math.pi*r[1:]*sigmas[:, 1:]).T
+  u = np.linalg.solve(A, b).T
+  f = np.zeros((len(sigmas), n + 1), dtype=complex)
+  f[:, 1:] = u/r[1:]
+  return f
+
+
 def outgoing(l, k, r):
   """the outgoing h_l at kr for a mode going as e^{i omega t}, k = omega/c of either sign: h_l = j_l - i y_l for
   omega > 0, its conjugate for omega < 0"""
