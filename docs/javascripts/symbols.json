@@ -268,8 +268,17 @@
    "name": "de Sitter fraction",
    "text": "How much of de Sitter's turn of the Moon's orbit is missing: 0 is general relativity's turn, 1 is none.",
    "on": {
-    "part5": "On this page: the coefficient of the first correction to how fast a circular orbit shrinks."
+    "part5": "On this page: the coefficient of the first correction to how fast a circular orbit shrinks.",
+    "part1/tests/bending": "On this page: k with a subscript is a part of the light's wave vector, k."
    }
+  },
+  {
+   "mi": "k",
+   "bold": true,
+   "sub": null,
+   "name": "wave vector",
+   "text": "A wave's direction of travel through space. Its size is 2π divided by the wavelength.",
+   "on": {}
   },
   {
    "mi": "h",
@@ -415,7 +424,9 @@
    "sub": null,
    "name": "turning rate",
    "text": "The rate at which the bodies go round each other.",
-   "on": {}
+   "on": {
+    "part1/tests/bending": "On this page: the light's frequency, counted by the flow's clocks."
+   }
   }
  ],
  "terms": [

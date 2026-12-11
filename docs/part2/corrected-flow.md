@@ -18,8 +18,9 @@ which the [scorecard](conclusion.md#the-scorecard) lists last. This page finds w
 in, and runs that test again, with the tests model 2.2 passed. The result is model 2.3.
 
 !!! note "Reader's note"
-    This page is mathematical in its middle section. The result is that the flow gains a correction of a few parts
-    in 100,000, which changes its direction slightly as well as its speed.
+    The result of this page is that the flow gains a correction of a few parts in 100,000, which changes its
+    direction slightly as well as its speed. The mathematics behind it is in a box that stays shut unless you open
+    it.
 
 ## What model 2.2 leaves out
 
@@ -39,49 +40,63 @@ works to. A mass is affected at Part 2's own order, and that is the failure on t
 
 ## The correction
 
-General relativity for bodies at rest, to the first order beyond Newton, is
-
-$$
-ds^2 = -A\,c^2\,dt^2 + B\,\delta_{ij}\,dx^i\,dx^j,
-\qquad A = 1 - \frac{2\Phi}{c^2} + \frac{2\Phi^2}{c^4} - \frac{2\psi}{c^4},
-\qquad B = 1 + \frac{2\Phi}{c^2}
-$$
-
-This is the metric of [Deriving Curved Space](deriving-curved-space.md) with one more term, $\psi$, which that
-page left out:
-
-$$
-\psi = -\sum_k \frac{GM_k}{d_k}\sum_{j \ne k}\frac{GM_j}{d_{kj}}
-$$
-
-Here $d_k$ is the distance to body $k$, and $d_{kj}$ is the distance between bodies $k$ and $j$. It is each body's
-potential multiplied by the other bodies' potential at that body. With one body it is zero.
-
-Change the time as before, $T = t + W(\mathbf x)/c^2$. The clocks moving with space keep the time $T$, with nothing
-left over, when
-
-$$
-|\nabla W|^2 = \frac{c^2 B\,(1 - A)}{A} = 2\Phi + \frac{6\Phi^2 + 2\psi}{c^2}
-$$
-
-and the flow is then $\mathbf u = -\nabla W / B$. Write $W = S + \chi/c^2$, where $S$ is the potential flow's own
-function, with $|\nabla S|^2 = 2\Phi$. Then $\chi$, the correction, obeys
-
-$$
-\mathbf u \cdot \nabla \chi = -\left(3\Phi^2 + \psi\right)
-$$
-
-So $\chi$ is built up along each flow line: it changes at the rate $3\Phi^2 + \psi$ as space falls along the line.
-Space is stretched as in model 2.2, with $\nabla W$ in place of $\nabla S$.
-
-Along the flow, this makes the speed
+General relativity for bodies at rest has one more term than model 2.2 used. It is each body's potential
+multiplied by the other bodies' potential at that body, and with one body it is zero. Asking again that clocks
+moving with space keep the time, with that term in, gives the flow a small correction, $\chi$. It is built up along
+each flow line as space falls, at a rate set by the square of the potential and by the new term. Along the flow, the
+speed becomes
 
 $$
 u = \sqrt{2\Phi}\left(1 - \frac{\Phi}{2c^2} + \frac{\psi}{2\Phi c^2}\right)
 $$
 
-The first two terms are model 2.2's shortcut. The third is the other body's part, and the sideways part of
-$\nabla\chi$ is extra again.
+where $\psi$ is the new term. The first two parts are model 2.2's shortcut, and the third is the other body's part.
+The correction also has a small sideways part, which no change of speed could supply.
+
+??? derivation "Working out the correction"
+    General relativity for bodies at rest, to the first order beyond Newton, is
+
+    $$
+    ds^2 = -A\,c^2\,dt^2 + B\,\delta_{ij}\,dx^i\,dx^j,
+    \qquad A = 1 - \frac{2\Phi}{c^2} + \frac{2\Phi^2}{c^4} - \frac{2\psi}{c^4},
+    \qquad B = 1 + \frac{2\Phi}{c^2}
+    $$
+
+    This is the metric of [Deriving Curved Space](deriving-curved-space.md) with one more term, $\psi$, which that
+    page left out:
+
+    $$
+    \psi = -\sum_k \frac{GM_k}{d_k}\sum_{j \ne k}\frac{GM_j}{d_{kj}}
+    $$
+
+    Here $d_k$ is the distance to body $k$, and $d_{kj}$ is the distance between bodies $k$ and $j$. It is each body's
+    potential multiplied by the other bodies' potential at that body. With one body it is zero.
+
+    Change the time as before, $T = t + W(\mathbf x)/c^2$. The clocks moving with space keep the time $T$, with nothing
+    left over, when
+
+    $$
+    |\nabla W|^2 = \frac{c^2 B\,(1 - A)}{A} = 2\Phi + \frac{6\Phi^2 + 2\psi}{c^2}
+    $$
+
+    and the flow is then $\mathbf u = -\nabla W / B$. Write $W = S + \chi/c^2$, where $S$ is the potential flow's own
+    function, with $|\nabla S|^2 = 2\Phi$. Then $\chi$, the correction, obeys
+
+    $$
+    \mathbf u \cdot \nabla \chi = -\left(3\Phi^2 + \psi\right)
+    $$
+
+    So $\chi$ is built up along each flow line: it changes at the rate $3\Phi^2 + \psi$ as space falls along the line.
+    Space is stretched as in model 2.2, with $\nabla W$ in place of $\nabla S$.
+
+    Along the flow, this makes the speed
+
+    $$
+    u = \sqrt{2\Phi}\left(1 - \frac{\Phi}{2c^2} + \frac{\psi}{2\Phi c^2}\right)
+    $$
+
+    The first two terms are model 2.2's shortcut. The third is the other body's part, and the sideways part of
+    $\nabla\chi$ is extra again.
 
 One choice has to be made. The correction can be counted along each flow line from far away, where the falling
 clocks start, or from the body, where they arrive. Counted from far away it blows up all along the line between

@@ -66,6 +66,33 @@ What happens next depends on what fills the space.
 | The flow is | not steady | steady |
 | A thing carried by the flow speeds up at | $-\tfrac12H^2r$, towards the centre | $+H^2r$, away from the centre |
 
+??? derivation "Working out the last two rows"
+    A sphere carried by the flow keeps the same matter inside it, so its density falls as its volume grows. The
+    sphere's radius grows at $Hr$, so its volume grows at $3H$ times itself each second, and
+
+    $$
+    \frac{d\rho}{dt} = -3H\rho
+    $$
+
+    Friedmann's equation, $H^2 = 8\pi G\rho/3$, then gives
+
+    $$
+    2H\frac{dH}{dt} = \frac{8\pi G}{3}\frac{d\rho}{dt} = -3H\cdot\frac{8\pi G\rho}{3} = -3H^3,
+    \qquad
+    \frac{dH}{dt} = -\tfrac32H^2
+    $$
+
+    For dark energy the density stays the same, so $H$ does too. A thing carried by the flow moves at $Hr$, and as
+    it goes both $H$ and $r$ change, so it speeds up at
+
+    $$
+    \frac{d}{dt}\left(Hr\right) = \frac{dH}{dt}\,r + H\,\frac{dr}{dt} = \left(\frac{dH}{dt} + H^2\right)r
+    $$
+
+    That is $-\tfrac12H^2r$ for matter and $+H^2r$ for dark energy. Newton's pull at the edge of a sphere of matter
+    is $GM/r^2 = \tfrac{4\pi}{3}G\rho\,r = \tfrac12H^2r$, towards the centre, which is the first. The second is
+    twice that size, away from the centre.
+
 The study checks both columns against Einstein's equations, exactly. The first is the universe of matter alone,
 which slows as it expands. The second is the universe of dark energy alone, which is de Sitter's, in the flowing
 form that [Parikh](https://arxiv.org/abs/hep-th/0204107) gives it. It is the only universe of one density whose

@@ -72,6 +72,28 @@ potential is changing at a fixed place. $J$ is one number, the same everywhere. 
 zero, and $J = 0$ gives Part 2's rule. The turning flow takes $J$ a little below zero, because that is what makes the
 Earth's flow just its own, as if the Sun weren't there.
 
+Bernoulli's equation says that each piece of space, followed as it moves, speeds up at the pull of gravity, as in
+Part 1. The box shows why.
+
+??? derivation "Where Bernoulli's equation comes from"
+    Follow one piece of space. Its velocity changes for two reasons: the flow at a fixed place changes with time, and
+    the piece moves to a place where the flow is different. Together,
+
+    $$
+    \frac{D\mathbf u}{Dt} = \frac{\partial \mathbf u}{\partial t} + (\mathbf u\cdot\nabla)\,\mathbf u
+    $$
+
+    Ask that this is the pull of gravity, $\nabla\Phi$, the same rule as in [Newtonian](../part1/mechanics/newtonian.md).
+    For a flow with no swirl, $(\mathbf u\cdot\nabla)\,\mathbf u = \nabla\left(u^2/2\right)$, and with
+    $\mathbf u = -\nabla S$ the first term is $-\nabla\left(\partial S/\partial t\right)$. So
+
+    $$
+    \nabla\left(\frac{u^2}{2} - \frac{\partial S}{\partial t} - \Phi\right) = 0
+    $$
+
+    Something whose slope is zero everywhere has the same value everywhere. Call that value $J$, which gives
+    Bernoulli's equation above. The working allows $J$ to change with time, but it is the same at every place.
+
 It passes two tests. Space at the moving Earth's surface falls at Newton's $g$. And it passes lunar laser ranging's
 Sun term without curving space, where Part 2's flow with the bodies held still was out by 12 cm.
 

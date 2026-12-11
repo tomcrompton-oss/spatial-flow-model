@@ -1,9 +1,9 @@
 # Newtonian
 
 !!! note "Reader's note"
-    This page works through the mechanics in some detail, with vector calculus in places. The maths can be skipped
-    without losing the thread: what matters is the procedure in the numbered steps, and the result that it gives
-    Newton's law of gravity exactly, shown in the two examples at the end.
+    This page works through the mechanics in some detail. What matters is the procedure in the numbered steps, and
+    the result that it gives Newton's law of gravity exactly, shown in the two examples at the end. The working,
+    which uses vector calculus, is in boxes that stay shut unless you open them.
 
 !!! abstract "Key points"
     - Moving particles step by step through flowing space, with Newton's mechanics alone, gives Newton's law of gravity exactly.
@@ -49,37 +49,48 @@ has moved through the space by $\mathbf w\,dt$. With only gravity acting, the pr
    space has to slow relative to it to keep the same $\mathbf v$.)
 7. Repeat.
 
-At any time the apparent velocity and acceleration follow from $\mathbf v = \mathbf u + \mathbf w$. As $dt \to 0$
-the procedure is
+At any time the apparent velocity and acceleration follow from $\mathbf v = \mathbf u + \mathbf w$.
 
-$$
-\frac{d\mathbf x}{dt} = \mathbf w + \mathbf u, \qquad \frac{d\mathbf w}{dt} = -(\mathbf w\cdot\nabla)\,\mathbf u
-$$
+??? derivation "The procedure as equations"
+    As $dt \to 0$ the procedure is
+
+    $$
+    \frac{d\mathbf x}{dt} = \mathbf w + \mathbf u, \qquad \frac{d\mathbf w}{dt} = -(\mathbf w\cdot\nabla)\,\mathbf u
+    $$
 
 ## Why this is Newton's gravity
 
-The flow round the body doesn't change with time, so the flow a particle finds itself in changes only because the
-particle moves through it, at $\mathbf v = \mathbf u + \mathbf w$:
+As a particle moves, the space round it changes in two ways. It is carried along with its space, which speeds up as
+it falls, and it crosses into other regions of space, which flow at other speeds. Step 6 cancels the second, so the
+particle speeds up exactly as its own space does. Space falling straight in at the escape speed speeds up at
 
 $$
-\frac{d\mathbf u}{dt} = (\mathbf v\cdot\nabla)\,\mathbf u = (\mathbf u\cdot\nabla)\,\mathbf u + (\mathbf w\cdot\nabla)\,\mathbf u
+\frac{d\mathbf v}{dt} = -\frac{GM}{r^2}\,\hat{\mathbf r}
 $$
 
-The first part is the particle being carried along with its space, and the second is the particle crossing into
-other regions of space. Step 6 takes the second part back off $\mathbf w$, so it cancels, which is postulate 3. What
-is left is
+??? derivation "Why the particle speeds up as its space does"
+    The flow round the body doesn't change with time, so the flow a particle finds itself in changes only because
+    the particle moves through it, at $\mathbf v = \mathbf u + \mathbf w$:
 
-$$
-\frac{d\mathbf v}{dt} = (\mathbf u\cdot\nabla)\,\mathbf u
-$$
+    $$
+    \frac{d\mathbf u}{dt} = (\mathbf v\cdot\nabla)\,\mathbf u = (\mathbf u\cdot\nabla)\,\mathbf u + (\mathbf w\cdot\nabla)\,\mathbf u
+    $$
 
-the acceleration of the space itself. For any flow, $(\mathbf u\cdot\nabla)\mathbf u = \nabla(\tfrac12 u^2) -
-\mathbf u\times(\nabla\times\mathbf u)$; the flow straight in has no curl, so the last term is zero, and with
-$\tfrac12 u^2 = GM/r$
+    The first part is the particle being carried along with its space, and the second is the particle crossing
+    into other regions of space. Step 6 takes the second part back off $\mathbf w$, so it cancels, which is
+    postulate 3. What is left is
 
-$$
-\frac{d\mathbf v}{dt} = \nabla\!\left(\frac{GM}{r}\right) = -\frac{GM}{r^2}\,\hat{\mathbf r}
-$$
+    $$
+    \frac{d\mathbf v}{dt} = (\mathbf u\cdot\nabla)\,\mathbf u
+    $$
+
+    the acceleration of the space itself. For any flow, $(\mathbf u\cdot\nabla)\mathbf u = \nabla(\tfrac12 u^2) -
+    \mathbf u\times(\nabla\times\mathbf u)$; the flow straight in has no curl, so the last term is zero, and with
+    $\tfrac12 u^2 = GM/r$
+
+    $$
+    \frac{d\mathbf v}{dt} = \nabla\!\left(\frac{GM}{r}\right) = -\frac{GM}{r^2}\,\hat{\mathbf r}
+    $$
 
 That is Newton's law of gravity, exactly. And $\mathbf w$ has dropped out: every particle, whatever its velocity
 through space, falls with the same acceleration as the space around it. Nor does its mass appear anywhere. This is

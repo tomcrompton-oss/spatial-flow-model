@@ -47,6 +47,60 @@ in at $u$ has general relativity's impact parameter $b/(1 + u/c)$, not $b$, so i
 4.4 parts in 10⁵, starting at 10 AU) and bends that much more than $4GM/c^2b$. The comparison is with exact general
 relativity at the light's own impact parameter.
 
+Why flowing space gives twice Newton's bending can be worked out from the flow directly. The light's path through
+the flow turns out to be exactly general relativity's path for light round a body.
+
+??? derivation "The light's path through the flow"
+    Think of the light as a wave, with $\mathbf k$ the wave's direction through space, its size $2\pi$ divided by
+    the wavelength. The wave moves at $c$ through the space round it, and space moves inward at $u = \sqrt{2GM/r}$.
+    Counted by the flow's clocks, which keep the distant observer's time, its frequency is then
+
+    $$
+    \omega = c\,|\mathbf k| - u\,k_r
+    $$
+
+    where $k_r$ is the outward part of $\mathbf k$. The flow does not change with time, so $\omega$ stays the same
+    along the light's path. The flow is the same in every direction round the Sun, so $L = r\,k_\phi$, the part of
+    $\mathbf k$ across the line to the Sun multiplied by the distance, stays the same too. Squaring the equation
+    above, with $|\mathbf k|^2 = k_r^2 + L^2/r^2$, gives
+
+    $$
+    \left((c^2 - u^2)\,k_r - u\,\omega\right)^2 = c^2\left(\omega^2 - (c^2 - u^2)\frac{L^2}{r^2}\right)
+    $$
+
+    The light moves at $c$ along $\mathbf k$ through space, and is carried with the space:
+
+    $$
+    \frac{dr}{dT} = \frac{c\,k_r}{|\mathbf k|} - u,
+    \qquad
+    \frac{d\phi}{dT} = \frac{c\,L}{r^2\,|\mathbf k|}
+    $$
+
+    Dividing the second by the first, and using the two equations above, the time drops out and leaves the shape of
+    the path:
+
+    $$
+    \frac{d\phi}{dr} = \frac{1}{r^2\sqrt{\dfrac{1}{b^2} - \dfrac{1}{r^2}\left(1 - \dfrac{r_s}{r}\right)}}
+    $$
+
+    Here $b = cL/\omega$ is the impact parameter, and $r_s = 2GM/c^2$, so that $u^2/c^2 = r_s/r$. This is exactly
+    general relativity's path for light passing a body. Adding up the turning from far away to the closest approach
+    and out again, the path turns by $\pi$ and a little more, and to the first order in $r_s/b$ the little more is
+
+    $$
+    \delta\phi = \frac{2r_s}{b} = \frac{4GM}{c^2 b}
+    $$
+
+    A Newtonian particle at the speed of light follows instead
+
+    $$
+    \frac{d\phi}{dr} = \frac{1}{r^2\sqrt{\dfrac{1}{b^2} + \dfrac{r_s}{b^2 r} - \dfrac{1}{r^2}}}
+    $$
+
+    which turns it by $r_s/b$, half as much. Near the closest approach, where $r$ is close to $b$, gravity's term is
+    about the same size in both, $r_s/r^3$ in the flow's and $r_s/(b^2 r)$ in Newton's. But the flow's term falls
+    off faster with distance, and so it bends the path more sharply where the light is close to the Sun.
+
 Replacing the Sun with a black hole of one solar mass, we can send light closer, by factors of ten and then to 7
 Schwarzschild radii:
 

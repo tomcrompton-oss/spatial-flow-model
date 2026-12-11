@@ -68,7 +68,38 @@ corrections of [One Potential](../part3/one-potential.md) with the bodies moving
 the averaged motion, because the model's time runs at the same rate as general relativity's at each body, so averaging
 in either gives the same pair. That step has been worked out as well. Each body's acceleration was computed in the model's own time and in general relativity's time, for any mass ratio and any velocity, and the two agree exactly. As a control, the model's clocks were set fast by a known amount, and the orbit's frequency then changed by exactly the amount that such a change must give. The working takes the model's clock near each body to be the clock of the body's own inflow, carried along at the body's velocity. It leaves out the small change the other body's tide makes to that clock. The second and third rows are worked
 out the same way, using general relativity's time: the second without each body's potential carried at its velocity,
-the third with the other body's field alone.
+the third with the other body's field alone. The box sets out the steps of the working.
+
+??? derivation "How the table's rows are worked out"
+    To the first order beyond Newton, a body moving at velocity $\mathbf v$ through the bodies' spacetime moves as
+    the rule of least action says, with, for each unit of its mass,
+
+    $$
+    \mathcal L = \frac{v^2}{2} + U + \frac{1}{c^2}\left(\frac{v^4}{8} + \frac32\,U v^2 - \frac{U^2}{2} + \psi
+    - 4\,U_j v_j\right)
+    $$
+
+    Here $U$ is the potential of both bodies. $U_j = \sum_a G m_a v_{a,j}/d_a$ is each body's potential carried at its
+    velocity. $\psi$ is the extra term of [The Flow Corrected](../part2/corrected-flow.md), which with the bodies
+    moving also takes in their motion. The steps are these.
+
+    1. Work out the acceleration that Lagrange's equations give at points on a small sphere round one body, moving
+       with it.
+    2. The body's own field is infinite at the body, so the acceleration on the sphere has parts that grow without
+       limit as the sphere shrinks. Keep only the part that does not depend on the sphere's size, averaged over the
+       sphere. This is Hadamard's finite part. General relativity's own two-body equations are derived the same
+       way, and to this order it gives one answer, with no choices to make.
+    3. Put the two bodies on circles round their centre of mass, and find how fast they must go round for the two
+       accelerations to hold them there. That gives
+
+        $$
+        \omega^2 = \frac{GM}{a^3}\left(1 + A\,\frac{GM}{ac^2}\right),
+        \qquad A = -3 + \nu
+        $$
+
+    Leaving out the term $-4\,U_j v_j$ gives the second row, $-3 + 5\nu$. Keeping only the other body's field gives
+    the third. The algebra is long, and `studies/binary_regularized.py` does it with computer algebra in about a
+    minute.
 
 Two rows show which parts matter:
 

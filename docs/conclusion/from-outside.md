@@ -40,7 +40,7 @@ idea has been kept. Space itself moves, that movement is gravity, and a clock is
 the space it is in.
 
 !!! note "Reader's note"
-    This page is background. It puts the model in context, and nothing else on the site depends on it. It is also the hardest page on the site. The opening above, the section on the ball law and "What is left" give the answer in words. The rest uses the notation of general relativity's equations, and is for readers who know them.
+    This page is background. It puts the model in context, and nothing else on the site depends on it. It is also the hardest page on the site. The opening above, the section on the ball law and "What is left" give the answer in words. The checks use the notation of general relativity's equations, and are in boxes that stay shut unless you open them. The table of steps uses some of that notation too.
 
 ## The ball law
 
@@ -68,26 +68,32 @@ different gravity. The law sets how fast the convergence itself changes, which i
 
 ## What flat space gets right
 
-`studies/ball_law.py` checks exactly, with computer algebra, the flow model with flat space: clocks keeping the flow's
-time, and $\mathbf u = -\nabla S$ for any $S(t, \mathbf x)$. The observers falling with the flow move along
-$n = \partial_t + \mathbf u\cdot\nabla$.
+A study checks the flow model with flat space exactly, with computer algebra. For balls that fall with the flow,
+the flow is the ball law exactly, to every order and not only Newton's. So the flat flow of steps 1.1, 2.1 and 3.2
+has no Newton in it: it is the ball law for the observers who move with space. A ball moving through the flow is
+different. For one body the flat flow is still exact, but for two bodies it misses, by 13% typically and up to 82%.
 
-| Check | Result |
-| --- | --- |
-| $R_{nn}$, the ball law for balls falling with the flow | exactly $-\nabla\cdot(D\mathbf u/Dt)$: minus the divergence of the flow's acceleration |
-| $R_{ni}$, its mixed part (the momentum constraint) | exactly 0 |
-| $G_{nn}$, the Hamiltonian constraint | exactly $\tfrac12(K^2 - K_{ij}K_{ij})$, $K_{ij} = -\partial_i\partial_j S$ |
-| one body, $S = 2\sqrt{2GMr}$ | every component of $R_{\mu\nu}$ is 0 (to 3 × 10⁻¹⁷³ of $GM/r^3$ at three points) |
+??? derivation "The checks, in general relativity's terms"
+    `studies/ball_law.py` checks exactly, with computer algebra, the flow model with flat space: clocks keeping the flow's
+    time, and $\mathbf u = -\nabla S$ for any $S(t, \mathbf x)$. The observers falling with the flow move along
+    $n = \partial_t + \mathbf u\cdot\nabla$.
 
-With Bernoulli's equation, $|\mathbf u|^2/2 - \partial_t S = \Phi$, the flow's acceleration is $\nabla\Phi$, so
-$R_{nn} = -\nabla^2\Phi = 4\pi G\rho$. That is the ball law for balls falling with the flow, to every order, not only
-Newton's. So the flat flow of steps 1.1, 2.1 and 3.2 has no Newton in it: it is the ball law, exactly, for the
-observers who move with space.
+    | Check | Result |
+    | --- | --- |
+    | $R_{nn}$, the ball law for balls falling with the flow | exactly $-\nabla\cdot(D\mathbf u/Dt)$: minus the divergence of the flow's acceleration |
+    | $R_{ni}$, its mixed part (the momentum constraint) | exactly 0 |
+    | $G_{nn}$, the Hamiltonian constraint | exactly $\tfrac12(K^2 - K_{ij}K_{ij})$, $K_{ij} = -\partial_i\partial_j S$ |
+    | one body, $S = 2\sqrt{2GMr}$ | every component of $R_{\mu\nu}$ is 0 (to 3 × 10⁻¹⁷³ of $GM/r^3$ at three points) |
 
-A ball moving through the flow at velocity $\mathbf w$ sees $R_{nn} + 2w^iR_{ni} + w^iw^jR_{ij}$. With flat space the
-first two terms are already right, so only $w^iw^jR_{ij}$ can be wrong. For one body it isn't:
-Gullstrand–Painlevé is exact Schwarzschild. For two bodies it is: the Hamiltonian constraint fails for the potential
-flow with flat space by 13% typically and up to 82% (`studies/constraints.py`).
+    With Bernoulli's equation, $|\mathbf u|^2/2 - \partial_t S = \Phi$, the flow's acceleration is $\nabla\Phi$, so
+    $R_{nn} = -\nabla^2\Phi = 4\pi G\rho$. That is the ball law for balls falling with the flow, to every order, not only
+    Newton's. So the flat flow of steps 1.1, 2.1 and 3.2 has no Newton in it: it is the ball law, exactly, for the
+    observers who move with space.
+
+    A ball moving through the flow at velocity $\mathbf w$ sees $R_{nn} + 2w^iR_{ni} + w^iw^jR_{ij}$. With flat space the
+    first two terms are already right, so only $w^iw^jR_{ij}$ can be wrong. For one body it isn't:
+    Gullstrand–Painlevé is exact Schwarzschild. For two bodies it is: the Hamiltonian constraint fails for the potential
+    flow with flat space by 13% typically and up to 82% (`studies/constraints.py`).
 
 This explains the pattern of [Part 2's scorecard](../part2/conclusion.md#the-scorecard). The potential flow with
 flat space, model 2.1, passes every Newtonian test and fails at the next order:
@@ -142,31 +148,37 @@ last statement is argued and not checked, as the table below says.
 
 ## A body's own field, moving and among others
 
-`studies/field_from_bodies.py` checks, exactly, where the moving-body terms come from. They are three things in
-general relativity's first post-Newtonian metric in its usual (harmonic) coordinates: the curved space
-$(1 + 2U)\,\delta$ (here $U$ is the potential $\Phi$, written as the literature on general relativity writes it), the vector potential $g_{0i} = -4U_i$, and the potential $\psi$ in the clocks' rate, with the
-bodies' kinetic and binding energy. Each is rebuilt from one body's static field, which is Part 1's one-body flow in
-these coordinates.
+A second study checks, exactly, where the terms for moving bodies come from. Each can be rebuilt from one body's
+field at rest, which is Part 1's one-body flow. A body's field seen from a moving frame gives the moving potentials.
+A body's field set in the clocks and rulers of the other bodies' field gives the binding part of the corrections. The
+ball law supplies what is left, the part that makes the fields more than their sum.
 
-| Built from one body's static field | Against general relativity's first post-Newtonian metric | Result |
-| --- | --- | --- |
-| **Boosted** to a velocity $v$ (special relativity) | one body moving at $v$ | exactly equal, every component |
-| **Set in another body's clocks and rulers** | two bodies at rest, near body 2 | exactly equal. The term in both bodies' masses is −6: −4 from $-2U^2$, −2 from the binding energy |
-| **Between the bodies:** the vacuum ball law for observers at rest, with step 2.2's space | two bodies at rest, away from them: $g_{00} = -(1 - 2U + 2U^2 - 2\psi)$ | met exactly. With $-U^2$ or $-3U^2$ in place of $-2U^2$ it isn't (0.28 off) |
+??? derivation "The checks, in general relativity's terms"
+    `studies/field_from_bodies.py` checks, exactly, where the moving-body terms come from. They are three things in
+    general relativity's first post-Newtonian metric in its usual (harmonic) coordinates: the curved space
+    $(1 + 2U)\,\delta$ (here $U$ is the potential $\Phi$, written as the literature on general relativity writes it), the vector potential $g_{0i} = -4U_i$, and the potential $\psi$ in the clocks' rate, with the
+    bodies' kinetic and binding energy. Each is rebuilt from one body's static field, which is Part 1's one-body flow in
+    these coordinates.
 
-So:
+    | Built from one body's static field | Against general relativity's first post-Newtonian metric | Result |
+    | --- | --- | --- |
+    | **Boosted** to a velocity $v$ (special relativity) | one body moving at $v$ | exactly equal, every component |
+    | **Set in another body's clocks and rulers** | two bodies at rest, near body 2 | exactly equal. The term in both bodies' masses is −6: −4 from $-2U^2$, −2 from the binding energy |
+    | **Between the bodies:** the vacuum ball law for observers at rest, with step 2.2's space | two bodies at rest, away from them: $g_{00} = -(1 - 2U + 2U^2 - 2\psi)$ | met exactly. With $-U^2$ or $-3U^2$ in place of $-2U^2$ it isn't (0.28 off) |
 
-- **The moving potentials are a moving body's field.** $4\mathbf U_j$ is what boosting a body's static field puts
-  into $g_{0i}$: $2U$ from its clocks and $2U$ from its curved space. Boosted with flat space, as Gullstrand–Painlevé's,
-  it gets only the clocks' half.
-- **The corrections' source comes from the bodies' own fields.** Its kinetic part is the same boost. Its binding part
-  is a body's field set in the clocks and rulers of the others' field where the body is: its clocks slowed by its
-  speed through the others' flowing space, Part 1's clock rule, and its rulers stretched by step 2.2's space.
-- **The ball law supplies the rest:** what makes the fields more than their sum, the $-2U^2$ in $g_{00}$. For bodies
-  at rest, their clock rates multiply.
-- **For bodies at rest, these are the terms behind step 2.3.** Its correction is worked out from two terms in the
-  clocks' rate, which [The Flow Corrected](../part2/corrected-flow.md#the-correction) writes as $2\Phi^2$ and
-  $\psi$. The first is the $-2U^2$ here, and the second is the binding part of $\psi$.
+    So:
+
+    - **The moving potentials are a moving body's field.** $4\mathbf U_j$ is what boosting a body's static field puts
+      into $g_{0i}$: $2U$ from its clocks and $2U$ from its curved space. Boosted with flat space, as Gullstrand–Painlevé's,
+      it gets only the clocks' half.
+    - **The corrections' source comes from the bodies' own fields.** Its kinetic part is the same boost. Its binding part
+      is a body's field set in the clocks and rulers of the others' field where the body is: its clocks slowed by its
+      speed through the others' flowing space, Part 1's clock rule, and its rulers stretched by step 2.2's space.
+    - **The ball law supplies the rest:** what makes the fields more than their sum, the $-2U^2$ in $g_{00}$. For bodies
+      at rest, their clock rates multiply.
+    - **For bodies at rest, these are the terms behind step 2.3.** Its correction is worked out from two terms in the
+      clocks' rate, which [The Flow Corrected](../part2/corrected-flow.md#the-correction) writes as $2\Phi^2$ and
+      $\psi$. The first is the $-2U^2$ here, and the second is the binding part of $\psi$.
 
 ## Run it
 

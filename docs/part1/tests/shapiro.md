@@ -64,13 +64,14 @@ within 0.3 µs of both, the size of its own next-order terms.
 The ±0.021 s on each leg is the difference between two ways of setting clocks. Spatial flow's time, which is the time of a
 distant observer and of anything falling with the space, is general relativity's Gullstrand–Painlevé time. The
 one-way formula, and the experiment's analysis, use Schwarzschild time. The two differ by an amount that depends only
-on the distance from the Sun:
+on the distance from the Sun.
 
-$$
-t_\text{GP} - t_\text{S} = \frac{r_s}{c}\left[2\sqrt{\frac{r}{r_s}} + \ln\frac{\sqrt{r/r_s} - 1}{\sqrt{r/r_s} + 1}\right]
-$$
+??? derivation "The difference between the two times"
+    $$
+    t_\text{GP} - t_\text{S} = \frac{r_s}{c}\left[2\sqrt{\frac{r}{r_s}} + \ln\frac{\sqrt{r/r_s} - 1}{\sqrt{r/r_s} + 1}\right]
+    $$
 
-That is 0.14024 s at the Earth and 0.11925 s at Venus: a difference of **0.0210 s**, which the light inward to Venus
+That difference is 0.14024 s at the Earth and 0.11925 s at Venus: a difference of **0.0210 s**, which the light inward to Venus
 gains and the light back outward loses. The offsets cancel over any round trip, which is the only thing that can be
 measured.
 
