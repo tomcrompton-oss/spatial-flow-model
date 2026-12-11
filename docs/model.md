@@ -1,5 +1,8 @@
 # The Model
 
+> *Matter tells space how to flow, and matter moves through the flow. Only special relativity sets how its clocks
+> tick.*
+
 The main document builds the model one step at a time, in seven Parts with an Interlude, and ends with a Conclusion.
 
 - [Part 1 – Flow around a Single Body](part1/hypothesis.md): does flowing space give gravity round a single body?
