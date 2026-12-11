@@ -45,7 +45,7 @@ treated as a particle that sets out at $c$, as on [The Bending of Light](tests/b
 | [Mercury's perihelion](tests/precession.md) | 43″ a century | ❌ none: the orbit is a fixed ellipse | ✅ 43.01″, within 0.01% |
 | [Radar delayed past the Sun](tests/shapiro.md) | general relativity, exactly | ❌ no delay: the light speeds up near the Sun and arrives early | ✅ agrees to 5 parts in 10⁸ |
 | [Signals from a traveller falling into a black hole](black-holes.md) | general relativity, exactly | ❌ no horizon: with enough thrust the traveller can always climb back out | ✅ agree to the hundredth of a second shown |
-| [Light and orbits round a spinning black hole](rotating-black-holes.md) | exact Kerr | ❌ no effect: a round body's spin does not change its gravity | ✅ light to 2 parts in 10⁵, orbits to 2 in 10⁴ |
+| [Light and orbits round a spinning black hole](rotating-black-holes.md) | exact Kerr | ❌ no effect: a round body's spin does not change its gravity | ✅ light to 1 part in 10⁵, orbits to 1 in 10⁷ |
 
 *(Of the entries for Newton's gravity, only the bending of light was run in the simulation. The others follow from
 Newton's theory itself, which has one time for every clock, a fixed ellipse for an orbit round a single body, and no

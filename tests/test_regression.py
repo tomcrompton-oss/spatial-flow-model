@@ -458,25 +458,26 @@ class Engine(unittest.TestCase):
     self.assertAlmostEqual(kerrPrecessionExact(rp, ra, MS, 0)/grPrecessionExact(rp, ra), 1, delta=1e-9)
 
   def testKerrRiver(self):
-    """the rotating-hole river: at spin 0 it is SpecialFlowCalculator (its velocity step); at spin 0.9 light passing with and against the
+    """the rotating-hole river: at spin 0 it is SpecialFlowCalculator (both steps); at spin 0.9 light passing with and against the
     spin bends, and an orbit with the spin precesses, as exact Kerr says"""
     from engine.kerr import KerrFlowCalculator
     from engine.exact import kerrDeflectionExact, kerrPrecessionExact
     from studies.kerr_comparison import lightBend, orbitPrecession, MASS
-    runs = []
-    for calc in (SpecialFlowCalculator([Body(MS)], step='velocity'), KerrFlowCalculator([Body(MS)])):   #the same step
-      p = Particle()
-      p.pos = np.array([0.0, MERCURY_MAX/1e5])
-      calc.initPV(p, np.array([MERCURY_SPEED_AT_MAX*math.sqrt(1e5), 0.0]))
-      for _ in range(2000):
-        calc.move(p, 1e-5)
-      runs.append(p.pos)
-    self.assertLess(length(runs[0] - runs[1])/length(runs[0]), 1e-11)
+    for step in ('momentum', 'velocity'):
+      runs = []
+      for calc in (SpecialFlowCalculator([Body(MS)], step=step), KerrFlowCalculator([Body(MS)], step=step)):   #the same step
+        p = Particle()
+        p.pos = np.array([0.0, MERCURY_MAX/1e5])
+        calc.initPV(p, np.array([MERCURY_SPEED_AT_MAX*math.sqrt(1e5), 0.0]))
+        for _ in range(2000):
+          calc.move(p, 1e-5)
+        runs.append(p.pos)
+      self.assertLess(length(runs[0] - runs[1])/length(runs[0]), 1e-11)
     for b0 in (30, -30):
       bend, b = lightBend(0.9, b0, fraction=1e-3, start=3e3)
-      self.assertAlmostEqual(bend/kerrDeflectionExact(b, MASS, 0.9), 1, delta=2e-4)   #6e-5; without the twist 1.6e-2
+      self.assertAlmostEqual(bend/kerrDeflectionExact(b, MASS, 0.9), 1, delta=2e-4)   #2e-5, from the start at 3000 M; without the twist 1.6e-2
     peri, apo, rp, ra = orbitPrecession(0.9, True, orbits=2, fraction=1e-3)
-    self.assertAlmostEqual(peri/kerrPrecessionExact(rp, ra, MASS, 0.9, True), 1, delta=2e-3)   #5e-4; without the twist 0.3
+    self.assertAlmostEqual(peri/kerrPrecessionExact(rp, ra, MASS, 0.9, True), 1, delta=1e-5)   #8e-7 (the velocity step's 5e-4); without the twist 0.3
 
   def testFlowDirection(self):
     """setting the flow's direction changes only its direction: the default is the eikonal flow ('eikonal-exact' for

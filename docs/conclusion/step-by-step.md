@@ -54,8 +54,9 @@ rate there, $\sqrt{1 - 2GM/rc^2}$, is general relativity's. The four classical t
 redshift, light's bending to 1.5 parts in 10⁸, Mercury's 43.01″ a century, and the Shapiro delay.
 
 **1.3 Spinning body** ([Rotating Black Holes](../part1/rotating-black-holes.md)). Round a spinning body, space also
-twists as it falls. Light and orbits match exact Kerr in the equatorial plane, to 2 parts in 10⁵ for light and 2 in
-10⁴ for orbits. Those two figures are the simulation's step error, which shrinks as the step does.
+twists as it falls. Light and orbits match exact Kerr in the equatorial plane, to 1 part in 10⁵ for light and 1 in
+10⁷ for orbits. The light's figure comes from starting the light a finite distance from the hole, and the orbits' is
+the simulation's step error, which falls to a quarter each time the step is halved.
 
 ## 2. Bodies at rest
 

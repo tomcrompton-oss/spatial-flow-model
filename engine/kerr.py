@@ -18,11 +18,20 @@ change in u (added relativistically) and turned by the change in mu - both the r
 less its value where the particle goes. in a non-rotating hole w dt is the difference
 between where the particle goes and where the river goes, (v - u) dt, as SpecialFlowCalculator has it; with spin
 v - u = w + u (alpha.w)/c, and it is w dt that counts. with a = 0 this is SpecialFlowCalculator exactly
+
+that velocity step is only first order. the momentum step (the default) takes the metric's own paths instead, by
+Hamilton's equations on the momentum p = W - (W.u) alpha/c, W = gamma w (for light, any length along w), whose
+Hamiltonian is
+  H = c sqrt(c^2 + |W|^2) + u.p,   W = p + (p.u) alpha/c
+so  dx/dt = w + u (1 + alpha.w/c)   (v, as above)
+    dp/dt = -(1 + alpha.w/c) grad(u.p) - ((u.p)/c) grad(alpha.w)   (p and w held fixed)
+by the midpoint rule, as SpecialFlowCalculator's moveMomentum: second order. the twist is not in it - it is how the
+river's frame turns, and the metric's paths carry it already; the momentum step is the river model with twist 1
 """
 import math
 import numpy as np
 from engine.constants import *
-from engine.flow import SpecialFlowCalculator
+from engine.flow import SpecialFlowCalculator, momentum
 from engine.vectors import length
 
 ZETA_POINTS = 24   #Gauss-Legendre points for the twist's integral
@@ -33,13 +42,20 @@ _ZT, _ZW = (_ZX + 1)/2, _ZW/2   #on 0 to 1
 class KerrFlowCalculator(SpecialFlowCalculator):
   """
   the river model of one rotating hole, in its equatorial plane (see the module notes): the body's spin (-1 to 1,
-  positive anticlockwise) sets a = spin GM/c^2. order as SpecialFlowCalculator (2 by default), but its steps are on
-  the velocity and converge at first order whichever is chosen: the error halves with the step (measured in
-  notes/review/06a-code-engine.md). the hole must be black; there is one body
+  positive anticlockwise) sets a = spin GM/c^2. the hole must be black; there is one body.
+  step='momentum' (the default): Hamilton's equations by the midpoint rule (moveMomentum), second order - the error
+           falls by 4 as the step halves (studies/kerr_momentum_step.py)
+  step='velocity': the river model's own steps on w, with the twist (moveFirstOrder for order=1, moveSecondOrder for
+           order=2); both converge at first order, the error halving with the step. order=1, or a twist other than
+           1, takes this step unless it is asked for
   """
 
-  def __init__(self, bodies=None, order=2, twist=1.0):
-    super().__init__(bodies, order, step='velocity')   #its own step, with the twist (moveFirstOrder, moveSecondOrder)
+  def __init__(self, bodies=None, order=2, twist=1.0, step=None):
+    if step is None:
+      step = 'momentum' if order == 2 and twist == 1.0 else 'velocity'
+    if step == 'momentum' and twist != 1.0:
+      raise ValueError('the momentum step is the river model with its twist (twist=1); step=\'velocity\' for others')
+    super().__init__(bodies, order, step=step)
     if len(self.bodies) != 1 or not self.bodies[0].black:
       raise ValueError('KerrFlowCalculator is for one black hole')
     hole = self.bodies[0]
@@ -48,6 +64,8 @@ class KerrFlowCalculator(SpecialFlowCalculator):
     self.twist = twist                 #1: the river model; 0 leaves the twist out, -1 reverses it (to see what it does)
 
   def __repr__(self):
+    if self.step == 'momentum':
+      return '<flow.KerrFlowCalculator object, momentum step, spin %g>' % (self.a/self.M)
     return '<flow.KerrFlowCalculator object, order %d, spin %g>' % (self.order, self.a/self.M)
 
   #---- the river
@@ -196,3 +214,47 @@ class KerrFlowCalculator(SpecialFlowCalculator):
     s = 1 - (length(wm)**2)/C**2
     if s > 0.0:
       p.pt += dt*math.sqrt(s)
+
+  def alphaForce(self, x, w):
+    """grad(alpha . w) at x, w held fixed: alpha . w = -a (X cross w)/R^2, X = x from the hole"""
+    X = x - self.bodies[0].pos
+    R2 = X @ X
+    L = X[0]*w[1] - X[1]*w[0]
+    return -self.a*(np.array([w[1], -w[0]])/R2 - 2*L*X/(R2*R2))
+
+  def moveMomentum(self, p, dt):
+    """
+    the midpoint step on Hamilton's equations (see the module notes): their rates at the start take x and p half a
+    step on, and the rates there take the whole step. p.q keeps W = gamma w (as SpecialFlowCalculator's step keeps
+    gamma w), which conserved needs; the canonical momentum is worked out from it
+    """
+    W, light = momentum(p)
+    speed = (lambda W: C*W/length(W)) if light else (lambda W: C*W/math.sqrt(C*C + W @ W))
+    side = self.sideOf(p)
+    t = p.t
+    middle, end = t + dt/2, t + dt
+
+    def rates(x, q, tt):
+      """dx/dt and dq/dt at x for canonical momentum q, and W there"""
+      u, al = self.flow(x), self.alpha(x)
+      W = q + (q @ u)*al/C
+      w = speed(W)
+      tilt = 1 + (al @ w)/C
+      return w + u*tilt, tilt*self.flowForce(x, tt, q, side) - ((u @ q)/C)*self.alphaForce(x, w), W
+
+    x = p.pos
+    q = W - (W @ p.u)*self.alpha(x)/C
+    v0, f0, _ = rates(x, q, t)
+    xm, qm = x + v0*dt/2, q + f0*dt/2
+    vm, fm, Wm = rates(xm, qm, middle)
+    q = q + fm*dt
+    p.pos = x + vm*dt
+    p.d += length(vm*dt)
+    p.u = self.flow(p.pos)
+    W = q + (q @ p.u)*self.alpha(p.pos)/C
+    p.w = speed(W)
+    p.q, p.qLight, p.qW = W, light, p.w   #kept, as w loses gamma close to c (see engine/flow.py's momentum)
+    p.v = self.velocity(p.pos, p.u, p.w)
+    p.t = end
+    if not light:
+      p.pt += dt*C/math.sqrt(C*C + Wm @ Wm)   #1/gamma at the middle
