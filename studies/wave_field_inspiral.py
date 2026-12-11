@@ -74,9 +74,11 @@ def grid(job):
 
 
 def inspiral(job):
-  """60 orbits from r0, the reaction at kappa (None: the control). returns the rows, orbit by orbit: t, the mean
+  """60 orbits from r0 (job: r0, kappa and optionally the steps an orbit), the reaction at kappa (None: the
+  control; complex, a phase too). returns the rows, orbit by orbit: t, the mean
   radius, the mean energy per unit mass, the quadrupole formula's mean power per unit mass, dtau/dt over the orbit"""
-  r0, kappa = job
+  r0, kappa = job[:2]
+  steps = job[2] if len(job) > 2 else STEPS
   body = Body(M)
   rf = GridReaction(body, m, kappa) if kappa is not None else None
   calc = SpecialFlowCalculator([body], 2, wave=rf)
@@ -84,10 +86,10 @@ def inspiral(job):
   p.pos = np.array([r0, 0.0])
   calc.initPV(p, np.array([0.0, math.sqrt(body.GM/r0)]))
   period = 2*math.pi*math.sqrt(r0**3/body.GM)
-  dt = period/STEPS
+  dt = period/steps
   rows, sums, n, angle, last = [], np.zeros(3), 0, 0.0, math.atan2(p.pos[1], p.pos[0])
   t0, tau0 = p.t, p.pt
-  for _ in range(ORBITS*STEPS):
+  for _ in range(ORBITS*steps):
     if rf:
       rf.prepare(p)
     calc.move(p, dt)

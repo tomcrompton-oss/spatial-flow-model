@@ -161,6 +161,11 @@ def run(name, opts=None):
     modes = H_MODES + PZ_MODES + PZ_MODES
     sources = np.concatenate([H, P, Z])
     freq = np.array([omega]*len(H_MODES) + [-omega]*(2*len(PZ_MODES)))
+    if opts.get('extra'):
+      more, extra, sign = opts['extra'](line, a, Omega, opts.get('W', 0.1), m1, m2)
+      modes = modes + more
+      sources = np.concatenate([sources, extra])
+      freq = np.concatenate([freq, omega*np.asarray(sign, dtype=float)])
   ramp = lambda t: 1.0 if t > RAMP*lam/C else math.sin(math.pi*t*C/(2*RAMP*lam))**2
   field = WaveField(line, modes, lambda t: sources*np.exp(1j*freq*t)[:, None]*ramp(t), 4*lam)
   dt = 0.4*line.hIn/C

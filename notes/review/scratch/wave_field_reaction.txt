@@ -1,0 +1,21 @@
+the radiation reaction read from the wave grid's field at the bodies, for a 1 solar-mass body round a 10 solar-mass one, and the orbit it drives through the model's flow
+integrators: the wave grid as studies/wave_field.py (RK4; steps 0.00625 a near the centre, 0.75 a far out, read at 4 wavelengths after 44 periods), point bodies by Richardson's rule from W = 0.1 and 0.05; the orbit by the momentum step (the midpoint rule), 8000 and 4000 steps an orbit, 60 orbits
+
+THE FIELD AT THE BODIES: each part over its point-body formula (harmonic form; grid, and the exact outgoing solution for the same source)
+  r0 = 3700 km (G M/c^2 r0 = 0.0040); the formulas' Phi over Burke and Thorne's: 1.000000000000
+    A = h^00 (l = 2)   grid 0.999271, phase -5.15e-05 rad; exact 1.005248, phase +1.32e-17 rad
+    B = h^0i (l = 1)   grid 0.998216, phase -1.79e-03 rad; exact 1.006160, phase -1.74e-19 rad
+    D = h^ij (l = 0)   grid 0.998291, phase -4.47e-06 rad; exact 1.002663, phase -2.57e-18 rad
+    the potential      grid 0.998586, phase +2.97e-03 rad; exact 0.997267, phase -3.94e-18 rad
+    the potential over Burke and Thorne's (rho): 0.998581 +0.002963i; the power far away over the quadrupole formula's (kappa): 0.996253
+  r0 = 7400 km (G M/c^2 r0 = 0.0020); the formulas' Phi over Burke and Thorne's: 1.000000000000
+    A = h^00 (l = 2)   grid 0.999745, phase -3.98e-05 rad; exact 1.005721, phase -9.83e-18 rad
+    B = h^0i (l = 1)   grid 0.998957, phase -1.81e-03 rad; exact 1.006823, phase -1.47e-18 rad
+    D = h^ij (l = 0)   grid 0.999144, phase -2.10e-06 rad; exact 1.003521, phase -2.68e-18 rad
+    the potential      grid 0.999563, phase +3.00e-03 rad; exact 0.998384, phase -5.93e-18 rad
+    the potential over Burke and Thorne's (rho): 0.999559 +0.003002i; the power far away over the quadrupole formula's (kappa): 0.998008
+      3700   8000 |  -2.46765e+01  -2.43914e+01  1.17e-02 |  -1.18921e+09  -1.17930e+09  8.40e-03 | 8.0e-09
+      3700   4000 |  -2.46762e+01  -2.43914e+01  1.17e-02 |  -1.18920e+09  -1.17929e+09  8.40e-03 | 9.4e-09
+      7400   8000 |  -3.06649e+00  -3.04892e+00  5.76e-03 |  -3.70486e+07  -3.68801e+07  4.57e-03 | 9.0e-10
+      7400   4000 |  -3.06646e+00  -3.04892e+00  5.75e-03 |  -3.70482e+07  -3.68799e+07  4.56e-03 | 1.6e-09
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldReaction_2026-12-11_21-55-22

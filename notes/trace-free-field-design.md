@@ -292,3 +292,56 @@ steps an orbit. Each rate is taken less a control run without the reaction.
   balance.
 - **The pulsar.** It has comparable masses. The flow's reaction is run here in the light-body form `flow_reaction.py`
   uses, so the pulsar stays with `binary_inspiral.py`'s EIH motion.
+
+## The third experiment: the reaction read from the field at the bodies
+
+Built as `studies/wave_field_reaction.py`. The run is `logs/modelChecks/waveFieldReaction_2026-12-11_21-55-22/`, with
+the output in `notes/review/scratch/wave_field_reaction.txt`.
+
+**What pulls.** The part of a linear field that does work on its source is half the retarded field less the advanced.
+For each mode this is $C\,j_\ell(kr)$, a standing wave that is regular at the centre. $C$ is the outgoing amplitude that
+the grid reads far out. So the grid gives the reaction field at the bodies.
+
+At the leading order, $(v/c)^5$, three parts of the field pull:
+- $A = \bar h^{00}$, in $\ell = 2$, with source $\rho c^2$;
+- $B = \bar h^{0i}$, in $\ell = 1$, with source $\rho c\,v^i$;
+- $D = \bar h^{ij}$, its uniform $\ell = 0$ part, with the source `wave_field.py` already carries.
+
+The grid now carries the first two as well.
+
+**Into the model.** A change of the time and space coordinates takes $B$ and $D$ into the lapse. The whole reaction
+then becomes one potential:
+
+$$\Phi = -\tfrac{c^2}{2}\left[\tfrac12 A + \tfrac2c\,\partial_t\beta + \tfrac{1}{2c^2}\,x\cdot\ddot D\cdot x\right],\qquad B = \nabla\beta.$$
+
+For point bodies this is exactly Burke and Thorne's potential. The three parts enter with weights $+\tfrac16$,
+$-\tfrac53$ and $+\tfrac52$, so the uniform stretching $D$ carries most of it. The potential goes into the flow by
+Bernoulli's equation (`ReactionFlow`), as before. So the chain runs from the field at the bodies, to the potential, to
+the flow, to the motion and the clock. Nothing in it is set by the power far away.
+
+**The check.** The orbit's energy loss is compared with the TT power through a far sphere. That power comes from other
+modes of the field ($H$, $P$ and $Z$ in $\ell = 2$ and 4). The two can agree only because the field keeps its source's
+conservation law.
+
+| $GM/c^2r$ | Potential over Burke–Thorne | Far power over quadrupole ($\kappa$) | $dE/dt$ over far power, less 1 | $dr/dt$ over Peters, less 1 | Clock |
+| --- | --- | --- | --- | --- | --- |
+| 0.004 | $0.99858 + 0.0030i$ | 0.99625 | $8.4\times10^{-3}$ | $1.17\times10^{-2}$ | $8\times10^{-9}$ |
+| 0.002 | $0.99956 + 0.0030i$ | 0.99801 | $4.6\times10^{-3}$ | $5.8\times10^{-3}$ | $9\times10^{-10}$ |
+
+- **Energy balance holds at the leading order.** The orbit loses energy at the rate the far waves carry it off. The gap
+  roughly halves with $GM/c^2r$, as a first-post-Newtonian gap should. The rates change by less than $10^{-5}$ between
+  8000 and 4000 steps an orbit.
+- **Each part matches its formula.** On the grid each of $A$, $B$ and $D$ is within $2\times10^{-3}$ of its point-body
+  formula.
+- **The phase is the grid's.** The potential's phase of $3\times10^{-3}$ rad comes from $B$'s $-1.8\times10^{-3}$, and
+  the exact outgoing solution for the same source has none. A phase does no work on average.
+
+**The limit.** The grid and the exact outgoing solution for the same source differ by about 0.5% in each part. The
+light body sits where the radial step is $0.056a$, about one point across its smallest smearing ($0.05a$). That limits
+the third decimal of both the potential and $\kappa$ (the previous experiment's κ too). The next run should keep the
+step near $0.006a$ out past the light body.
+
+**Not done.**
+- **The standing wave's next term.** The potential uses only the standing wave's first term in $kr$.
+- **The shrinking orbit.** The field is read for the orbit at its start, and its turning follows the body.
+- **The pulsar.** It still needs both bodies moved through the flow.

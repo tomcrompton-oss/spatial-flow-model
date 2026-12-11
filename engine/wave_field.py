@@ -77,7 +77,9 @@ def legendre(l, m, x):
 
 
 def harmonic(l, m, theta, phi):
-  """the orthonormal Y_lm (m >= 0)"""
+  """the orthonormal Y_lm (Y_l,-m = (-1)^m conj Y_lm)"""
+  if m < 0:
+    return (-1)**m*np.conj(harmonic(l, -m, theta, phi))
   norm = math.sqrt((2*l + 1)/(4*math.pi)*math.factorial(l - m)/math.factorial(l + m))
   return norm*legendre(l, m, np.cos(theta))*np.exp(1j*m*np.asarray(phi))
 
@@ -201,6 +203,23 @@ def exact(l, k, line, sigma, r):
 class _Tail:
   def __init__(self, line, i):
     self.dr = line.dr[i:]
+
+
+def outgoing(l, k, r):
+  """the outgoing h_l at kr for a mode going as e^{i omega t}, k = omega/c of either sign: h_l = j_l - i y_l for
+  omega > 0, its conjugate for omega < 0"""
+  j, y = sphericalBessel(l, np.array([abs(k)*r]))
+  return j[0] - 1j*np.sign(k)*y[0]
+
+
+def standing(l, k, r, f):
+  """
+  the part of the field that does work on its source: half the retarded field less the advanced. outside the source
+  the retarded mode is C h_l(kr) and, for the same source, (retarded - advanced)/2 = C j_l(kr) everywhere - a
+  standing wave, regular at the centre, fixed by the outgoing amplitude alone. f: the mode read at r, outside the
+  source; returns C, so that the standing part at any r' is C j_l(|k| r')
+  """
+  return f/outgoing(l, k, r)
 
 
 def amplitudeAtInfinity(l, k, r, f):
