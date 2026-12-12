@@ -160,3 +160,63 @@ The model's flow is the eikonal one, solved along the body's radial rays.
   second order to be written down first. It is not yet defined.
 - **The far field.** The tidal expansion is valid near one body. The full two-body $\hat W_{ij}$, with its
   $\ln(r_1 + r_2 + r_{12})$ term, is the next check, and step B's grid comparison will use it.
+
+## Step B: what was found
+
+Built as `studies/second_order_field.py`. The run is `logs/modelChecks/secondOrderField_2026-12-12_23-18-19/`, with the
+output in `notes/review/scratch/second_order_field.txt`. It takes about two minutes.
+
+**The algebra first.** The field the model carries, $\psi_{ij}$ with $h_{ij} = (4G/c^4)\psi_{ij}$, has the bodies'
+momentum flux $\sum m v_iv_j$ and the field's cross stress as its source (`engine/wave_source.py`, Landau and
+Lifshitz's form). Its near zone solves Poisson's equation with that source. General relativity's
+$\hat W_{ij} - \tfrac12\delta_{ij}\hat W_{kk}$ solves Poisson's equation with
+$-4\pi G\sigma_{ij} - (\partial_iU\,\partial_jU - \tfrac12\delta_{ij}|\nabla U|^2)$. For point bodies,
+$\sigma_{ij} = \sum m v_iv_j$, and the field part's cross term is $\psi$'s. So
+$G\psi_{ij} = \hat W_{ij} - \tfrac12\delta_{ij}\hat W_{kk}$ exactly at this order. The $\delta_{ij}$ term is a rescaling
+and has no Cotton–York tensor, so $4G\psi_{ij}/c^4$ carries exactly the part of $4\hat W_{ij}/c^4$ that step A found no
+change of coordinates or rescaling removes. Each body's own term, $U_1$ with $U_1$, moves with its body; in the model's
+slicing one body's space is flat, so only the cross term is new.
+
+**The check.** Two bodies at rest, $m_1 = 1$ and $m_2 = \tfrac12$, separation 1, $G = 1$.
+- **GR's closed form.** Fock's function gives
+  $\hat W^{\rm cross}_{ij} = -G^2m_1m_2(\partial_{1i}\partial_{2j} + \partial_{1j}\partial_{2i})\ln(r_1 + r_2 + r_{12})$,
+  with $\partial_1, \partial_2$ taken with respect to the bodies' positions. Its Laplacian matches its source to
+  $5\times10^{-15}$. It is finite at the bodies and falls off at large $r$, so it is the same solution as Poisson's
+  integral.
+- **The model's field.** Poisson's equation is solved mode by mode, up to $L$, from `wave_field.py`'s Gaussian bodies
+  of width $W$ and its cross stress. The radial grid is `wave_field.py`'s line. The field is compared with the closed
+  form at five points away from the bodies. The difference below is the largest over the six components, as a
+  fraction of the largest component.
+
+| Field | Point 1 | Point 2 | Point 3 | Point 4 | Point 5 |
+| --- | --- | --- | --- | --- | --- |
+| $W = 0.1$ | 0.11 | 0.045 | 0.049 | 0.045 | 0.042 |
+| $W = 0.05$ | 0.028 | 0.011 | 0.012 | 0.011 | 0.011 |
+| $W = 0.025$ | 0.0071 | 0.0028 | 0.0031 | 0.0029 | 0.0027 |
+| point bodies (Richardson's rule in $W^2$) | $1.1\times10^{-4}$ | $3\times10^{-5}$ | $5\times10^{-5}$ | $8\times10^{-5}$ | $5\times10^{-5}$ |
+
+The smearing's part goes as $W^2$, a quarter each time $W$ halves. Raising $L$ from 24 to 36, or halving the radial
+step, changes nothing at the digits shown. Point 1 is 0.22 from the heavier body, the others between 1 and 3 from the
+centre.
+
+- **The geometry across the binary.** The closed form's Cotton–York tensor is not zero at any of the five points:
+  49, 0.48, 0.73, 0.029 and 0.19 (largest component, in these units). It goes as $m_1m_2$. This settles step A's open
+  item on the far field: the part no coordinates remove is there across the whole binary, not only in a tide.
+
+**What this answers.**
+1. **The model's carried field contains GR's missing second-order part of space, exactly.** The near zone of the
+   field that `wave_field.py` carries, as its source is written, is $\hat W_{ij} - \tfrac12\delta_{ij}\hat W_{kk}$.
+2. **The model does not yet use it there.** Two things stand between the field and the bodies' space:
+   - **The modes.** The engine carries only the modes that radiate ($l \le 4$, at the radiating $m$). The near zone
+     needs the full field, but its instantaneous part is only a Poisson solve, which is cheap.
+   - **The feedback.** The bodies move in the space built from the flow and the constraints. Adding
+     $4G\psi_{ij}/c^4$ to it, less its trace, is the step C model's "third way". The trace is left out because the
+     constraints already fix space's scale at this order, and the Cotton–York tensor does not see it.
+3. **A caveat on the source.** `wave_field.py` uses the field stress in harmonic (Landau and Lifshitz) form.
+   `wave_source.py` notes that in the model's own slicing the second-order terms are the flow's, and differ from
+   point to point near the bodies. This step takes the harmonic form, as the waves' work did, and relies on step A's
+   finding that $\hat W$ enters the free-fall slice additively. Writing the source in the model's own slicing is not
+   done here.
+
+**Still open.** Whether the model's own second-order terms, the stretch with $u^2 = 2U(1 - U/c^2)$ and the slicing's
+$c^{-4}$ terms, add a Cotton–York part of their own. That needs the model's second-order rule, and belongs with step C.
