@@ -457,3 +457,115 @@ Peters–Mathews for the ellipse.
 - **The shrinking orbit over many orbits.** The field is read for the starting ellipse.
 - **Stepping each body through the flow with the reaction in it.** As explained above, that method cannot resolve a
   reaction of $10^{-12}$ an orbit.
+
+## The waves' next order: a design
+
+This section plans the last row of the checks table, the waves' first order beyond Newton. That row's target was
+written wrongly. $743/336 + 11\eta/4$ is the coefficient in the rate at which $x$ grows, $dx/dt$, which mixes the flux
+with the orbit's energy. The flux itself, for a circle, is
+
+$$
+\frac{F}{F_N} = 1 + \Big(-\frac{1247}{336} - \frac{35}{12}\nu\Big)x + 4\pi x^{3/2} + \dots,\qquad
+F_N = \frac{32}{5}\frac{c^5}{G}\nu^2x^5,
+$$
+
+with $x = (GM\Omega/c^3)^{2/3}$ and $\nu = \mu/M$. On a circle each harmonic $n\Omega$ of the wave is its own part of
+the flux, and GR splits the $x$ term among them:
+
+| Harmonic | What makes it | Its share of the $x$ term | Needs |
+| --- | --- | --- | --- |
+| $n = 1$ | the current quadrupole and the mass octupole's $m = 1$ | $(1 - 4\nu)\,\tfrac{1}{36} + (1 - 4\nu)\,\tfrac{1}{8064} = (1 - 4\nu)\tfrac{25}{896}$ | Newton's source and orbit |
+| $n = 3$ | the mass octupole's $m = 3$ | $(1 - 4\nu)\,\tfrac{1215}{896}$ | Newton's source and orbit |
+| $n = 2$ | the mass quadrupole at the first order beyond Newton | $-\tfrac{107}{21} + \tfrac{55}{21}\nu$ | the source and the orbit beyond Newton |
+| $n = 2$, at $x^{3/2}$ | the tail: the wave scattered by the binary's own mass on the way out | $4\pi$ | the wave's equation on the mass's field |
+
+The three rows add up to GR's $-1247/336 - 35\nu/12$. A check in the scratch folder confirmed that from the
+multipoles, with the octupole's flux $(G/189c^7)\langle I^{(4)2}_{ijk}\rangle$ and the current quadrupole's
+$(16G/45c^7)\langle J^{(3)2}_{ij}\rangle$.
+
+The three parts are three steps, each a check of something different.
+
+1. **$n = 1$ and $n = 3$: the field's own multipoles.** These need nothing beyond what the field already carries: the
+   Newtonian source, retarded across the orbit. They vanish for equal masses, which is why no run so far has seen
+   them. With unequal masses the grid must give $25/896$ and $1215/896$ of $(1 - 4\nu)x F_N$ in its $n = 1$ and $n = 3$
+   waves. Any gap must shrink as $x$. This checks that the grid carries the odd modes ($m = \pm1, \pm3$ in the trace
+   parts, and $H$ at $m = 1, -1, 3, 5$), and that the cross stress has the right size there. The field stress is half
+   of the leading wave, so it should be a large part of these too.
+2. **$n = 2$: the source beyond Newton.** Two pieces.
+   - **The orbit.** EIH's circle in place of Newton's.
+   - **The source.** GR's harmonic-form source to the next order. With the field's conservation law, the mass
+     quadrupole needs $\tau^{00} + \tau^{ii}$ to that order. That is the bodies' kinetic and potential energy, and the
+     field's own energy. The field's energy is a product of the field with itself. The natural way to carry it is
+     the field's own: solve once, form the product from the carried Newtonian field on the grid, and solve again with
+     it in the source (the second post-Minkowskian iteration). That is the model's own second-order terms in the source.
+     The test is then whether the flow's field, carried this way, gives GR's $-107/21 + 55\nu/21$. This is the step
+     where the model could part from GR.
+3. **The tail.** The wave crosses the binary's own field on the way out. At the first order in $GM$ the wave's
+   equation for each harmonic becomes $u'' - \ell(\ell+1)u/r^2 + k^2(1 + 4GM/c^2r)u = \dots$, whose outgoing wave is a
+   Coulomb wave. The flux grows by $1 + \pi\cdot 2GM\omega/c^3$, which is $1 + 4\pi x^{3/2}$ at $\omega = 2\Omega$.
+   In the model the wave crosses the flowing space of the mass. The question is whether the flow's background, with
+   its shift, gives the same factor. The far reading needs the Coulomb wave at the edge in place of $h_\ell$.
+
+**Order.** Step 1 first, because it is linear and cheap: the harmonic-by-harmonic solver of the fourth experiment with
+more modes. Then the tail, which changes only the wave's equation. Then step 2, which is the real work.
+
+## The fifth experiment: the next order's odd harmonics
+
+Built as `studies/wave_field_next.py`, step 1 of the design above. The run is
+`logs/modelChecks/waveFieldNext_2026-12-12_11-38-40/`, with the output in `notes/review/scratch/wave_field_next.txt`.
+The convergence runs are the four after it, with their output in `notes/review/scratch/wave_field_next_converge.txt`.
+
+**What was run.**
+- **The orbits.** Circles on Newton's orbit, with unequal masses: 1.4 and 0.35 solar masses ($q = 1/4$,
+  $1 - 4\nu = 0.36$) at $x = 0.004$, 0.002 and 0.001, and 1.4 and 0.14 ($q = 1/10$) at 0.002. An equal-mass pair is
+  the control.
+- **What is carried.** $H$, $P$ and $Z$ in every $(\ell, m)$ with $\ell \le 5$. On a circle the source turns
+  rigidly, so one moment gives every harmonic: a scalar's mode $m$ is the harmonic $n = -m$, and $H$'s is $n = 2 - m$.
+- **The grid.** The fourth experiment's grid, one harmonic at a time, with the outgoing wave exact at the edge. It
+  matches the exact outgoing solution to $3\times10^{-8}$ or better. Point bodies come from Richardson's rule on the
+  field.
+
+**The source must reach past a wavelength.** The cross stress's part at the orbit's frequency falls off only as
+$r^{-5}$, so its moment converges only as $1/R$. With the source cut at $30a$, as before, the $n = 1$ wave was
+$5\times10^{-3}$ too strong at every $x$, and so did not go to GR's share. It has to reach past a wavelength (199 $a$
+at $x = 0.001$), where retardation ends it by oscillation. The runs use $240a$; $360a$ changes $n = 1$ by $10^{-5}$.
+The earlier experiments' $n = 2$ waves are hardly affected: the equal-mass $n = 2$ changes by $10^{-6}$.
+
+**The odd harmonics against GR's share.** Each is the grid's power over GR's share of the $x$ term, $(1 - 4\nu)\,x\,F_N$
+times $25/896$ for $n = 1$ and $1215/896$ for $n = 3$.
+
+| Masses | $x$ | $n = 1$ | $n = 3$ | $n = 2$'s $x$ term (Newtonian source) | GR's $n = 2$ $x$ term |
+| --- | --- | --- | --- | --- | --- |
+| 1.4 + 0.35 | 0.004 | 1.006420 | 0.994664 | $-0.626$ | $-4.676$ |
+| 1.4 + 0.35 | 0.002 | 1.004669 | 0.997320 | $-0.628$ | $-4.676$ |
+| 1.4 + 0.35 | 0.001 | 1.003382 | 0.998656 | $-0.630$ | $-4.676$ |
+| 1.4 + 0.14 | 0.002 | 1.004605 | 0.996856 | $-0.805$ | $-4.879$ |
+| 1.4 + 1.4 | 0.002 | none ($10^{-36}$) | none | $-0.423$ | $-4.440$ |
+
+- **$n = 3$ is GR's share.** What is left is $-1.33x$, to within $4\times10^{-6}$, with $-2\times10^{-5}$ at
+  $x = 0$. It is the octupole wave's own next order.
+- **$n = 1$ is GR's share too, with a gap that goes as $\sqrt x$.** The gap is $0.112\sqrt x - 0.16x$, to within
+  $10^{-6}$. A straight line in $x$ misses by $2\times10^{-4}$. $\sqrt x$ is the orbit over the wavelength. The
+  Newtonian cross stress is taken as instantaneous out past a wavelength, where a source beyond Newton would retard it.
+  It adds $0.11(1 - 4\nu)(25/896)\,x^{3/2}$ to the flux, which is $3\times10^{-3}$ of GR's tail term. So it is of no
+  account at this order, but it is not GR's.
+- **The mass ratio enters as $1 - 4\nu$.** At $x = 0.002$, the two mass ratios' $n = 1$ waves agree to
+  $6\times10^{-5}$ of the share.
+- **$n = 2$ needs the source beyond Newton.** With Newton's source, $n = 2$'s $x$ term is $-0.42$ to $-0.81$, against
+  GR's $-4.44$ to $-4.88$. The difference is step 2's work: the EIH orbit, the bodies' energy, and the field's own
+  energy in the source.
+
+**Convergence.** Each of the following leaves every figure above the same to six figures:
+- a radial step of $0.003a$ in place of $0.004a$;
+- $\ell \le 6$ in place of $\le 5$;
+- rings of $160\times320$ in place of $128\times256$;
+- the two smearing pairs. The finer pair is quoted.
+
+The modes with $\ell \le 3$ alone give the same to $6\times10^{-6}$.
+
+**What it shows.** The field carries, from Newton's source alone, the part of GR's next order that belongs to the odd
+harmonics. That is $(1 - 4\nu)(1395/1008)x$ of the flux, and it vanishes for equal masses. The rest of GR's
+$-1247/336 - 35\nu/12$ is the $n = 2$ wave's $-107/21 + 55\nu/21$, which needs the source beyond Newton.
+
+**Next.** The tail (step 3) is next, since it changes only the wave's equation. Then the source beyond Newton
+(step 2).
