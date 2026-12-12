@@ -220,3 +220,98 @@ centre.
 
 **Still open.** Whether the model's own second-order terms, the stretch with $u^2 = 2U(1 - U/c^2)$ and the slicing's
 $c^{-4}$ terms, add a Cotton–York part of their own. That needs the model's second-order rule, and belongs with step C.
+
+## Step C: what was found
+
+Built as `studies/second_order_energy.py`. The run is `logs/modelChecks/secondOrderEnergy_2026-12-13_00-03-44/`, with the output in
+`notes/review/scratch/second_order_energy.txt`.
+
+**What is computed.** Without the carried field's near zone, the model's space at the second order lacks the
+transverse-traceless (TT) part of $4\hat W_{ij}$, ADM's $h^{\rm TT}_{(4)}$ (steps A and B). Space is then conformally
+flat at that order, as in Wilson and Mathews' approximation. The energy that goes with that part is the TT field's,
+once its field equation is solved and put back into ADM's Hamiltonian:
+$$H_{\rm TT} = -\frac{4\pi G}{c^4}\,Q(S, S), \qquad
+Q(X, Y) = \int\!\frac{d^3k}{(2\pi)^3}\,\frac{X^*(\mathbf k)\,\Pi\,Y(\mathbf k)}{k^2}, \qquad
+S_{ij} = \sum m v_iv_j\,\delta + \frac{\partial_iU\,\partial_jU}{4\pi G},$$
+with $\Pi$ the TT projector. The TT field's energy density, $c^4|\nabla h|^2/64\pi G$, and its coupling to a body,
+$-h_{ij}p_ip_j/2m$, give $h = 4\hat W^{\rm TT}$ from the field equation, which checks both. Each body's own field
+stress drops out, because the TT projector removes anything built from $\delta_{ij}$ and $k_ik_j$ alone. What is left
+is a sum of 3D integrals of closed forms: the TT kernel between the bodies, the kernel against the cross stress, and
+the cross stress against itself through step B's closed form for $\hat W$.
+
+**The energy.** On a circle, at a given frequency, a small change $\delta H$ to the Hamiltonian changes the energy by
+$\delta H - \Omega\,d\delta H/d\Omega$. With $-H_{\rm TT} = \mu c^2\kappa x^3$, the energy's $x^2$ coefficient $e_2$
+gains $2\kappa$.
+
+| Part of $\kappa = -H_{\rm TT}/\mu c^2x^3$ | Value |
+| --- | --- |
+| the bodies' momentum fluxes, each against the other's | $3\nu^2/8$ |
+| each body's momentum flux against the cross stress | $3\nu/4$ |
+| the cross stress against itself | $\nu/2$ |
+| **$\kappa$** | **$5\nu/4 + 3\nu^2/8$** |
+
+The fit is to two mass ratios ($m_1/m_2 = 1$ and 9) and holds on the other two to $10^{-5}$. The quadrature is checked against two
+integrals known in closed form, to $10^{-6}$, and changes $\kappa$ by $2\times10^{-7}$ when refined.
+
+**Against the literature.** Damour, Jaranowski and Schäfer (2000, Phys. Rev. D 62, 044024; gr-qc/9912092, eq. 57)
+give Wilson and Mathews' truncated Hamiltonian at the second order, ADM's with $h^{\rm TT} = 0$. On circles its
+difference from ADM's is $\tfrac38\nu^2p^4/r + \tfrac34\nu p^2/r^2 + \tfrac12\nu/r^3$. That is this study's three
+parts, term by term: the study's fit gives $0.375\nu^2$, $0.750\nu$ and $0.500\nu$, to $10^{-4}$. ADM's Hamiltonian itself is checked against general relativity's $e_1$, $e_2$ and periastron
+advance.
+
+| Energy's $x^2$ coefficient $e_2$ | Formula | $\nu = 1/4$ |
+| --- | --- | --- |
+| general relativity | $-\tfrac{27}{8} + \tfrac{19}{8}\nu - \tfrac{1}{24}\nu^2$ | $-2.7839$ |
+| the model without the carried field's near zone (Wilson and Mathews) | $-\tfrac{27}{8} + \tfrac{39}{8}\nu + \tfrac{17}{24}\nu^2$ | $-2.1120$ |
+| the model with it fed back | general relativity's | $-2.7839$ |
+
+**What this answers.**
+1. **The model as Parts 2 to 4 built it disagrees with general relativity at the second order.** Its space is taken
+   from the flow and the constraints. It has no part from the field's own stress, so its dynamics at this order are
+   Wilson and Mathews'. The disagreement is $2\kappa = 5\nu/2 + 3\nu^2/4$ in $e_2$, which is 0.67 for equal masses, a
+   quarter of the coefficient. It is zero for a test body, as it must be, since one body's space is conformally flat.
+2. **With the carried field fed back it agrees.** Step B showed that the carried field's near zone is $4\hat W$'s
+   TT part, exactly. Feeding it into the space the bodies move in restores $H_{\rm TT}$, so the energy is general
+   relativity's. This is a statement of construction, not a separate computation: the model with its carried field
+   is general relativity at this order in the conservative dynamics.
+3. **What the third way assumes.** The model's own second-order flow terms (its stretch with $u^2 = 2U(1 - U/c^2)$, and
+   the slicing's $c^{-4}$ terms) are taken to be general relativity's in the free-fall slice. They are local, and only
+   the TT part from the field's stress is non-local. Writing the model's second-order rule down and checking that is
+   still open.
+
+## Step D: what was found, and what is not done
+
+Built as `studies/second_order_phasing.py`. The run is `logs/modelChecks/secondOrderPhasing_2026-12-12_23-59-07/`,
+with the output in `notes/review/scratch/second_order_phasing.txt`.
+
+**The orbit's part of the flux.** Without the near zone fed back, the orbit at a given frequency is wider. From
+Wilson and Mathews' Hamiltonian, and from step C's parts (the momentum fluxes' term less the cross stress's), the
+separation's $x^2$ term changes by $3\nu^2/8 - \nu/2$. The quadrupole flux goes as $r^4$, so the flux's $x^2$
+coefficient $f_2$ changes by $3\nu^2/2 - 2\nu$: $-0.41$ for equal masses.
+
+**The phasing.** The orbits between two frequencies, TaylorT4 to the second order with the tail term:
+
+| $\nu$ | From $x$ to $x$ | General relativity | Without the near zone | Difference |
+| --- | --- | --- | --- | --- |
+| 1/4 | 0.005 to 0.02 | 11045.68 | 11047.44 | +1.76 |
+| 1/4 | 0.00572 (10 Hz) to 1/6 | 8151.17 | 8153.75 | +2.58 |
+| 0.16 | 0.005 to 0.02 | 17227.13 | 17228.87 | +1.74 |
+| 0.16 | 0.00572 to 1/6 | 12707.32 | 12709.84 | +2.53 |
+
+Halving the trapezium rule's points changes nothing at the digits shown. About 2.5 orbits is about 5 of the waves'
+cycles across a detector's band for a neutron-star binary. Matched filtering needs the phase to well under a cycle, so
+the model without the near zone fed back would be ruled out by the observed signals.
+
+**Not done: the model's own flux at the second order.** At this order the mass quadrupole has non-compact parts, the
+field's energy and stress at the first order beyond Newton, in which $\hat W_{ij}$ enters. The carried field supplies
+them only through a second iteration: solve, form the field's stress from the carried field, and solve again.
+`wave_field_pn.py` put in Blanchet and Damour's first-order moments; the second-order ones (Blanchet, Damour and Iyer
+1995) would have to be built the same way, with their finite-part regularisation at the bodies and at infinity. That is
+the large piece the note foresaw, and it is not attempted here. So the model's own $f_2$ is not computed. GR's,
+$-\tfrac{44711}{9072} + \tfrac{9271}{504}\nu + \tfrac{65}{18}\nu^2$, is still from memory: the copies of Blanchet's
+review that could be read stopped before it. The phasing difference above depends on it only weakly.
+
+**Where the second order leaves the model.** With the carried field's near zone fed back into the bodies' space, the
+model's conservative dynamics are general relativity's at the second order. Without it they are Wilson and Mathews',
+off by $5\nu/2 + 3\nu^2/4$ in the energy and by about five of the waves' cycles in a neutron-star binary's phasing.
+The model's wave source at this order is not yet built.
