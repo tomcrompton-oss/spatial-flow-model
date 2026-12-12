@@ -135,7 +135,10 @@ quadrupole formula, and half of the wave comes from the stress. At the bodies, t
 them is Burke and Thorne's potential, so step 5.1's reaction now comes from the waves. With it, the pulsar's period
 shrinks at 1.00002 of general relativity's rate. With the bodies' source to the first order beyond Newton, and the
 wave crossing the flowing space round the binary, the field gives general relativity's flux to that order with its
-tail. A binary drained at that flux speeds up at $-2.903x$ against general relativity's $-2.899x$.
+tail. A binary drained at that flux speeds up at $-2.903x$ against general relativity's $-2.899x$. At the second
+order beyond Newton, space from the flow alone lacks a part that the field's own stress makes, and a binary then moves
+as in Wilson and Mathews' approximation, not general relativity. Near the bodies the carried field is that part, but
+it is not yet fed into the space the bodies move in ([The second order](../part5/index.md#the-second-order)).
 
 ## And Part 6
 
