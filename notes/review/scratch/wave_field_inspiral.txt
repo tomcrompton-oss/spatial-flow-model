@@ -1,0 +1,9 @@
+a 1 solar-mass body round a 10 solar-mass one, moved by the model's own step through the flow, the radiation reaction in the flow's potential at the strength the wave grid carries
+integrators: the wave grid as studies/wave_field.py, its steps 0.00625 a near the centre and 0.75 a far out, point bodies by Richardson's rule from W = 0.1 and 0.05; the orbit by the momentum step (the midpoint rule), 8000 steps an orbit, 60 orbits
+
+THE WAVES: the grid's power over the quadrupole formula's, for the binary of these masses at r0
+  r0 = 3700 km (G M/c^2 r0 = 0.0040): W = 0.1: 0.937409, W = 0.05: 0.981542; point bodies (kappa): 0.996253
+  r0 = 7400 km (G M/c^2 r0 = 0.0020): W = 0.1: 0.939148, W = 0.05: 0.983293; point bodies (kappa): 0.998008
+      3700    0.0040  0.99625 |  -2.46189e+01  -2.43000e+01  1.31e-02 |  -1.18643e+09  -1.17929e+09  6.05e-03 | 8.0e-09 (radius fell 0.05%)
+      7400    0.0020  0.99801 |  -3.06173e+00  -3.04285e+00  6.20e-03 |  -3.69911e+07  -3.68801e+07  3.01e-03 | 9.0e-10 (radius fell 0.01%)
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldInspiral_2026-12-11_20-51-40

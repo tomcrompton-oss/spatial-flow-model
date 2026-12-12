@@ -25,7 +25,7 @@ Two more are needed as the model stands.
 
 <ol start="4">
 <li><strong>Space at rest far from the bodies.</strong> This is a condition on the flow.</li>
-<li><strong>The radiation reaction.</strong> It is taken from general relativity, and is not yet derived from the flow.</li>
+<li><strong>The radiation reaction beyond the leading order.</strong> At the leading order it is read from the waves the model carries. At the next order the orbit is drained at the rate the waves carry energy away, and the pull at the bodies is not yet built.</li>
 </ol>
 
 Everything else follows from the flow and those five.
@@ -130,14 +130,16 @@ last statement is argued and not checked, as the table below says.
 | 3.3: each body's potential carried at its velocity | the first post-Newtonian vector potential | **Yes, by special relativity. Checked** (`studies/field_from_bodies.py`, below). It is a body's static field boosted to its velocity: half from its clocks and half from its curved space. It is also the momentum constraint, the ball law's mixed part. |
 | 4.1: Hadamard's averaging | post-Newtonian theory | **Argued.** The finite part is the field averaged over a small sphere round the body, so the rule is step 1.1's for a body with size: it moves with the space it is in, averaged over the space round it. That a spherical body's structure drops out at this order is a result of post-Newtonian theory. It is brought in, not derived here. |
 | 1.3 and 4.2: spin | the river model (Kerr) | **Yes. Argued, and run for one body.** At the first order beyond Newton it is the momentum constraint with the bodies' spin as the source: the same part of the ball law as the moving potentials. Run: the swirl alone, with no twist, gives exact Kerr's frame dragging in the equatorial plane, to the first order in the spin (step 4.2). |
-| 5.1: the radiation reaction | the Burke–Thorne potential | **Partly.** The waves themselves come from Einstein's evolution equation for space, the part of the ball law the earlier steps didn't need. The reaction's potential is taken from general relativity here, not derived from the flow. |
+| 5.1: the radiation reaction | the Burke–Thorne potential | **Partly.** The waves themselves come from Einstein's evolution equation for space, the part of the ball law the earlier steps didn't need. In step 5.1 the reaction's potential is taken from general relativity, not derived from the flow. |
+| 5.2: the waves carried, and the reaction read from them | space's own evolution equation | **Yes, at the leading order. Checked** (`studies/wave_field_reaction.py`, `studies/wave_field_eccentric.py`). The field the wave equation carries gives Burke and Thorne's potential at the bodies. At the first order beyond Newton the waves are carried too, but the orbit is drained at the rate they carry, as a balance. The pull at the bodies at that order is not built. |
 
 ## What is left
 
 - **Special relativity, locally.** The flow picture assumes it; nothing in the flow gives it.
 - **The bodies' masses**, and $G$.
 - **Space at rest far from the bodies.** Steps 1.1, 2.1 and 3.2 all use it. It is a condition on the flow, put in.
-- **The radiation reaction**, for now. Its potential is taken from general relativity (step 5.1).
+- **The radiation reaction beyond the leading order**, for now. At the leading order it is read from the carried
+  waves (step 5.2). At the next order the orbit is drained at the waves' rate, as a balance.
 - **The ball law itself**, for what the bodies' own fields don't give: the nonlinearity between them (checked below
   for bodies at rest). It is Einstein's equation, so none of this derives general relativity from the flow without
   general relativity's content. What it shows is that the content fits in one sentence about the flow, and that

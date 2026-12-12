@@ -1,0 +1,13 @@
+THE FLUX'S x^2 COEFFICIENT, f2, through the orbit (F = (32/5) nu^2 x^5 [1 + ... + f2 x^2])
+  nu = 0.25   GR -0.104056   the IWM orbit -0.510306   (change 3 nu^2/2 - 2 nu = -0.406250)
+  nu = 0.16   GR -1.892842   the IWM orbit -2.174442   (change 3 nu^2/2 - 2 nu = -0.281600)
+
+THE ORBITS between two frequencies
+  nu     x                                GR          IWM   IWM - GR half the points
+  0.25   0.005 to 0.02              11045.68     11047.44      1.757          1.757
+  0.25   10 Hz (0.00572) to 1/6      8151.17      8153.75      2.576          2.576
+  0.16   0.005 to 0.02              17227.13     17228.87      1.736          1.736
+  0.16   10 Hz (0.00572) to 1/6     12707.32     12709.84      2.528          2.528
+
+the wave has two cycles an orbit, so the IWM orbit is about twice these in the waves' cycles
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderPhasing_2026-12-12_23-59-07

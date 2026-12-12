@@ -109,6 +109,7 @@ print(sim.places())
 | --- | --- | --- | --- |
 | 5.A A plane wave as a flow of flat space | `SpecialFlowCalculator([], 2, wave=PlaneWave(...))` | `plus`, `cross`: the strains; `frequency`; `phasePlus`, `phaseCross`; `start`; `centre`; `along`, a direction in the plane for a wave crossing it (none: through it) | [Part 5](../part5/index.md) |
 | A wave with space curved, or in general relativity's form | `MetricCalculator(WaveSpacetime(wave, form))` | `form='flow'` or `'tt'` | [Part 5](../part5/index.md) |
+| 5.2 The waves carried as a field | `engine/wave_field.py`: `WaveField` (stepped in time), `harmonicField` (one harmonic at a time), `harmonicFieldOn` (the same, on another background, such as the flowing space round a mass) | `l`, the mode; `k`, the harmonic's wavenumber; `line`, the stretched radial grid (`Line`); `sigmas`, the source on it | [Part 5](../part5/index.md#carrying-the-waves) |
 
 ```python
 from engine.waves import PlaneWave
@@ -144,7 +145,7 @@ wave's flow at each place and time.
 | Each Body in the Others' Flow | `carried_bodies.py` (its tests on the command line: `binary`, `nordtvedt`, `plots`), `lapse_moon.py` |
 | Moving With Its Own Space | `binary_regularized.py`, `eccentric_bodies.py` (on `eccentric_flow.py`'s flow) |
 | Spinning Bodies | `frame_dragging.py` |
-| Part 5 | `grav_wave.py`, `grav_wave_curved.py`, `wave_source.py`, `flow_reaction.py`, `binary_inspiral.py`, `binary_waves.py`, `binary_outgoing.py` |
+| Part 5 | `grav_wave.py`, `grav_wave_curved.py`, `wave_source.py`, `flow_reaction.py`, `binary_inspiral.py`, `binary_waves.py`, `binary_outgoing.py`, `wave_field.py`, `wave_field_inspiral.py`, `wave_field_reaction.py`, `wave_field_eccentric.py`, `wave_field_next.py`, `wave_field_tail.py`, `wave_field_pn.py`, `wave_field_chirp.py` |
 | Part 6 | `horizon_peeling.py` |
 | The Expanding Universe | `space_as_substance.py` (part C) |
 | Round a Star | `space_as_substance.py` (part C), `dark_energy_checks.py` (parts 1 and 6), `dark_energy_runs.py` (part 1) |

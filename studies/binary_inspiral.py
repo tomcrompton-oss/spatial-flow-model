@@ -7,8 +7,9 @@ post-Newtonian motion, EIH (studies/binary_regularized.py, eccentric_bodies.py).
 -grad Phi_RR at itself, whatever the masses. so the binary moves by EIH plus Burke-Thorne (engine/radiation.py
 EIHBinary), Q's derivatives along the EIH orbit. checks:
 
-  circular   two neutron stars (M = 2.8 solar masses) at x = (G M Omega)^(2/3)/c^2 = 0.001, 0.002, 0.005, 0.01,
-             40 orbits each, less a control without the reaction: x's rate against the leading order, Peters',
+  circular   two neutron stars (M = 2.8 solar masses) at x = (G M Omega)^(2/3)/c^2 = 0.0005 to 0.01,
+             40 orbits each from EIH's exact circle (EIHBinary.circle), x averaged over its own period, less a
+             control without the reaction: x's rate against the leading order, Peters',
              dx/dt = (64/5) eta (c^3/GM) x^5. this motion and this reaction make it 1 + (2 - 2 eta) x more: the
              orbit's EIH energy drains at the reaction's work times 1 + (9/2 - 7 eta/2) x (its velocity terms), the
              EIH orbit's radiated power is 1 - 4 (1 - eta/3) x of Peters', and dE/dx is 1 - (3/2 + eta/6) x of
@@ -50,10 +51,9 @@ def omegaOf(s):
 def xRate(eta, x0, reaction):
   """a circular EIH orbit at x0, 40 orbits: x averaged orbit by orbit, its fitted rate, and its mean"""
   GMt = G*(M1 + M2)
-  r0 = GMt/(C*C*x0)/(1 + (1 - eta/3)*x0)                       #EIH's circular radius (harmonic) for x0
-  b = EIHBinary(M1, M2, r0, 0.0, reaction)
-  Om = math.sqrt(GMt/r0**3*(1 - (3 - eta)*GMt/(C*C*r0)))      #EIH's circular angular speed
-  b.states[0] = np.array([r0, 0.0, 0.0, Om*r0])
+  b = EIHBinary(M1, M2, GMt/(C*C*x0), 0.0, reaction)
+  r0, Om = b.circle(x0)              #EIH's exact circle: the truncated relation starts it eccentric by x^2, and that
+  b.states[0] = np.array([r0, 0.0, 0.0, Om*r0])   #wobble, averaged over a period not its own, drifts x by 1e-4 of the rate
   period = 2*math.pi/Om
   b.run(40*period, PER_ORBIT)
   ts, xs = [], []
@@ -70,7 +70,7 @@ def circular(lines):
   eta = M1*M2/(M1 + M2)**2
   lines.append('  %8s %12s %16s %16s %16s' % ('x', 'ratio', '(ratio - 1)/x', 'this motion', 'GR\'s 1PN'))
   worst = 0.0
-  for x0 in (0.001, 0.002, 0.005, 0.01):
+  for x0 in (0.0005, 0.001, 0.002, 0.005, 0.01):
     rate, x = xRate(eta, x0, True)
     control, _ = xRate(eta, x0, False)
     ratio = (rate - control)/(64/5*eta*C**3/(G*(M1 + M2))*x**5)

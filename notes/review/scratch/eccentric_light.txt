@@ -1,0 +1,10 @@
+light past Jupiter at periastron of an ellipse (e = 0.5, periastron 5.20 AU from the Sun, held still), and on a circle: the angle at one observer between a ray passing Jupiter at b and one at 100 R_J, the emitters and the observer 0.3 AU either side; against GR's for the same observer (moving with the flow there); rays stepped by the midpoint rule, each step 0.002 and 0.001 of the distance to the nearest body
+  step 0.002: the rays reach the observer to 0.01 m
+    corrected, e = 0       1 R_J: +0.260 uas off GR (GR -32264453551.78)   10 R_J: -0.184 uas off GR (GR -29372746918.16)
+    corrected, e = 0.5     1 R_J: +0.207 uas off GR (GR -32264768371.57)   10 R_J: -0.242 uas off GR (GR -29373033722.51)
+    carried, e = 0.5       1 R_J: +45.431 uas off GR (GR -32264768371.57)   10 R_J: +41.029 uas off GR (GR -29373033722.52)
+  step 0.001: the rays reach the observer to 0.02 m
+    corrected, e = 0       1 R_J: -0.612 uas off GR (GR -32264453551.75)   10 R_J: -0.624 uas off GR (GR -29372746918.13)
+    corrected, e = 0.5     1 R_J: -0.644 uas off GR (GR -32264768371.56)   10 R_J: -0.665 uas off GR (GR -29373033722.49)
+    carried, e = 0.5       1 R_J: +44.623 uas off GR (GR -32264768371.56)   10 R_J: +40.625 uas off GR (GR -29373033722.49)
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/eccentricLight_2026-12-11_18-32-12
