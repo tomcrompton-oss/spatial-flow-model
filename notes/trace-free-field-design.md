@@ -701,3 +701,73 @@ built yet.
 **The order after.** At $x^2$, the field's own energy and stress enter the source, along with the trace-free part of
 the near zone's space. That part is zero in the model's space as it stands. This is the first order at which the
 model, as it stands, could differ from GR.
+
+## The eighth experiment: the model's inspiral with the carried waves
+
+Built as `studies/wave_field_chirp.py`. The run is `logs/modelChecks/waveFieldChirp_2026-12-12_14-11-33/`, with the
+output in `notes/review/scratch/wave_field_chirp.txt`.
+
+**What was run.** The binary moves by the model's motion (EIH). It is drained of its EIH energy at the flux the wave
+field carries:
+$$F = F_N\,[1 + c_1x + c_{3/2}x^{3/2}].$$
+- **$c_1$** is the $n = 2$ wave's term, carried from the bodies' $\sigma$ (the seventh experiment), plus the odd
+  harmonics' $(1 - 4\nu)\tfrac{1395}{1008}$ (the fifth).
+- **$c_{3/2}$** is the tail from the flowing space (the sixth): 0.9992 of $4\pi$.
+
+The drain is a balance, as in the second experiment. An acceleration
+$-F\,\nabla_vE/|\nabla_vE|^2$ makes $dE/dt = -F$ exactly. A local reaction at this order, the field's standing part
+to its next term with the source beyond Newton, is not built. On a circle the rate depends only on the flux and on the
+orbit's energy, so the balance gives the same rate.
+
+**The rate.** Circular orbits at $x$ from 0.0005 to 0.01, 40 orbits each, less a control without the drain. Each
+column is $x$'s rate over Peters', less 1, over $x$.
+
+| $\nu$ | $x$ | the carried waves | the model as it stands | GR, to $x^{3/2}$ |
+| --- | --- | --- | --- | --- |
+| 0.25 | 0.0005 | $-2.626$ | $+1.485$ | $-2.618$ |
+| 0.25 | 0.001 | $-2.517$ | $+1.472$ | $-2.501$ |
+| 0.25 | 0.002 | $-2.361$ | $+1.449$ | $-2.337$ |
+| 0.25 | 0.01 | $-1.663$ | $+1.326$ | $-1.640$ |
+| 0.16 | 0.001 | $-2.265$ | $+1.654$ | $-2.254$ |
+
+- **The $x$ term is GR's.** It is fitted from $x \le 0.002$, after taking away the carried tail. For the carried
+  waves it is $-2.9026$ at $\nu = 0.25$, against GR's $-(743/336 + 11\nu/4) = -2.8988$, and $-2.6550$ at
+  $\nu = 0.16$, against $-2.6513$. The model as it stands gives $+1.4967$ and $+1.6767$, against the $2 - 2\nu$ that
+  `binary_inspiral.py` derived. So the harness reproduces the known answer, and the carried waves turn the model's
+  $+1.5x$ into GR's $-2.9x$.
+- **The tail is in the rate too.** GR's column includes $4\pi x^{3/2}$, and the carried waves follow it: at
+  $x = 0.01$ the tail is $+1.26$ of the column.
+- **What is left goes as $x^2$.** It is the order after. EIH's equations keep their energy only to the first order
+  beyond Newton, so even the expectation $-F/(dE/dx)$ on EIH's exact circles departs from the run at order $x^2$.
+- **The steps.** At half the steps the rates change by $2\times10^{-8}$.
+
+**A harness problem, found and fixed.** `binary_inspiral.py` starts its orbits from EIH's circular relation truncated
+at the first order, so they begin eccentric by order $x^2$. It also averages $x$ over Newton's period rather than the
+orbit's own. The wobble then shows as a drift in $x$ of $10^{-4}$ to $10^{-3}$ of Peters' rate, in the control as
+well. Started from EIH's exact circle and averaged over its own period, the control drifts by $10^{-7}$. The published
+"$1 + 1.5x$" is unaffected: the fixed harness gives $+1.4967$.
+
+**The chirp.** Equal masses, from $x = 0.005$ to 0.02, about 11,000 orbits:
+
+| Inspiral | Orbits |
+| --- | --- |
+| the model with the carried waves | 11052.4 |
+| GR to this order, TaylorT4 | 11048.4 |
+| GR to this order, TaylorT1 | 11050.3 |
+| the model as it stands | 10794.4 |
+| Peters' leading order alone | 10902.3 |
+
+- **The carried waves follow GR's phasing** to 2 to 4 orbits in 11,000. GR's own two forms at this order differ by 2,
+  which is the order after.
+- **The model as it stands falls 254 orbits short** of GR, and 108 short of even the leading order alone, because its
+  $x$ term has the wrong sign.
+- **The steps.** At half the steps (250 an orbit) the counts change by 0.3 orbits.
+
+**What it shows.** With the waves it now carries, the model's inspiral has GR's rate and phasing to the first order
+beyond Newton and the tail. That closes the open item "The waves' next order" in Part 5. On a circle, though, the
+inspiral is driven by the flux as a balance, not by a local reaction at this order.
+
+**Not done.**
+- **A local reaction at this order.** That needs the standing wave's next term, read with the source beyond Newton.
+- **Eccentric orbits at this order.**
+- **The website.** Part 5's "What is left" and its scorecard still quote $1 + 1.5x$ as the model's rate.
