@@ -627,3 +627,77 @@ one to $10^{-13}$, and the flat-space solver exactly.
 it, with the right size, from the flow alone: half from stretching the wave, half from carrying it.
 
 **Left of the waves' next order.** Step 2, the $n = 2$ wave's $-107/21 + 55\nu/21$, needs the source beyond Newton.
+
+## The seventh experiment: the main wave to the first order beyond Newton
+
+Built as `studies/wave_field_pn.py`, step 2 of the design above. The run is
+`logs/modelChecks/waveFieldPN_2026-12-12_13-40-20/`, with the output in `notes/review/scratch/wave_field_pn.txt`. The
+convergence runs are the three after it, with their output in `notes/review/scratch/wave_field_pn_converge.txt`.
+
+**A correction to the design.** The design said this step was where the model could part from GR, and that it would
+need the field's own energy, formed from the carried field. Neither holds at this order.
+- **The field's energy is not needed.** Blanchet and Damour's form of the radiating mass quadrupole needs only the
+  bodies at this order:
+  $$I_{ij} = \int \hat x_{ij}\,\sigma + \frac{1}{14c^2}\frac{d^2}{dt^2}\int r^2\hat x_{ij}\,\sigma -
+  \frac{20}{21c^2}\frac{d}{dt}\int \hat x_{ijk}\,\sigma_k,$$
+  with $\sigma = (T^{00} + T^{ii})/c^2$ and $\sigma_i = T^{0i}/c$. The field's own energy and stress enter only at
+  the order after.
+- **The model cannot part from GR here.** At this order the source needs only the near zone's metric to the first
+  order beyond Newton, and EIH's motion. The model has both, and they are GR's.
+- **What the model adds of its own** is the far zone: the tail, which the sixth experiment checked. Where the model's
+  space differs from GR's is its trace-free part, which is zero in the model's near zone. That shows only at the
+  order after this.
+
+So this step fixes the model's flux at this order, and with it the inspiral's phasing, rather than testing the model
+against GR.
+
+**GR's term in four parts.** For two bodies, $\sigma$ is each body's mass times
+$1 + \tfrac32 v^2/c^2 - Gm_{\rm other}/(rc^2)$, and the bodies are on EIH's circle,
+$\Omega^2 = (GM/r^3)[1 - (3 - \nu)GM/c^2r]$, in harmonic coordinates. GR's $x$ term splits exactly:
+
+| Part | What it is | Its share of the $x$ term |
+| --- | --- | --- |
+| the orbit | $r$ for a given $\Omega$, EIH's rather than Newton's | $-4 + \tfrac43\nu$ |
+| the energies | the bodies' kinetic and potential energy in $\sigma$ | $1 - 5\nu$ |
+| the retardation | the first correction term: the source's size against the wavelength | $-\tfrac47(1 - 3\nu)$ |
+| the momentum | the last term | $-\tfrac{32}{21}(1 - 3\nu)$ |
+| sum | | $-\tfrac{107}{21} + \tfrac{55}{21}\nu$ |
+
+**On the grid.**
+- **$\sigma$ is carried as a field** by its wave equation, one harmonic at a time, with the bodies smeared and point
+  bodies from Richardson's rule. Its $\ell = 2$, $n = 2$ wave is read far away.
+- **The retardation term is the grid's own.** The wave equation weights $\sigma$'s $\ell = 2$ part by
+  $j_2(kr) = \tfrac{(kr)^2}{15}[1 - \tfrac{(kr)^2}{14} + \dots]$, and that weighting is the first two terms of
+  $I_{ij}$. Nothing is put in.
+- **The momentum term is taken from the bodies directly.** At this order it needs no retardation.
+- **Each part is measured on its own** at $x = 0.004$, 0.002 and 0.001, then extrapolated to $x = 0$.
+
+| $\nu$ | the orbit | the energies | the retardation | the momentum | the sum | GR's |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.25 | $-3.66666$ | $-0.25001$ | $-0.14286$ | $-0.38095$ | $-4.44047$ | $-4.44048$ |
+| 0.16 | $-3.78666$ | $+0.19999$ | $-0.29714$ | $-0.79238$ | $-4.67619$ | $-4.67619$ |
+| 0.083 | $-3.88979$ | $+0.58676$ | $-0.42976$ | $-1.14600$ | $-4.87879$ | $-4.87879$ |
+
+- **Every part matches its own formula** to $2\times10^{-5}$, and the sum matches GR's to $10^{-6}$ of itself.
+- **What is left at each $x$ goes as $x$.** It is the order after.
+- **The grid matches the exact outgoing solution** for the same $\sigma$ to $2\times10^{-10}$.
+- **Convergence.** With a radial step of $0.003a$, the finer smearing pair, or finer rings, every figure is the same to
+  six figures.
+
+**The waves' next order, all together.** For a circle the flux beyond Newton is now carried in three pieces:
+- **$n = 1$ and $n = 3$**, from Newton's source on the field (the fifth experiment):
+  $(1 - 4\nu)\tfrac{1395}{1008}x$;
+- **$n = 2$**, from the bodies' $\sigma$ on the field and EIH's orbit (this experiment):
+  $(-\tfrac{107}{21} + \tfrac{55}{21}\nu)x$;
+- **the tail**, from the model's flowing space (the sixth experiment): $4\pi x^{3/2}$.
+
+Together these are GR's $1 + (-\tfrac{1247}{336} - \tfrac{35}{12}\nu)x + 4\pi x^{3/2}$.
+
+**What it means for the model's inspiral.** `binary_inspiral.py` drains the orbit at the quadrupole formula's rate.
+With these fluxes and EIH's binding energy, the model's $dx/dt$ would carry GR's
+$1 - (\tfrac{743}{336} + \tfrac{11}{4}\nu)x + 4\pi x^{3/2}$, in place of its present $1 + (2 - 2\nu)x$. That is not
+built yet.
+
+**The order after.** At $x^2$, the field's own energy and stress enter the source, along with the trace-free part of
+the near zone's space. That part is zero in the model's space as it stands. This is the first order at which the
+model, as it stands, could differ from GR.

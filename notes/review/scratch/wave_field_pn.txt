@@ -1,0 +1,22 @@
+1.4 + 1.4 solar masses, nu = 0.250000: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the orbit        x = 0.004: -3.67347  x = 0.002: -3.67005  x = 0.001: -3.66835   extrapolated to x = 0: -3.66666, GR's -3.66667
+  the energies     x = 0.004: -0.25536  x = 0.002: -0.25270  x = 0.001: -0.25135   extrapolated to x = 0: -0.25001, GR's -0.25000
+  the retardation  x = 0.004: -0.13954  x = 0.002: -0.14120  x = 0.001: -0.14203   extrapolated to x = 0: -0.14286, GR's -0.14286
+  the momentum     x = 0.004: -0.37215  x = 0.002: -0.37654  x = 0.001: -0.37875   extrapolated to x = 0: -0.38095, GR's -0.38095
+  the sum          x = 0.004: -4.44052  x = 0.002: -4.44049  x = 0.001: -4.44048   extrapolated to x = 0: -4.44047, GR's -4.44048 (0.999999 of it)
+  the grid against the exact outgoing solution for the same sigma: 1.5e-10
+1.4 + 0.35 solar masses, nu = 0.160000: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the orbit        x = 0.004: -3.79393  x = 0.002: -3.79027  x = 0.001: -3.78846   extrapolated to x = 0: -3.78666, GR's -3.78667
+  the energies     x = 0.004: +0.18017  x = 0.002: +0.19005  x = 0.001: +0.19502   extrapolated to x = 0: +0.19999, GR's +0.20000
+  the retardation  x = 0.004: -0.29051  x = 0.002: -0.29383  x = 0.001: -0.29549   extrapolated to x = 0: -0.29714, GR's -0.29714
+  the momentum     x = 0.004: -0.77363  x = 0.002: -0.78300  x = 0.001: -0.78769   extrapolated to x = 0: -0.79238, GR's -0.79238
+  the sum          x = 0.004: -4.67791  x = 0.002: -4.67705  x = 0.001: -4.67662   extrapolated to x = 0: -4.67619, GR's -4.67619 (1.000000 of it)
+  the grid against the exact outgoing solution for the same sigma: 2.0e-10
+1.4 + 0.14 solar masses, nu = 0.082645: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the orbit        x = 0.004: -3.89747  x = 0.002: -3.89361  x = 0.001: -3.89170   extrapolated to x = 0: -3.88979, GR's -3.88981
+  the energies     x = 0.004: +0.55409  x = 0.002: +0.57040  x = 0.001: +0.57858   extrapolated to x = 0: +0.58676, GR's +0.58678
+  the retardation  x = 0.004: -0.42041  x = 0.002: -0.42509  x = 0.001: -0.42742   extrapolated to x = 0: -0.42976, GR's -0.42975
+  the momentum     x = 0.004: -1.11834  x = 0.002: -1.13216  x = 0.001: -1.13908   extrapolated to x = 0: -1.14600, GR's -1.14601
+  the sum          x = 0.004: -4.88214  x = 0.002: -4.88047  x = 0.001: -4.87963   extrapolated to x = 0: -4.87879, GR's -4.87879 (1.000001 of it)
+  the grid against the exact outgoing solution for the same sigma: 2.0e-10
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldPN_2026-12-12_13-40-20
