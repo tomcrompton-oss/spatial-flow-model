@@ -3,7 +3,7 @@
 !!! abstract "Key points"
     - The model is built to the first order beyond Newton. Nothing here tests it beyond that for more than one body.
     - Some results rest on an argument and not on a run, and the radiation reaction beyond the leading order is a balance of energy, not a pull at the bodies.
-    - Within the order it is built to, no test is known on which the picture disagrees with general relativity. One order further, space from the flow alone does disagree, and the field the model carries holds what is missing.
+    - Within the order it is built to, no test is known on which the picture disagrees with general relativity. One order further, space from the flow alone does disagree, and the field the model carries, fed back, puts it right.
 
 The pages of Parts 1 to 7 each say where their own model stops. This page gathers those limits in one place.
 
@@ -57,10 +57,11 @@ The pages of Parts 1 to 7 each say where their own model stops. This page gather
   rate the waves carry it away, and the pull at the bodies is not built. Eccentric orbits at that order are not done.
   ([Part 5](../part5/index.md#what-is-left))
 - **The second order beyond Newton.** There, space from the flow alone lacks a part made by the field's own stress,
-  and a binary moves as in Wilson and Mathews' approximation. Its energy is off by about a quarter of the coefficient
+  and a binary moves as in Wilson and Mathews' approximation: its energy is off by about a quarter of the coefficient
   for equal masses, and a neutron-star binary's timing by about 5 of the waves' cycles. The field the model carries
-  holds the missing part, to 1 part in 10,000, but it is not yet fed into the space the bodies move in. The waves'
-  own source at that order is not built either. ([Part 5](../part5/index.md#the-second-order))
+  holds the missing part, and fed back (step 5.3) it makes the bodies' motion general relativity's. But the flow's
+  own terms at that order are taken from the literature, not worked out from the flow, and the waves' own source at
+  that order is not built. ([Part 5](../part5/index.md#the-second-order))
 - **One body in an expanding universe.** The seam round a star in Part 7 is exact for one body. Round two galaxies
   the outward flow needs paths of its own, with one number left to choose. A body that formed, with matter still
   falling round it, needs the clocks to run at different rates from place to place.
@@ -77,8 +78,8 @@ One order further, it can, and it does. At the second order beyond Newton, gener
 bodies has a part made by the field's own stress, and space built from the flow alone does not. A binary in such
 space moves as in Wilson and Mathews' approximation, which is known to be wrong at that order. The model is not left
 without the missing part, though: the field it already carries for the waves holds it exactly. Fed back into the
-space the bodies move in, it would make the model general relativity at that order too
-([Part 5](../part5/index.md#the-second-order)).
+space the bodies move in, it makes the bodies' motion general relativity's at that order too, on circles and on
+ellipses ([Part 5](../part5/index.md#the-second-order)).
 
 The places where the picture is under most strain are the seams, where the flow from one body meets the flow from
 another and its direction jumps. [Seams](../seams/index.md) finds that a seam is a fold in how the flow's time is

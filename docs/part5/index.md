@@ -5,7 +5,7 @@
     - Space's own wave equation gives the standard formula for the waves a binary sends out.
     - Carried as a field, the waves pull back on the bodies that make them, through the flow. The Hulse–Taylor pulsar's orbit then shrinks at general relativity's rate.
     - With the waves' next order carried too, a binary spirals in with general relativity's timing, to the first order beyond Newton.
-    - At the second order beyond Newton, space built only from the flow is not enough: a binary's energy comes out as in a known approximation that leaves out part of space. The field the model carries holds exactly that part, but it is not yet fed back into the space the bodies move in.
+    - At the second order beyond Newton, space built only from the flow is not enough: a binary's energy comes out as in a known approximation that leaves out part of space. The field the model carries holds exactly that part. Fed back into the space the bodies move in, it makes a binary's energy and the turning of its orbit general relativity's.
 
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
@@ -29,8 +29,9 @@ that ripples. This part asks four questions of the model:
    Hulse–Taylor pulsar measures?
 
 The answer to each is yes, as far as the model is built to go. Its motion is right to the first order beyond Newton,
-and its waves, carried as a field, are right to that order too. One order further, the model as it stands parts from
-general relativity, and the field it carries holds what is missing. That is set out near the end.
+and its waves, carried as a field, are right to that order too. One order further, space built from the flow alone parts
+from general relativity, and the field the model carries holds what is missing. Fed back, it brings the bodies'
+motion back to general relativity's. That is set out near the end.
 
 This page tells the story in words, pictures and players. The equations behind each section are in derivation
 boxes, which stay shut unless you open them, and nothing later depends on them.
@@ -478,6 +479,7 @@ dynamics at this order. For two bodies on a circle, the difference shows in the 
 | --- | --- | --- |
 | General relativity | $-\tfrac{27}{8} + \tfrac{19}{8}\nu - \tfrac{1}{24}\nu^2$ | $-2.784$ |
 | The model, with space from its flow alone | $-\tfrac{27}{8} + \tfrac{39}{8}\nu + \tfrac{17}{24}\nu^2$ | $-2.112$ |
+| The model, with the carried field fed back (below) | general relativity's | $-2.784$ |
 
 The model was worked out here from the missing part's own energy, in three pieces. The total agrees term by term with
 the published Hamiltonian of Wilson and Mathews' approximation. The difference vanishes for a light body round a heavy
@@ -493,9 +495,27 @@ the flow alone would be ruled out by the signals already seen.
 **The field the model carries has the missing part.** The waves of the sections above are carried as a field, and
 near the bodies that field is not only waves. Its source is the bodies' motion and the stress between their fields,
 which is the same source as the missing part's. Solved for two bodies, the field near them matches general
-relativity's missing part, worked out in closed form, to 1 part in 10,000 at every point checked. So if the field the
-model carries were also fed into the space the bodies move in, the model's energy would be general relativity's at
-this order. The model does not yet do that. It uses the field only for the waves and for their pull on the orbit.
+relativity's missing part, worked out in closed form, to 1 part in 10,000 at every point checked.
+
+**Fed back.** So the field is now fed into the space the bodies move in, as model 5.3. The bodies feel the energy of
+the field's part near them, worked out from the field's source for any positions and speeds. The pull reduces to a
+known shape and three numbers, which the model finds by integrating over the field. They come out as the values that
+turn Wilson and Mathews' approximation into general relativity, to 1 part in 10⁷. Two bodies were then moved step by
+step with it:
+
+| At the second order beyond Newton | General relativity | The flow alone | The flow with the field fed back |
+| --- | --- | --- | --- |
+| A circle's energy, $e_2$, for equal masses | $-2.78379$ | $-2.11191$ | $-2.78379$ |
+| The turning of an orbit of eccentricity 0.3, equal masses, its part at this order | 7.12706 | 6.80144 | 7.12706 |
+
+With the field fed back, the turning of the orbit is general relativity's to better than 1 part in 10⁹ of itself. The turning
+needs one of the three numbers that a circle does not, so this tests the feedback beyond step C's circles. Without the
+field, both the energy and the turning are Wilson and Mathews'.
+
+Two things are still taken as given. The flow's own terms at this order are taken from the literature, as the ones
+that space without the field's part gives, and not yet worked out from the flow. And the waves' own source at this
+order, which the field's energy and stress also enter, is not built, so the waves' timing at this order is the
+model's only through the orbit.
 
 ??? derivation "The second order, in more detail"
     At the second order, general relativity's space near the bodies gains $4\hat W_{ij}/c^4$, where
@@ -528,6 +548,17 @@ this order. The model does not yet do that. It uses the field only for the waves
     general relativity's flux there. Its coefficient, $-\tfrac{44711}{9072} + \tfrac{9271}{504}\nu + \tfrac{65}{18}\nu^2$,
     is the standard one and has not yet been checked against the source.
 
+    Fed back (model 5.3), the TT field's energy is found for any positions and momenta. In the centre of mass, with
+    $G = M = c = 1$, $p$ the first body's momentum over $\mu$ and $n$ along the separation, the bodies' momentum fluxes
+    against each other give $-\tfrac{\nu^2}{8r}\left[3p^4 + 2p^2(n\cdot p)^2 + 3(n\cdot p)^4\right]$ from the TT kernel.
+    The kernel against the cross stress is, by symmetry, $T_{ij} = (Gm_1m_2/r^2)(\alpha\,\delta_{ij} + \beta\,n_in_j)$,
+    which gives $-8\pi\nu(\alpha p^2 + \beta(n\cdot p)^2)/r^2$, and the cross stress against itself gives
+    $-4\pi c_0\nu/r^3$. Integrating over the field gives $32\pi\alpha = 3.0000$, $32\pi\beta = -9.0000$ and
+    $8\pi c_0 = 1.0000$. With these, the flow's Hamiltonian (Wilson and Mathews') plus the field's equals general
+    relativity's (ADM's) term by term, to $1.5\times10^{-7}$. The orbit's turning per radial period,
+    $k = K - 1$, matches general relativity's formula $k = (3/j^2)\left[1 + \tfrac54(7 - 2\nu)/j^2 + \tfrac12(5 - 2\nu)E\right]$
+    as $j$ grows, and the flow alone matches Wilson and Mathews' (Damour, Jaranowski and Schäfer, eq. 59).
+
 ## The scorecard
 
 | Question | Result |
@@ -543,9 +574,10 @@ this order. The model does not yet do that. It uses the field only for the waves
 | The waves' next order: the odd harmonics, the main wave's correction and the tail | ✅ Each matches general relativity's. The tail, which comes from the flowing space, is within 8 parts in 10,000 |
 | How fast an inspiral speeds up, at the first order beyond Newton | ✅ $-2.903x$ with the carried waves, where general relativity gives $-2.899x$. With the formula's reaction it is $+1.497x$ |
 | The orbits from 830 km apart to 210 km | ✅ 11,052.4 with the carried waves, where general relativity gives 11,048.4 to 11,050.3 |
-| A circle's energy at the second order beyond Newton, with space from the flow alone | ❌ $e_2 = -2.112$ for equal masses, where general relativity gives $-2.784$. It is Wilson and Mathews' approximation |
+| A circle's energy at the second order beyond Newton, with space from the flow alone (no feedback) | ❌ $e_2 = -2.112$ for equal masses, where general relativity gives $-2.784$. It is Wilson and Mathews' approximation |
 | The same, in a neutron-star binary's timing | ❌ About 2.5 orbits too many from 10 Hz to the innermost stable orbit |
-| Does the carried field hold the part of space that is missing? | ✅ Near the bodies it matches general relativity's, to 1 part in 10,000. It is not yet fed back into the bodies' space |
+| Does the carried field hold the part of space that is missing? | ✅ Near the bodies it matches general relativity's, to 1 part in 10,000 |
+| The same at the second order, with the carried field fed back (model 5.3) | ✅ $e_2 = -2.78379$, as general relativity's. An orbit's turning matches general relativity's to better than 1 part in 10⁹ |
 
 ## What is left
 
@@ -554,14 +586,14 @@ this order. The model does not yet do that. It uses the field only for the waves
   at the bodies at that order is not built. On a circular orbit the two give the same rate, but on an eccentric one
   they need not.
 - **Eccentric orbits at the next order.** The next order's waves have been carried only for circular orbits.
-- **Feeding the field back.** At the second order beyond Newton the field the model carries holds the part of space
-  that its flow lacks. Adding it to the space the bodies move in is not built. Until it is, the model's dynamics at
-  that order are Wilson and Mathews', not general relativity's.
 - **The waves at the second order.** At that order the field's own energy and stress enter the waves' source too. The
   carried field could supply them by being solved a second time, from its own stress, but that is not built. So the
   model's own flux at that order is not computed.
-- **The flow at the second order.** The model's flow is built to the first order beyond Newton. The comparison above
-  assumes that its next terms, which are local, are general relativity's, as its first-order terms were.
+- **The flow at the second order.** The model's flow is built to the first order beyond Newton. At the second order
+  its own terms are taken from the literature, as the ones that space without the field's part gives (Wilson and
+  Mathews'). Working them out from the flow is not done.
+- **The near zone from the grid.** The field's pull at the second order is worked out from the carried field's source,
+  as its instantaneous part near the bodies. The field stepped on the grid carries only the parts that radiate.
 - **Three dimensions.** The carried field is three-dimensional, but the simulation that moves particles works in a
   plane. So the players follow waves only along the binary's axis and in its plane.
 
@@ -572,7 +604,8 @@ wave_field_eccentric.py (the balance on an ellipse, and the pulsar), wave_field_
 wave_field_tail.py (the tail), wave_field_pn.py (the main wave's correction) and wave_field_chirp.py (the inspiral, and
 the circular orbits' $k$ with the formula's reaction). The second order: second_order_space.py (the part of space
 from the field's stress), second_order_field.py (the carried field against it), second_order_energy.py (a circle's
-energy without it) and second_order_phasing.py (the timing).*
+energy without it), second_order_phasing.py (the timing) and, fed back, engine/second_order.py and
+second_order_feedback.py.*
 
 !!! example "Going further"
     - [5.A Wave Flow in Flat Space](../rabbit-holes/wave-flow.md): why a wave across the plane needs curved space.

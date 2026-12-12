@@ -315,3 +315,46 @@ review that could be read stopped before it. The phasing difference above depend
 model's conservative dynamics are general relativity's at the second order. Without it they are Wilson and Mathews',
 off by $5\nu/2 + 3\nu^2/4$ in the energy and by about five of the waves' cycles in a neutron-star binary's phasing.
 The model's wave source at this order is not yet built.
+
+## The feedback, built
+
+Built as `engine/second_order.py`, checked by `studies/second_order_feedback.py`. The run is
+`logs/modelChecks/secondOrderFeedback_2026-12-13_06-45-18/`, with the output in
+`notes/review/scratch/second_order_feedback.txt`. Two quick tests are in `tests/test_regression.py` (`SecondOrder`).
+
+**What the engine does.** It finds the TT field's energy from the carried field's source, for any positions and
+momenta, not only on circles. By scaling and symmetry about the line of the bodies, the field's pull reduces to the
+TT kernel between the bodies and three pure numbers:
+- $\alpha$ and $\beta$: the kernel against the cross stress, $T_{ij} = (Gm_1m_2/r^2)(\alpha\,\delta_{ij} + \beta\,n_in_j)$;
+- $c_0$: the cross stress against itself, $c_0\,G^2m_1^2m_2^2/r^3$.
+
+They are found by quadrature from the cross stress, the same for every mass ratio. Two bodies then move by Hamilton's
+equations with this added to the flow's Hamiltonian at the second order, Wilson and Mathews'.
+
+| Check | Result |
+| --- | --- |
+| the kernel's terms, $64\pi\,(k_1, k_2, k_3)$ | $(3, 2, 3)$ to $10^{-12}$; by hand, $-\tfrac{\nu^2}{8r}(3p^4 + 2p^2(n\cdot p)^2 + 3(n\cdot p)^4)$ |
+| $32\pi\alpha$, $32\pi\beta$, $8\pi c_0$ | $3.0000$, $-9.0000$, $1.0000$ (to $10^{-7}$ on the finer quadrature) |
+| flow + field against general relativity's ADM Hamiltonian, coefficient by coefficient | $1.5\times10^{-7}$ (flow alone: 0.56) |
+| a circle's $e_2$, $\nu = 1/4$ | flow + field $-2.783791$, GR's Hamiltonian $-2.783790$ (the fit, $6\times10^{-5}$ off the exact $-2.783854$ for both), flow alone $-2.111905$ |
+| periastron, $e \approx 0.3$, $\nu = 1/4$, $j^2 = 1600$: the second order's part of $k$, $(k - 3/j^2)\,j^4/3$ | flow + field 7.12706, GR 7.12706 (the same to $10^{-13}$ in $k$), flow alone 6.80144 |
+
+$\beta$ is new. It is the part of the pull that only an eccentric orbit feels, and step C, on circles, did not test
+it. It matches the $(n\cdot p)^2/r^2$ term of the literature's difference. With it, the model's orbits are general
+relativity's at the second order on ellipses too: the periastron's advance matches general relativity's formula,
+$k = (3/j^2)[1 + \tfrac54(7 - 2\nu)/j^2 + \tfrac12(5 - 2\nu)E]$, as $j$ grows (the gap falls by four when $j^2$ rises by
+four, as the next order's should), and the flow alone matches Wilson and Mathews', Damour, Jaranowski and Schäfer's
+eq. 59. The GR formula was quoted from memory, and these runs confirm it.
+
+**What it rests on.**
+- **The flow's own second-order Hamiltonian is Wilson and Mathews'.** That is step C's finding about what space
+  without the field's part gives, with the model's local second-order terms taken to be general relativity's. It is
+  taken from the literature, not derived from the flow.
+- **The field's near zone is its instantaneous part.** The pull is computed from the carried field's source by
+  Poisson's equation and the TT projector, which step B showed is the carried field near the bodies. It is not read
+  from `wave_field.py`'s time-stepped grid, which carries only the radiating modes.
+- **ADM's coordinates and reduced variables.** The model's earlier motion (EIH) is in harmonic coordinates. The
+  energy and the periastron's advance do not depend on that.
+
+**Still not built: the waves' own source at the second order.** So the flux, and with it an inspiral's timing at the
+second order, are the model's only through the orbit's part (step D).
