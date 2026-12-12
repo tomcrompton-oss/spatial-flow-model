@@ -10,9 +10,14 @@ relativity's.
 
 The model's space is taken from general relativity's metric, to the first order beyond Newton, written in the
 model's slicing. In that slicing, clocks keep free-fall time. Part 2's "space stretched across the flow" is that space.
-Intrinsically it is conformally flat. The stretch along $\mathbf u\mathbf u$ comes from the slicing, not from a
-trace-free part that a change of spatial coordinates could not remove. Put another way, its Cotton–York tensor
-vanishes at that order.
+
+**Correction (step A, below).** This note first said that space was conformally flat at that order, with the stretch
+along $\mathbf u\mathbf u$ only a matter of coordinates. Step A found that wrong. For a body in another's tide, the
+model's first-order space has a Cotton–York tensor that is not zero. The part that no change of coordinates removes
+comes from the slicing itself. General relativity's harmonic slice, $(1 + 2U)\delta_{ij}$, is conformally flat. The
+free-fall slice through the same spacetime is not. So the model is not an IWM-like approximation in another slicing,
+and the comparison below is not "conformally flat against not". What matters is the field-stress term
+$\hat W_{ij}$, which follows.
 
 At the second order this stops being true in general relativity. In harmonic coordinates the spatial metric at
 $O(c^{-4})$ contains the potential $\hat W_{ij}$, sourced by the bodies' stress and by the field's own stress
@@ -108,3 +113,50 @@ binary's phasing at the second order.
 Step A first. It is algebra, it decides whether B is needed, and it is cheap compared with anything in the engine.
 Then step C from the literature's Hamiltonians, checked by sympy. Steps B and D build on the engine and are the large
 pieces. Nothing here changes the website until step C has an answer.
+
+## Step A: what was found
+
+Built as `studies/second_order_space.py`. The run is `logs/modelChecks/secondOrderSpace_2026-12-12_23-11-03/`, with the output
+in `notes/review/scratch/second_order_space.txt`. It uses sympy with exact derivatives, evaluated at three points.
+
+**The measure.** The linear Cotton–York tensor $C_{ij}$ of a perturbation of flat space. A change of coordinates and a
+rescaling both give zero; a plane wave's TT part does not. These checks are in the run.
+
+**The setting.** A body of mass $m$ in a static outside field, to first order in that field:
+- **a uniform field**, where the equivalence principle says nothing can show;
+- **a tide**, where something can.
+
+The model's flow is the eikonal one, solved along the body's radial rays.
+
+| Space | Uniform field | Tide |
+| --- | --- | --- |
+| first order, the harmonic slice $2U\delta_{ij}$ | 0 | 0 |
+| first order, the model's slice $2U\delta_{ij} - u_iu_j$ | 0 ($10^{-15}$) | **not 0** (1.19) |
+| second order, the field-stress term $4\hat W_{ij}$, its part in $mT$ | 0 ($10^{-16}$) | **3.52** |
+
+**What this answers.**
+1. **The model's first-order space is not conformally flat** where there is a tide. What makes it so is the free-fall
+   slicing, through the $u_iu_j$ stretch. This corrects the note above and `notes/trace-free-field-design.md`, which
+   said the model's space had no trace-free part at that order. The model's space is exactly general relativity's
+   first-order space in this slicing, and that has one.
+2. **At the second order, general relativity's space gains $4\hat W_{ij}/c^4$**, where
+   $\nabla^2\hat W_{ij} = -\partial_iU\,\partial_jU$ for bodies at rest. That is the field's own stress. It enters the
+   free-fall slice additively: changing the slicing brings in $g_{00}$, $g_{0i}$ and the slicing's gradient, none of
+   which contain $\hat W$ before $c^{-6}$. For a body in a tide its Cotton–York tensor is not zero, so no change of
+   coordinates or rescaling removes it. In a uniform field it is zero, as the equivalence principle requires. In the
+   harmonic slice this term is the whole of the $c^{-4}$ Cotton–York tensor. That is the known result that
+   conformal flatness fails at the second order, and this reproduces it.
+3. **So step B is needed.** The model's space is built from its flow (the stretch) and from the constraints (the
+   rescaling). It has no term sourced by the field's own stress. The near zone of the field the model carries (step
+   5.2) is the candidate. In harmonic gauge, $\hat W_{ij}$ is the instantaneous part of the field $\bar h^{ij}$ at
+   $c^{-4}$.
+
+**Not settled by step A.**
+- **Whether the model's own second-order terms mimic $\hat W$'s Cotton–York part.** These are the flow's
+  second-order stretch, with $u^2 = 2U(1 - U/c^2)$, and the slicing's own $c^{-4}$ terms. They are local in $U$ and
+  $u$, whereas $\hat W$ is a Poisson integral of the field's stress, so an exact match would be a coincidence. The
+  check is to write general relativity's full second-order free-fall slice, as step A's first bullet planned, and
+  compare its Cotton–York tensor with that of the space the model's rule gives. That needs the model's rule at the
+  second order to be written down first. It is not yet defined.
+- **The far field.** The tidal expansion is valid near one body. The full two-body $\hat W_{ij}$, with its
+  $\ln(r_1 + r_2 + r_{12})$ term, is the next check, and step B's grid comparison will use it.

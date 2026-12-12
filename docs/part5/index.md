@@ -482,26 +482,30 @@ the step is halved.
   they need not.
 - **Eccentric orbits at the next order.** The next order's waves have been carried only for circular orbits.
 - **The order after.** At the second order beyond Newton, the field's own energy and stress enter the waves' source,
-  and so does the wave-like part of space near the bodies. The model's space has no such part near the bodies, while
-  general relativity's does. This is the first order at which the model, as it stands, could differ from general
-  relativity.
+  and so does a part of space near the bodies that this stress shapes. No change of coordinates removes that part.
+  The model's space is built from its flow and has nothing like it, while general relativity's space has it. So this
+  is the first order at which the model, as it stands, could differ from general relativity, unless the field it
+  carries supplies the missing part.
 - **Three dimensions.** The carried field is three-dimensional, but the simulation that moves particles works in a
   plane. So the players follow waves only along the binary's axis and in its plane.
 
 ??? derivation "The order after, in more detail"
     At the first order beyond Newton, the waves' source needs only the bodies' energy and momentum, the near zone's
     space to the first order, and the bodies' motion. The model has all three, and they are general relativity's. At
-    the second order, the source also needs the field's own energy and stress, and the trace-free part of space near
-    the bodies. In the model's space that part is zero. The model's own second-order terms, which come from the flow,
-    differ from Newton's field stress point by point, although conservation fixes their total. Whether the model's
-    waves then still agree with general relativity's has not been worked out.
+    the second order, the source also needs the field's own energy and stress. General relativity's space near the
+    bodies then gains a term $4\hat W_{ij}/c^4$, where $\nabla^2\hat W_{ij} = -\partial_iU\,\partial_jU$ for bodies at
+    rest. For a body in another's tide, that term changes the shape of space in a way no change of coordinates or
+    rescaling removes: its Cotton–York tensor, which measures such changes, is not zero. In a uniform field it is
+    zero, as the equivalence principle requires. The model's space, built from its flow, has no such term. The near
+    zone of the field the model now carries is a candidate for it, and whether it supplies it has not yet been
+    worked out.
 
 *The code: engine/radiation.py, engine/wave_source.py, engine/wave_field.py and engine/metric.py (WaveSpacetime); the
 studies binary_waves.py, grav_wave_curved.py, wave_source.py, flow_reaction.py and binary_inspiral.py. The carried
 waves: wave_field.py (the waves far away, and half from the stress), wave_field_reaction.py (the pull at the bodies),
 wave_field_eccentric.py (the balance on an ellipse, and the pulsar), wave_field_next.py (the odd harmonics),
 wave_field_tail.py (the tail), wave_field_pn.py (the main wave's correction) and wave_field_chirp.py (the inspiral, and
-the circular orbits' $k$ with the formula's reaction).*
+the circular orbits' $k$ with the formula's reaction). The term in $\hat W_{ij}$: second_order_space.py.*
 
 !!! example "Going further"
     - [5.A Wave Flow in Flat Space](../rabbit-holes/wave-flow.md): why a wave across the plane needs curved space.

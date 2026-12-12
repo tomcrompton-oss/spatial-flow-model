@@ -8,8 +8,10 @@ section "What the first experiment found" at the end gives its results, and two 
 
 ## Where things stand
 
-Today the model's space is built from the constraints, at the first order beyond Newton. That space is conformally flat
-at that order, so its trace-free part is zero. Waves enter in two ways, both put in:
+Today the model's space is built from the constraints, at the first order beyond Newton. This note first said that
+space was conformally flat at that order, so that its trace-free part was zero. It is not: in a tide the free-fall
+slicing gives it a Cotton–York part (`notes/second-order-design.md`, step A). What it lacks is the part sourced by the
+field's own stress, which general relativity's space gains at the second order. Waves enter in two ways, both put in:
 
 - `engine/radiation.py` `BinaryWave` gives the far wave from the quadrupole formula at the retarded time
   (`studies/binary_waves.py`).
