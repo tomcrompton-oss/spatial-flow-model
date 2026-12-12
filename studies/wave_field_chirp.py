@@ -97,26 +97,12 @@ class DrainedBinary(EIHBinary):
     return self.conservative(s) - F*g/(g @ g)
 
 
-def exactCircle(b, x):
-  """EIH's circle at x exactly (the acceleration's own, not its relation truncated at the first order): r and Omega"""
-  def at(r):
-    Om = math.sqrt(b.GM/r**3)
-    for _ in range(40):
-      Om = math.sqrt(-b.conservative(np.array([r, 0.0, 0.0, Om*r]))[0]/r)
-    return Om
-  r = b.GM/(C*C*x)
-  for _ in range(40):
-    Om = at(r)
-    r *= ((b.GM*Om/C**3)**(2/3)/x)
-  return r, at(r)
-
-
 def expected(nu, x, coefficients):
   """what the drained binary's equations give on EIH's exact circles: x's rate, -F/(dE/dx), over Peters', less 1"""
   m1, m2 = (q*MS for q in MASSES[nu])
   b = DrainedBinary(m1, m2, 1.0, coefficients)
   def point(xx):
-    r, Om = exactCircle(b, xx)
+    r, Om = b.circle(xx)
     return b.energy(np.array([r, 0.0, 0.0, Om*r]))
   h = 1e-4*x
   dEdx = (point(x + h) - point(x - h))/(2*h)
@@ -132,7 +118,7 @@ def xRate(job):
   m1, m2 = (q*MS for q in MASSES[nu])
   coefficients = {'carried': carried(nu), 'as it stands': None, 'control': False}[kind]
   b = DrainedBinary(m1, m2, 1.0, coefficients)
-  r0, Om = exactCircle(b, x0)
+  r0, Om = b.circle(x0)
   b.states[0] = np.array([r0, 0.0, 0.0, Om*r0])
   period = 2*math.pi/Om
   b.run(40*period, steps)
@@ -153,7 +139,7 @@ def chirp(job):
   coefficients = {'carried': carried(0.25), 'as it stands': None}[kind]
   x0, x1 = CHIRP
   b = DrainedBinary(m, m, 1.0, coefficients)
-  r0, Om = exactCircle(b, 0.99*x0)
+  r0, Om = b.circle(0.99*x0)
   s = np.array([r0, 0.0, 0.0, Om*r0])
   xOf = lambda q: (b.GM*(q[0]*q[3] - q[1]*q[2])/(q[:2] @ q[:2]))**(2/3)/C**2
   ang, start = 0.0, None
