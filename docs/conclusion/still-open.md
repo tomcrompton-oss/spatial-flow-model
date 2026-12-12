@@ -2,7 +2,7 @@
 
 !!! abstract "Key points"
     - The model is built to the first order beyond Newton. Nothing here tests it beyond that for more than one body.
-    - Some results rest on an argument and not on a run, and the radiation reaction is taken from general relativity.
+    - Some results rest on an argument and not on a run, and the radiation reaction beyond the leading order is a balance of energy, not a pull at the bodies.
     - No test is known on which the picture disagrees with general relativity.
 
 The pages of Parts 1 to 7 each say where their own model stops. This page gathers those limits in one place.
@@ -52,8 +52,11 @@ The pages of Parts 1 to 7 each say where their own model stops. This page gather
 - **Two bodies on circles.** The corrected flow of model 3.3 is worked out for that case. Three bodies, or an
   eccentric orbit, would need it worked out again.
 - **A plane.** Every simulation is in two dimensions.
-- **Waves beyond the leading order.** The waves and the energy they carry are right at the order of the quadrupole
-  formula. The next corrections to the waves are not in the model. ([Part 5](../part5/index.md#what-is-left))
+- **Waves beyond the first order.** The waves are carried as a field, and they and the energy they carry are right
+  to the first order beyond Newton, with the tail, for circular orbits. At that order the orbit loses energy at the
+  rate the waves carry it away, and the pull at the bodies is not built. Eccentric orbits at that order, and the
+  second order, where the model could first differ from general relativity, are not done.
+  ([Part 5](../part5/index.md#what-is-left))
 - **One body in an expanding universe.** The seam round a star in Part 7 is exact for one body. Round two galaxies
   the outward flow needs paths of its own, with one number left to choose. A body that formed, with matter still
   falling round it, needs the clocks to run at different rates from place to place.

@@ -28,6 +28,7 @@ letters in place of numbers, such as 2.A, and are listed in [The Discarded Model
 | 4.2 | Spinning bodies | spin for several bodies, through 3.3's moving potentials of each body's own rotating matter | general relativity's first post-Newtonian frame dragging | orbits with and against the spin, as exact Kerr's to the first order in the spin (equatorial) |
 | **5. Waves** | | | | |
 | 5.1 | Radiation reaction | the waves' reaction put into the flow, through Bernoulli's equation | the Burke–Thorne potential; space's own evolution equation | the Hulse–Taylor pulsar's orbital decay |
+| 5.2 | The waves carried | space's trace-free part carried as a field by its wave equation, with the reaction read from it at the bodies | space's own evolution equation; the bodies' source to the first order beyond Newton | the quadrupole formula and Peters and Mathews' losses from the field; the pulsar's decay from the field; the waves' next order and tail, and an inspiral's timing to the first order beyond Newton |
 | **7. The expanding universe** | | | | |
 | 7.1 | Space with a density | space has a small density, with weight, that stays the same as space spreads | the model's space already keeps its density as its volume changes; the measured density of dark energy | Hubble's law and Friedmann's equation, a star in dark energy, the reddening of far light and the faintness of far supernovae |
 
@@ -127,6 +128,14 @@ wave equation, and the flow drops out of it: waves are space alone. The energy t
 flow: the radiation-reaction potential, put into Bernoulli's equation, changes the flow slightly, and the bodies,
 moving with their space, feel it. The Hulse–Taylor pulsar's orbital period then shrinks at 1.0000 ± 0.0001 of general
 relativity's rate.
+
+**5.2 The waves carried** ([Part 5](../part5/index.md#carrying-the-waves)). The wave equation is solved as a field,
+with the bodies and the stress between them as its source, in place of the quadrupole formula. Far away it gives the
+quadrupole formula, and half of the wave comes from the stress. At the bodies, the part of the field that does work on
+them is Burke and Thorne's potential, so step 5.1's reaction now comes from the waves. With it, the pulsar's period
+shrinks at 1.00002 of general relativity's rate. With the bodies' source to the first order beyond Newton, and the
+wave crossing the flowing space round the binary, the field gives general relativity's flux to that order with its
+tail. A binary drained at that flux speeds up at $-2.903x$ against general relativity's $-2.899x$.
 
 ## And Part 6
 
