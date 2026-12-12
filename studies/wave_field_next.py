@@ -106,10 +106,10 @@ def lineFor(name):
 
 def source(job):
   """tau's modes on the line at t = 0 (the bodies on the x axis, turning anticlockwise), for smearing W: (W, (modes,
-  points))"""
-  name, W = job
+  points)). job: (case, W), or (case, W, line) for a line other than lineFor's"""
+  name, W, *given = job
   o = orbitOf(name)
-  line = lineFor(name)
+  line = given[0] if given else lineFor(name)
   a, w = o['a'], W*o['a']
   v = o['Om']*a
   pos = np.array([[o['m2']/o['M']*a, 0.0, 0.0], [-o['m1']/o['M']*a, 0.0, 0.0]])

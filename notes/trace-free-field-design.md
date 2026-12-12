@@ -569,3 +569,61 @@ $-1247/336 - 35\nu/12$ is the $n = 2$ wave's $-107/21 + 55\nu/21$, which needs t
 
 **Next.** The tail (step 3) is next, since it changes only the wave's equation. Then the source beyond Newton
 (step 2).
+
+## The sixth experiment: the tail
+
+Built as `studies/wave_field_tail.py`, step 3 of the design above. The run is
+`logs/modelChecks/waveFieldTail_2026-12-12_12-46-57/`, with the output in `notes/review/scratch/wave_field_tail.txt`.
+The convergence runs are the three after it, with their output in `notes/review/scratch/wave_field_tail_converge.txt`.
+
+**What the tail is.** On its way out, the wave crosses the binary's own field and is scattered by it. At the first
+order in $GM$ the outgoing wave is a Coulomb wave. Its power is larger than a flat wave's by
+$e^{\pi\epsilon}|\Gamma(\ell+1-i\epsilon)|^2/\ell!^2 \approx 1 + \pi\epsilon$, where $\epsilon = 2GM\omega/c^3$. At
+$\omega = 2\Omega$ that is GR's $4\pi x^{3/2}$. It is the first term in the flux that the near zone does not set.
+
+**Four backgrounds.** The binary's $n = 2$ wave, with its source as in the fifth experiment, is carried out through
+four different spaces. A new engine function, `harmonicFieldOn`, takes the radial equation's coefficients and the
+outgoing wave at the edge, and solves the banded system, so the edge can be 200 radians of phase out.
+1. **Flat space**, as every run so far.
+2. **GR's harmonic form**, with $k^2(1 + 2r_s/r)$ in place of $k^2$. This is the reference.
+3. **The model's flowing space.** Space is flat, and flows in at $w = \sqrt{2GM/r}$ (Painlevé and Gullstrand's form).
+   The wave obeys the scalar wave equation of that space:
+   $$(1-\beta^2)u'' - (\beta^2)'u' + \Big[k^2 - \frac{\ell(\ell+1)}{r^2} + \frac{(\beta^2)'}{r}\Big]u + 2ik\beta\,u' +
+   ik\beta'\,u = -4\pi r\sigma,\qquad \beta = w/c.$$
+   Everything the mass does to the wave here, it does through the flow.
+4. **The control.** The flow without its two terms in $ik$: the space's stretch, without the wave being carried along.
+
+The mass is spread as Plummer's sphere of radius $a$, so the centre stays regular. At the edge each background's
+outgoing wave is imposed. For the flow that includes a phase $e^{-2ik\sqrt{r_sr}}$, because the flow's clocks run
+ahead of the static ones by $2\sqrt{r_sr}/c$. This is the sign that leaves the answer unchanged when the edge moves.
+
+**Reading the tail.** The near zone also changes the power, by the first order beyond Newton (order $x$). That belongs
+with the source (step 2) and depends on the coordinates. Only the far scattering gives $x^{3/2}$. So the power on
+each background over the flat power, less 1, is fitted as $c_1x + c_{3/2}x^{3/2} + c_2x^2 + c_{5/2}x^{5/2}$ over
+$x$ from 0.004 to 0.00025.
+
+| Background | $c_{3/2}$ over GR's $4\pi$ | $c_1$ |
+| --- | --- | --- |
+| GR's harmonic form | 0.9977 (0.9985 with the edge twice as far) | $+0.0001$ |
+| The model's flowing space | **0.9992** | $+0.0001$ |
+| The control: stretch without carrying | 0.5014 | $-0.0001$ |
+
+- **The flow carries GR's tail.** Its $x^{3/2}$ term is $4\pi$ to $8\times10^{-4}$.
+- **Half of the tail comes from the wave being carried.** Without the flow's carrying terms it falls to half.
+- **No order-$x$ term.** In the TT power the near zone adds nothing at order $x$, in either form. A toy run on a single
+  mode did show a near-zone $r_s/a$ term for the flow, $-1.52r_s$ per unit of the source's size. The TT combination
+  cancels it.
+- **Each $x$ point over $4\pi x^{3/2}$** is 0.81 to 0.95 for the flow. The approach to 1 goes as $\sqrt x$: the
+  $x^2$ term.
+- **The fits are good.** With four terms each misses by under $10^{-6}$ of the largest point. With three, the tail
+  comes out at 0.97 to 0.98, because the $x^{5/2}$ term is then left out.
+
+**Convergence.** With the edge twice as far out ($kr = 400$), the finer smearing pair (0.05 and 0.025), or a radial
+step of $0.003a$, the flow's $c_{3/2}$ is 0.9992 each time. The harmonic form's moves to 0.9985 with the edge further
+out, because its edge condition keeps only the Coulomb wave's logarithmic phase. The banded solver matches the dense
+one to $10^{-13}$, and the flat-space solver exactly.
+
+**What it shows.** The tail is the first part of the waves' flux beyond the near zone. The model's flowing space gives
+it, with the right size, from the flow alone: half from stretching the wave, half from carrying it.
+
+**Left of the waves' next order.** Step 2, the $n = 2$ wave's $-107/21 + 55\nu/21$, needs the source beyond Newton.

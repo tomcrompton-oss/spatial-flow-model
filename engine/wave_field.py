@@ -246,6 +246,70 @@ def harmonicField(l, k, line, sigmas):
   return f
 
 
+def harmonicFieldOn(l, k, line, sigmas, coefficients, out):
+  """
+  harmonicField on a background: one harmonic of the field, u = r f, where the wave's equation has the general radial
+  form
+
+    A u'' + B u' + C u = -4 pi r sigma,      (A, B, C) = coefficients(r), C including -l (l + 1)/r^2
+
+  (flat space is A = 1, B = 0, C = k^2 - l (l + 1)/r^2). A and C must be even in r and B odd, so that u keeps its
+  parity at the centre, (-1)^(l+1). out(r) is the outgoing wave on the background beyond the source, whose ratio
+  between the last points fills the ghost points, as outgoing's r h_l(kr) does for flat space. the equations are
+  banded (five points), and solved as such, so the edge can be hundreds of wavelengths out. returns f_lm at each point
+  of the line, (len(sigmas), points)
+  """
+  sigmas = np.atleast_2d(np.asarray(sigmas, dtype=complex))
+  n = len(line) - 1
+  r, dr, d2r = line.r, line.dr, line.d2r
+  rs = lambda s: line.hOut*s - (line.hOut - line.hIn)*line.nIn*math.tanh(s/line.nIn)
+  ghost = [out(rs(line.s[-1] + q))/out(r[-1]) for q in (1, 2)]
+  parity = (-1)**(l + 1)
+  d2 = np.array([-1, 16, -30, 16, -1])/12
+  d1 = np.array([1, -8, 0, 8, -1])/12
+  band = np.zeros((n, 7), dtype=complex)         #row i, column j at band[i, j - i + 2]: j - i from -2 to 4
+  for i in range(1, n + 1):
+    a2, b1, c0 = coefficients(r[i])
+    row = (a2*(d2/dr[i]**2 - d2r[i]/dr[i]**3*d1) + b1*d1/dr[i]).astype(complex)
+    row[2] += c0
+    for j, c in zip(range(i - 2, i + 3), row):
+      if j == 0:
+        continue
+      col = -j if j < 0 else (n if j > n else j)
+      band[i - 1, col - i + 2] += parity*c if j < 0 else (ghost[j - n - 1]*c if j > n else c)
+  u = _bandedSolve(band, (-4*math.pi*r[1:]*sigmas[:, 1:]).T).T
+  f = np.zeros((len(sigmas), n + 1), dtype=complex)
+  f[:, 1:] = u/r[1:]
+  return f
+
+
+def _bandedSolve(band, b):
+  """A x = b for A with two diagonals below the main one and two above, stored as harmonicFieldOn's band (room left
+  for the fill-in that row swaps bring, two more above): Gaussian elimination with partial pivoting"""
+  band, b = band.copy(), b.astype(complex)
+  n = len(band)
+  for k in range(n):
+    rows = range(k, min(k + 3, n))
+    p = max(rows, key=lambda i: abs(band[i, k - i + 2]))
+    hi = min(k + 5, n)
+    if p != k:
+      rk = band[k, k - k + 2:hi - k + 2].copy()
+      band[k, 2:hi - k + 2] = band[p, k - p + 2:hi - p + 2]
+      band[p, k - p + 2:hi - p + 2] = rk
+      b[[k, p]] = b[[p, k]]
+    piv = band[k, 2]
+    for i in range(k + 1, min(k + 3, n)):
+      fac = band[i, k - i + 2]/piv
+      if fac != 0:
+        band[i, k - i + 2:hi - i + 2] -= fac*band[k, 2:hi - k + 2]
+        b[i] -= fac*b[k]
+  x = np.zeros_like(b)
+  for k in range(n - 1, -1, -1):
+    hi = min(k + 5, n)
+    x[k] = (b[k] - band[k, 3:hi - k + 2] @ x[k + 1:hi])/band[k, 2]
+  return x
+
+
 def outgoing(l, k, r):
   """the outgoing h_l at kr for a mode going as e^{i omega t}, k = omega/c of either sign: h_l = j_l - i y_l for
   omega > 0, its conjugate for omega < 0"""

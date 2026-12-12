@@ -1,0 +1,23 @@
+the tail: a circular binary's n = 2 wave carried out across the binary's own field, on four backgrounds (flat; GR's harmonic form; the model's flowing space; the flow without carrying the wave)
+integrators: each harmonic of the wave equation by differences of fourth order along a stretched radius, solved as a banded system (engine/wave_field.py harmonicFieldOn), 0.004 a near the centre, out to k r = 200 for the n = 2 wave, the outgoing wave on each background imposed at the edge; the source as wave_field_next.py (modes to l = 4, reach 30 a), point bodies by Richardson's rule in W^2 from W = 0.1, 0.05; the mass as Plummer's sphere of radius a
+
+tail 0.004: x = 0.004, eps = 2 G M (2 Omega)/c^3 = 1.0119e-03, 8717 radial points; the n = 2 power over flat, less 1, over GR's tail 4 pi x^1.5 (= 3.1791e-03): harmonic 0.84680; the flow 0.80943; the control 0.44833; the Coulomb wave's (l = 2) 1.00146
+tail 0.002: x = 0.002, eps = 2 G M (2 Omega)/c^3 = 3.5777e-04, 11340 radial points; the n = 2 power over flat, less 1, over GR's tail 4 pi x^1.5 (= 1.1240e-03): harmonic 0.88810; the flow 0.86017; the control 0.46332; the Coulomb wave's (l = 2) 1.00052
+tail 0.001: x = 0.001, eps = 2 G M (2 Omega)/c^3 = 1.2649e-04, 15046 radial points; the n = 2 power over flat, less 1, over GR's tail 4 pi x^1.5 (= 3.9738e-04): harmonic 0.91881; the flow 0.89854; the control 0.47415; the Coulomb wave's (l = 2) 1.00018
+tail 0.0005: x = 0.0005, eps = 2 G M (2 Omega)/c^3 = 4.4721e-05, 20285 radial points; the n = 2 power over flat, less 1, over GR's tail 4 pi x^1.5 (= 1.4050e-04): harmonic 0.94131; the flow 0.92695; the control 0.48189; the Coulomb wave's (l = 2) 1.00006
+tail 0.00025: x = 0.00025, eps = 2 G M (2 Omega)/c^3 = 1.5811e-05, 27695 radial points; the n = 2 power over flat, less 1, over GR's tail 4 pi x^1.5 (= 4.9673e-05): harmonic 0.95763; the flow 0.94770; the control 0.48741; the Coulomb wave's (l = 2) 1.00002
+
+the fit over x: (power over flat) - 1 = c1 x + c_{3/2} x^{3/2} + c2 x^2 (+ c_{5/2} x^{5/2}); the tail is c_{3/2}, GR's 4 pi = 12.56637
+  harmonic     terms 1, 1.5, 2          c1 +0.0030, c_{3/2} +12.3014 = 0.9789 of 4 pi, c2 -26.997 (largest miss 5e-05 of the largest)
+  harmonic     terms 1, 1.5, 2, 2.5     c1 +0.0001, c_{3/2} +12.5374 = 0.9977 of 4 pi, c2 -32.839 (largest miss 3e-07 of the largest)
+  harmonic     terms 1.5, 2             c1 (none), c_{3/2} +12.4273 = 0.9889 of 4 pi, c2 -28.245 (largest miss 1e-04 of the largest)
+  harmonic     terms 1.5, 2, 2.5        c1 (none), c_{3/2} +12.5432 = 0.9982 of 4 pi, c2 -32.979 (largest miss 1e-06 of the largest)
+  the flow     terms 1, 1.5, 2          c1 +0.0049, c_{3/2} +12.1640 = 0.9680 of 4 pi, c2 -32.736 (largest miss 8e-05 of the largest)
+  the flow     terms 1, 1.5, 2, 2.5     c1 +0.0001, c_{3/2} +12.5558 = 0.9992 of 4 pi, c2 -42.433 (largest miss 4e-07 of the largest)
+  the flow     terms 1.5, 2             c1 (none), c_{3/2} +12.3718 = 0.9845 of 4 pi, c2 -34.795 (largest miss 2e-04 of the largest)
+  the flow     terms 1.5, 2, 2.5        c1 (none), c_{3/2} +12.5630 = 0.9997 of 4 pi, c2 -42.608 (largest miss 1e-06 of the largest)
+  the control  terms 1, 1.5, 2          c1 +0.0004, c_{3/2} +6.2609 = 0.4982 of 4 pi, c2 -10.024 (largest miss 1e-05 of the largest)
+  the control  terms 1, 1.5, 2, 2.5     c1 -0.0001, c_{3/2} +6.3003 = 0.5014 of 4 pi, c2 -10.997 (largest miss 3e-07 of the largest)
+  the control  terms 1.5, 2             c1 (none), c_{3/2} +6.2791 = 0.4997 of 4 pi, c2 -10.204 (largest miss 4e-05 of the largest)
+  the control  terms 1.5, 2, 2.5        c1 (none), c_{3/2} +6.2961 = 0.5010 of 4 pi, c2 -10.896 (largest miss 1e-06 of the largest)
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldTail_2026-12-12_12-46-57
