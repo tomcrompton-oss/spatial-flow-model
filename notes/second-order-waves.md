@@ -556,8 +556,106 @@ of the second-order quadrupole as Fock's closed form does. That is the share wor
 limited by the extrapolation in width. The design's way A, subtracting the singular part at each body, would remove
 that limit and is the way to take if a page needs more than three figures.
 
-Run: `logs/modelChecks/secondOrderWaveGrid_2026-12-13_21-32-47` (both ratios, about 40 minutes); its output is in
-`notes/review/scratch/second_order_wave_grid.txt`.
+Run: `logs/modelChecks/secondOrderWaveGrid_2026-12-13_21-32-47`, from the study's first form (both ratios, with the
+check of $R_n$, about 40 minutes). The full run of the second part gives the same near-zone numbers.
 
-**Not done.** Items 2 to 4 of the design: the other parts of $\Sigma$ on the grid, the $\ell = 2$ and $\ell = 3$ waves
-read far away with the grid's own retardation, the sum against eq. 449, and way A at the bodies.
+The second part, below, carries the other parts of the source the same way.
+
+## Step W6, second part: every part on the grid, the whole, and the retardation
+
+**What was done.** The same study, `studies/second_order_wave_grid.py`, now carries every field term of the source on
+the grid, split as W4 splits them:
+- $\Sigma$'s $c^{-4}$ terms, with both projections;
+- $\Sigma_k$'s $c^{-2}$ terms;
+- $\Sigma_{ab}$'s field stress;
+- the $V^2$ term.
+
+The groups are W4's:
+- **The bodies and the first-order field.** The smeared bodies' $V$, $V_i$ and their time derivatives, each pair
+  taken between the two bodies.
+- **The carried field's near zone.** As in the first part.
+- **The carried field's source.** $\Sigma_{ab}$'s cross stress, the source `engine/wave_field.py` uses.
+- **Each body's own $\hat W$ at the other.** Each body's own second-order field in harmonic coordinates, $m^2(nn -
+  \delta)/4\rho^2$, met by the other body's fields. It is softened within $w$ of its own body, where it meets only the
+  other body's smooth fields, so the softening goes away at zero width.
+- **Each body alone is left out.** The model drops it, since it moves rigidly with the body and radiates nothing,
+  and W4 found it gives 0.
+
+**The bodies' weights.** Each body's density in the other's metric, and Theorem 7's compact terms, are added exactly
+from W3. The point terms of the second derivatives at the other body, $\tfrac43 m_a\hat W_{kk}$ and $-\tfrac83
+m_aV_b\cdot v_a$, are not added: the smeared bodies' fields hold them.
+
+**Two poles.** Two pieces grow as $1/w$. Each is a smeared body's self-energy met by a smooth field, and each has an
+exact coefficient:
+- **Each body's own motion field met by its own potential:** $\sum_a \tfrac{16}{3}m_a^2v_a^2y_a^2/\sqrt\pi\,w$, as in
+  the first part.
+- **$-\tfrac{7}{2\pi}U_b|\nabla U_a|^2$, in the first-order field:** $-14\sum_a m_a^2m_by_a^2/\sqrt\pi\,w$.
+
+Both are taken away. A logarithm would need an odd power near a body, and the symmetric smeared body has none.
+
+**Results**, at $R_n = 4$, with the bodies taken to zero width through five widths:
+
+| Part | $A_2$, grid | $A_2$, W4 | $B_1$, grid | $B_1$, W4 |
+| --- | --- | --- | --- | --- |
+| **$X_1 = 0.5$** | | | | |
+| the bodies and the first-order field | $-0.2136$ | $-0.2095$ | $2.53068$ | $2.53059$ |
+| the carried field's near zone | $-3.7474$ | $-3.7500$ | $0.66660$ | $0.66667$ |
+| the carried field's source | $0.01983$ | $0.01984$ | $-0.01983$ | $-0.01984$ |
+| each body's own $\hat W$ at the other | $0.5842$ | $0.5833$ | $0$ | $0$ |
+| **the whole, and eq. 449** | $-3.35697$ | $-3.35636$ | $3.17744$ | $3.17741$ |
+| **$X_1 = 0.7$** | | | | |
+| the bodies and the first-order field | $-0.5731$ | $-0.5691$ | $2.60733$ | $2.60727$ |
+| the carried field's near zone | $-2.7148$ | $-2.7175$ | $0.77326$ | $0.77333$ |
+| the carried field's source | $0.03644$ | $0.03645$ | $-0.03644$ | $-0.03645$ |
+| each body's own $\hat W$ at the other | $0.3842$ | $0.3833$ | $0$ | $0$ |
+| **the whole, and eq. 449** | $-2.86720$ | $-2.86678$ | $3.34414$ | $3.34415$ |
+
+- **The whole agrees with eq. 449:** $A_2$ to $6\times10^{-4}$ and $4\times10^{-4}$, $B_1$ to $3\times10^{-5}$ and
+  $1\times10^{-5}$.
+- **Each part agrees with W4 to $4\times10^{-3}$ or better.** The parts' errors partly cancel in the whole. They come
+  mostly from the slow, first-power fall with the width in the field terms near the bodies, which the extrapolation
+  leaves at the $10^{-3}$ level.
+- **The fits' spread, carried through the ledger and added in size, is $9\times10^{-3}$ in $A_2$ and $6\times10^{-4}$
+  in $B_1$.** That is a cautious bound; the whole's actual errors are ten times smaller.
+- **The grid is converged.** A finer grid moves every value by $1\times10^{-4}$ or less.
+- **The answer does not depend on $R_n$, within the extrapolation's spread.** At equal masses, with $R_n = 8$, the
+  whole's $A_2$ is $-3.36338$, $6.4\times10^{-3}$ from $R_n = 4$, and $B_1$ moves by $6\times10^{-6}$. The shift is the
+  near zone's alone, as in the first part. Smearing changes the cross part of $\hat W$ far from the bodies at order
+  $w^2$, and with more of that region on the grid, its fits spread more ($1.2\times10^{-2}$ in $A_2$). So the smaller
+  near-zone radius is the better one here.
+
+**The retardation.** In the sum, the terms that carry the retardation are taken as Theorem 7 gives them: W3's
+$r^2/14$, $r^4/504$ and $r^2/189$ weights, and the $V^2$ term's time derivatives. The study's "retardation" part shows
+that the grid's own wave equation supplies them:
+- **The setup.** The smeared bodies' density in $(\ell, m) = (2, 2)$ and $(3, 3)$ is carried by `engine/wave_field.py`'s
+  `harmonicField`, the wave equation at one frequency by fourth-order differences with an outgoing edge, at six values
+  of $k$.
+- **The fit.** The far field, divided by the static moment, is fitted as $1 - ak^2 + bk^4$.
+- **The result.** $a$ comes out as $M_{\ell+4}/2(2\ell+3)M_{\ell+2}$ to $10^{-9}$, and $b$ as
+  $M_{\ell+6}/8(2\ell+3)(2\ell+5)M_{\ell+2}$ to $5\times10^{-9}$, where $M_n = \int r^n\sigma_{\ell m}\,dr$. For a point
+  at $y$ these are $y^2/14$ and $y^4/504$ for $\ell = 2$, and $y^2/18$ for $\ell = 3$: Theorem 7's weights.
+
+So the retardation the grid's wave would put on each piece is the one the sum uses.
+
+**What this shows.** The second-order quadrupole, and with it the flux of W5, comes out of the model's own pieces:
+- the smeared bodies;
+- the carried field solved by its own Poisson step;
+- the closed-form one-body fields;
+- the grid's wave equation for the retardation.
+
+It matches general relativity's eq. 449 to better than $10^{-3}$ at two mass ratios. The bodies' regularization agrees
+too: smeared bodies taken to zero width give Hadamard's partie finie at this order, with the two self-energy poles
+known exactly, which is the design's question 2 answered by way B.
+
+Runs: `logs/modelChecks/secondOrderWaveGrid_2026-12-13_23-24-33` (both ratios, about 30 minutes),
+`logs/modelChecks/secondOrderWaveGrid_2026-12-13_23-25-55` (the retardation, seconds), and
+`logs/modelChecks/secondOrderWaveGrid_2026-12-13_23-52-51` (the check of $R_n$, about 25 minutes). Their outputs are in `notes/review/scratch/second_order_wave_grid.txt`, `second_order_wave_retardation.txt` and
+`second_order_wave_grid_rn.txt`.
+
+**Not done.**
+- **Way A at the bodies.** Subtracting the singular part instead of smearing would give more figures. Nothing here
+  needs them.
+- **The whole time series.** The pieces are read one at a time at their leading order in $k$, not as one time series
+  stepped on the grid. A stepped run would have to read the $x^2$ term at $10^{-6}$ of the wave, which is the reason
+  the design goes piece by piece.
+- **The two pieces of $f_2$ taken from general relativity** (W5).

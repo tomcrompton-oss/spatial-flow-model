@@ -1,0 +1,9 @@
+THE SECOND-ORDER QUADRUPOLE FROM THE MODEL'S OWN FIELDS ON A GRID (step W6 of notes/second-order-waves.md)
+method: Gaussian bodies of widths 0.1 0.075 0.05 0.0375 0.025, each with L = 3.2/w (2L x 4L rings) and radial step w/25; W's cross part by Poisson's equation mode by mode (fourth-order radial sums); Sigma's field terms on rings inside R_n = 4 (Gauss-Legendre in theta, even in phi, Simpson in r), the finite part beyond from step W3's far expansion; the two self-energy poles taken away exactly, the rest fitted as c0 + c1 w + c2 w^2 and read at w = 0; the bodies' weights exact (W3), without the point terms the smeared fields hold
+
+RETARDATION FROM THE GRID'S WAVE EQUATION (X1 = 0.7, Gaussian bodies of width 0.1): the far field's k^2 and k^4 coefficients against the expansion of j_l (Theorem 7's weights)
+  radial step 0.010, l = 2: static 1.000000001; k^2 0.031428629 against 0.031428629 (3.3e-10); k^4 0.000482934 against 0.000482938 (-4.6e-09)
+  radial step 0.010, l = 3: static 1.000000002; k^2 0.037222273 against 0.037222272 (7.6e-10); k^4 0.000542675 against 0.000542679 (-4.3e-09)
+  radial step 0.005, l = 2: static 1.000000000; k^2 0.031428629 against 0.031428629 (-2.9e-10); k^4 0.000482934 against 0.000482938 (-4.6e-09)
+  radial step 0.005, l = 3: static 1.000000000; k^2 0.037222272 against 0.037222272 (-2.3e-10); k^4 0.000542675 against 0.000542679 (-4.1e-09)
+

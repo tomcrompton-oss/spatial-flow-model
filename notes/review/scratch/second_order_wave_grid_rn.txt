@@ -1,0 +1,28 @@
+X1 = 0.500, nu = 0.2500
+  width 0.1000 (L 32, step 0.00400, R_n 4.0412, 14s): first S.Y 0 -0.2474098  first S.Y 1 -0.2375818  first S.V 1 0.4683107  first K.M 1 -0.0275181  first VV.Y 0 -0.2772013  near S.Y 0 -0.9717939  near S.Y 1 -0.8319898  near S.V 1 0.2148740  source AB.Y 0 -0.0283615  ownW S.Y 0 0.0876154  ownW S.Y 1 0.0876154  ownW S.V 1 0.0000000
+  width 0.0750 (L 43, step 0.00300, R_n 4.0434, 27s): first S.Y 0 -0.2989106  first S.Y 1 -0.2888338  first S.V 1 0.4639518  first K.M 1 -0.0282149  first VV.Y 0 -0.2705381  near S.Y 0 -0.9787295  near S.Y 1 -0.8363422  near S.V 1 0.2019056  source AB.Y 0 -0.0276798  ownW S.Y 0 0.1011561  ownW S.Y 1 0.1011561  ownW S.V 1 0.0000000
+  width 0.0500 (L 64, step 0.00200, R_n 4.0438, 71s): first S.Y 0 -0.3481465  first S.Y 1 -0.3378837  first S.V 1 0.4608325  first K.M 1 -0.0287357  first VV.Y 0 -0.2657075  near S.Y 0 -0.9994187  near S.Y 1 -0.8551347  near S.V 1 0.1895415  source AB.Y 0 -0.0271856  ownW S.Y 0 0.1154509  ownW S.Y 1 0.1154509  ownW S.V 1 0.0000000
+  width 0.0375 (L 85, step 0.00150, R_n 4.0184, 183s): first S.Y 0 -0.3717234  first S.Y 1 -0.3613939  first S.V 1 0.4597395  first K.M 1 -0.0289226  first VV.Y 0 -0.2640025  near S.Y 0 -1.0149484  near S.Y 1 -0.8699901  near S.V 1 0.1835897  source AB.Y 0 -0.0270111  ownW S.Y 0 0.1228450  ownW S.Y 1 0.1228450  ownW S.V 1 0.0000000
+  width 0.0250 (L 128, step 0.00100, R_n 4.0341, 656s): first S.Y 0 -0.3945150  first S.Y 1 -0.3841372  first S.V 1 0.4589583  first K.M 1 -0.0290577  first VV.Y 0 -0.2627801  near S.Y 0 -1.0341883  near S.Y 1 -0.8887451  near S.V 1 0.1777928  source AB.Y 0 -0.0268860  ownW S.Y 0 0.1303837  ownW S.Y 1 0.1303837  ownW S.V 1 0.0000000
+  at zero width (spread of the fits):
+    first    S.Y 0 -0.438499 (1e-03)  S.Y 1 -0.428070 (1e-03)  S.V 1 0.458325 (1e-05)  K.M 1 -0.029199 (4e-05)  VV.Y 0 -0.261699 (1e-04)
+    near     S.Y 0 -1.082754 (8e-04)  S.Y 1 -0.936848 (9e-04)  S.V 1 0.166650 (2e-05)
+    source   AB.Y 0 -0.026775 (1e-05)
+    ownW     S.Y 0 0.146048 (2e-04)  S.Y 1 0.146048 (2e-04)  S.V 1 0.000000 (8e-10)
+  part                                         A2, grid       A2, W4     B1, grid       B1, W4
+  the bodies and the first-order field         -0.21360     -0.20953      2.53068      2.53059
+  the carried field's near zone                -3.74739     -3.75000      0.66660      0.66667
+  the carried field's source                    0.01983      0.01984     -0.01983     -0.01984
+  each body's own W at the other                0.58419      0.58333      0.00000      0.00000
+  the whole (and the review, eq. 449)          -3.35697     -3.35636      3.17744      3.17741
+  the whole less the review: A2 -6.1e-04, B1 3.0e-05; the fits' spread carried through: A2 9.2e-03, B1 5.9e-04
+  check at width 0.05: a finer grid (step / 1.5, L x 1.5) moves the values by at most 1.1e-04 (near S.Y 1)
+  width 0.1000 (L 32, step 0.00400, R_n 8.1007, 5s): first S.Y 0 -0.2474098  first S.Y 1 -0.2375818  first S.V 1 0.4683100  first K.M 1 -0.0275181  first VV.Y 0 -0.2772006  near S.Y 0 -1.0674527  near S.Y 1 -0.9276485  near S.V 1 0.2148733  source AB.Y 0 -0.0283614  ownW S.Y 0 0.0876154  ownW S.Y 1 0.0876154  ownW S.V 1 0.0000000
+  width 0.0750 (L 43, step 0.00300, R_n 8.0184, 18s): first S.Y 0 -0.2989106  first S.Y 1 -0.2888338  first S.V 1 0.4639511  first K.M 1 -0.0282149  first VV.Y 0 -0.2705374  near S.Y 0 -1.0313954  near S.Y 1 -0.8890081  near S.V 1 0.2019050  source AB.Y 0 -0.0276797  ownW S.Y 0 0.1011561  ownW S.Y 1 0.1011561  ownW S.V 1 0.0000000
+  width 0.0500 (L 64, step 0.00200, R_n 8.0419, 65s): first S.Y 0 -0.3481465  first S.Y 1 -0.3378837  first S.V 1 0.4608317  first K.M 1 -0.0287357  first VV.Y 0 -0.2657069  near S.Y 0 -1.0229585  near S.Y 1 -0.8786744  near S.V 1 0.1895409  source AB.Y 0 -0.0271855  ownW S.Y 0 0.1154509  ownW S.Y 1 0.1154509  ownW S.V 1 0.0000000
+  width 0.0375 (L 85, step 0.00150, R_n 8.0430, 186s): first S.Y 0 -0.3717234  first S.Y 1 -0.3613939  first S.V 1 0.4597387  first K.M 1 -0.0289226  first VV.Y 0 -0.2640019  near S.Y 0 -1.0282744  near S.Y 1 -0.8833160  near S.V 1 0.1835891  source AB.Y 0 -0.0270111  ownW S.Y 0 0.1228450  ownW S.Y 1 0.1228450  ownW S.V 1 0.0000000
+  width 0.0250 (L 128, step 0.00100, R_n 8.0368, 668s): first S.Y 0 -0.3945150  first S.Y 1 -0.3841373  first S.V 1 0.4589576  first K.M 1 -0.0290577  first VV.Y 0 -0.2627794  near S.Y 0 -1.0400783  near S.Y 1 -0.8946350  near S.V 1 0.1777921  source AB.Y 0 -0.0268860  ownW S.Y 0 0.1303837  ownW S.Y 1 0.1303837  ownW S.V 1 0.0000000
+  check of R_n: at zero width, R_n = 8 gives A2 -3.36338 and B1 3.17744, -6.4e-03 and -6.4e-06 from R_n = 4
+  (1492s)
+
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderWaveGrid_2026-12-13_23-52-51

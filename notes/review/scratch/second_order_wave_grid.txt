@@ -1,45 +1,43 @@
 X1 = 0.500, nu = 0.2500
-  near-zone radius 4
-     width     L     step       R_n   alpha cross    beta cross  alpha motion   beta motion
-    0.1000    32  0.00400    4.0412   -0.97179392    0.00000000    0.13980414    0.21487395   (17s)
-    0.0750    43  0.00300    4.0434   -0.97872945    0.00000000    0.14238720    0.20190564   (25s)
-    0.0500    64  0.00200    4.0438   -0.99941873    0.00000000    0.14428405    0.18954151   (56s)
-    0.0375    85  0.00150    4.0184   -1.01494843    0.00000000    0.14495829    0.18358967   (141s)
-    0.0250   128  0.00100    4.0341   -1.03418832    0.00000000    0.14544325    0.17779275   (504s)
-  at zero width (spread of the fits): alpha cross -1.08275 (8e-04), alpha motion 0.14591 (9e-05), beta motion 0.16665 (2e-05), beta cross -0.00000
-  the near zone's share: A2 -3.74739 (step W4, from Fock's W: -3.75000; difference 2.6e-03), B1 0.66660 (W4: 0.66667; difference -6.5e-05)
-  check at width 0.05: a finer grid (step / 1.5, L x 1.5) moves alpha cross by 1.1e-04, alpha motion by 4.1e-07, beta motion by -3.5e-07
-  near-zone radius 8
-     width     L     step       R_n   alpha cross    beta cross  alpha motion   beta motion
-    0.1000    32  0.00400    8.1007   -1.06745266   -0.00000000    0.13980416    0.21487333   (3s)
-    0.0750    43  0.00300    8.0184   -1.03139536    0.00000000    0.14238722    0.20190504   (11s)
-    0.0500    64  0.00200    8.0419   -1.02295848   -0.00000000    0.14428406    0.18954090   (45s)
-    0.0375    85  0.00150    8.0430   -1.02827435   -0.00000000    0.14495831    0.18358906   (133s)
-    0.0250   128  0.00100    8.0368   -1.04007826   -0.00000000    0.14544327    0.17779214   (505s)
-  at zero width (spread of the fits): alpha cross -1.08436 (3e-03), alpha motion 0.14591 (9e-05), beta motion 0.16665 (2e-05), beta cross -0.00000
-  check of R_n: at zero width, R_n = 8 gives A2 -3.75380 and B1 0.66660, -6.4e-03 and -2.5e-06 from R_n = 4 (at one width the two differ by order w^2, the smeared bodies' change to the far field)
-  (1138s)
+  width 0.1000 (L 32, step 0.00400, R_n 4.0412, 13s): first S.Y 0 -0.2474098  first S.Y 1 -0.2375818  first S.V 1 0.4683107  first K.M 1 -0.0275181  first VV.Y 0 -0.2772013  near S.Y 0 -0.9717939  near S.Y 1 -0.8319898  near S.V 1 0.2148740  source AB.Y 0 -0.0283615  ownW S.Y 0 0.0876154  ownW S.Y 1 0.0876154  ownW S.V 1 0.0000000
+  width 0.0750 (L 43, step 0.00300, R_n 4.0434, 28s): first S.Y 0 -0.2989106  first S.Y 1 -0.2888338  first S.V 1 0.4639518  first K.M 1 -0.0282149  first VV.Y 0 -0.2705381  near S.Y 0 -0.9787295  near S.Y 1 -0.8363422  near S.V 1 0.2019056  source AB.Y 0 -0.0276798  ownW S.Y 0 0.1011561  ownW S.Y 1 0.1011561  ownW S.V 1 0.0000000
+  width 0.0500 (L 64, step 0.00200, R_n 4.0438, 82s): first S.Y 0 -0.3481465  first S.Y 1 -0.3378837  first S.V 1 0.4608325  first K.M 1 -0.0287357  first VV.Y 0 -0.2657075  near S.Y 0 -0.9994187  near S.Y 1 -0.8551347  near S.V 1 0.1895415  source AB.Y 0 -0.0271856  ownW S.Y 0 0.1154509  ownW S.Y 1 0.1154509  ownW S.V 1 0.0000000
+  width 0.0375 (L 85, step 0.00150, R_n 4.0184, 198s): first S.Y 0 -0.3717234  first S.Y 1 -0.3613939  first S.V 1 0.4597395  first K.M 1 -0.0289226  first VV.Y 0 -0.2640025  near S.Y 0 -1.0149484  near S.Y 1 -0.8699901  near S.V 1 0.1835897  source AB.Y 0 -0.0270111  ownW S.Y 0 0.1228450  ownW S.Y 1 0.1228450  ownW S.V 1 0.0000000
+  width 0.0250 (L 128, step 0.00100, R_n 4.0341, 674s): first S.Y 0 -0.3945150  first S.Y 1 -0.3841372  first S.V 1 0.4589583  first K.M 1 -0.0290577  first VV.Y 0 -0.2627801  near S.Y 0 -1.0341883  near S.Y 1 -0.8887451  near S.V 1 0.1777928  source AB.Y 0 -0.0268860  ownW S.Y 0 0.1303837  ownW S.Y 1 0.1303837  ownW S.V 1 0.0000000
+  at zero width (spread of the fits):
+    first    S.Y 0 -0.438499 (1e-03)  S.Y 1 -0.428070 (1e-03)  S.V 1 0.458325 (1e-05)  K.M 1 -0.029199 (4e-05)  VV.Y 0 -0.261699 (1e-04)
+    near     S.Y 0 -1.082754 (8e-04)  S.Y 1 -0.936848 (9e-04)  S.V 1 0.166650 (2e-05)
+    source   AB.Y 0 -0.026775 (1e-05)
+    ownW     S.Y 0 0.146048 (2e-04)  S.Y 1 0.146048 (2e-04)  S.V 1 0.000000 (8e-10)
+  part                                         A2, grid       A2, W4     B1, grid       B1, W4
+  the bodies and the first-order field         -0.21360     -0.20953      2.53068      2.53059
+  the carried field's near zone                -3.74739     -3.75000      0.66660      0.66667
+  the carried field's source                    0.01983      0.01984     -0.01983     -0.01984
+  each body's own W at the other                0.58419      0.58333      0.00000      0.00000
+  the whole (and the review, eq. 449)          -3.35697     -3.35636      3.17744      3.17741
+  the whole less the review: A2 -6.1e-04, B1 3.0e-05; the fits' spread carried through: A2 9.2e-03, B1 5.9e-04
+  check at width 0.05: a finer grid (step / 1.5, L x 1.5) moves the values by at most 1.1e-04 (near S.Y 1)
+  (842s)
 
 X1 = 0.700, nu = 0.2100
-  near-zone radius 4
-     width     L     step       R_n   alpha cross    beta cross  alpha motion   beta motion
-    0.1000    32  0.00400    4.0412   -0.74490607   -0.00000000    0.23111804    0.19774610   (3s)
-    0.0750    43  0.00300    4.0434   -0.74356271   -0.00000000    0.23430825    0.18801656   (11s)
-    0.0500    64  0.00200    4.0438   -0.75364738   -0.00000000    0.23663744    0.17887573   (43s)
-    0.0375    85  0.00150    4.0184   -0.76300054   -0.00000000    0.23746272    0.17452966   (128s)
-    0.0250   128  0.00100    4.0341   -0.77544159   -0.00000000    0.23805543    0.17033453   (493s)
-  at zero width (spread of the fits): alpha cross -0.80870 (7e-04), alpha motion 0.23860 (9e-05), beta motion 0.16238 (2e-05), beta cross -0.00000
-  the near zone's share: A2 -2.71476 (step W4, from Fock's W: -2.71747; difference 2.7e-03), B1 0.77326 (W4: 0.77333; difference -7.5e-05)
-  check at width 0.05: a finer grid (step / 1.5, L x 1.5) moves alpha cross by 8.9e-05, alpha motion by 4.6e-07, beta motion by -2.9e-07
-  near-zone radius 8
-     width     L     step       R_n   alpha cross    beta cross  alpha motion   beta motion
-    0.1000    32  0.00400    8.1007   -0.82529037   -0.00000000    0.23111805    0.19774558   (3s)
-    0.0750    43  0.00300    8.0184   -0.78781930   -0.00000000    0.23430827    0.18801605   (12s)
-    0.0500    64  0.00200    8.0419   -0.77342846   -0.00000000    0.23663746    0.17887522   (46s)
-    0.0375    85  0.00150    8.0430   -0.77419871   -0.00000000    0.23746273    0.17452914   (134s)
-    0.0250   128  0.00100    8.0368   -0.78039108   -0.00000000    0.23805545    0.17033402   (506s)
-  at zero width (spread of the fits): alpha cross -0.81005 (3e-03), alpha motion 0.23860 (9e-05), beta motion 0.16238 (2e-05), beta cross -0.00000
-  check of R_n: at zero width, R_n = 8 gives A2 -2.72117 and B1 0.77326, -6.4e-03 and -2.5e-06 from R_n = 4 (at one width the two differ by order w^2, the smeared bodies' change to the far field)
-  (1127s)
+  width 0.1000 (L 32, step 0.00400, R_n 4.0412, 15s): first S.Y 0 -0.4033569  first S.Y 1 -0.3929649  first S.V 1 0.3304401  first K.M 1 -0.0297024  first VV.Y 0 -0.3405182  near S.Y 0 -0.7449061  near S.Y 1 -0.5137880  near S.V 1 0.1977461  source AB.Y 0 -0.0431678  ownW S.Y 0 0.0402724  ownW S.Y 1 0.0402724  ownW S.V 1 0.0000000
+  width 0.0750 (L 43, step 0.00300, R_n 4.0434, 27s): first S.Y 0 -0.4424045  first S.Y 1 -0.4318060  first S.V 1 0.3273644  first K.M 1 -0.0302040  first VV.Y 0 -0.3339974  near S.Y 0 -0.7435627  near S.Y 1 -0.5092545  near S.V 1 0.1880166  source AB.Y 0 -0.0423732  ownW S.Y 0 0.0494302  ownW S.Y 1 0.0494302  ownW S.V 1 0.0000000
+  width 0.0500 (L 64, step 0.00200, R_n 4.0438, 72s): first S.Y 0 -0.4791632  first S.Y 1 -0.4684115  first S.V 1 0.3251634  first K.M 1 -0.0305790  first VV.Y 0 -0.3292798  near S.Y 0 -0.7536474  near S.Y 1 -0.5170099  near S.V 1 0.1788757  source AB.Y 0 -0.0417988  ownW S.Y 0 0.0592531  ownW S.Y 1 0.0592531  ownW S.V 1 0.0000000
+  width 0.0375 (L 85, step 0.00150, R_n 4.0184, 189s): first S.Y 0 -0.4965268  first S.Y 1 -0.4857202  first S.V 1 0.3243922  first K.M 1 -0.0307137  first VV.Y 0 -0.3276166  near S.Y 0 -0.7630005  near S.Y 1 -0.5255378  near S.V 1 0.1745297  source AB.Y 0 -0.0415964  ownW S.Y 0 0.0643838  ownW S.Y 1 0.0643838  ownW S.V 1 0.0000000
+  width 0.0250 (L 128, step 0.00100, R_n 4.0341, 665s): first S.Y 0 -0.5131377  first S.Y 1 -0.5022915  first S.V 1 0.3238410  first K.M 1 -0.0308111  first VV.Y 0 -0.3264247  near S.Y 0 -0.7754416  near S.Y 1 -0.5373862  near S.V 1 0.1703345  source AB.Y 0 -0.0414514  ownW S.Y 0 0.0696438  ownW S.Y 1 0.0696438  ownW S.V 1 0.0000000
+  at zero width (spread of the fits):
+    first    S.Y 0 -0.544724 (9e-04)  S.Y 1 -0.533838 (9e-04)  S.V 1 0.323394 (7e-06)  K.M 1 -0.030913 (3e-05)  VV.Y 0 -0.325385 (1e-04)
+    near     S.Y 0 -0.808701 (7e-04)  S.Y 1 -0.570099 (8e-04)  S.V 1 0.162384 (2e-05)
+    source   AB.Y 0 -0.041326 (1e-05)
+    ownW     S.Y 0 0.080680 (2e-04)  S.Y 1 0.080680 (2e-04)  S.V 1 0.000000 (1e-09)
+  part                                         A2, grid       A2, W4     B1, grid       B1, W4
+  the bodies and the first-order field         -0.57308     -0.56910      2.60733      2.60727
+  the carried field's near zone                -2.71476     -2.71747      0.77326      0.77333
+  the carried field's source                    0.03644      0.03645     -0.03644     -0.03645
+  each body's own W at the other                0.38419      0.38333      0.00000      0.00000
+  the whole (and the review, eq. 449)          -2.86720     -2.86678      3.34414      3.34415
+  the whole less the review: A2 -4.1e-04, B1 -7.5e-06; the fits' spread carried through: A2 9.2e-03, B1 5.6e-04
+  check at width 0.05: a finer grid (step / 1.5, L x 1.5) moves the values by at most 8.9e-05 (near S.Y 1)
+  (833s)
 
-written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderWaveGrid_2026-12-13_21-32-47
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderWaveGrid_2026-12-13_23-24-33
