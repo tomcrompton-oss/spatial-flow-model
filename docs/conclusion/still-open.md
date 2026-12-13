@@ -59,9 +59,9 @@ The pages of Parts 1 to 7 each say where their own model stops. This page gather
 - **The second order beyond Newton.** There, space from the flow alone lacks a part made by the field's own stress,
   and a binary moves as in Wilson and Mathews' approximation: its energy is off by about a quarter of the coefficient
   for equal masses, and a neutron-star binary's timing by about 5 of the waves' cycles. The field the model carries
-  holds the missing part, and fed back (step 5.3) it makes the bodies' motion general relativity's. But the flow's
-  own terms at that order are taken from the literature, not worked out from the flow, and the waves' own source at
-  that order is not built. ([Part 5](../part5/index.md#the-second-order))
+  holds the missing part, and fed back (step 5.3) it makes the bodies' motion general relativity's. The flow's
+  own terms at that order follow from the same equations as at the first order. They are checked for a body in a
+  tide, but they are not solved for two bodies. The waves' own source at that order is not built. ([Part 5](../part5/index.md#the-second-order))
 - **One body in an expanding universe.** The seam round a star in Part 7 is exact for one body. Round two galaxies
   the outward flow needs paths of its own, with one number left to choose. A body that formed, with matter still
   falling round it, needs the clocks to run at different rates from place to place.

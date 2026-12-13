@@ -132,7 +132,7 @@ last statement is argued and not checked, as the table below says.
 | 1.3 and 4.2: spin | the river model (Kerr) | **Yes. Argued, and run for one body.** At the first order beyond Newton it is the momentum constraint with the bodies' spin as the source: the same part of the ball law as the moving potentials. Run: the swirl alone, with no twist, gives exact Kerr's frame dragging in the equatorial plane, to the first order in the spin (step 4.2). |
 | 5.1: the radiation reaction | the Burke–Thorne potential | **Partly.** The waves themselves come from Einstein's evolution equation for space, the part of the ball law the earlier steps didn't need. In step 5.1 the reaction's potential is taken from general relativity, not derived from the flow. |
 | 5.2: the waves carried, and the reaction read from them | space's own evolution equation | **Yes, at the leading order. Checked** (`studies/wave_field_reaction.py`, `studies/wave_field_eccentric.py`). The field the wave equation carries gives Burke and Thorne's potential at the bodies. At the first order beyond Newton the waves are carried too, but the orbit is drained at the rate they carry, as a balance. The pull at the bodies at that order is not built. At the second order the same field, near the bodies, is the part of space the flow lacks (`studies/second_order_field.py`). |
-| 5.3: the near zone fed back | general relativity's second-order Hamiltonian | **Yes, for the field's part. Checked** (`studies/second_order_feedback.py`). The field's pull is worked out from its own source, and with it the flow's Hamiltonian becomes general relativity's term by term. The flow's own second-order terms (Wilson and Mathews') are taken from the literature, not derived. |
+| 5.3: the near zone fed back | general relativity's second-order Hamiltonian | **Yes, for the field's part. Checked** (`studies/second_order_feedback.py`). The field's pull is worked out from its own source, and with it the flow's Hamiltonian becomes general relativity's term by term. The flow's own second-order terms come from the same equations as the first order's (`studies/second_order_flow.py`, for a body in a tide); for two bodies they are argued, not solved. |
 
 ## What is left
 
@@ -141,8 +141,9 @@ last statement is argued and not checked, as the table below says.
 - **Space at rest far from the bodies.** Steps 1.1, 2.1 and 3.2 all use it. It is a condition on the flow, put in.
 - **The radiation reaction beyond the leading order**, for now. At the leading order it is read from the carried
   waves (step 5.2). At the next order the orbit is drained at the waves' rate, as a balance.
-- **The flow's own terms at the second order beyond Newton.** They are taken as Wilson and Mathews', from the
-  literature. The part of space that the field's own stress makes is not among the things put in: the field the model
+- **The flow's own terms at the second order beyond Newton, for two bodies.** They follow from the same equations as
+  the first order's, and are checked for a body in a tide. For two bodies they are argued to be Wilson and Mathews',
+  not solved. The part of space that the field's own stress makes is not among the things put in: the field the model
   carries supplies it (step 5.3).
 - **The ball law itself**, for what the bodies' own fields don't give: the nonlinearity between them (checked below
   for bodies at rest). It is Einstein's equation, so none of this derives general relativity from the flow without

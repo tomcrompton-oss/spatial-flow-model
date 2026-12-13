@@ -144,7 +144,8 @@ as in Wilson and Mathews' approximation, not general relativity. Near the bodies
 bodies is added to the space they move in. Its pull, worked out from the field's source, is a known shape and three
 numbers found by integrating over the field, and with it the flow's Hamiltonian becomes general relativity's at the
 second order, term by term. A circle's energy and an eccentric orbit's turning then match general relativity's. The
-flow's own second-order terms are taken from the literature, and the waves' own source at that order is not built.
+flow's own second-order terms come from the same equations as the first order's, and are checked for a body in a
+tide but not solved for two bodies. The waves' own source at that order is not built.
 
 ## And Part 6
 

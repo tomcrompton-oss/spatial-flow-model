@@ -512,10 +512,26 @@ With the field fed back, the turning of the orbit is general relativity's to bet
 needs one of the three numbers that a circle does not, so this tests the feedback beyond step C's circles. Without the
 field, both the energy and the turning are Wilson and Mathews'.
 
-Two things are still taken as given. The flow's own terms at this order are taken from the literature, as the ones
-that space without the field's part gives, and not yet worked out from the flow. And the waves' own source at this
-order, which the field's energy and stress also enter, is not built, so the waves' timing at this order is the
-model's only through the orbit.
+**The flow at this order.** The flow's own terms at this order are not new rules. At the first order the model's
+rules are Einstein's equations, written in the time kept by clocks falling with space and split by job:
+- the ball law fixes how the flow spreads;
+- the momentum constraint fixes how it swirls;
+- the Hamiltonian constraint fixes space's scale.
+
+At the second order they are the same equations, one order further, with the carried field as the part of space the
+flow cannot make. Worked out for a body in a tide, they are general relativity's. They also show two things that were
+not obvious:
+- **The flow at this order is not built from products of the potentials, as at the first order.** It needs Poisson's
+  equation, solved with the flow's own stress as its source.
+- **It needs the carried field.** The field changes the rate of clocks, through the ball law, and so the flow. A
+  quarter of the flow's correction near a body in a tide comes that way.
+
+Without the carried field, the equations that remain cannot supply the field's part, and they give Wilson and
+Mathews' approximation. That is shown by an argument and checked in its pieces, not by solving for two bodies on a
+circle directly.
+
+The waves' own source at this order, which the field's energy and stress also enter, is not built. So the waves'
+timing at this order is the model's only through the orbit.
 
 ??? derivation "The second order, in more detail"
     At the second order, general relativity's space near the bodies gains $4\hat W_{ij}/c^4$, where
@@ -589,9 +605,10 @@ model's only through the orbit.
 - **The waves at the second order.** At that order the field's own energy and stress enter the waves' source too. The
   carried field could supply them by being solved a second time, from its own stress, but that is not built. So the
   model's own flux at that order is not computed.
-- **The flow at the second order.** The model's flow is built to the first order beyond Newton. At the second order
-  its own terms are taken from the literature, as the ones that space without the field's part gives (Wilson and
-  Mathews'). Working them out from the flow is not done.
+- **The flow at the second order, for two bodies.** The flow's rule at the second order is written down and checked
+  for a body in a tide. For two bodies it is argued to give Wilson and Mathews' terms without the carried field, but
+  the model does not yet solve it for two bodies on a circle. The averaging at each body is taken from general
+  relativity's practice.
 - **The near zone from the grid.** The field's pull at the second order is worked out from the carried field's source,
   as its instantaneous part near the bodies. The field stepped on the grid carries only the parts that radiate.
 - **Three dimensions.** The carried field is three-dimensional, but the simulation that moves particles works in a
@@ -605,7 +622,8 @@ wave_field_tail.py (the tail), wave_field_pn.py (the main wave's correction) and
 the circular orbits' $k$ with the formula's reaction). The second order: second_order_space.py (the part of space
 from the field's stress), second_order_field.py (the carried field against it), second_order_energy.py (a circle's
 energy without it), second_order_phasing.py (the timing) and, fed back, engine/second_order.py and
-second_order_feedback.py.*
+second_order_feedback.py; the flow's rule, second_order_flow.py and
+second_order_split.py.*
 
 !!! example "Going further"
     - [5.A Wave Flow in Flat Space](../rabbit-holes/wave-flow.md): why a wave across the plane needs curved space.

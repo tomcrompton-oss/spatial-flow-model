@@ -509,3 +509,76 @@ The tide's part of the second correction, $G_5'$, splits by where its source com
 $\hat W$ comes from the constraints, so this decides whether the flow alone, without the carried field, already
 gets part of $\hat X$. Splitting the tidal $\hat W$ into its TT part needs the global field, not a tidal expansion, so
 it is done in E2 on the two-body grids.
+
+## Step E2: what was found, and what was not done
+
+**The plan was cut down.** The plan above was to solve the rule's equations for two bodies on a circle, average the
+flow at each body, and find $E(\Omega)$ directly. That is several days of work, most of it the averaging at this
+order. It was replaced by an argument with two numerical checks. The argument shows that the rule without the
+carried field is Wilson and Mathews' truncation, whose energy step C has already found. The direct solve on a circle
+is not done.
+
+**The argument.** The rule is Einstein's equations in the slicing $N = 1$, split by job (step E). Take the carried
+field away and see what each part still supplies at $c^{-4}$:
+1. **The Hamiltonian constraint** fixes space's scale. Its linear part, $\partial_i\partial_jh_{ij} - \nabla^2h_{kk}$,
+   is zero for a TT term. So it neither sees nor supplies the TT part.
+2. **The momentum constraint** fixes the flow's curl. Its linear part, $\partial_j(K_{ij} - \delta_{ij}K)$, is zero
+   for a TT term too. The same holds.
+3. **The rest of $\hat W$, $\hat W - \hat W^{\rm TT}$,** is $(1 - \Pi)$ of its source. Every such term has the form
+   $\partial_i\xi_j + \partial_j\xi_i + f\delta_{ij}$, a change of coordinates and of scale. So the constraints and the
+   choice of coordinates supply it. This is an identity in Fourier space.
+4. **The ball law** fixes the flow's divergence and, through it, the clocks (step E1). It is linear in space's
+   $c^{-4}$ part. So without the carried field it gives $\hat X - \hat X^{\rm TT}$, where
+   $\nabla^2\hat X^{\rm TT} = \hat W^{\rm TT}_{ij}\partial_i\partial_jV$.
+
+So the rule without the carried field is general relativity less $\hat W^{\rm TT}$ and less what it makes in the
+clocks and the flow. That is what step C's $H_{\rm TT}$ takes away: ADM's lapse also loses its $h^{\rm TT}$ term in
+Wilson and Mathews' truncation. And step A item 2 showed that $\hat W$ does not depend on the slicing at $c^{-4}$. So
+the rule without the carried field is Wilson and Mathews' truncation, in another slicing, and its circle energy is
+$e_2 = -2.1120$ for equal masses. With the carried field, it is general relativity.
+
+**The numerical checks.** Built as `studies/second_order_split.py`, with the point field added to
+`engine/second_order.py` (`crossField`). The run is `logs/modelChecks/secondOrderSplit_2026-12-13_15-00-32/`, with
+the output in `notes/review/scratch/second_order_split.txt`. Two bodies are a unit apart, with masses 1 and 1, and 1
+and 1/4.
+- **$\hat W$'s cross part, found point by point by quadrature over the cross stress, matches Fock's closed form** to
+  $10^{-5}$ to $10^{-4}$. Its TT part, from the same quadrature with the TT kernel, is traceless to $10^{-15}$. It is
+  transverse to the quadrature's accuracy: its divergence is $10^{-4}$, where the whole field's is 0.27. The coarser
+  quadrature gives the same to 4 figures. So the carried field's near zone can now be had point by point, not only in
+  integrals.
+- **The TT part is a large share of the clocks' source**, $\hat W_{ij}\partial_i\partial_jV$. At the midpoint it is
+  exactly $3/8$, for both mass ratios. At the other points it runs from about a half to 1.2: there the rest of
+  $\hat W$ pulls the other way. A share at a point depends on the
+  coordinates, but it shows that the flow's second correction does depend on the carried field. Feeding the field
+  into space alone, and keeping the first-order flow, would not be enough. Model 5.3, which adds the field's energy
+  to the Hamiltonian, includes this.
+
+**What rests on what.**
+- **Shown:** the Hamiltonian and momentum constraints do not see the TT part; the rest of $\hat W$ is coordinates and
+  scale; $\hat W$ does not depend on the slicing (step A); and $H_{\rm TT}$ is ADM's less Wilson and Mathews', term by
+  term (model 5.3).
+- **Argued, not computed:** that the two truncations, ADM's with $h^{\rm TT} = 0$ and the model's rule without the
+  carried field, are the same theory at this order. The direct check is the plan's circle solve, which is not done.
+
+## Step E3: a rule of products
+
+The narrower rule is the first-order recipe read literally: each body's field, set in the others' clocks and
+rulers, plus products of potentials, with no Poisson solves. Step E1 gives its size in the flow: for a body in a tide,
+the tidal part of the flow's second correction is $\tfrac{145}{48}$ instead of $\tfrac{117}{48}$, 24% too large. A
+gauge-invariant size, such as a circle's energy, cannot be found. Without $\hat W$'s scale part, the rule breaks the
+Hamiltonian constraint ($R_{ij}$ fails in step E1). So it is not a consistent truncation and has no Hamiltonian of its
+own. So the narrow rule is not a candidate model. It shows only that the flow at the second order needs Poisson's
+equation, which the rule from Einstein's equations has.
+
+## Where step E leaves the model
+
+- **The flow's own rule at the second order is written down:** Einstein's equations in the free-fall slicing, split by
+  job, as at the first order.
+- **Without the carried field it is Wilson and Mathews' truncation,** by the argument in E2, not by a direct solve.
+  With the field it is general relativity at this order, which is model 5.3.
+- **The flow's second correction is not local.** It needs Poisson's equation, and it needs the carried field through
+  the clocks.
+- **Not done:**
+  - the direct solve for two bodies on a circle;
+  - the averaging (Hadamard's) at this order, which is taken from general relativity's practice;
+  - the waves' own source at this order.

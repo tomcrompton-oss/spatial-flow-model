@@ -158,6 +158,19 @@ class CrossStress:
     return -self.m1*self.m2*(d12 + d12.transpose(0, 2, 1))
 
 
+def crossField(m1, m2, y1, y2, x, tt=True, ball=0.1, **quadrature):
+  """W's cross part at the point x (G = 1), by quadrature over the cross stress: tt=True its TT part,
+  4 pi integral K(x - y) : Cx(y) d^3y, the carried field's near zone; tt=False the whole, integral Cx(y)/|x - y| d^3y,
+  which is Fock's closed form (CrossStress.W). x must be at least 4 ball from each body"""
+  b = CrossStress(m1, m2, y1, y2)
+  x = np.asarray(x, float)
+  if tt:
+    f = lambda P: 4*math.pi*np.einsum('nijkl,nkl->nij', ttKernel(x - P), b.Cx(P)).reshape(-1, 9)
+  else:
+    f = lambda P: (b.Cx(P)/np.linalg.norm(x - P, axis=1)[:, None, None]).reshape(-1, 9)
+  return integrateSpace(f, [b.y1, b.y2, x], ball=ball, **quadrature).reshape(3, 3)
+
+
 _CONSTANTS = {}
 
 
