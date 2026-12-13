@@ -117,7 +117,7 @@ remains to integrate against $\hat x_{ij}$ at $c^{-4}$ is:
 - **the field's energy:** $V|\nabla V|^2$, $\hat W_{ab}\partial_{ab}V$, $\nabla V\cdot\nabla\hat W_{kk}$, $(\partial_tV)^2$,
   $V_i\partial_t\partial_iV$ and $\partial_aV_b\,\partial_bV_a$;
 - **the other terms of Theorem 7:**
-  - $\tfrac{1}{14c^2}\tfrac{d^2}{dt^2}\int\hat x_{ij}r^2\Sigma$, whose Laplacian part becomes $-\tfrac{7}{\pi G}\int\hat x_{ij}V^2$;
+  - $\tfrac{1}{14c^2}\tfrac{d^2}{dt^2}\int\hat x_{ij}r^2\Sigma$, whose Laplacian part becomes $-\tfrac{1}{2\pi Gc^4}\tfrac{d^2}{dt^2}\,\mathrm{FP}\!\int\hat x_{ij}V^2$ (an earlier draft of this note had $-7/\pi G$, which was wrong);
   - the $\Sigma_k$ term with its first-order field terms;
   - the $\Sigma_{ab}$ term with the field's stress;
   - two compact Newtonian terms.
@@ -149,3 +149,44 @@ relativity. W4 then swaps in the model's own pieces:
 Each of those is already checked against its general relativity counterpart. So the model's own $f_2$ is expected to
 be general relativity's. The place where the model could still part from general relativity is not the waves' source
 but its construction: whether it keeps every term above, as the flow alone did not keep the field's part of space.
+
+
+## Step W3, first part: the test-mass limit, built and checked
+
+Built as `studies/second_order_quadrupole.py`. The run is `logs/modelChecks/secondOrderQuadrupole_2026-12-13_18-27-30/`, with the output in
+`notes/review/scratch/second_order_quadrupole.txt`. It takes about ten seconds.
+
+**How it works.** A light body $m_2$ is on a circle around a heavy one $m$, kept to first order in $m_2$. To that
+order the heavy body sits still at the centre, and its own field is round. So a time derivative acts only on the
+light body's fields, and the $V_i$ products drop out of $\Sigma$. W2's densities then leave sixteen pieces:
+- **Seven are compact,** at the light body: its density $\sigma$ (the point particle's, in the heavy body's metric),
+  $8V^2\sigma + 2\hat W_{kk}\sigma$, and Theorem 7's compact terms.
+- **Nine are the field's own energy and stress.**
+  - Eight need only the light body's potential $U_2$ beside known functions. They are done exactly: $U_2$ is
+    expanded in multipoles, the angles are integrated as monomials, and the radial powers are integrated with the
+    finite part.
+  - One needs the cross part of $\hat W$, Fock's $-mm_2(\partial_{1i}\partial_{2j} + \partial_{1j}\partial_{2i})
+    \ln(r_1 + r_2 + r_{12})$. Its Laplacian is checked against its source, and it is integrated numerically. It
+    falls off only as $1/r$, so its integrand tends to a constant, $8/5$, at large $r$. The finite part removes that
+    constant, and the integral is $-4/3$ to $4\times10^{-13}$ on refining.
+
+**The result.** With Kepler's law to the second order (eq. 373),
+$$A = 1 - \tfrac{1}{42}\gamma - \tfrac{461}{1512}\gamma^2,\qquad B = \tfrac{11}{21} + \tfrac{1607}{378}\gamma,$$
+exactly the review's eq. 449 with $\nu\to0$. The $y^{\langle i}v^{j\rangle}$ part is zero, as it must be below the
+radiation reaction. Keeping more multipoles (`LMAX=8`) changes nothing.
+
+**Where it comes from.** For $A$'s $\gamma^2$ coefficient, the bodies' terms give $+8587/1512$ (+5.68) and the
+field's own energy and stress give $-377/63$ (−5.98), against the total of −0.305. So the field's part is not a small
+correction: it is the whole answer less a near cancellation. For $B$'s $\gamma$ coefficient, the bodies give
+$479/378$ and the field gives $188/63$. The pieces the model already carries are among the field's terms:
+- the cross part of $\hat W$, which gives $-4/3$ and is the cross part of the model's carried near zone;
+- $\Sigma_{ab}$'s field stress, which gives $+8/63$ and is the cross stress the carried field is sourced by.
+
+**One thing the check settles.** $\hat W_{ab}\partial_{ab}V$ needs $\partial_{ab}V$ as a distribution, with its
+$-\tfrac{4\pi}{3}\delta_{ab}\delta$ at the light body, as the field equation gives it. The multipoles give that value,
+because their shells at $r = d$ cancel in this product. Taking the ordinary derivative instead would leave out
+$-\tfrac{2}{3}\gamma^2$ from $A$, and the check would fail.
+
+**Next: any mass ratio.** This adds the heavy body's motion, the two bodies' self terms with Hadamard's
+regularization, and the cross part of $\hat W$ with both bodies moving. The check is eq. 449 in full. After that,
+W4 puts the model's own pieces in, and W5 redoes the flux and the timing.
