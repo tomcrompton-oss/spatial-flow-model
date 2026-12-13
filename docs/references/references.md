@@ -299,6 +299,15 @@ Hawking effect in a water tank", *Physical Review Letters* 117, 121301 (2016).**
 Water flowing against waves in a tank makes a white hole's horizon for them. The waves are converted into pairs at a
 rate set by the flow's gradient there. [A White Hole's Horizon](../rabbit-holes/white-horizon.md).
 
+**R. Penrose, "Structure of space-time", in *Battelle Rencontres: 1967 Lectures in Mathematics and Physics*, edited
+by C. M. DeWitt and J. A. Wheeler (W. A. Benjamin, New York, 1968), pp. 121–235** ·
+**M. Simpson and R. Penrose, "Internal instability in a Reissner–Nordström black hole", *International Journal of
+Theoretical Physics* 7, 183–197 (1973).** [INSPIRE](https://inspirehep.net/literature/54001) ·
+[doi:10.1007/BF00792069](https://doi.org/10.1007/BF00792069)
+Light falling into a black hole with an inner horizon is squeezed without limit as it reaches that horizon, which
+should make the horizon unstable (Penrose, p. 222). Simpson and Penrose worked this through for a charged hole.
+[A White Hole's Horizon](../rabbit-holes/white-horizon.md).
+
 **E. Poisson and W. Israel, "Internal structure of black holes", *Physical Review D* 41, 1796–1809 (1990).**
 [doi:10.1103/PhysRevD.41.1796](https://doi.org/10.1103/PhysRevD.41.1796)
 Mass inflation: what falls into a spinning or charged black hole piles up at its inner horizon, where its energy

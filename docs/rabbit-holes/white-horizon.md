@@ -195,9 +195,10 @@ the approach curves slightly, one way from each side, so each side is 0.4% out i
 average matches the surface gravity.)*
 
 So inside every spinning black hole there is a horizon of the white hole's kind. Known physics finds the same
-runaway there. In 1968 Roger Penrose pointed out that light falling into a spinning hole is squeezed without limit at
-its inner horizon, and in 1990 Eric Poisson and Werner Israel showed that what falls in piles up there and its energy
-grows without limit. They called it *mass inflation*.
+runaway there. In 1968 Roger Penrose pointed out that light falling into a hole with an inner horizon is squeezed
+without limit as it reaches that horizon, and in 1973 he and Michael Simpson worked this through for a charged hole.
+In 1990 Eric Poisson and Werner Israel showed that what falls in piles up there and its energy grows without limit.
+They called it *mass inflation*.
 
 Unlike at a white hole, the river does not slow back below the speed of light at the inner horizon. In the equator its
 speed goes on rising all the way in. The gathering there comes from the twist and the shearing of space that the
@@ -215,4 +216,4 @@ squeezing, the spinning white hole against exact Kerr, and the inner horizon); t
 scripts/draw_diagrams.py.*
 
 !!! example "Going further"
-    - [References: white holes and inner horizons](../references/references.md#white-holes-and-inner-horizons): the papers on the white hole's instability, its quantum fields, the water-tank experiments and mass inflation.
+    - [References: white holes and inner horizons](../references/references.md#white-holes-and-inner-horizons): the papers on the white hole's instability, its quantum fields, the water-tank experiments, and the inner horizon's instability and mass inflation.
