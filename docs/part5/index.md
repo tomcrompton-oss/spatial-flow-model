@@ -486,16 +486,17 @@ the published Hamiltonian of Wilson and Mathews' approximation. The difference v
 one, as it must, because one body's space is exactly a rescaled flat space. For equal masses it is about a quarter of
 the coefficient.
 
-**The waves' timing.** Without the missing part the orbit at a given frequency is a little wider, so the waves carry
-energy away at a slightly different rate. Over a neutron-star binary's last minutes in a detector's band, from 10 Hz
-in the waves to the innermost stable orbit, the model as it stands makes about 2.5 more orbits than general relativity
-does. That is about 5 of the waves' cycles. A detector needs the phase to well under one cycle, so space built from
-the flow alone would be ruled out by the signals already seen.
+**The waves' timing.** Without the missing part the orbit at a given frequency is a little tighter, so the waves
+carry energy away a little more slowly. Over a neutron-star binary's last minutes in a detector's band, from 10 Hz in
+the waves to the innermost stable orbit, space built from the flow alone makes about 2.5 more orbits than general
+relativity does. That is about 5 of the waves' cycles. Detectors follow the phase of such signals to well under one
+cycle. So space from the flow alone would very likely be ruled out by the signals already seen, although that
+estimate takes the waves' own source to be general relativity's and starts lower than the observed signals do.
 
 **The field the model carries has the missing part.** The waves of the sections above are carried as a field, and
 near the bodies that field is not only waves. Its source is the bodies' motion and the stress between their fields,
 which is the same source as the missing part's. Solved for two bodies, the field near them matches general
-relativity's missing part, worked out in closed form, to 1 part in 10,000 at every point checked.
+relativity's missing part, worked out in closed form, to about 1 part in 10,000 at every point checked.
 
 **Fed back.** So the field is now fed into the space the bodies move in, as model 5.3. The bodies feel the energy of
 the field's part near them, worked out from the field's source for any positions and speeds. The pull reduces to a
@@ -505,12 +506,15 @@ step with it:
 
 | At the second order beyond Newton | General relativity | The flow alone | The flow with the field fed back |
 | --- | --- | --- | --- |
-| A circle's energy, $e_2$, for equal masses | $-2.78379$ | $-2.11191$ | $-2.78379$ |
+| A circle's energy, $e_2$, for equal masses | $-2.784$ | $-2.112$ | $-2.784$ |
 | The turning of an orbit of eccentricity 0.3, equal masses, its part at this order | 7.12706 | 6.80144 | 7.12706 |
 
-With the field fed back, the turning of the orbit is general relativity's to better than 1 part in 10⁹ of itself. The turning
-needs one of the three numbers that a circle does not, so this tests the feedback beyond step C's circles. Without the
-field, both the energy and the turning are Wilson and Mathews'.
+The real test is the three numbers. They are found by integrating over the field, and they come out as the values
+that general relativity needs. One of them, which a circle does not feel, comes out right too, so the feedback is
+tested beyond step C's circles. Once the numbers are right, the bodies' motion follows: the turning of the orbit is
+general relativity's to better than 1 part in 10⁹ of itself, which shows that the motion is computed correctly. The
+column for the flow alone uses Wilson and Mathews' terms, taken from the literature, as the ones space without the
+field's part gives.
 
 **The flow at this order.** The flow's own terms at this order are not new rules. At the first order the model's
 rules are Einstein's equations, written in the time kept by clocks falling with space and split by job:
@@ -519,8 +523,8 @@ rules are Einstein's equations, written in the time kept by clocks falling with 
 - the Hamiltonian constraint fixes space's scale.
 
 At the second order they are the same equations, one order further, with the carried field as the part of space the
-flow cannot make. Worked out for a body in a tide, they are general relativity's. They also show two things that were
-not obvious:
+flow cannot make. For a body in a tide, general relativity's own metric meets these equations at that order. Worked
+through there, they show two things that were not obvious:
 - **The flow at this order is not built from products of the potentials, as at the first order.** It needs Poisson's
   equation, solved with the flow's own stress as its source.
 - **It needs the carried field.** The field changes the rate of clocks, through the ball law, and so the flow. A
@@ -539,7 +543,6 @@ timing at this order is the model's only through the orbit.
     bodies' momentum flux. The part of it that no change of coordinates or rescaling removes is measured by the
     Cotton–York tensor. In the model's slicing, for a body in another's tide, that tensor is 3.52 for this term (in
     units of the body's mass and the tide), and it is zero in a uniform field, as the equivalence principle requires.
-    Across a binary it is not zero anywhere.
 
     The carried field $\psi_{ij}$, with $h_{ij} = (4G/c^4)\psi_{ij}$, has the source $\sum mv_iv_j$ plus the cross
     stress $(\mathbf g_1\mathbf g_2 + \mathbf g_2\mathbf g_1 - \delta\,\mathbf g_1\cdot\mathbf g_2)/4\pi G$. Near the
@@ -590,10 +593,10 @@ timing at this order is the model's only through the orbit.
 | The waves' next order: the odd harmonics, the main wave's correction and the tail | ✅ Each matches general relativity's. The tail, which comes from the flowing space, is within 8 parts in 10,000 |
 | How fast an inspiral speeds up, at the first order beyond Newton | ✅ $-2.903x$ with the carried waves, where general relativity gives $-2.899x$. With the formula's reaction it is $+1.497x$ |
 | The orbits from 830 km apart to 210 km | ✅ 11,052.4 with the carried waves, where general relativity gives 11,048.4 to 11,050.3 |
-| A circle's energy at the second order beyond Newton, with space from the flow alone (no feedback) | ❌ $e_2 = -2.112$ for equal masses, where general relativity gives $-2.784$. It is Wilson and Mathews' approximation |
+| A circle's energy at the second order beyond Newton, with space from the flow alone (no feedback) | ❌ $e_2 = -2.112$ for equal masses, where general relativity gives $-2.784$. It is Wilson and Mathews' approximation, taken from the literature as the one space without the field's part gives |
 | The same, in a neutron-star binary's timing | ❌ About 2.5 orbits too many from 10 Hz to the innermost stable orbit |
-| Does the carried field hold the part of space that is missing? | ✅ Near the bodies it matches general relativity's, to 1 part in 10,000 |
-| The same at the second order, with the carried field fed back (model 5.3) | ✅ $e_2 = -2.78379$, as general relativity's. An orbit's turning matches general relativity's to better than 1 part in 10⁹ |
+| Does the carried field hold the part of space that is missing? | ✅ Near the bodies it matches general relativity's, to about 1 part in 10,000 |
+| The same at the second order, with the carried field fed back (model 5.3) | ✅ The field's pull, found by integrating over the field, is what general relativity needs, to 1 part in 10⁷. Then $e_2 = -2.784$, as general relativity's, and an orbit's turning matches general relativity's |
 
 ## What is left
 

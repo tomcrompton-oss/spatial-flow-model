@@ -55,8 +55,8 @@ Every test the kept models were run on, in the order the Parts took them.
 | A gravitational wave passing free particles and light | general relativity | ✅ to about 10⁻⁵ of the wave's effect | 5 |
 | The Hulse–Taylor pulsar's orbit shrinking | 0.9983 ± 0.0016 of general relativity's rate | ✅ 1.00002 of general relativity's rate, with the reaction read from the carried waves | 5 |
 | How fast a binary's inspiral speeds up, at the first order beyond Newton | general relativity: $-2.899x$ | ✅ $-2.903x$, with the tail from the flowing space | 5 |
-| A binary's energy at the second order beyond Newton | general relativity: $e_2 = -2.784$ for equal masses | ✅ $-2.784$ with the carried field fed back. ❌ $-2.112$ with space from the flow alone, Wilson and Mathews' approximation | 5 |
-| An orbit's turning at the second order beyond Newton | general relativity | ✅ to better than 1 part in 10⁹, with the carried field fed back | 5 |
+| A binary's energy at the second order beyond Newton | general relativity: $e_2 = -2.784$ for equal masses | ✅ $-2.784$ with the carried field fed back, whose pull, found by integrating over the field, is what general relativity needs to 1 part in 10⁷. ❌ $-2.112$ with space from the flow alone, Wilson and Mathews' approximation, taken from the literature | 5 |
+| An orbit's turning at the second order beyond Newton | general relativity | ✅ with the carried field fed back, including the part of the pull that only an eccentric orbit feels | 5 |
 | A universe of dark energy alone, and of matter and dark energy | general relativity, exactly | ✅ exact, by algebra | 7 |
 | A star in an expanding universe, with a seam at its zero-gravity radius | general relativity, exactly, with no matter on the seam | ✅ exact, by algebra; a body's own time through the seam to better than 1 part in 10⁷ | 7 |
 | The Local Group's zero-gravity radius | 1.3 to 1.6 million parsecs, with a slightly larger density for dark energy | ✅ 1.4 to 1.8 million parsecs | 7 |

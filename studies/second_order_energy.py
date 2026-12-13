@@ -325,8 +325,10 @@ def main():
       % tuple('%.6f nu + %.6f nu^2' % tuple(np.linalg.solve(A[[0, 3]], np.array([g[i] for g in groups])[[0, 3]]))
               for i in range(3)))
   esW, rsW, _ = hamiltonianChecks('WM', periastron=False)
-  say('  from it: e2 = %s = -3.375 + %.6f nu + %.6f nu^2; this study\'s GR e2 + 2 kappa = -3.375 + %.6f nu + %.6f nu^2'
-      % (sp.factor(esW[1]), 39/8, 17/24, 19/8 + 2*coef[0], -1/24 + 2*coef[1]))
+  pw = sp.Poly(sp.expand(esW[1]), nu)
+  say('  from it: e2 = %s = %.6f + %.6f nu + %.6f nu^2; this study\'s GR e2 + 2 kappa = -3.375 + %.6f nu + %.6f nu^2'
+      % (sp.factor(esW[1]), float(pw.coeff_monomial(1)), float(pw.coeff_monomial(nu)),
+         float(pw.coeff_monomial(nu**2)), 19/8 + 2*coef[0], -1/24 + 2*coef[1]))
   say('  the separation at a given frequency, r x = 1 + r1 x + r2 x^2: GR r2 = %s, WM r2 = %s, shift %s'
       % (rs[1], rsW[1], sp.factor(rsW[1] - rs[1])))
   with open(os.path.join(folder, 'summary.log'), 'w') as f:

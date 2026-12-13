@@ -233,10 +233,13 @@ class TwoBodies:
   """
 
   def __init__(self, nu, model='flow+field', **quadrature):
+    if model not in ('GR', 'flow', 'flow+field'):
+      raise ValueError("model must be 'GR', 'flow' or 'flow+field', not %r" % model)
     self.nu, self.model = nu, model
-    second = {'GR': SECOND_GR, 'flow': SECOND_FLOW}.get(model)
-    if second is None:
+    if model == 'flow+field':
       second = SECOND_FLOW + feedbackTerms(**quadrature)
+    else:
+      second = {'GR': SECOND_GR, 'flow': SECOND_FLOW}[model]
     self.terms = [(f(nu), a, b, c) for f, a, b, c in NEWTON + FIRST + second]
 
   def parts(self, r, P, q):

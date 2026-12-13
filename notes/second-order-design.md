@@ -284,7 +284,8 @@ advance.
 Built as `studies/second_order_phasing.py`. The run is `logs/modelChecks/secondOrderPhasing_2026-12-12_23-59-07/`,
 with the output in `notes/review/scratch/second_order_phasing.txt`.
 
-**The orbit's part of the flux.** Without the near zone fed back, the orbit at a given frequency is wider. From
+**The orbit's part of the flux.** Without the near zone fed back, the orbit at a given frequency is tighter (the
+shift below is negative for every $\nu \le 1/4$), so the flux is smaller and the inspiral makes more orbits. From
 Wilson and Mathews' Hamiltonian, and from step C's parts (the momentum fluxes' term less the cross stress's), the
 separation's $x^2$ term changes by $3\nu^2/8 - \nu/2$. The quadrupole flux goes as $r^4$, so the flux's $x^2$
 coefficient $f_2$ changes by $3\nu^2/2 - 2\nu$: $-0.41$ for equal masses.
