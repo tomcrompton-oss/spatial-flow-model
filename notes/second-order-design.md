@@ -303,7 +303,7 @@ Halving the trapezium rule's points changes nothing at the digits shown. About 2
 cycles across a detector's band for a neutron-star binary. Matched filtering needs the phase to well under a cycle, so
 the model without the near zone fed back would be ruled out by the observed signals.
 
-**Not done: the model's own flux at the second order.** At this order the mass quadrupole has non-compact parts, the
+**Not done: the model's own flux at the second order.** (Since done, in `notes/second-order-waves.md`, steps W1 to W5. GR's $f_2$ is confirmed there from Blanchet's review, and the model's flux is general relativity's piece by piece.) At this order the mass quadrupole has non-compact parts, the
 field's energy and stress at the first order beyond Newton, in which $\hat W_{ij}$ enters. The carried field supplies
 them only through a second iteration: solve, form the field's stress from the carried field, and solve again.
 `wave_field_pn.py` put in Blanchet and Damour's first-order moments; the second-order ones (Blanchet, Damour and Iyer

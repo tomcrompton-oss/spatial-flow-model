@@ -8,7 +8,7 @@ the flux, F = F_N [1 + c1 x + c_{3/2} x^(3/2)], F_N = (32/5) (c^5/G) nu^2 x^5, w
 wave-field runs (notes/trace-free-field-design.md):
   c1       the n = 2 wave's x term, carried from the bodies' sigma on EIH's circle (wave_field_pn.py: -4.44047 at
            nu = 1/4, -4.67619 at 0.16), plus the odd harmonics' (1 - 4 nu) (25/896 + 1215/896), carried from Newton's
-           source (wave_field_next.py: n = 3 1.00000 and n = 1 1 + 0.11 sqrt(x) of these shares as x -> 0; the
+           source (wave_field_next.py: n = 3 and n = 1 both 1.00000 of these shares as x -> 0; the
            shares are used)
   c_{3/2}  the tail, from the model's flowing space (wave_field_tail.py): 0.9992 of 4 pi
 GR's: c1 = -1247/336 - 35 nu/12, c_{3/2} = 4 pi
