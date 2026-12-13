@@ -33,14 +33,15 @@ Switching the pieces on one at a time splits the $x^2$ coefficient. All of this 
 | --- | --- | --- |
 | the orbit at the first order | $\tfrac{10}{9}(3 - \nu)^2$ | +8.403 |
 | the quadrupole at the first order ($A_1$, $B_0$) | $(11869 - 28458\nu + 8541\nu^2)/1764$ | +2.998 |
-| the octupole and current quadrupole, Newtonian | $\tfrac{155}{56}(3 - \nu)(1 - 4\nu)$ | 0 |
+| the octupole and current quadrupole, Newtonian | $-\tfrac{155}{56}(3 - \nu)(1 - 4\nu)$ | 0 |
 | the orbit at the second order | $(65\nu - 12)/3$ | +1.417 |
 | **the quadrupole at the second order ($A_2$, $B_1$)** | $-(6889 + 11671\nu + 1157\nu^2)/756$ | **−13.068** |
-| the octupole and current quadrupole at the first order | $(1 - 4\nu)(7799 - 8152\nu)/3024$ | 0 |
+| the octupole and current quadrupole at the first order | $(1 - 4\nu)(8152\nu - 7799)/3024$ | 0 |
 | the hexadecapole and current octupole, Newtonian | $\tfrac{9280}{3969}(1 - 3\nu)^2$ | +0.146 |
 | **$f_2$** | | **−0.104** |
 
-For equal masses the odd moments carry $\Delta = 0$ and drop out.
+For equal masses the odd moments carry $\Delta = 0$ and drop out. (An earlier version of this table had the signs of
+those two rows wrong; the study's output, `notes/review/scratch/second_order_flux.txt`, had them right.)
 
 **What the split says.** The quadrupole's second-order terms are by far the largest part of $f_2$, and they nearly
 cancel the orbit's. They are also where the field's own energy and stress first enter the waves' source. Below the
@@ -330,5 +331,85 @@ $\Sigma_k$. So the grid supplies them, as it supplied the $1/14$ at the first or
   by step B's identity, and step E2's quadrature (`crossField`) matched Fock's form to $10^{-5}$ to $10^{-4}$ at
   points. Doing that inside every integral here would only repeat that check.
 
-**Next: W5.** The flux and the timing, with the orbit (model 5.3, in ADM's coordinates) and these moments (harmonic)
-put into the same coordinates. Then step D's orbit count is redone with the model's own flux at the second order.
+## Step W5: the model's flux, and the timing
+
+Built as `studies/second_order_timing.py`. The run is `logs/modelChecks/secondOrderTiming_2026-12-13_19-48-10/`, with
+the output in `notes/review/scratch/second_order_timing.txt`. It takes a few seconds.
+
+**The flux, piece by piece.** Step W1 split $f_2$ into seven pieces. Each is set here against the part of the model
+that supplies it. The pieces add up to the review's $f_2$ for every $\nu$, with a difference of 0.
+
+| Piece of $f_2$ | Equal masses | What supplies it in the model |
+| --- | --- | --- |
+| the orbit at the first order | +8.403 | EIH's circle (Parts 2 to 4) |
+| the quadrupole at the first order | +2.998 | the seventh experiment, with the grid's retardation |
+| the octupole and current quadrupole, Newtonian | 0 | the fifth experiment |
+| the orbit at the second order | +1.417 | model 5.3 |
+| the quadrupole at the second order | −13.068 | steps W3 and W4 |
+| the octupole and current quadrupole at the first order | 0 | not built; general relativity's is used |
+| the hexadecapole and current octupole, Newtonian | +0.146 | carried by the grid in principle, not read; general relativity's is used |
+| **$f_2$** | **−0.104** | |
+
+Two notes on this table:
+- **The orbit.** Model 5.3's Hamiltonian is ADM's, coefficient by coefficient, so its circle written in harmonic
+  coordinates is the review's eq. 373. The moments are in harmonic coordinates, so this is the circle they need. The
+  energy at a given frequency is the same in any coordinates, and model 5.3's matches the formula used here.
+- **The two pieces not built.** They are zero or small for equal masses. The first needs the first-order sources of
+  the $\ell = 3$ moments, by the seventh experiment's recipe. The second needs only Newton's source retarded across
+  the orbit, which the grid carries in every $\ell$ up to its largest.
+
+**The quadrupole's piece, split.** On a circle the quadrupole's oscillating part goes as
+$\mu r^2(A - B\,r^2\Omega^2/c^2)$, and $r^2\Omega^2/c^2 = x$ at the leading order. So its share of $f_2$ is
+$2(A_2 - B_1)$. With W4's parts:
+
+| Part | Its share of $f_2$ | Equal masses |
+| --- | --- | --- |
+| the bodies and the first-order field | $-\tfrac{1327}{108} + \tfrac{25457}{756}\nu - \tfrac{19493}{756}\nu^2$ | −5.480 |
+| the carried field's near zone | $4 - \tfrac{172}{3}\nu + 24\nu^2$ | −8.833 |
+| the carried field's source | $\tfrac{16}{63}(2 - 7\nu + \nu^2)$ | +0.079 |
+| each body alone | 0 | 0 |
+| each body's own $\hat W$ at the other | $10\nu - \tfrac43$ | +1.167 |
+
+These add up to W1's piece, with a difference of 0.
+
+**The timing.** These are the orbits between two frequencies, by TaylorT4 to the second order with the tail, as in
+step D. Four versions are compared:
+- **General relativity.**
+- **The model.** This uses the flow and the carried field in the orbit and in the waves' source.
+- **No second solve.** The carried field is solved once, for the waves. But its near zone is not put back into the
+  source of the next order, so the near zone's part above is left out of $f_2$.
+- **No near zone.** The near zone is used neither in the orbit nor in the waves. This is step D's Wilson and Mathews
+  orbit, with no second solve.
+
+| $\nu$ | From $x$ to $x$ | General relativity | The model | No second solve | No near zone |
+| --- | --- | --- | --- | --- | --- |
+| 1/4 | 0.005 to 0.02 | 11045.68 | 11045.68 | 11039.28 (−6.40) | 11041.03 (−4.65) |
+| 1/4 | 0.00572 (10 Hz) to 1/6 | 8151.17 | 8151.17 | 8141.92 (−9.26) | 8144.44 (−6.74) |
+| 0.16 | 0.005 to 0.02 | 17227.13 | 17227.13 | 17221.99 (−5.14) | 17223.73 (−3.40) |
+| 0.16 | 0.00572 to 1/6 | 12707.32 | 12707.32 | 12699.89 (−7.43) | 12702.39 (−4.93) |
+
+The brackets are the differences from general relativity in orbits. Halving the trapezium rule's points changes
+nothing at the digits shown.
+
+**What this answers.**
+1. **The model's flux at the second order is general relativity's.** Five of its seven pieces are the model's own:
+   the orbit at both orders, the quadrupole at both orders, and the Newtonian odd moments. The two not built are zero
+   for equal masses and +0.146 in all.
+2. **The carried field's near zone matters more in the waves than in the orbit.** Left out of the waves' source, it
+   moves $f_2$ from −0.10 to +8.73 for equal masses. That is about 9 orbits, or 18 of the waves' cycles, from 10 Hz
+   to $x = 1/6$, against step D's 2.6 orbits for leaving it out of the orbit. The two partly cancel when both are left
+   out. So a model that fed the near zone back into the bodies' motion, but not into the waves' source, would be
+   further from the observed signals than one that used it nowhere.
+3. **So the second solve is not optional.** The model has to solve the carried field, form its near zone, and put it
+   into the waves' source at the next order. That is what steps W2 to W4 did, in general relativity's terms.
+
+**What is still not done.**
+- **The model's own waves at this order, on the grid.** That means carrying $\Sigma$ with its non-compact field terms
+  and reading the wave far away, as the seventh experiment did at the first order. It has two open questions:
+  - how a finite grid stands in for Theorem 7's finite part at infinity;
+  - how to put the carried field's near zone into the grid's source.
+
+  The flux here is the model's by its parts, each checked, not by one run of the grid.
+- **The two pieces not built,** listed in the table.
+- **The website.** No page is changed by these steps. A page that quotes the model's second-order flux would need the
+  usual footnote naming these studies, and the scorecards would need a line.
