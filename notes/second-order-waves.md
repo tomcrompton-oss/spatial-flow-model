@@ -346,8 +346,8 @@ that supplies it. The pieces add up to the review's $f_2$ for every $\nu$, with 
 | the octupole and current quadrupole, Newtonian | 0 | the fifth experiment |
 | the orbit at the second order | +1.417 | model 5.3 |
 | the quadrupole at the second order | −13.068 | steps W3 and W4 |
-| the octupole and current quadrupole at the first order | 0 | not built; general relativity's is used |
-| the hexadecapole and current octupole, Newtonian | +0.146 | carried by the grid in principle, not read; general relativity's is used |
+| the octupole and current quadrupole at the first order | 0 | not built; general relativity's is used (built in step W7) |
+| the hexadecapole and current octupole, Newtonian | +0.146 | carried by the grid in principle, not read; general relativity's is used (read in step W7) |
 | **$f_2$** | **−0.104** | |
 
 Two notes on this table:
@@ -658,4 +658,100 @@ Runs: `logs/modelChecks/secondOrderWaveGrid_2026-12-13_23-24-33` (both ratios, a
 - **The whole time series.** The pieces are read one at a time at their leading order in $k$, not as one time series
   stepped on the grid. A stepped run would have to read the $x^2$ term at $10^{-6}$ of the wave, which is the reason
   the design goes piece by piece.
-- **The two pieces of $f_2$ taken from general relativity** (W5).
+- **The two pieces of $f_2$ taken from general relativity** (W5). Step W7 does them.
+
+## Step W7: the two pieces of $f_2$ that were still general relativity's
+
+Built as `studies/second_order_odd_moments.py`. The run is `logs/modelChecks/secondOrderOddMoments_2026-12-14_07-32-20`,
+with the output in `notes/review/scratch/second_order_odd_moments.txt`. It takes about 25 minutes: 6 for the first
+part on one core, and 20 for the second on three.
+
+Step W5 left two pieces of $f_2$ in general relativity's form: the octupole and current quadrupole at the first order,
+and the Newtonian hexadecapole and current octupole. This step makes both the model's own.
+
+### The first-order octupole and current quadrupole
+
+On a circle of separation $r$, the review gives (eqs. 448–454)
+$$I_{ijk} = -\mu\Delta\left(D\,x^{\langle ijk\rangle} + F\,\frac{r^2}{c^2}v^{\langle ij}x^{k\rangle}\right),\qquad
+J_{ij} = -\mu\Delta\,H\,L^{\langle i}x^{j\rangle},$$
+with $D = 1 - \nu g$, $F = 1 - 2\nu$ and $H = 1 + (\tfrac{67}{28} - \tfrac27\nu)g$, where $g = Gm/rc^2$. Write $d$ and
+$h$ for the $g$ coefficients of $D$ and $H$. The flux piece is then
+$(1 - 4\nu)(8202d - 8201F + 168h)/3024$. This follows from W1's flux study with $D$, $F$ and $H$ left free, and with
+general relativity's values it gives W1's piece exactly.
+
+The study builds $d$, $F$ and $h$ from Theorem 7 at the first order, using the model's parts:
+- **The bodies' densities.** $\sigma = m(1 + \tfrac32v^2 - U)$ for the mass moments. For the current moments,
+  $\Sigma_i$'s compact part is $mv(1 + \tfrac12v^2 + 3U)$: W2's $\sigma_i(1 + 4V/c^2)$.
+- **$\Sigma_i$'s field terms.** W2 gives them as $(3/4\pi G)\,\partial_tV\,\partial_iV + (1/\pi G)\,\partial_kV(\partial_iV_k
+  - \partial_kV_i)$. They are built from the model's own $V$ and $V_i$, for smeared bodies on rings, with each body
+  alone left out. The result is taken to zero width through five widths, as a polynomial in $w^2$: a symmetric smeared
+  body changes these integrals by even powers of its width only. The current quadrupole needs these terms. The mass
+  moments do not, since at this order their field terms are a Laplacian (W2's check).
+- **The retardation.** It comes from the grid's own wave equation. The smeared bodies' density in $(3,3)$ and $(3,1)$,
+  and the curl of their current in $(2,1)$, are carried by `harmonicField`. The far field's $k^2$ coefficient goes into
+  the sum at each mode's own frequency, after being taken to zero width. The curl of the current, $x\cdot\nabla\times\Sigma$,
+  is the source of the current moments.
+- **The momentum and stress terms.** $-\tfrac79\tfrac{d}{dt}\int\hat x_{ijka}\sigma_a$ and
+  $-\tfrac{5}{28}\tfrac{d}{dt}\int\epsilon_{ab\langle i}\hat x_{j\rangle ac}\sigma_{bc}$, taken from the bodies.
+
+The orbit is Newton's circle. At this order a circle's centre of mass is Newton's, and $D$, $F$ and $H$ are at a given
+$r$.
+
+| $X_1$ | $d$ | $F$ | $h$ | the flux piece | general relativity's |
+| --- | --- | --- | --- | --- | --- |
+| 0.7 | $-0.210000$ ($-1\times10^{-9}$) | $0.580000$ ($2\times10^{-9}$) | $2.332861$ ($4\times10^{-6}$) | $-0.322068$ | $-0.322068$ |
+| 0.9 | $-0.090000$ ($6\times10^{-10}$) | $0.820000$ ($-1\times10^{-9}$) | $2.367154$ ($1\times10^{-5}$) | $-1.495305$ | $-1.495306$ |
+
+The brackets are the differences from general relativity.
+- **The field terms matter.** The bodies' densities, the stress term and the retardation give $h = 2.5979$ and
+  $3.0521$. $\Sigma_i$'s field terms add $-0.2650$ and $-0.6850$, which general relativity's $-1 + \tfrac72\nu$ also
+  gives. So the current quadrupole is the first moment in which the field's own momentum enters the waves, one order
+  before the mass quadrupole's field energy (W2 to W6).
+- **The retardation is exact.** The grid's weights at zero width are the point bodies' $y^2/18$ and $y^2/14$, to
+  $10^{-10}$.
+
+### The Newtonian hexadecapole and current octupole
+
+These need only Newton's source, retarded across the orbit. The fifth experiment's carried field
+(`studies/wave_field_next.py`) carries it in every mode, with the wave equation's own retardation. The study reads its
+wave far away and splits each harmonic by $\ell$ on spin-weighted harmonics:
+- **At four times the orbit's frequency**, the $\ell = 4$ part is the hexadecapole's $m = 4$.
+- **At twice the frequency**, the $\ell = 4$ part is the hexadecapole's $m = 2$, and the $\ell = 3$ part is the current
+  octupole's $m = 2$.
+
+Each power is divided by $(1 - 3\nu)^2x^2F_N$ and taken to $x = 0$ through four values of $x$:
+
+| Part | Equal masses | 1.4 and 0.35 | General relativity's |
+| --- | --- | --- | --- |
+| the hexadecapole, four times the frequency | $2.25718$ | $2.25734$ | $8960/3969 = 2.25750$ |
+| the hexadecapole, twice the frequency | $0.0012591$ | $0.0012594$ | $5/3969 = 0.0012598$ |
+| the current octupole, twice the frequency | $0.0793651$ | $0.0793651$ | $5/63 = 0.0793651$ |
+| **the three together** | $2.33780$ ($-1.4\times10^{-4}$) | $2.33796$ ($-7\times10^{-5}$) | $9280/3969 = 2.33812$ |
+
+As $f_2$'s piece this is $0.14611$ for equal masses, against general relativity's $0.14613$.
+
+**The fifth experiment's components.** That study carries four of the field's components: $\psi^{xx} - \psi^{yy}$,
+$\psi^{xy}$, $\psi^{xx} + \psi^{yy}$ and $\psi^{zz}$. It leaves out $\psi^{xz}$ and $\psi^{yz}$, because the bodies'
+momentum flux has none. The field's cross stress does have them, off the orbit's plane. Here they are carried as well.
+- **The hexadecapole at twice the frequency needs them.** Without them it comes out as $0.0109$ for equal masses and
+  $0.00102$ for 1.4 and 0.35, instead of $0.00126$. A wave built from the hexadecapole alone confirmed the cause: read
+  through the four components, 76% of it shows up as $\ell = 2$.
+- **The fifth experiment's own result is affected.** Without these components, the wave at the orbit's frequency
+  comes out $1.0024$ to $1.0064$ of general relativity's share for 1.4 and 0.35, with a gap that goes as $\sqrt x$.
+  That study put the gap down to the source's reach. With the components, the ratio is $0.99943$ to $0.99993$, and the
+  gap goes as $x$ and closes at $x = 0$. Both read general relativity's share at $x = 0$, so Part 5's statement stands,
+  but the study's explanation of the $\sqrt x$ is wrong. The wave at three times the frequency moves by $6\times10^{-4}$ at $x = 0.004$,
+  and by less than $10^{-4}$ at $x = 0.0005$.
+- **The source's reach and the modes' cut-off make no difference.** At $x = 0.001$, a reach of 120 or 480
+  separations, in place of 240, and modes to $\ell = 4$ or 8, in place of 6, change nothing at the digits shown.
+
+### What this gives
+
+All seven pieces of W5's split of $f_2$ are now the model's own: the orbit at both orders, the quadrupole at both
+orders, and the odd and higher moments at both orders. Each is checked against general relativity's closed form. The
+second-order flux is general relativity's piece by piece, with no part taken from it.
+
+**Not done.**
+- **The fifth experiment's study** still reads four components, and its notes still give the wrong cause for the
+  $\sqrt x$. Its stated result holds, as above.
+- **The website.** As after W5, no page quotes the second-order flux yet.
