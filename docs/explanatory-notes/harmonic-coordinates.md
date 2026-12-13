@@ -153,6 +153,9 @@ coordinates, so its time scale, Barycentric Coordinate Time, is a harmonic time.
   to 4 check their models against it.
 - **[What Comes From Outside](../conclusion/from-outside.md#term-by-term) takes its terms one at a time**, and says
   where each comes from in the model.
+- **[The Waves and Harmonic Time](../rabbit-holes/waves-harmonic-time.md)**, one of the pages of Two Flows at Once,
+  finds that the waves there are drawn on harmonic time, and that a stream's density measures how far its flow's own
+  time is from harmonic.
 - **Every model on the site keeps the flow's time.** A comparison with a formula written in harmonic labels has to
   allow for the difference: in the time, as with Schwarzschild's ([Clocks and Coordinates](clocks-and-coordinates.md)),
   and round one body in the radius too, by $GM/c^2$.

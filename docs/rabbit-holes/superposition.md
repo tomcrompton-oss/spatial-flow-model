@@ -125,6 +125,9 @@ itself, which [Two Streams](waves-streams.md) describes, and the picture makes t
 - **[Three Bodies](waves-three-bodies.md).** The waves work as well with three bodies. The tail opens from a line
   into a tube, and the streams are no longer exactly equal where the pulls cancel.
 - **[Waves or Seams?](waves-or-seams.md)** The two pictures side by side.
+- **[The Waves and Harmonic Time](waves-harmonic-time.md).** The two waves are drawn on general relativity's harmonic
+  time, and a stream's density grows at exactly the rate by which its flow's own time fails to be harmonic. For one
+  body, harmonic time is the average of the inward and outward flows' times.
 - **[What the Waves Mean](waves-meaning.md).** Whether this makes gravity quantum, whether the flow becomes
   something physical, and whether space could carry an energy that would look like dark matter or dark energy.
 - **[Where This Has Been Seen Before](waves-seen-before.md).** The same mathematics in cosmology, in the computing
