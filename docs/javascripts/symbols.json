@@ -483,6 +483,10 @@
    "text": "Coordinates for one body's spacetime in which space is flat and flows in at the escape speed."
   },
   {
+   "term": "harmonic coordinates",
+   "text": "Coordinates in which each label obeys the wave equation. General relativity's results for several moving bodies are usually written in them."
+  },
+  {
    "term": "Lense–Thirring",
    "text": "The dragging of space round a spinning body, to the first order in its spin."
   },

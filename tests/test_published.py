@@ -5,7 +5,9 @@ slower checks of the results the pages quote (about a quarter of an hour; tests/
   in docs/runs/<name>/ line for line (date-times apart). a difference means the engine or the study has changed since
   the run was published: publish it again (scripts/publish_run.py) and check the pages that quote it
 
-  Part 4's circular binary, by computer algebra (studies/binary_regularized.py, about a minute; needs sympy)
+  Part 4's circular binary, by computer algebra (studies/binary_regularized.py, about a minute; needs sympy), and
+  What Comes From Outside's pair of bodies at general positions and velocities (studies/field_from_bodies.py's part D,
+  about 20 seconds)
 
   two of Part 2's results, recomputed and held to the figures the pages quote: lunar ranging's Sun term for the
   potential flow, flat and with space curved, against general relativity's (studies/lapse_two_bodies.py), and light
@@ -83,6 +85,16 @@ class Algebra(unittest.TestCase):
     whole, less = (found[name] for name, *rest in b.METRICS[:2])
     self.assertEqual(sympy.simplify(whole - (-3 + eta)), 0)
     self.assertEqual(sympy.simplify(less - (-3 + 5*eta)), 0)
+
+  def testPairOwnMotion(self):
+    """What Comes From Outside's check D: a pair's own first post-Newtonian motion is the Einstein-Infeld-Hoffmann
+    acceleration. of its 5 m1 m2/r^3 the binding gives 1 and the accelerations in 4 U_j's rate 4; the products of the
+    potentials in -2U^2 and the accelerations in psi give nothing"""
+    import field_from_bodies as f
+    out = f.pairMotion(*f.PAIRS[0])
+    for key, along in (('all', 0), ('c', 0), ('b', 1), ('s', 4), ('w', 0), ('none', -5)):
+      self.assertEqual(sympy.simplify(out[key][0] - along), 0, key)
+      self.assertEqual(out[key][1], 0, key)
 
 
 class Part2(unittest.TestCase):
