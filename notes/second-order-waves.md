@@ -103,3 +103,49 @@ the moments need:
 $4V\sigma$ exactly: the study gives 0. A Laplacian integrates to nothing against $\hat x_L$. So the mass moments
 need only the bodies at the first order, as the review's eq. 138 says, and the field's energy enters them first at the
 second order.
+
+## Step W3: the plan, and what it costs
+
+The quadrupole at the second order follows from W2's densities by the formula in "What the model has, and what it
+needs" (point 2). For two point masses that is Blanchet, Damour and Iyer's 1995 calculation.
+
+**Its terms.** W2's $\Sigma$, with one simplification. The $c^{-2}$ term is $-\nabla^2(V^2)/2\pi G$ plus
+$V\partial_t^2V/\pi G c^2$, and the second of these cancels the $-V\partial_t^2V/\pi G$ in the $c^{-4}$ term. What
+remains to integrate against $\hat x_{ij}$ at $c^{-4}$ is:
+- **compact:** $8V^2\sigma$, $2\hat W_{kk}\sigma$, and the bodies' $\sigma$ itself to the second order (their effective
+  masses, from the metric at each body);
+- **the field's energy:** $V|\nabla V|^2$, $\hat W_{ab}\partial_{ab}V$, $\nabla V\cdot\nabla\hat W_{kk}$, $(\partial_tV)^2$,
+  $V_i\partial_t\partial_iV$ and $\partial_aV_b\,\partial_bV_a$;
+- **the other terms of Theorem 7:**
+  - $\tfrac{1}{14c^2}\tfrac{d^2}{dt^2}\int\hat x_{ij}r^2\Sigma$, whose Laplacian part becomes $-\tfrac{7}{\pi G}\int\hat x_{ij}V^2$;
+  - the $\Sigma_k$ term with its first-order field terms;
+  - the $\Sigma_{ab}$ term with the field's stress;
+  - two compact Newtonian terms.
+
+**The regularizations.**
+- **Hadamard's partie finie at each body.** It is needed for the compact terms, and for the self terms such as
+  $U_2|\nabla U_1|^2$ near body 1.
+- **The finite part at infinity.** It is needed for the non-compact terms that grow, such as $\int\hat x_{ij}V^2$.
+- At the second order no logarithms of the regularization scales survive, according to the review.
+
+**The route proposed.**
+1. **First the test-mass limit, $\nu \to 0$.** Body 1 sits at the centre, and only terms linear in $m_2$ survive.
+   Body 1's own terms vanish against $\hat x_{ij}$ by symmetry. Every integral reduces to radial integrals of powers,
+   split at $r_{12}$, through the multipole expansion of $1/r_2$ about the centre. The finite part and the partie
+   finie then become analytic continuations in powers of $r$, which sympy does exactly. The check is
+   $A_2(0) = -461/1512$ and $B_1(0) = 1607/378$.
+2. **Then any $\nu$.** This adds each body's own terms with Hadamard's regularization. The check is the review's
+   $A_2$ and $B_1$, eq. 449.
+
+**Cost.** Several days. Step 1 is perhaps a day.
+
+**What it would show.** By W2, every density is general relativity's pseudo-tensor written in the potentials, and the
+model's carried field has the same equation. So W3 would confirm the bookkeeping, not test the model against general
+relativity. W4 then swaps in the model's own pieces:
+- $\hat W$ from the carried near zone (`crossField`, which matches Fock's form);
+- $\Sigma_{ab}$ from the carried field's source;
+- the retardation from the grid.
+
+Each of those is already checked against its general relativity counterpart. So the model's own $f_2$ is expected to
+be general relativity's. The place where the model could still part from general relativity is not the waves' source
+but its construction: whether it keeps every term above, as the flow alone did not keep the field's part of space.
