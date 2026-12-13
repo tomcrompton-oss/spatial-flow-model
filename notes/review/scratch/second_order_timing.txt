@@ -1,0 +1,30 @@
+THE FLUX'S x^2 COEFFICIENT f2, PIECE BY PIECE, AND WHAT SUPPLIES EACH IN THE MODEL
+  the orbit at the first order                       10*(nu - 3)**2/9                    8.4028   EIH's circle (Parts 2 to 4)
+  the quadrupole at the first order                  (8541*nu**2 - 28458*nu + 11869)/1764    2.9979   the seventh experiment
+  the octupole and current quadrupole, Newtonian     -155*(nu - 3)*(4*nu - 1)/56         0.0000   the fifth experiment
+  the orbit at the second order                      (65*nu - 12)/3                      1.4167   model 5.3
+  the quadrupole at the second order                 -(1157*nu**2 + 11671*nu + 6889)/756  -13.0675   steps W3 and W4
+  the octupole and current quadrupole, first order   -(4*nu - 1)*(8152*nu - 7799)/3024    0.0000   not built (GR's)
+  the hexadecapole and current octupole, Newtonian   9280*(3*nu - 1)**2/3969             0.1461   not read (GR's)
+  the sum                                            (32760*nu**2 + 166878*nu - 44711)/9072   -0.1041
+  the sum less the review's f2 (eq. 483): 0
+
+THE QUADRUPOLE'S PIECE, 2 (A2 - B1), SPLIT AS STEP W4 FOUND IT
+  the bodies and the first-order field     -19493*nu**2/756 + 25457*nu/756 - 1327/108   -5.4802
+  the carried field's near zone            24*nu**2 - 172*nu/3 + 4                    -8.8333
+  the carried field's source               16*nu**2/63 - 16*nu/9 + 32/63               0.0794
+  each body alone                          0                                           0.0000
+  each body's own W at the other           10*nu - 4/3                                 1.1667
+  the sum less W1's quadrupole piece: 0
+
+THE ORBITS between two frequencies (equal masses: 1.4 + 1.4 solar masses; nu = 0.16: q = 1/4)
+  nu    x                     GR   the model    no second solve   no near zone  half the points
+  nu = 0.25: f2 -0.1041 (GR and the model), 8.7293 (no second solve), 8.3230 (no near zone)
+  0.25  0.005-0.02      11045.68    11045.68    11039.28 ( -6.40) 11041.03 ( -4.65)          -0.0000
+  0.25  10 Hz-1/6        8151.17     8151.17     8141.92 ( -9.26)  8144.44 ( -6.74)          -0.0000
+  nu = 0.16: f2 -1.8928 (GR and the model), 2.6661 (no second solve), 2.3845 (no near zone)
+  0.16  0.005-0.02      17227.13    17227.13    17221.99 ( -5.14) 17223.73 ( -3.40)          -0.0000
+  0.16  10 Hz-1/6       12707.32    12707.32    12699.89 ( -7.43) 12702.39 ( -4.93)          -0.0000
+
+the model's column is general relativity's because its f2 and e2 are; the brackets are the differences from general relativity in orbits (the waves have two cycles an orbit); the last column is the change in the no-second-solve difference with half the points
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderTiming_2026-12-13_19-48-10

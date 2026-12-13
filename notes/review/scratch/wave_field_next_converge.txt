@@ -1,0 +1,28 @@
+== WAVE_STEP=0.003
+  n2 0.9974966, its x term -0.6258 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.006420, n = 3 0.994664 (exact solution: 1.006420, 0.994664; from l <= 3 only: 1.006420, 0.994670)
+  n2 0.9987431, its x term -0.6284 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.004669, n = 3 0.997320 (exact solution: 1.004669, 0.997320; from l <= 3 only: 1.004669, 0.997322)
+  n2 0.9993698, its x term -0.6302 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.003382, n = 3 0.998656 (exact solution: 1.003382, 0.998656; from l <= 3 only: 1.003382, 0.998656)
+the quarter-mass cases, over GR's share less 1, against x (the finest smearing pair):
+  n = 3: -1.653e-05 -1.3301 x (largest miss 4e-06): GR's share as x -> 0
+  n = 1: +0.1120 sqrt(x) -0.1671 x (largest miss 7e-06); as a line in x instead, +2.507e-03 +0.9930 x (largest miss 2e-04): it goes as sqrt(x), to GR's share as x -> 0
+== WAVE_LMAX=6
+  n2 0.9974966, its x term -0.6258 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.006420, n = 3 0.994664 (exact solution: 1.006420, 0.994664; from l <= 3 only: 1.006420, 0.994670)
+  n2 0.9987431, its x term -0.6284 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.004669, n = 3 0.997320 (exact solution: 1.004669, 0.997320; from l <= 3 only: 1.004669, 0.997322)
+  n2 0.9993698, its x term -0.6302 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.003382, n = 3 0.998656 (exact solution: 1.003382, 0.998656; from l <= 3 only: 1.003382, 0.998656)
+the quarter-mass cases, over GR's share less 1, against x (the finest smearing pair):
+  n = 3: -1.654e-05 -1.3301 x (largest miss 4e-06): GR's share as x -> 0
+  n = 1: +0.1120 sqrt(x) -0.1671 x (largest miss 7e-06); as a line in x instead, +2.507e-03 +0.9930 x (largest miss 2e-04): it goes as sqrt(x), to GR's share as x -> 0
+== WAVE_RINGS=160,320
+  n2 0.9974966, its x term -0.6258 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.006420, n = 3 0.994664 (exact solution: 1.006420, 0.994664; from l <= 3 only: 1.006420, 0.994670)
+  n2 0.9987431, its x term -0.6284 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.004669, n = 3 0.997320 (exact solution: 1.004669, 0.997320; from l <= 3 only: 1.004669, 0.997322)
+  n2 0.9993698, its x term -0.6302 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.003382, n = 3 0.998656 (exact solution: 1.003382, 0.998656; from l <= 3 only: 1.003382, 0.998656)
+the quarter-mass cases, over GR's share less 1, against x (the finest smearing pair):
+  n = 3: -1.654e-05 -1.3301 x (largest miss 4e-06): GR's share as x -> 0
+  n = 1: +0.1120 sqrt(x) -0.1671 x (largest miss 7e-06); as a line in x instead, +2.507e-03 +0.9930 x (largest miss 2e-04): it goes as sqrt(x), to GR's share as x -> 0
+== WAVE_REACH=360
+  n2 0.9974966, its x term -0.6258 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.006419, n = 3 0.994664 (exact solution: 1.006419, 0.994664; from l <= 3 only: 1.006419, 0.994670)
+  n2 0.9987431, its x term -0.6284 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.004673, n = 3 0.997320 (exact solution: 1.004673, 0.997320; from l <= 3 only: 1.004673, 0.997322)
+  n2 0.9993698, its x term -0.6302 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.003369, n = 3 0.998656 (exact solution: 1.003369, 0.998656; from l <= 3 only: 1.003369, 0.998656)
+the quarter-mass cases, over GR's share less 1, against x (the finest smearing pair):
+  n = 3: -1.656e-05 -1.3301 x (largest miss 4e-06): GR's share as x -> 0
+  n = 1: +0.1116 sqrt(x) -0.1602 x (largest miss 9e-07); as a line in x instead, +2.496e-03 +0.9962 x (largest miss 2e-04): it goes as sqrt(x), to GR's share as x -> 0

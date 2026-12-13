@@ -1,0 +1,16 @@
+IDENTITY: GR's closed form, lap W_cross + (dU1 dU2 + dU2 dU1)   largest 5.3e-15 (the source up to 31.6)
+
+FIELD: G psi_cross against W_cross - delta W_cross/2, the largest difference over the six components, over the largest component
+  grid                             point 1   point 2   point 3   point 4   point 5
+  W = 0.1, L = 24, h_in = 0.004    1.1e-01   4.5e-02   4.9e-02   4.5e-02   4.2e-02
+  W = 0.05, L = 24, h_in = 0.004   2.8e-02   1.1e-02   1.2e-02   1.1e-02   1.1e-02
+  W = 0.025, L = 24, h_in = 0.004  7.1e-03   2.8e-03   3.1e-03   2.9e-03   2.7e-03
+  W = 0.025, L = 36, h_in = 0.004  7.1e-03   2.8e-03   3.1e-03   2.9e-03   2.7e-03
+  W = 0.025, L = 24, h_in = 0.002  7.1e-03   2.8e-03   3.1e-03   2.9e-03   2.7e-03
+  point bodies (Richardson)        1.1e-04   3.2e-05   4.6e-05   8.4e-05   4.8e-05
+  the smearing's part goes as W^2 (a quarter each time W halves): point bodies by Richardson's rule in W^2,
+  (4 psi(0.025) - psi(0.05))/3. the closed form's largest component at each point: 0.9857  0.4373  0.2978  0.1553  0.2764
+
+GEOMETRY: the largest |C_ij| of 4 (W_cross - delta W_cross/2), the closed form, at each point
+  49   0.481   0.727   0.0287   0.191
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderField_2026-12-12_23-18-19

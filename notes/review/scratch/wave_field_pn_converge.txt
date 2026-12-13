@@ -1,0 +1,33 @@
+== WAVE_STEP=0.003
+1.4 + 1.4 solar masses, nu = 0.250000: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the sum          x = 0.004: -4.44052  x = 0.002: -4.44049  x = 0.001: -4.44048   extrapolated to x = 0: -4.44047, GR's -4.44048 (0.999999 of it)
+  the grid against the exact outgoing solution for the same sigma: 4.8e-11
+1.4 + 0.35 solar masses, nu = 0.160000: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the sum          x = 0.004: -4.67791  x = 0.002: -4.67705  x = 0.001: -4.67662   extrapolated to x = 0: -4.67619, GR's -4.67619 (1.000000 of it)
+  the grid against the exact outgoing solution for the same sigma: 6.4e-11
+1.4 + 0.14 solar masses, nu = 0.082645: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the sum          x = 0.004: -4.88214  x = 0.002: -4.88047  x = 0.001: -4.87963   extrapolated to x = 0: -4.87879, GR's -4.87879 (1.000001 of it)
+  the grid against the exact outgoing solution for the same sigma: 6.5e-11
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldPN_2026-12-12_13-40-36
+== WAVE_SMEARINGS=0.05,0.025
+1.4 + 1.4 solar masses, nu = 0.250000: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the sum          x = 0.004: -4.44052  x = 0.002: -4.44049  x = 0.001: -4.44048   extrapolated to x = 0: -4.44047, GR's -4.44048 (0.999999 of it)
+  the grid against the exact outgoing solution for the same sigma: 1.5e-10
+1.4 + 0.35 solar masses, nu = 0.160000: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the sum          x = 0.004: -4.67790  x = 0.002: -4.67705  x = 0.001: -4.67662   extrapolated to x = 0: -4.67619, GR's -4.67619 (1.000000 of it)
+  the grid against the exact outgoing solution for the same sigma: 2.1e-10
+1.4 + 0.14 solar masses, nu = 0.082645: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the sum          x = 0.004: -4.88214  x = 0.002: -4.88047  x = 0.001: -4.87963   extrapolated to x = 0: -4.87879, GR's -4.87879 (1.000001 of it)
+  the grid against the exact outgoing solution for the same sigma: 2.2e-10
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldPN_2026-12-12_13-40-57
+== WAVE_RINGS=160,320
+1.4 + 1.4 solar masses, nu = 0.250000: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the sum          x = 0.004: -4.44052  x = 0.002: -4.44049  x = 0.001: -4.44048   extrapolated to x = 0: -4.44047, GR's -4.44048 (0.999999 of it)
+  the grid against the exact outgoing solution for the same sigma: 1.5e-10
+1.4 + 0.35 solar masses, nu = 0.160000: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the sum          x = 0.004: -4.67791  x = 0.002: -4.67705  x = 0.001: -4.67662   extrapolated to x = 0: -4.67619, GR's -4.67619 (1.000000 of it)
+  the grid against the exact outgoing solution for the same sigma: 2.0e-10
+1.4 + 0.14 solar masses, nu = 0.082645: each part's x term (F_2/F_N - 1 over x, step by step), and GR's
+  the sum          x = 0.004: -4.88214  x = 0.002: -4.88047  x = 0.001: -4.87963   extrapolated to x = 0: -4.87879, GR's -4.87879 (1.000001 of it)
+  the grid against the exact outgoing solution for the same sigma: 2.0e-10
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldPN_2026-12-12_13-41-13

@@ -1,0 +1,52 @@
+X1 = 0.500, nu = 0.2500   (112s; largest log coefficient in any part 4e-15)
+  part                                                 A2             B1
+  the bodies and the first-order field          -0.209532       2.530589
+  the carried field's near zone                 -3.750000       0.666667
+  the carried field's source                     0.019841      -0.019841
+  each body alone                               -0.000000      -0.000000
+  each body's own W at the other                 0.583333      -0.000000
+  the whole                                     -3.356357       3.177414
+  the review (eq. 449)                          -3.356357       3.177414
+
+X1 = 0.600, nu = 0.2400   (131s; largest log coefficient in any part 4e-15)
+  part                                                 A2             B1
+  the bodies and the first-order field          -0.295758       2.549558
+  the carried field's near zone                 -3.495467       0.693333
+  the carried field's source                     0.023975      -0.023975
+  each body alone                               -0.000000      -0.000000
+  each body's own W at the other                 0.533333      -0.000000
+  the whole                                     -3.233916       3.218916
+  the review (eq. 449)                          -3.233916       3.218916
+
+X1 = 0.700, nu = 0.2100   (130s; largest log coefficient in any part 3e-15)
+  part                                                 A2             B1
+  the bodies and the first-order field          -0.569102       2.607268
+  the carried field's near zone                 -2.717467       0.773333
+  the carried field's source                     0.036451      -0.036451
+  each body alone                               -0.000000      -0.000000
+  each body's own W at the other                 0.383333      -0.000000
+  the whole                                     -2.866784       3.344151
+  the review (eq. 449)                          -2.866784       3.344151
+
+X1 = 0.850, nu = 0.1275   (116s; largest log coefficient in any part 3e-15)
+  part                                                 A2             B1
+  the bodies and the first-order field          -1.434243       2.772183
+  the carried field's near zone                 -0.466591       0.993333
+  the carried field's source                     0.071350      -0.071350
+  each body alone                               -0.000000      -0.000000
+  each body's own W at the other                -0.029167      -0.000000
+  the whole                                     -1.858652       3.694167
+  the review (eq. 449)                          -1.858651       3.694167
+
+EACH PART AS a + b nu + c nu^2: the fit through the 4 ratios, the fractions it points to, and the largest difference of any ratio from those fractions
+  the bodies and the first-order field A2: fit  -3.09855  +14.61181 nu  -12.22296 nu^2   fractions -4685/1512 22093/1512 nu -18481/1512 nu^2   largest difference 8e-07
+  the bodies and the first-order field B1: fit   3.04497   -2.22487 nu   +0.66931 nu^2   fractions 1151/378 -841/378 nu 253/378 nu^2   largest difference 3e-08
+  the carried field's near zone        A2: fit   3.33333  -31.33335 nu  +12.00003 nu^2   fractions 10/3 -94/3 nu 12 nu^2   largest difference 3e-07
+  the carried field's near zone        B1: fit   1.33333   -2.66667 nu   -0.00000 nu^2   fractions 4/3 -8/3 nu 0 nu^2   largest difference 1e-08
+  the carried field's source           A2: fit   0.12698   -0.44444 nu   +0.06349 nu^2   fractions 8/63 -4/9 nu 4/63 nu^2   largest difference 6e-10
+  the carried field's source           B1: fit  -0.12698   +0.44444 nu   -0.06349 nu^2   fractions -8/63 4/9 nu -4/63 nu^2   largest difference 6e-10
+  each body alone                      A2: fit  -0.00000   +0.00001 nu   -0.00001 nu^2   fractions 0 0 nu 0 nu^2   largest difference 2e-07
+  each body alone                      B1: fit  -0.00000   +0.00000 nu   -0.00001 nu^2   fractions 0 0 nu 0 nu^2   largest difference 6e-08
+  each body's own W at the other       A2: fit  -0.66667   +5.00000 nu   +0.00001 nu^2   fractions -2/3 5 nu 0 nu^2   largest difference 8e-08
+  each body's own W at the other       B1: fit  -0.00000   -0.00000 nu   +0.00000 nu^2   fractions 0 0 nu 0 nu^2   largest difference 2e-16
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderQuadrupoleModel_2026-12-13_19-37-57

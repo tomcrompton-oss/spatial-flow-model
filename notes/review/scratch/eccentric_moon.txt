@@ -1,0 +1,5 @@
+  e 0.0, step 240 s: the flow's relativistic part off GR's by at most 0.204 m (0.113 m at the end); GR's relativistic part itself up to 1178 m
+  e 0.0, step 120 s: the flow's relativistic part off GR's by at most 0.201 m (0.111 m at the end); GR's relativistic part itself up to 1178 m
+  e 0.3, step 240 s: the flow's relativistic part off GR's by at most 11.668 m (11.668 m at the end); GR's relativistic part itself up to 2415 m
+  e 0.3, step 120 s: the flow's relativistic part off GR's by at most 11.670 m (11.670 m at the end); GR's relativistic part itself up to 2415 m
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/eccentricMoon_2026-12-11_16-05-15

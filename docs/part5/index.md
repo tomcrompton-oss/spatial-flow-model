@@ -3,7 +3,10 @@
 !!! abstract "Key points"
     - A gravitational wave is a flow of space, and for a wave crossing the plane, space curved by how that flow varies.
     - Space's own wave equation gives the standard formula for the waves a binary sends out.
-    - With general relativity's radiation reaction put into the flow, the Hulse–Taylor pulsar's orbit shrinks at general relativity's rate.
+    - Carried as a field, the waves pull back on the bodies that make them, through the flow. The Hulse–Taylor pulsar's orbit then shrinks at general relativity's rate.
+    - With the waves' next order carried too, a binary spirals in with general relativity's timing, to the first order beyond Newton.
+    - At the second order beyond Newton, space built only from the flow is not enough: a binary's energy comes out as in a known approximation that leaves out part of space. The field the model carries holds exactly that part. Fed back into the space the bodies move in, it makes a binary's energy and the turning of its orbit general relativity's.
+    - At that order the same part of the field has to go into the waves' source as well. With it there, the energy the waves carry away comes out as general relativity's, piece by piece, from the model's own parts.
 
 !!! question "Explanatory notes"
     If you would like a refresher on any of the ideas on this page, these notes go over them.
@@ -26,8 +29,10 @@ that ripples. This part asks four questions of the model:
 4. Does a binary moving by the model's own rules lose energy at general relativity's rate, which is the rate the
    Hulse–Taylor pulsar measures?
 
-The answer to each is yes, as far as the model is built to go. It has the simplest kind of gravitational wave, on top
-of motion that is right to the first order beyond Newton. What lies beyond that is set out at the end.
+The answer to each is yes, as far as the model is built to go. Its motion is right to the first order beyond Newton,
+and its waves, carried as a field, are right to that order too. One order further, space built from the flow alone parts
+from general relativity, and the field the model carries holds what is missing. Fed back, it brings the bodies'
+motion back to general relativity's. That is set out near the end.
 
 This page tells the story in words, pictures and players. The equations behind each section are in derivation
 boxes, which stay shut unless you open them, and nothing later depends on them.
@@ -202,7 +207,7 @@ In flowing space nothing pushes on the bodies. They move with their space. But s
 potential, in the way a fluid is, and anything in the flow is accelerated with it. So the reaction can be put into
 the flow: take the reaction's potential away from the potential that drives the flow, and the flow changes by a
 little. Everything in the flow then feels the reaction. **The energy the waves carry off leaves through space's own
-motion**, with no force on the bodies. For a light body on a nearly circular orbit round a heavy one, the change is
+motion**, with no force on the bodies. Putting the reaction into the flow in this way is model 5.1. For a light body on a nearly circular orbit round a heavy one, the change is
 at most about $6 \times 10^{-7}$ of the flow.
 
 ??? derivation "The reaction put into the flow"
@@ -230,9 +235,10 @@ at most about $6 \times 10^{-7}$ of the flow.
     Mathews gave the matching formulas for the energy and angular momentum that an eccentric orbit loses.
 
 !!! note "Reader's note"
-    The reaction's potential is taken from general relativity. It is not derived from the flow. What the model shows
-    is that the reaction can be carried by the flow, and that a body moved by that flow then loses energy at the right
-    rate.
+    In this section the reaction's potential is taken from general relativity. It is not derived from the flow. What
+    the section shows is that the reaction can be carried by the flow, and that a body moved by that flow then loses
+    energy at the right rate. [Carrying the waves](#carrying-the-waves), further down, reads the potential from the
+    waves themselves.
 
 The test is a body of 1 solar mass orbiting one of 10 solar masses. It is moved by the corrected flow, using the
 model's own step and nothing else. Its loss of energy is compared with the quadrupole formula, and the shrinking of
@@ -261,11 +267,16 @@ so each body feels it, whatever the masses. The binary then moves by Part 4's eq
 | --- | --- |
 | The Hulse–Taylor pulsar: the rate at which the orbit's period shortens | $-2.40225 \times 10^{-12}$, which is **1.0000 ± 0.0001 of general relativity's rate for this orbit**. The observed rate is 0.9983 ± 0.0016 of general relativity's ([Weisberg and Huang, 2016](../references/references.md#measurements)) |
 | An eccentric orbit, $e = 0.6$: the energy and angular momentum lost | Within 1.5% and 2.9% of the standard formulas (Peters and Mathews) at $GM/c^2a$ = 0.001 and 0.002. These differences are the size of the first order beyond Newton |
-| Circular orbits, with $x = GM/c^2r$ from 0.001 to 0.01: how fast they shrink | Peters' rate × $(1 + kx)$, with $k$ between 1.37 and 1.48. This motion and this reaction predict 1.5 |
+| Circular orbits, with $x = (GM\Omega/c^3)^{2/3}$ from 0.0005 to 0.01: how fast $x$ grows | Peters' rate × $(1 + kx)$, with $k$ between 1.33 and 1.49, and 1.497 as $x$ goes to 0. This motion and this reaction predict 1.5 |
 
 The 0.0001 is how much the result changes when the simulation's step is changed. The motion and the reaction
 in this run are both general relativity's own equations. So the run shows that the simulation loses energy at the
-right rate. It is not a separate test of the flow.
+right rate. It is not a separate test of the flow. [Carrying the waves](#carrying-the-waves), further down, runs the
+pulsar again with the reaction taken from the waves.
+
+In the last row, $x$ is a measure of how deep the orbit is in the field, taken from how fast it turns. To the leading
+order it is $GM/c^2r$. General relativity's own rate at this order is not $1 + 1.5x$ but $1 - 2.9x$. The difference
+is the waves' own next order, which [The waves' next order](#the-waves-next-order) takes up.
 
 ??? derivation "The binary's equations"
     The model's two-body motion is general relativity's first post-Newtonian motion, which is the technical name for the
@@ -301,6 +312,380 @@ a wavelength of the binary the waves haven't fully formed (the near zone), so th
 centre.*
 [Open full screen](../viewer/index.html?run=../runs/binaryOutgoing/binaryOutgoing.full.json){ target=_blank }
 
+## Carrying the waves
+
+Everything so far has used formulas for the waves. The quadrupole formula gave their strength, and Burke and Thorne's
+potential gave their pull on the bodies. The model's own wave equation can do both jobs, if it is solved as it stands
+instead of being replaced by a formula. The waves are then carried as a field, which is model 5.2. The shape of space is worked out on a
+grid, one frequency of the orbit at a time, with the bodies and the stress in the field between them as its source.
+The waves are read off far away, and the same field is read again at the bodies to find its pull on them. Nothing
+about the waves is put in.
+
+The grid is three-dimensional. The field is split into patterns round the binary, called modes, and each mode is
+solved along a line outward from the centre.
+
+- **The waves far away.** For two 1.4 solar-mass bodies on a circle at $x = 0.01$, the carried waves' power is 0.996
+  of the quadrupole formula's. The difference shrinks in step with $x$, and for wide orbits it is gone to 1 part in
+  10,000. It comes from the binary's size against the wavelength, which is an effect of the next order.
+- **Half of the wave comes from the stress in the field.** With that stress left out of the source, the wave is half as
+  strong and carries a quarter of the power. So the grid confirms what the source's sum showed above.
+- **The pull at the bodies.** The part of the field that does work on the bodies is a wave standing round them. The
+  grid gives it from the same reading as the waves far away. Taken into the model, it is exactly Burke and Thorne's
+  potential for point bodies, and the flow carries it to the bodies as before. So the reaction now comes from the
+  waves themselves.
+- **The balance.** Over an orbit, the energy and the angular momentum that this pull takes from the bodies equal what
+  the waves carry off far away. For an orbit with an eccentricity of 0.6, the two agree to 4 parts in 10,000, and the
+  difference halves when the orbit is twice as wide. For the Hulse–Taylor pulsar they agree to 1 part in a million.
+
+The test of the whole chain is the Hulse–Taylor pulsar again. Its two bodies move by the model's own motion, and each
+is pulled by the field at itself. The rate at which its period shortens is then **1.00002 of general relativity's
+rate**. That agrees with the measured 0.9983 ± 0.0016 as well as general relativity does.
+
+??? derivation "The field, and its pull at the bodies"
+    The orbit repeats, so the source is a sum of harmonics, at whole multiples $n\Omega$ of the orbit's frequency.
+    Each harmonic of each mode $(\ell, m)$ of the field obeys the wave equation at its own frequency,
+
+    $$
+    \nabla^2 h + k^2 h = -\frac{16\pi G}{c^4}\,\tau, \qquad k = \frac{n\Omega}{c}
+    $$
+
+    solved outward from the centre with a wave that only leaves at the edge. Far away each mode is
+    $C\,h^{(1)}_\ell(kr)$, an outgoing wave of amplitude $C$, and the power the waves carry is a sum over the modes'
+    $|C|^2$.
+
+    The part of a field that does work on its source is half the outgoing field less the incoming one. For each mode
+    this is $C\,j_\ell(kr)$, a standing wave that is smooth at the centre, with the same $C$. At the leading order
+    three parts of the field pull: $A = \bar h^{00}$, with the bodies' mass as its source; $B = \bar h^{0i}$, with
+    their momentum; and $D$, the even stretching of $\bar h^{ij}$. A change of the time and space coordinates takes
+    $B$ and $D$ into the clocks' rate, and the pull becomes one potential,
+
+    $$
+    \Phi = -\frac{c^2}{2}\left[\frac12 A + \frac2c\,\frac{\partial\beta}{\partial t} + \frac{1}{2c^2}\,\mathbf x\cdot\ddot D\cdot\mathbf x\right],
+    \qquad B = \nabla\beta
+    $$
+
+    For point bodies this is Burke and Thorne's potential exactly. The three parts enter it with weights
+    $+\tfrac16$, $-\tfrac53$ and $+\tfrac52$. Only the parts that are trace-free are read. The trace parts, together
+    with general relativity's products of them with Newton's potential, amount to a change of coordinates.
+
+    The pulsar's period shortens at $dP/dt = -\tfrac32\,(P/E)\,dE/dt$, where $dE/dt$ is the work the field's pull does
+    over an orbit. The field gives $-2.40211\times10^{-12}$, against general relativity's $-2.40206\times10^{-12}$ for
+    the same orbit.
+
+## The waves' next order
+
+Everything above is right at the order of the quadrupole formula. The next order matters for the timing of an
+inspiral. A detector follows a binary for thousands of orbits, and over that time a small error in the rate adds up to
+whole orbits.
+
+At the first order beyond Newton, general relativity's waves gain three new pieces. The carried field gives each of
+them.
+
+- **The odd harmonics.** When the two masses differ, the waves have parts at once and at three times the orbit's
+  frequency, as well as at twice it. They come from finer detail in the source than the quadrupole formula uses. The
+  field carries them from the same source as before, and their power is general relativity's share.
+- **The main wave's correction.** The wave at twice the orbit's frequency is corrected by the bodies' own energies, by
+  their momentum, and by the orbit's size at the first order beyond Newton. With the bodies' source written to that
+  order, and the model's own orbit, the field gives general relativity's correction to 1 part in a million, for three
+  different mass ratios.
+- **The tail.** On its way out, the wave crosses the binary's own field and is scattered by it, which adds a little to
+  its power. In the model the wave crosses the flowing space round the binary. That flowing space gives general
+  relativity's tail to 8 parts in 10,000. Half of it comes from the flow carrying the wave along. Without that, only
+  half is left.
+
+At this order the model's space near the bodies is general relativity's, and so is its motion. So the first two pieces
+could not have come out differently. They show that the field carries the waves correctly, not that the model agrees
+with general relativity where it might not have. The tail is the model's own, since it comes from the flow far from
+the bodies. The first place where the model could differ from general relativity is the order after this one, which
+the next section takes up.
+
+**The inspiral.** With these waves, a binary that moves by the model's own motion loses energy at the rate the waves
+carry it away. Its orbit then shrinks as general relativity's does:
+
+| How fast a circular orbit's $x$ grows, against Peters' rate | Two bodies of 1.4 solar masses | 1.4 and 0.35 solar masses |
+| --- | --- | --- |
+| General relativity, to this order | $1 - 2.899x + 4\pi x^{3/2}$ | $1 - 2.651x + 4\pi x^{3/2}$ |
+| The model, with the carried waves | $1 - 2.903x$, with the tail | $1 - 2.655x$, with the tail |
+| The model, with the quadrupole formula's reaction | $1 + 1.497x$ | $1 + 1.677x$ |
+
+The terms in $x$ are found from orbits with $x$ from 0.0005 to 0.002, after the tail is taken away. They change by
+less than 1 part in 10⁷ when the step is halved.
+
+Over a whole inspiral, the counts of orbits show the same thing. Two 1.4 solar-mass bodies were followed from
+$x = 0.005$ to $x = 0.02$, which is from about 830 km apart to about 210 km:
+
+| Inspiral | Orbits |
+| --- | --- |
+| The model, with the carried waves | 11,052.4 |
+| General relativity to this order, written in its two usual ways | 11,048.4 and 11,050.3 |
+| The model, with the quadrupole formula's reaction | 10,794.4 |
+| Peters' rate alone | 10,902.3 |
+
+With the carried waves, the model's count agrees with general relativity's to 2 to 4 orbits in 11,000. General
+relativity's own two ways of writing the rate differ by 2 orbits, because they differ at the order after this one.
+With the quadrupole formula's reaction alone, the model falls 254 orbits short. The counts change by 0.3 orbits when
+the step is halved.
+
+??? derivation "The next order's flux, and the rate of the inspiral"
+    For a circular orbit, with $\nu = m_1m_2/M^2$ and $x = (GM\Omega/c^3)^{2/3}$, general relativity's flux to this
+    order is
+
+    $$
+    \frac{F}{F_N} = 1 + \left(-\frac{1247}{336} - \frac{35}{12}\nu\right)x + 4\pi x^{3/2}, \qquad
+    F_N = \frac{32}{5}\frac{c^5}{G}\,\nu^2x^5
+    $$
+
+    Each harmonic of the wave is its own part of the flux:
+
+    | Harmonic | Its share of the term in $x$ | What the field carries |
+    | --- | --- | --- |
+    | once the orbit's frequency | $(1 - 4\nu)\,\tfrac{25}{896}$ | Newton's source, retarded across the orbit |
+    | three times | $(1 - 4\nu)\,\tfrac{1215}{896}$ | Newton's source, retarded across the orbit |
+    | twice | $-\tfrac{107}{21} + \tfrac{55}{21}\nu$ | the bodies' energy and momentum, and the orbit, to the first order beyond Newton |
+    | twice, at $x^{3/2}$ | $4\pi$ | the wave scattered by the binary's mass on its way out |
+
+    The odd harmonics vanish for equal masses, because $1 - 4\nu$ is then zero. The term at twice the frequency comes
+    in four parts. The orbit's size for a given frequency gives $-4 + \tfrac43\nu$, the bodies' energies give
+    $1 - 5\nu$, the source's size against the wavelength gives $-\tfrac47(1 - 3\nu)$, and the bodies' momentum gives
+    $-\tfrac{32}{21}(1 - 3\nu)$. The field gives each part separately.
+
+    The tail comes from the wave's equation in the binary's field. Far out, a wave of frequency $\omega$ there carries
+    more power than in flat space, by a factor of about $1 + \pi\epsilon$, with $\epsilon = 2GM\omega/c^3$. At twice
+    the orbit's frequency that is $4\pi x^{3/2}$. In the model, the wave's equation is that of the flowing space round
+    the binary's mass.
+
+    The orbit's energy, to this order, is $E = -\tfrac12\mu c^2x\left[1 - \left(\tfrac34 + \tfrac{\nu}{12}\right)x\right]$.
+    The orbit shrinks at $dx/dt = -F/(dE/dx)$, which gives
+
+    $$
+    \frac{dx}{dt} = \frac{64}{5}\frac{c^3\nu}{GM}\,x^5\left[1 - \left(\frac{743}{336} + \frac{11}{4}\nu\right)x + 4\pi x^{3/2}\right]
+    $$
+
+    The number of orbits from $x_0$ to $x_1$ is the sum of $\Omega/2\pi$ over that time.
+
+## The second order
+
+At the second order beyond Newton, general relativity's space near two bodies gains a new part. It comes from the
+gravitational field's own stress, the pull of the field on itself in the space between the bodies. This part changes
+the shape of space in a way that no choice of coordinates can undo. The model's space is built from its flow, through
+the stretch across the flow and the constraints, and the flow does not make this part. So this is where the model, as
+Parts 2 to 4 built it, could first part from general relativity.
+
+**Space without it.** Space that lacks this part is known in general relativity. It is the approximation of
+Isenberg, Wilson and Mathews, in which space is a rescaled flat space. It agrees with general relativity to the first
+order beyond Newton and departs from it at the second. Taking the model's space from its flow alone gives the same
+dynamics at this order. For two bodies on a circle, the difference shows in the orbit's energy at a given frequency:
+
+| A circle's energy, $E = -\tfrac12\mu c^2x\,[1 + e_1x + e_2x^2]$ | $e_2$ | Two equal masses |
+| --- | --- | --- |
+| General relativity | $-\tfrac{27}{8} + \tfrac{19}{8}\nu - \tfrac{1}{24}\nu^2$ | $-2.784$ |
+| The model, with space from its flow alone | $-\tfrac{27}{8} + \tfrac{39}{8}\nu + \tfrac{17}{24}\nu^2$ | $-2.112$ |
+| The model, with the carried field fed back (below) | general relativity's | $-2.784$ |
+
+The model was worked out here from the missing part's own energy, in three pieces. The total agrees term by term with
+the published Hamiltonian of Wilson and Mathews' approximation. The difference vanishes for a light body round a heavy
+one, as it must, because one body's space is exactly a rescaled flat space. For equal masses it is about a quarter of
+the coefficient.
+
+**The waves' timing.** Without the missing part the orbit at a given frequency is a little tighter, so the waves
+carry energy away a little more slowly. Over a neutron-star binary's last minutes in a detector's band, from 10 Hz in
+the waves to the innermost stable orbit, space built from the flow alone makes about 2.5 more orbits than general
+relativity does. That is about 5 of the waves' cycles. Detectors follow the phase of such signals to well under one
+cycle. So space from the flow alone would very likely be ruled out by the signals already seen, although that
+estimate takes the waves' own source to be general relativity's and starts lower than the observed signals do. The
+next section builds that source from the model.
+
+**The field the model carries has the missing part.** The waves of the sections above are carried as a field, and
+near the bodies that field is not only waves. Its source is the bodies' motion and the stress between their fields,
+which is the same source as the missing part's. Solved for two bodies, the field near them matches general
+relativity's missing part, worked out in closed form, to about 1 part in 10,000 at every point checked.
+
+**Fed back.** So the field is now fed into the space the bodies move in, as model 5.3. The bodies feel the energy of
+the field's part near them, worked out from the field's source for any positions and speeds. The pull reduces to a
+known shape and three numbers, which the model finds by integrating over the field. They come out as the values that
+turn Wilson and Mathews' approximation into general relativity, to 1 part in 10⁷. Two bodies were then moved step by
+step with it:
+
+| At the second order beyond Newton | General relativity | The flow alone | The flow with the field fed back |
+| --- | --- | --- | --- |
+| A circle's energy, $e_2$, for equal masses | $-2.784$ | $-2.112$ | $-2.784$ |
+| The turning of an orbit of eccentricity 0.3, equal masses, its part at this order | 7.12706 | 6.80144 | 7.12706 |
+
+The real test is the three numbers. They are found by integrating over the field, and they come out as the values
+that general relativity needs. One of them, which a circle does not feel, comes out right too, so the feedback is
+tested beyond step C's circles. Once the numbers are right, the bodies' motion follows: the turning of the orbit is
+general relativity's to better than 1 part in 10⁹ of itself, which shows that the motion is computed correctly. The
+column for the flow alone uses Wilson and Mathews' terms, taken from the literature, as the ones space without the
+field's part gives.
+
+**The flow at this order.** The flow's own terms at this order are not new rules. At the first order the model's
+rules are Einstein's equations, written in the time kept by clocks falling with space and split by job:
+- the ball law fixes how the flow spreads;
+- the momentum constraint fixes how it swirls;
+- the Hamiltonian constraint fixes space's scale.
+
+At the second order they are the same equations, one order further, with the carried field as the part of space the
+flow cannot make. For a body in a tide, general relativity's own metric meets these equations at that order. Worked
+through there, they show two things that were not obvious:
+- **The flow at this order is not built from products of the potentials, as at the first order.** It needs Poisson's
+  equation, solved with the flow's own stress as its source.
+- **It needs the carried field.** The field changes the rate of clocks, through the ball law, and so the flow. A
+  quarter of the flow's correction near a body in a tide comes that way.
+
+Without the carried field, the equations that remain cannot supply the field's part, and they give Wilson and
+Mathews' approximation. That is shown by an argument and checked in its pieces, not by solving for two bodies on a
+circle directly.
+
+The waves' own source at this order, which the field's energy and stress also enter, is the next section's subject.
+
+??? derivation "The second order, in more detail"
+    At the second order, general relativity's space near the bodies gains $4\hat W_{ij}/c^4$, where
+    $\nabla^2\hat W_{ij} = -4\pi G\sigma_{ij} - \partial_iU\,\partial_jU$ for bodies at rest, $\sigma_{ij}$ being the
+    bodies' momentum flux. The part of it that no change of coordinates or rescaling removes is measured by the
+    Cotton–York tensor. In the model's slicing, for a body in another's tide, that tensor is 3.52 for this term (in
+    units of the body's mass and the tide), and it is zero in a uniform field, as the equivalence principle requires.
+
+    The carried field $\psi_{ij}$, with $h_{ij} = (4G/c^4)\psi_{ij}$, has the source $\sum mv_iv_j$ plus the cross
+    stress $(\mathbf g_1\mathbf g_2 + \mathbf g_2\mathbf g_1 - \delta\,\mathbf g_1\cdot\mathbf g_2)/4\pi G$. Near the
+    bodies it solves Poisson's equation, and $G\psi_{ij} = \hat W_{ij} - \tfrac12\delta_{ij}\hat W_{kk}$ exactly. The
+    $\delta_{ij}$ term is a rescaling. The two-body cross term of $\hat W$ has a closed form,
+    $-G^2m_1m_2(\partial_{1i}\partial_{2j} + \partial_{1j}\partial_{2i})\ln(r_1 + r_2 + r_{12})$, with the derivatives
+    taken with respect to the bodies' positions. The field, solved mode by mode from smeared bodies and taken to point
+    bodies, matches it to between $3\times10^{-5}$ and $1\times10^{-4}$.
+
+    Without this part, the energy left out is the transverse-traceless (TT) part's. With its field equation solved and
+    put back, it is
+
+    $$
+    H_{\rm TT} = -\frac{4\pi G}{c^4}\int\!\frac{d^3k}{(2\pi)^3}\,\frac{S^*\,\Pi\,S}{k^2}, \qquad
+    S_{ij} = \sum mv_iv_j\,\delta + \frac{\partial_iU\,\partial_jU}{4\pi G},
+    $$
+
+    with $\Pi$ the TT projector. Each body's own stress drops out. On a circle,
+    $-H_{\rm TT} = \mu c^2x^3\left(\tfrac54\nu + \tfrac38\nu^2\right)$: $\tfrac38\nu^2$ from the bodies' momentum fluxes
+    against each other, $\tfrac34\nu$ from each against the stress, and $\tfrac12\nu$ from the stress against itself.
+    At a given frequency the energy changes by $\delta H - \Omega\,d\delta H/d\Omega$, so $e_2$ gains
+    $\tfrac52\nu + \tfrac34\nu^2$. Damour, Jaranowski and Schäfer (2000) give Wilson and Mathews' Hamiltonian at this
+    order, and its difference from general relativity's is the same three terms. The orbit's separation at a given
+    frequency changes by $\left(\tfrac38\nu^2 - \tfrac12\nu\right)x^2$, and the quadrupole's flux, which goes as $r^4$,
+    by four times that. The orbit counts take the rate of the inspiral, $-F/(dE/dx)$, to the second order, with
+    general relativity's flux there. Its coefficient, $-\tfrac{44711}{9072} + \tfrac{9271}{504}\nu + \tfrac{65}{18}\nu^2$,
+    is the standard one. The next section builds it from the model's parts.
+
+    Fed back (model 5.3), the TT field's energy is found for any positions and momenta. In the centre of mass, with
+    $G = M = c = 1$, $p$ the first body's momentum over $\mu$ and $n$ along the separation, the bodies' momentum fluxes
+    against each other give $-\tfrac{\nu^2}{8r}\left[3p^4 + 2p^2(n\cdot p)^2 + 3(n\cdot p)^4\right]$ from the TT kernel.
+    The kernel against the cross stress is, by symmetry, $T_{ij} = (Gm_1m_2/r^2)(\alpha\,\delta_{ij} + \beta\,n_in_j)$,
+    which gives $-8\pi\nu(\alpha p^2 + \beta(n\cdot p)^2)/r^2$, and the cross stress against itself gives
+    $-4\pi c_0\nu/r^3$. Integrating over the field gives $32\pi\alpha = 3.0000$, $32\pi\beta = -9.0000$ and
+    $8\pi c_0 = 1.0000$. With these, the flow's Hamiltonian (Wilson and Mathews') plus the field's equals general
+    relativity's (ADM's) term by term, to $1.5\times10^{-7}$. The orbit's turning per radial period,
+    $k = K - 1$, matches general relativity's formula $k = (3/j^2)\left[1 + \tfrac54(7 - 2\nu)/j^2 + \tfrac12(5 - 2\nu)E\right]$
+    as $j$ grows, and the flow alone matches Wilson and Mathews' (Damour, Jaranowski and Schäfer, eq. 59).
+
+## The waves at the second order
+
+The last section fed the carried field's part near the bodies into the space they move in. That made their motion
+general relativity's at the second order beyond Newton. The waves the bodies send out have a source of their own, and
+at this order that source changes too. Three things enter it that did not enter before:
+
+- **The field's own energy and momentum.** The gravitational field between the bodies carries energy and momentum,
+  and at this order they make waves alongside the bodies' own.
+- **The carried field's part near the bodies.** This is the same part that was fed into the bodies' motion.
+- **Finer detail in how the mass is arranged.** It shows in the waves at once, three times and four times the orbit's
+  frequency.
+
+General relativity's energy flux at this order is known exactly. For a circular orbit it adds a term in $x^2$ to the
+flux of [The waves' next order](#the-waves-next-order). For two equal masses that term's number is $-0.104$. The term
+splits into seven pieces, and each piece was built from a part of the model and compared with general relativity's:
+
+| Piece of the term in $x^2$ | Equal masses | What gives it in the model |
+| --- | --- | --- |
+| The orbit's size, at the first order beyond Newton | $+8.403$ | the model's motion of two bodies (Part 4) |
+| The main wave's source, at the first order | $+2.998$ | the bodies' source to that order, as in the main wave's correction above |
+| The odd harmonics, from Newton's source | $0$ | the carried field (model 5.2) |
+| The orbit's size, at the second order | $+1.417$ | the field's part near the bodies, fed into the motion (model 5.3) |
+| The main wave's source, at the second order | $-13.068$ | the field's energy and the field's part near the bodies, worked out on a grid |
+| The odd harmonics' sources, at the first order | $0$ | the bodies' energy and momentum and the field's momentum, worked out on a grid |
+| The waves at four times the frequency, and the next detail at twice | $+0.146$ | the carried field (model 5.2), read far away |
+| **All together** | $\mathbf{-0.104}$ | general relativity's is $-0.104$ |
+
+The two pieces that are zero for equal masses are zero because the odd harmonics vanish then. They were checked at
+two other mass ratios instead. Every piece matches general relativity's, to 2 parts in 10,000 or better.
+
+**The main wave's source.** The largest piece, and the one where the model's new parts enter, is the source of the
+wave at twice the orbit's frequency. It was worked out on a grid from the model's own fields. Each body was smeared
+into a small ball, the carried field was solved from its own source, and the balls were then shrunk towards points.
+Two pieces grow as the balls shrink. Each is a ball's own energy meeting a smooth field, and each was taken away
+using its exact size. General relativity's two numbers for this source, for equal masses, are $-3.3564$ and
+$3.1774$. The grid gives $-3.3570$ and $3.1774$. Of the piece's $-13.07$ in the table, $-8.83$ comes from the carried
+field's part near the bodies.
+
+**The field's momentum.** At the first order beyond Newton, the source of the odd harmonics includes the momentum of
+the field between the bodies, built from the model's own flow and potential. For a mass ratio of 7 to 3 it changes
+one of that source's numbers by about a tenth. With it, the numbers match general relativity's to 1 part in 100,000.
+
+**The finest detail.** The waves at four times the orbit's frequency, and the finest part of those at twice, need
+only Newton's source, delayed across the orbit. The carried field already carries them. Read far away and split into
+patterns, their power comes out 1.4 parts in 10,000 below general relativity's.
+
+**The near zone has to be in the waves.** It is natural to ask what happens if the field's part near the bodies is fed
+into their motion but not into the waves' source. Then the term in $x^2$ is $+8.73$ for equal masses, not $-0.10$. A
+binary of two 1.4 solar-mass neutron stars, followed from 10 Hz in the waves to the innermost stable orbit, makes
+these numbers of orbits:
+
+| From 10 Hz to the innermost stable orbit | Orbits |
+| --- | --- |
+| General relativity, to the second order | 8,151.2 |
+| The model, with the field's part near the bodies in their motion and in the waves' source | 8,151.2 |
+| The same part in the motion only | 8,141.9 |
+| The same part in neither | 8,144.4 |
+
+Left out of the waves' source, the near zone costs about 9 orbits, or about 18 of the waves' cycles. That is more than
+the 2.5 orbits it costs when it is left out of the motion alone, and the two partly cancel when it is left out of
+both. So a model that fed the field back into the bodies' motion but not into their waves would be further from the
+signals that detectors see than one that used it nowhere. The model has to solve the carried field, take its part
+near the bodies, and put it into the waves' source as well. That is what was done here.
+
+At this order, as at the first, the model's parts are general relativity's in another form. The field's part near the
+bodies is general relativity's missing part of space, and the model's potentials are general relativity's. So the
+agreement shows that the model holds every piece of the flux, and shows which of its parts holds each one. It is not
+a test where the model could have disagreed. The new finding is where the carried field has to go.
+
+The flux was built one piece at a time, each at its own leading order, and not as one wave stepped forward in time on
+the grid. A stepped wave would have to be read to about 1 part in a million to see the $x^2$ term.
+
+??? derivation "The flux at the second order, piece by piece"
+    General relativity's flux for a circle, to the second order, is
+    $F = F_N\left[1 + f_1x + 4\pi x^{3/2} + f_2x^2\right]$ with
+    $f_2 = -\tfrac{44711}{9072} + \tfrac{9271}{504}\nu + \tfrac{65}{18}\nu^2$ (Blanchet's review, eq. 483). It is built
+    from the binary's moments: its mass moments $I_L$ and its current moments $J_L$, each an integral over a source
+    density, with the orbit's frequency set by Kepler's law to the second order. Switching the pieces on one at a time
+    splits $f_2$ into the seven pieces of the table, which add up to $f_2$ exactly for every $\nu$.
+
+    The source densities follow from the field's own equation, $\tau^{\alpha\beta} = (c^4/16\pi G)\,\Box h^{\alpha\beta}$.
+    At the first order the mass density's field part is a Laplacian, so the mass moments need only the bodies. The
+    momentum density $\Sigma_i$ has the field part
+    $(3/4\pi G)\,\partial_tV\,\partial_iV + (1/\pi G)\,\partial_kV(\partial_iV_k - \partial_kV_i)$
+    already at the first order. That is the field's momentum in the table.
+
+    On a circle the quadrupole's oscillating part goes as $\mu r^2(A - Bx)$, so the second-order quadrupole's share of
+    $f_2$ is $2(A_2 - B_1)$. Its source has the field's energy, the carried field $\hat W$ near the bodies, and $\hat
+    W$'s own source. For smeared bodies of width $w$ the grid's integrals have two terms in $1/w$, a body's
+    self-energy met by its own motion's field and by the other body's potential, with exact coefficients
+    $\sum_a\tfrac{16}{3}m_a^2v_a^2y_a^2/\sqrt\pi\,w$ and $-14\sum_a m_a^2m_by_a^2/\sqrt\pi\,w$. With them taken away, the
+    rest is fitted to $w = 0$ through five widths. The delay across the orbit enters each moment with weights such as
+    $r^2/14$, and the grid's own wave equation gives these weights to $10^{-9}$.
+
+    The odd moments at the first order, $I_{ijk} = -\mu\Delta\left(D\,x^{\langle ijk\rangle} + F\,r^2v^{\langle
+    ij}x^{k\rangle}/c^2\right)$ and $J_{ij} = -\mu\Delta\,H\,L^{\langle i}x^{j\rangle}$, give the piece
+    $(1 - 4\nu)(8202d - 8201F + 168h)/3024$, where $d$ and $h$ are the coefficients of $Gm/rc^2$ in $D$ and $H$. The
+    grid gives $d$, $F$ and $h$ to $10^{-5}$ or better at two mass ratios. The field's momentum adds
+    $-1 + \tfrac72\nu$ to $h$.
+
+    The orbit counts take the inspiral's rate, $-F/(dE/dx)$, to the second order with the tail, as in the earlier
+    sections.
+
 ## The scorecard
 
 | Question | Result |
@@ -309,33 +694,53 @@ centre.*
 | Can it hold a wave travelling across the plane? | ❌ With flat space, light is out by up to half of the effect. ✅ With curved space, it agrees to about 10⁻⁵ |
 | Where do waves come from? | ✅ Space's own wave equation gives the quadrupole formula. The source, summed over all space, is right to 10⁻⁶ |
 | Does a light body round a heavy one lose energy at the right rate? | ✅ Within 0.6% in energy and 1.3% in radius, which is the size of the first order beyond Newton |
-| The Hulse–Taylor pulsar | ✅ 1.0000 ± 0.0001 of general relativity's rate. The motion and the reaction are both general relativity's own equations, so this tests the simulation |
+| The Hulse–Taylor pulsar, with the reaction from Burke and Thorne's formula | ✅ 1.0000 ± 0.0001 of general relativity's rate. The motion and the reaction are both general relativity's own equations, so this tests the simulation |
+| Do the waves, carried as a field, give the quadrupole formula? | ✅ To 1 part in 10,000 for wide orbits. Half of the wave comes from the stress in the field |
+| Does the field's pull at the bodies take away what the waves carry off? | ✅ To 1 part in a million for the pulsar, and to 4 parts in 10,000 for an eccentricity of 0.6 |
+| The Hulse–Taylor pulsar, with the reaction from the carried field | ✅ 1.00002 of general relativity's rate, with both bodies moving by the model's own motion |
+| The waves' next order: the odd harmonics, the main wave's correction and the tail | ✅ Each matches general relativity's. The tail, which comes from the flowing space, is within 8 parts in 10,000 |
+| How fast an inspiral speeds up, at the first order beyond Newton | ✅ $-2.903x$ with the carried waves, where general relativity gives $-2.899x$. With the formula's reaction it is $+1.497x$ |
+| The orbits from 830 km apart to 210 km | ✅ 11,052.4 with the carried waves, where general relativity gives 11,048.4 to 11,050.3 |
+| A circle's energy at the second order beyond Newton, with space from the flow alone (no feedback) | ❌ $e_2 = -2.112$ for equal masses, where general relativity gives $-2.784$. It is Wilson and Mathews' approximation, taken from the literature as the one space without the field's part gives |
+| The same, in a neutron-star binary's timing | ❌ About 2.5 orbits too many from 10 Hz to the innermost stable orbit |
+| Does the carried field hold the part of space that is missing? | ✅ Near the bodies it matches general relativity's, to about 1 part in 10,000 |
+| The same at the second order, with the carried field fed back (model 5.3) | ✅ The field's pull, found by integrating over the field, is what general relativity needs, to 1 part in 10⁷. Then $e_2 = -2.784$, as general relativity's, and an orbit's turning matches general relativity's |
+| The energy the waves carry at the second order beyond Newton | ✅ Each of its seven pieces comes from the model's own parts and matches general relativity's, to 2 parts in 10,000 or better. For equal masses the term is $-0.104$, as general relativity's |
+| The same, with the field's part near the bodies left out of the waves' source | ❌ The term is $+8.73$, and a neutron-star binary makes about 9 orbits too few from 10 Hz to the innermost stable orbit |
 
 ## What is left
 
-- **The waves' next order.** For circular orbits, general relativity's own rate is Peters' rate × $(1 - 2.9x)$, and
-  the model's is Peters' rate × $(1 + 1.5x)$. The difference is the waves' own corrections of the first order beyond
-  Newton. They come from finer detail in the source than the quadrupole formula uses, and from the next terms of the
-  reaction. Neither the model nor general relativity's simplest reaction includes them.
-- **Space near the bodies.** Near the bodies, the model's source differs from the usual one point by point, although
-  the two add up to the same total. That cannot change the wave far away, but it does set the wave-like part of space
-  near the bodies, at the second order beyond Newton. The model's space is built only to the first order so far.
-- **Three dimensions.** The simulation works in a plane, so waves are followed only along the binary's axis and in
-  its plane.
+- **The pull at the next order.** At the leading order the pull on the bodies is read from the field at the bodies.
+  At the next order, the inspiral above takes energy from the orbit at the rate the waves carry it away, and the pull
+  at the bodies at that order is not built. On a circular orbit the two give the same rate, but on an eccentric one
+  they need not.
+- **Eccentric orbits at the next order.** The next order's waves have been carried only for circular orbits.
+- **The waves at the second order, as one wave.** The flux at that order is built from the model's parts one piece at
+  a time, each at its own leading order, for circular orbits. It is not a single wave stepped forward on the grid, and
+  the bodies are smeared balls taken to points, not points from the start.
+- **The flow at the second order, for two bodies.** The flow's rule at the second order is written down and checked
+  for a body in a tide. For two bodies it is argued to give Wilson and Mathews' terms without the carried field, but
+  the model does not yet solve it for two bodies on a circle. The averaging at each body is taken from general
+  relativity's practice.
+- **The near zone from the grid.** The field's pull at the second order is worked out from the carried field's source,
+  as its instantaneous part near the bodies. The field stepped on the grid carries only the parts that radiate.
+- **Three dimensions.** The carried field is three-dimensional, but the simulation that moves particles works in a
+  plane. So the players follow waves only along the binary's axis and in its plane.
 
-??? derivation "The first two in more detail"
-    - **The waves' next order.** The difference between general relativity's $(1 - 2.9x)$ and the model's $(1 + 1.5x)$
-      comes from the source beyond its quadrupole and from the reaction's next terms. The source's next terms are called
-      the octupole and the current quadrupole, and the quadrupole has corrections of its own.
-    - **Space near the bodies.** The model's own second-order terms, which come from the flow, differ from Newton's
-      field stress point by point. They cannot change the far wave, because conservation fixes its source integral. They
-      do set space's TT part near the bodies, at second post-Newtonian order.
-
-*The code: engine/radiation.py, engine/wave_source.py and engine/metric.py (WaveSpacetime); the studies
-binary_waves.py, grav_wave_curved.py, wave_source.py, flow_reaction.py and binary_inspiral.py.*
-
-!!! example "Going further"
-    - [References: gravitational waves](../references/references.md#gravitational-waves): the quadrupole formula, Peters and Mathews, and the Burke–Thorne potential.
+*The code: engine/radiation.py, engine/wave_source.py, engine/wave_field.py and engine/metric.py (WaveSpacetime); the
+studies binary_waves.py, grav_wave_curved.py, wave_source.py, flow_reaction.py and binary_inspiral.py. The carried
+waves: wave_field.py (the waves far away, and half from the stress), wave_field_reaction.py (the pull at the bodies),
+wave_field_eccentric.py (the balance on an ellipse, and the pulsar), wave_field_next.py (the odd harmonics),
+wave_field_tail.py (the tail), wave_field_pn.py (the main wave's correction) and wave_field_chirp.py (the inspiral, and
+the circular orbits' $k$ with the formula's reaction). The second order: second_order_space.py (the part of space
+from the field's stress), second_order_field.py (the carried field against it), second_order_energy.py (a circle's
+energy without it), second_order_phasing.py (the timing) and, fed back, engine/second_order.py and
+second_order_feedback.py; the flow's rule, second_order_flow.py and
+second_order_split.py. The waves at the second order: second_order_flux.py (general relativity's flux and its seven
+pieces), second_order_source.py (the source densities), second_order_quadrupole.py and second_order_quadrupole_any.py
+(the main wave's source at that order), second_order_quadrupole_model.py (that source split by the model's parts),
+second_order_wave_grid.py (the same on a grid, from the model's fields), second_order_odd_moments.py (the odd
+harmonics' sources and the finest detail) and second_order_timing.py (the flux and the orbit counts).*
 
 !!! example "Going further"
     - [5.A Wave Flow in Flat Space](../rabbit-holes/wave-flow.md): why a wave across the plane needs curved space.

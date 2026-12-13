@@ -2,8 +2,8 @@
 
 !!! abstract "Key points"
     - The model is built to the first order beyond Newton. Nothing here tests it beyond that for more than one body.
-    - Some results rest on an argument and not on a run, and the radiation reaction is taken from general relativity.
-    - No test is known on which the picture disagrees with general relativity.
+    - Some results rest on an argument and not on a run, and the radiation reaction beyond the leading order is a balance of energy, not a pull at the bodies.
+    - Within the order it is built to, no test is known on which the picture disagrees with general relativity. One order further, space from the flow alone does disagree, and the field the model carries, fed back, puts it right.
 
 The pages of Parts 1 to 7 each say where their own model stops. This page gathers those limits in one place.
 
@@ -52,8 +52,18 @@ The pages of Parts 1 to 7 each say where their own model stops. This page gather
 - **Two bodies on circles.** The corrected flow of model 3.3 is worked out for that case. Three bodies, or an
   eccentric orbit, would need it worked out again.
 - **A plane.** Every simulation is in two dimensions.
-- **Waves beyond the leading order.** The waves and the energy they carry are right at the order of the quadrupole
-  formula. The next corrections to the waves are not in the model. ([Part 5](../part5/index.md#what-is-left))
+- **Waves beyond the first order.** The waves are carried as a field, and they and the energy they carry are right
+  to the first order beyond Newton, with the tail, for circular orbits. At that order the orbit loses energy at the
+  rate the waves carry it away, and the pull at the bodies is not built. Eccentric orbits at that order are not done.
+  ([Part 5](../part5/index.md#what-is-left))
+- **The second order beyond Newton.** There, space from the flow alone lacks a part made by the field's own stress,
+  and a binary moves as in Wilson and Mathews' approximation: its energy is off by about a quarter of the coefficient
+  for equal masses, and a neutron-star binary's timing by about 5 of the waves' cycles. The field the model carries
+  holds the missing part, and fed back (step 5.3) it makes the bodies' motion general relativity's. The flow's
+  own terms at that order follow from the same equations as at the first order. They are checked for a body in a
+  tide, but they are not solved for two bodies. The waves' own source at that order is built from the model's parts,
+  one piece at a time, and gives general relativity's flux, but not as one wave stepped forward on the grid.
+  ([Part 5](../part5/index.md#the-waves-at-the-second-order))
 - **One body in an expanding universe.** The seam round a star in Part 7 is exact for one body. Round two galaxies
   the outward flow needs paths of its own, with one number left to choose. A body that formed, with matter still
   falling round it, needs the clocks to run at different rates from place to place.
@@ -65,6 +75,13 @@ The pages of Parts 1 to 7 each say where their own model stops. This page gather
 
 As built, no. Wherever the flow had a choice, general relativity's equations made it, so the model cannot disagree
 with general relativity at the order to which it is built.
+
+One order further, it can, and it does. At the second order beyond Newton, general relativity's space near two
+bodies has a part made by the field's own stress, and space built from the flow alone does not. A binary in such
+space moves as in Wilson and Mathews' approximation, which is known to be wrong at that order. The model is not left
+without the missing part, though: the field it already carries for the waves holds it exactly. Fed back into the
+space the bodies move in, it makes the bodies' motion general relativity's at that order too, on circles and on
+ellipses ([Part 5](../part5/index.md#the-second-order)).
 
 The places where the picture is under most strain are the seams, where the flow from one body meets the flow from
 another and its direction jumps. [Seams](../seams/index.md) finds that a seam is a fold in how the flow's time is

@@ -1,0 +1,36 @@
+THE CROSS PART OF W (W12_ab d_ab V + grad V . grad W12_kk), numerically
+  check of Fock's form: lap W12 + (d_i U1 d_j U2 + d_j U1 d_i U2) at a point: 5.4e-138
+  the angular part at r = 1e3, 1e4, 1e5: 1.5999974881 1.5999999749 1.5999999997 (taken as 8/5)
+  Gauss-Legendre order 12, 12 graded panels: -1.333333333333
+  Gauss-Legendre order 16, 16 graded panels: -1.333333333333
+  Gauss-Legendre order 24, 22 graded panels: -1.333333333334
+  change on the last refinement: 3.8e-13
+
+EACH PIECE: what it adds to A (at gamma and gamma^2) and to B (at gamma^0 and gamma)
+  the density (sigma)                                  A: 1/2        -13/8        B: 0        0
+  V^2 sigma and W_kk sigma                             A: 0          7            B: 0        0
+  r^2 sigma (Theorem 7)                                A: -1/7       5/14         B: 1/7      1/14
+  r^4 sigma (Theorem 7)                                A: 0          1/63         B: 0        -1/63
+  sigma_k (Theorem 7)                                  A: -8/21      -4/21        B: 8/21     4/3
+  r^2 sigma_k (Theorem 7)                              A: 0          16/189       B: 0        -16/189
+  sigma_ab (Theorem 7)                                 A: 0          1/27         B: 0        -1/27
+  V |grad V|^2                                         A: 0          -7           B: 0        0
+  W1_ab d_ab V                                         A: 0          -4/3         B: 0        0
+  grad V . grad W1_kk                                  A: 0          2/3          B: 0        0
+  W2_ab d_ab V                                         A: 0          2/3          B: 0        4/3
+  grad V . grad W2_kk                                  A: 0          4            B: 0        0
+  V^2 (Theorem 7, r^2 Sigma)                           A: 0          -4/3         B: 0        4/3
+  Sigma_k field (Theorem 7)                            A: 0          -4/9         B: 0        4/9
+  Sigma_ab field (Theorem 7)                           A: 0          8/63         B: 0        -8/63
+  W12_ab d_ab V and grad V . grad W12_kk (numerical)   A: 0          -4/3         B: 0        0
+
+GROUPED: the bodies (compact terms) and the field's own energy and stress (the rest)
+  the bodies   A at gamma^2: 8587/1512    (+5.6792)   B at gamma: 479/378    (+1.2672)
+  the field    A at gamma^2: -377/63      (-5.9841)   B at gamma: 188/63     (+2.9841)
+
+THE SUM, with Kepler's law to the second order (eq. 373, nu -> 0)
+  A = -461*gamma**2/1512 - gamma/42 + 1     (the review, eq. 449 with nu -> 0: 1 - (1/42) gamma - (461/1512) gamma^2)
+  B = 1607*gamma/378 + 11/21     (the review: 11/21 + (1607/378) gamma)
+  the y<i v j> part (it must vanish: it begins at the radiation reaction): 0
+  A agrees exactly: True.  B agrees exactly: True
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderQuadrupole_2026-12-13_18-27-30

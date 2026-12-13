@@ -1,0 +1,78 @@
+an eccentric binary's waves carried on the grid one harmonic at a time, the reaction read from the field at the bodies, and the orbit it drives
+integrators: each harmonic of the wave equation by differences of fourth order along a stretched radius (engine/wave_field.py harmonicField), 0.004 a near the centre, under 1.5 times that out to a, and a 24th of the shortest wavelength (at most a/4) far out, the edge at 32 a with the outgoing wave exact there; the source on Newton's ellipse at 128 times round the orbit, harmonics to 40, its modes by quadrature on 96 x 192 rings; point bodies by Richardson's rule in W^2 from W = 0.1, 0.05, 0.025; the orbit by EIH and RK4, 40000 steps an orbit (the pulsar 200000) and half that
+
+  circle: the field solved (1322 radial points)
+  eccentric 0.002: the field solved (1322 radial points)
+  eccentric 0.001: the field solved (1379 radial points)
+  pulsar: the field solved (1294 radial points)
+CIRCLE: 1.4 + 1.4 solar masses, a = 2067.28 km, e = 0, G M/c^2 a = 0.002, P = 0.968819 s, 1322 radial points
+  the grid against the exact outgoing solution at the edge, every mode and harmonic: 5.1e-10 of the largest
+  point bodies from W = 0.1 and 0.05:
+    the waves far away over Peters-Mathews: energy 0.999157, angular momentum 0.999157; the energy from l = 0 alone 0.999338 (the exact outgoing solution's energy: 0.999157)
+    the potential's work and torque over the ellipse, over what the waves carry: 1.000326, 1.000326; over Peters-Mathews: 0.999482, 0.999482 (exact: work 0.999482)
+  point bodies from W = 0.05 and 0.025:
+    the waves far away over Peters-Mathews: energy 0.999157, angular momentum 0.999157; the energy from l = 0 alone 0.999338 (the exact outgoing solution's energy: 0.999157)
+    the potential's work and torque over the ellipse, over what the waves carry: 1.000326, 1.000326; over Peters-Mathews: 0.999482, 0.999482 (exact: work 0.999482)
+  each part at the bodies over its formula (W = 0.05 and 0.025): the root mean square difference through the orbit, and the best single multiple of the formula
+    a (A = h^00, l = 2)    1.43e-04, multiple 0.999857, phase -2.2e-17 rad
+    b (B = h^0i, l = 1)    2.00e-04, multiple 0.999800, phase -2.2e-17 rad
+    d (D = h^ij, l = 0)    3.31e-04, multiple 0.999669, phase -2.2e-17 rad
+    the potential          5.18e-04, multiple 0.999482, phase -2.2e-17 rad
+    (the formulas' potential against Burke and Thorne's: 2.7e-16; b's antisymmetric part: 3.5e-11 of b)
+  Burke and Thorne's work over the ellipse over Peters-Mathews: 1.000000000; the quadrupole formula's power from the sampled orbit over it: 1.000000000
+ECCENTRIC 0.002: 1.4 + 1.4 solar masses, a = 2067.28 km, e = 0.6, G M/c^2 a = 0.002, P = 0.968819 s, 1322 radial points
+  the grid against the exact outgoing solution at the edge, every mode and harmonic: 1.0e-08 of the largest
+  point bodies from W = 0.1 and 0.05:
+    the waves far away over Peters-Mathews: energy 0.995625, angular momentum 0.996606; the energy from l = 0 alone 0.996475 (the exact outgoing solution's energy: 0.995625)
+    the potential's work and torque over the ellipse, over what the waves carry: 1.000151, 1.000212; over Peters-Mathews: 0.995775, 0.996817 (exact: work 0.995775)
+  point bodies from W = 0.05 and 0.025:
+    the waves far away over Peters-Mathews: energy 0.997741, angular momentum 0.998128; the energy from l = 0 alone 0.998591 (the exact outgoing solution's energy: 0.997741)
+    the potential's work and torque over the ellipse, over what the waves carry: 1.000687, 1.000596; over Peters-Mathews: 0.998427, 0.998723 (exact: work 0.998427)
+  each part at the bodies over its formula (W = 0.05 and 0.025): the root mean square difference through the orbit, and the best single multiple of the formula
+    a (A = h^00, l = 2)    1.18e-03, multiple 1.001043, phase +1.8e-14 rad
+    b (B = h^0i, l = 1)    1.78e-04, multiple 1.000045, phase +2.6e-15 rad
+    d (D = h^ij, l = 0)    7.38e-04, multiple 0.999295, phase +3.4e-17 rad
+    the potential          3.05e-03, multiple 0.997120, phase +2.2e-14 rad
+    (the formulas' potential against Burke and Thorne's: 4.4e-16; b's antisymmetric part: 6.3e-05 of b)
+  Burke and Thorne's work over the ellipse over Peters-Mathews: 0.999999857; the quadrupole formula's power from the sampled orbit over it: 0.999999857
+ECCENTRIC 0.001: 1.4 + 1.4 solar masses, a = 4134.55 km, e = 0.6, G M/c^2 a = 0.001, P = 2.74023 s, 1379 radial points
+  the grid against the exact outgoing solution at the edge, every mode and harmonic: 1.9e-09 of the largest
+  point bodies from W = 0.1 and 0.05:
+    the waves far away over Peters-Mathews: energy 0.996756, angular momentum 0.997541; the energy from l = 0 alone 0.997187 (the exact outgoing solution's energy: 0.996756)
+    the potential's work and torque over the ellipse, over what the waves carry: 0.999816, 0.999920; over Peters-Mathews: 0.996572, 0.997461 (exact: work 0.996572)
+  point bodies from W = 0.05 and 0.025:
+    the waves far away over Peters-Mathews: energy 0.998862, angular momentum 0.999057; the energy from l = 0 alone 0.999293 (the exact outgoing solution's energy: 0.998862)
+    the potential's work and torque over the ellipse, over what the waves carry: 1.000348, 1.000302; over Peters-Mathews: 0.999210, 0.999359 (exact: work 0.999210)
+  each part at the bodies over its formula (W = 0.05 and 0.025): the root mean square difference through the orbit, and the best single multiple of the formula
+    a (A = h^00, l = 2)    5.88e-04, multiple 1.000521, phase -2.2e-16 rad
+    b (B = h^0i, l = 1)    8.89e-05, multiple 1.000023, phase -8.2e-16 rad
+    d (D = h^ij, l = 0)    3.70e-04, multiple 0.999646, phase -3.3e-16 rad
+    the potential          1.53e-03, multiple 0.998554, phase +3.1e-16 rad
+    (the formulas' potential against Burke and Thorne's: 4.0e-16; b's antisymmetric part: 3.2e-05 of b)
+  Burke and Thorne's work over the ellipse over Peters-Mathews: 0.999999857; the quadrupole formula's power from the sampled orbit over it: 0.999999857
+PULSAR: 1.438 + 1.39 solar masses, a = 1.94903e+06 km, e = 0.617134, G M/c^2 a = 2.14e-06, P = 27907 s, 1294 radial points
+  the grid against the exact outgoing solution at the edge, every mode and harmonic: 5.5e-11 of the largest
+  point bodies from W = 0.1 and 0.05:
+    the waves far away over Peters-Mathews: energy 0.996811, angular momentum 0.997700; the energy from l = 0 alone 0.996812 (the exact outgoing solution's energy: 0.996811)
+    the potential's work and torque over the ellipse, over what the waves carry: 0.999194, 0.999421; over Peters-Mathews: 0.996008, 0.997123 (exact: work 0.996008)
+  point bodies from W = 0.05 and 0.025:
+    the waves far away over Peters-Mathews: energy 0.999997, angular momentum 0.999997; the energy from l = 0 alone 0.999998 (the exact outgoing solution's energy: 0.999997)
+    the potential's work and torque over the ellipse, over what the waves carry: 1.000001, 1.000001; over Peters-Mathews: 0.999997, 0.999998 (exact: work 0.999997)
+  each part at the bodies over its formula (W = 0.05 and 0.025): the root mean square difference through the orbit, and the best single multiple of the formula
+    a (A = h^00, l = 2)    1.37e-06, multiple 1.000001, phase +1.1e-14 rad
+    b (B = h^0i, l = 1)    2.08e-07, multiple 1.000000, phase +1.0e-15 rad
+    d (D = h^ij, l = 0)    9.08e-07, multiple 0.999999, phase -4.2e-16 rad
+    the potential          3.71e-06, multiple 0.999997, phase +1.4e-14 rad
+    (the formulas' potential against Burke and Thorne's: 5.6e-16; b's antisymmetric part: 7.3e-08 of b)
+  Burke and Thorne's work over the ellipse over Peters-Mathews: 0.999999323; the quadrupole formula's power from the sampled orbit over it: 0.999999323
+  circle                40000 steps: field 0.996729, 0.999518; Burke and Thorne 0.983445, 0.986197; field over Burke and Thorne 1.0135073, 1.0135072
+  circle                20000 steps: field 0.996729, 0.999518; Burke and Thorne 0.983445, 0.986197; field over Burke and Thorne 1.0135073, 1.0135072
+  eccentric 0.002       40000 steps: field 0.994274, 0.999809; Burke and Thorne 0.971147, 0.979782; field over Burke and Thorne 1.0238136, 1.0204403
+  eccentric 0.002       20000 steps: field 0.994274, 0.999809; Burke and Thorne 0.971147, 0.979782; field over Burke and Thorne 1.0238136, 1.0204403
+  eccentric 0.001       40000 steps: field 0.997428, 1.000190; Burke and Thorne 0.985327, 0.989768; field over Burke and Thorne 1.0122808, 1.0105296
+  eccentric 0.001       20000 steps: field 0.997428, 1.000190; Burke and Thorne 0.985327, 0.989768; field over Burke and Thorne 1.0122808, 1.0105296
+  pulsar               200000 steps: field 0.999994, 1.000000; Burke and Thorne 0.999968, 0.999979; field over Burke and Thorne 1.0000255, 1.0000215
+    the pulsar: the orbit's own P = 27907.242 s, e = 0.6171340; dP/dt from the field -2.40211e-12, from Burke and Thorne -2.40205e-12, GR's (Peters-Mathews) -2.40206e-12: the field's over GR's 1.000019
+  pulsar               100000 steps: field 0.999994, 1.000000; Burke and Thorne 0.999969, 0.999979; field over Burke and Thorne 1.0000250, 1.0000212
+    the pulsar: the orbit's own P = 27907.242 s, e = 0.6171340; dP/dt from the field -2.40211e-12, from Burke and Thorne -2.40205e-12, GR's (Peters-Mathews) -2.40206e-12: the field's over GR's 1.000019
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldEccentric_2026-12-12_08-13-27

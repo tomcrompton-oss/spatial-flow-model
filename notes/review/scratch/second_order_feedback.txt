@@ -1,0 +1,37 @@
+THE FIELD (from the carried field's source, by quadrature)
+  quadrature 48 x 48 x 96: alpha 32 pi = 3.0000010 (3), beta 32 pi = -9.0000023 (-9), c0 8 pi = 1.0000006 (1)
+  quadrature 72 x 72 x 144: alpha 32 pi = 2.9999999 (3), beta 32 pi = -8.9999996 (-9), c0 8 pi = 0.9999999 (1)
+  the kernel's terms, 64 pi (k1, k2, k3) = (3.000000000000, 2.000000000000, 3.000000000000) (3, 2, 3)
+
+THE HAMILTONIAN: flow + field against general relativity, the largest difference in a coefficient
+  nu = 0.25   1.5e-07   (flow alone: 0.562)
+  nu = 0.16   9.3e-08   (flow alone: 0.360)
+  nu = 0.05   2.9e-08   (flow alone: 0.113)
+
+CIRCLES: the energy's x^2 coefficient e2
+  nu = 0.25   general relativity -2.783854   GR -2.783790   flow -2.111905   flow+field -2.783791
+  nu = 0.16   general relativity -2.996067   GR -2.995979   flow -2.576772   flow+field -2.995979
+
+PERIASTRON: k = K - 1 per radial period (e about 0.3), and the second order's part, (k - 3/j^2) j^4/3
+  nu = 0.25  j^2 =   400   formula: GR 7.08555, Wilson and Mathews 6.76615
+      GR          7.20521   (half the steps: 2.8e-11 in k)
+      flow        6.86104   (half the steps: 8.2e-13 in k)
+      flow+field  7.20521   (half the steps: 2.8e-11 in k)
+      flow + field less GR: 2.5e-12 in k (k itself 7.6351e-03)
+  nu = 0.25  j^2 =  1600   formula: GR 7.09730, Wilson and Mathews 6.77768
+      GR          7.12706   (half the steps: 2.0e-11 in k)
+      flow        6.80144   (half the steps: 1.9e-11 in k)
+      flow+field  7.12706   (half the steps: 2.0e-11 in k)
+      flow + field less GR: 1.4e-13 in k (k itself 1.8834e-03)
+  nu = 0.16  j^2 =   400   formula: GR 7.26898, Wilson and Mathews 7.08111
+      GR          7.39207   (half the steps: 2.0e-12 in k)
+      flow        7.18937   (half the steps: 1.2e-11 in k)
+      flow+field  7.39207   (half the steps: 1.9e-12 in k)
+      flow + field less GR: 1.6e-12 in k (k itself 7.6386e-03)
+  nu = 0.16  j^2 =  1600   formula: GR 7.28120, Wilson and Mathews 7.09330
+      GR          7.31184   (half the steps: 2.1e-12 in k)
+      flow        7.12036   (half the steps: 1.2e-12 in k)
+      flow+field  7.31184   (half the steps: 2.0e-12 in k)
+      flow + field less GR: 9.0e-14 in k (k itself 1.8836e-03)
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderFeedback_2026-12-13_06-45-18
+python3 studies/second_order_feedback.py  51.43s user 5.88s system 99% cpu 57.340 total

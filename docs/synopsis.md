@@ -82,7 +82,7 @@ Part by Part, the document asks and answers these questions:
 | *[Interlude. Seams](seams/index.md)* | *What is the seam where two bodies' flows meet?* | *A feature of how the clocks are set, which no measurement could find* |
 | [3. Moving bodies on given paths](part3/dynamic-models.md) | What flow does a moving body carry? | One potential for all the bodies, with small corrections |
 | [4. Bodies moving each other](part4/bodies-moved-by-the-flow.md) | How does a body move in a flow that includes its own? | Each body moves with the space round it; spin comes for free |
-| [5. Gravitational waves](part5/index.md) | Can flowing space carry waves, and lose energy to them? | Yes, with the energy loss taken from general relativity |
+| [5. Gravitational waves](part5/index.md) | Can flowing space carry waves, and lose energy to them? | Yes. The waves are carried as a field, and their pull on the bodies is read from it |
 | [6. Hawking and Unruh radiation](part6/index.md) | What does the picture say about a horizon's glow? | Where the temperature comes from |
 | [Conclusion](conclusion/index.md) | How much of gravity follows from flowing space? | All of it that was tested: a picture of general relativity, not a rival to it |
 

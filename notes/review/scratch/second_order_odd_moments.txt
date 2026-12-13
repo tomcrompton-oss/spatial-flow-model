@@ -1,0 +1,59 @@
+THE TWO PIECES OF THE SECOND-ORDER FLUX STEP W5 TOOK FROM GENERAL RELATIVITY (step W7 of notes/second-order-waves.md)
+part odd: Theorem 7 at the first order with the model's densities; Sigma_i's field terms from Gaussian bodies of widths 0.1 0.075 0.05 0.0375 0.025 (L = 3.2/w, 2L x 4L rings, radial step w/20 to r = 1.5, growing to 1e5; fourth-order radial sums), fitted as c0 + c1 w + c2 w^2 and read at w = 0; the retardation by engine/wave_field.py's harmonicField (fourth-order differences, radial step 0.005, outgoing edge) at k = 0.1 to 0.6, its k^2 coefficient taken to zero width the same way
+part high: studies/wave_field_next.py's grid and integrators (see its notes), modes to l = 6, radial step 0.004 a near the centre, source reach 240 a, rings 128 x 256
+
+PART ODD: the octupole and current quadrupole at the first order, d (D = 1 + d g), F and h (H = 1 + h g)
+X1 = 0.700, nu = 0.2100, Delta = 0.4000
+  width 0.1000: J_zx's field part 0.01025202; the grid's k^2 weights I m=3 0.03722222 (moments 0.03722222)  I m=1 0.03722222 (moments 0.03722222)  J m=1 0.04642857 (moments 0.04642857) (2s)
+  width 0.0750: J_zx's field part 0.01062367; the grid's k^2 weights I m=3 0.03503472 (moments 0.03503472)  I m=1 0.03503472 (moments 0.03503472)  J m=1 0.04424107 (moments 0.04424107) (6s)
+  width 0.0500: J_zx's field part 0.01090094; the grid's k^2 weights I m=3 0.03347222 (moments 0.03347222)  I m=1 0.03347222 (moments 0.03347222)  J m=1 0.04267857 (moments 0.04267857) (18s)
+  width 0.0375: J_zx's field part 0.01100031; the grid's k^2 weights I m=3 0.03292535 (moments 0.03292535)  I m=1 0.03292535 (moments 0.03292535)  J m=1 0.04213170 (moments 0.04213170) (46s)
+  width 0.0250: J_zx's field part 0.01107204; the grid's k^2 weights I m=3 0.03253472 (moments 0.03253472)  I m=1 0.03253472 (moments 0.03253472)  J m=1 0.04174107 (moments 0.04174107) (132s)
+  at zero width: J_zx's field part 0.0111299 (spread 3e-09); the k^2 weights I m=3 0.03222222 (spread 4e-11; point bodies 0.03222222)  I m=1 0.03222222 (spread 4e-11; point bodies 0.03222222)  J m=1 0.04142857 (spread 2e-11; point bodies 0.04142857); the grid's static moments against the direct ones 2e-09
+  D's g coefficient -0.210000 (general relativity -0.210000, -1.0e-09); F 0.580000 (0.580000, 2.1e-09); H's g coefficient 2.332861 (2.332857, 3.5e-06); the four equations for d and F met to 6e-16
+  H's g coefficient by part: the bodies' densities, the stress term and the retardation 2.597857, Sigma_i's field terms -0.264997
+  the flux piece (1 - 4 nu)(8202 d - 8201 F + 168 h)/3024: -0.322068, general relativity's (1 - 4 nu)(8152 nu - 7799)/3024 -0.322068 (3.0e-08)
+  (132s)
+
+X1 = 0.900, nu = 0.0900, Delta = 0.8000
+  width 0.1000: J_zx's field part 0.02395032; the grid's k^2 weights I m=3 0.05055555 (moments 0.05055556)  I m=1 0.05055555 (moments 0.05055556)  J m=1 0.06357143 (moments 0.06357143) (2s)
+  width 0.0750: J_zx's field part 0.02424999; the grid's k^2 weights I m=3 0.04836805 (moments 0.04836806)  I m=1 0.04836805 (moments 0.04836806)  J m=1 0.06138393 (moments 0.06138393) (7s)
+  width 0.0500: J_zx's field part 0.02447417; the grid's k^2 weights I m=3 0.04680556 (moments 0.04680556)  I m=1 0.04680556 (moments 0.04680556)  J m=1 0.05982143 (moments 0.05982143) (20s)
+  width 0.0375: J_zx's field part 0.02455463; the grid's k^2 weights I m=3 0.04625868 (moments 0.04625868)  I m=1 0.04625868 (moments 0.04625868)  J m=1 0.05927455 (moments 0.05927455) (47s)
+  width 0.0250: J_zx's field part 0.02461275; the grid's k^2 weights I m=3 0.04586806 (moments 0.04586806)  I m=1 0.04586806 (moments 0.04586806)  J m=1 0.05888393 (moments 0.05888393) (141s)
+  at zero width: J_zx's field part 0.0246596 (spread 8e-09); the k^2 weights I m=3 0.04555556 (spread 5e-11; point bodies 0.04555556)  I m=1 0.04555556 (spread 5e-11; point bodies 0.04555556)  J m=1 0.05857143 (spread 2e-11; point bodies 0.05857143); the grid's static moments against the direct ones 2e-09
+  D's g coefficient -0.090000 (general relativity -0.090000, 5.5e-10); F 0.820000 (0.820000, -1.1e-09); H's g coefficient 2.367154 (2.367143, 1.1e-05); the four equations for d and F met to 1e-15
+  H's g coefficient by part: the bodies' densities, the stress term and the retardation 3.052143, Sigma_i's field terms -0.684989
+  the flux piece (1 - 4 nu)(8202 d - 8201 F + 168 h)/3024: -1.495305, general relativity's (1 - 4 nu)(8152 nu - 7799)/3024 -1.495306 (3.9e-07)
+  (141s)
+
+PART HIGH: the Newtonian hexadecapole and current octupole in the carried field's own wave (the fifth experiment's grid, studies/wave_field_next.py, modes to l = 6, point bodies by Richardson's rule from W = 0.05 and 0.025), each power over (1 - 3 nu)^2 x^2 F_N
+    the exact outgoing solution for the same source: hexadecapole n = 4 2.248873, n = 2 0.0012579; current octupole n = 2 0.079316; without psi^xz and psi^yz (the fifth experiment's components only), hexadecapole n = 4 2.249977, n = 2 0.0102708, current octupole n = 2 0.079573
+  1.4 + 1.4 solar masses, nu = 0.2500, x = 0.004: hexadecapole n = 4 2.248873, n = 2 0.0012579; current octupole n = 2 0.079316; the quadrupole's n = 2 over F_N 0.997955; the rest of n = 2 and 4 (l = 5 and up) 3.2e-07 (105s)
+    the exact outgoing solution for the same source: hexadecapole n = 4 2.252994, n = 2 0.0012585; current octupole n = 2 0.079340; without psi^xz and psi^yz (the fifth experiment's components only), hexadecapole n = 4 2.253558, n = 2 0.0105736, current octupole n = 2 0.079524
+  1.4 + 1.4 solar masses, nu = 0.2500, x = 0.002: hexadecapole n = 4 2.252994, n = 2 0.0012585; current octupole n = 2 0.079340; the quadrupole's n = 2 over F_N 0.998970; the rest of n = 2 and 4 (l = 5 and up) 8.0e-08 (77s)
+    the exact outgoing solution for the same source: hexadecapole n = 4 2.255077, n = 2 0.0012588; current octupole n = 2 0.079353; without psi^xz and psi^yz (the fifth experiment's components only), hexadecapole n = 4 2.255362, n = 2 0.0107926, current octupole n = 2 0.079483
+  1.4 + 1.4 solar masses, nu = 0.2500, x = 0.001: hexadecapole n = 4 2.255077, n = 2 0.0012588; current octupole n = 2 0.079353; the quadrupole's n = 2 over F_N 0.999482; the rest of n = 2 and 4 (l = 5 and up) 2.0e-08 (77s)
+    the exact outgoing solution for the same source: hexadecapole n = 4 2.256126, n = 2 0.0012589; current octupole n = 2 0.079359; without psi^xz and psi^yz (the fifth experiment's components only), hexadecapole n = 4 2.256270, n = 2 0.0109498, current octupole n = 2 0.079451
+  1.4 + 1.4 solar masses, nu = 0.2500, x = 0.0005: hexadecapole n = 4 2.256126, n = 2 0.0012589; current octupole n = 2 0.079359; the quadrupole's n = 2 over F_N 0.999740; the rest of n = 2 and 4 (l = 5 and up) 5.0e-09 (77s)
+    hexadecapole n = 4 at x = 0: 2.2571766 (c0 + c1 x + c2 x^2 through 4 x; a line through the two smallest 2.2571745); general relativity 2.2574956 (-1.4e-04)
+    hexadecapole n = 2 at x = 0: 0.0012591 (c0 + c1 x + c2 x^2 through 4 x; a line through the two smallest 0.0012591); general relativity 0.0012598 (-5.6e-04)
+    current octupole n = 2 at x = 0: 0.0793651 (c0 + c1 x + c2 x^2 through 4 x; a line through the two smallest 0.0793651); general relativity 0.0793651 (2.1e-10)
+    the three together at x = 0: 2.337801, general relativity's 9280/3969 = 2.338120 (-1.4e-04); as f2's piece, times (1 - 3 nu)^2: 0.146113, general relativity's 0.146133
+    the odd harmonics over general relativity's shares, (1 - 4 nu) x 25/896 and 1215/896 of F_N: n = 1 0.999425, n = 3 0.994042; without psi^xz and psi^yz, as the fifth experiment reads them, 1.006420 and 0.994664
+    the exact outgoing solution for the same source: hexadecapole n = 4 2.240434, n = 2 0.0012589; current octupole n = 2 0.079241; without psi^xz and psi^yz (the fifth experiment's components only), hexadecapole n = 4 2.241897, n = 2 0.0009186, current octupole n = 2 0.079541
+  1.4 + 0.35 solar masses, nu = 0.1600, x = 0.004: hexadecapole n = 4 2.240434, n = 2 0.0012589; current octupole n = 2 0.079241; the quadrupole's n = 2 over F_N 0.997134; the rest of n = 2 and 4 (l = 5 and up) 2.0e-06 (78s)
+    the odd harmonics over general relativity's shares, (1 - 4 nu) x 25/896 and 1215/896 of F_N: n = 1 0.999713, n = 3 0.997002; without psi^xz and psi^yz, as the fifth experiment reads them, 1.004669 and 0.997320
+    the exact outgoing solution for the same source: hexadecapole n = 4 2.248830, n = 2 0.0012591; current octupole n = 2 0.079303; without psi^xz and psi^yz (the fifth experiment's components only), hexadecapole n = 4 2.249581, n = 2 0.0009623, current octupole n = 2 0.079517
+  1.4 + 0.35 solar masses, nu = 0.1600, x = 0.002: hexadecapole n = 4 2.248831, n = 2 0.0012591; current octupole n = 2 0.079303; the quadrupole's n = 2 over F_N 0.998559; the rest of n = 2 and 4 (l = 5 and up) 5.1e-07 (75s)
+    the odd harmonics over general relativity's shares, (1 - 4 nu) x 25/896 and 1215/896 of F_N: n = 1 0.999856, n = 3 0.998495; without psi^xz and psi^yz, as the fifth experiment reads them, 1.003382 and 0.998656
+    the exact outgoing solution for the same source: hexadecapole n = 4 2.253068, n = 2 0.0012593; current octupole n = 2 0.079334; without psi^xz and psi^yz (the fifth experiment's components only), hexadecapole n = 4 2.253450, n = 2 0.0009940, current octupole n = 2 0.079486
+  1.4 + 0.35 solar masses, nu = 0.1600, x = 0.001: hexadecapole n = 4 2.253068, n = 2 0.0012593; current octupole n = 2 0.079334; the quadrupole's n = 2 over F_N 0.999277; the rest of n = 2 and 4 (l = 5 and up) 1.3e-07 (79s)
+    the odd harmonics over general relativity's shares, (1 - 4 nu) x 25/896 and 1215/896 of F_N: n = 1 0.999928, n = 3 0.999245; without psi^xz and psi^yz, as the fifth experiment reads them, 1.002398 and 0.999326
+    the exact outgoing solution for the same source: hexadecapole n = 4 2.255200, n = 2 0.0012594; current octupole n = 2 0.079350; without psi^xz and psi^yz (the fifth experiment's components only), hexadecapole n = 4 2.255393, n = 2 0.0010169, current octupole n = 2 0.079458
+  1.4 + 0.35 solar masses, nu = 0.1600, x = 0.0005: hexadecapole n = 4 2.255200, n = 2 0.0012594; current octupole n = 2 0.079350; the quadrupole's n = 2 over F_N 0.999637; the rest of n = 2 and 4 (l = 5 and up) 3.2e-08 (78s)
+    hexadecapole n = 4 at x = 0: 2.2573358 (c0 + c1 x + c2 x^2 through 4 x; a line through the two smallest 2.2573315); general relativity 2.2574956 (-7.1e-05)
+    hexadecapole n = 2 at x = 0: 0.0012594 (c0 + c1 x + c2 x^2 through 4 x; a line through the two smallest 0.0012594); general relativity 0.0012598 (-2.7e-04)
+    current octupole n = 2 at x = 0: 0.0793651 (c0 + c1 x + c2 x^2 through 4 x; a line through the two smallest 0.0793651); general relativity 0.0793651 (1.6e-10)
+    the three together at x = 0: 2.337960, general relativity's 9280/3969 = 2.338120 (-6.8e-05); as f2's piece, times (1 - 3 nu)^2: 0.632184, general relativity's 0.632228
+

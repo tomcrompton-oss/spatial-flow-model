@@ -880,6 +880,29 @@ class Studies(unittest.TestCase):
     self.assertNotIn('orbit 1: t ', text)      #a straight fall turns no angle round the body
 
 
+class SecondOrder(unittest.TestCase):
+  """the carried field's near zone fed back at the second order beyond Newton (engine/second_order.py, a second):
+  its pull is general relativity's ADM Hamiltonian less Wilson and Mathews', and a circle's energy is then GR's"""
+
+  def testFieldPullIsTheMissingPart(self):
+    from engine import second_order as so
+    self.assertTrue(np.allclose(so.kernelTerms()*64*math.pi, [3, 2, 3], atol=1e-12))
+    c = so.fieldConstants(nr=24, nt=24, nphi=48)
+    self.assertAlmostEqual(c['alpha']*32*math.pi, 3, delta=1e-3)
+    self.assertAlmostEqual(c['beta']*32*math.pi, -9, delta=2e-3)
+    self.assertAlmostEqual(c['c0']*8*math.pi, 1, delta=1e-3)
+
+  def testCircleWithFeedback(self):
+    """at x = 0.004 the circle's energy with the field fed back is GR's, and without it is not"""
+    from engine import second_order as so
+    E = {}
+    for model in ('GR', 'flow', 'flow+field'):
+      b = so.TwoBodies(0.25, model, nr=24, nt=24, nphi=48)
+      E[model] = b.circle(1/math.sqrt(0.004))[1]
+    self.assertLess(abs(E['flow+field'] - E['GR']), 1e-10)
+    self.assertGreater(abs(E['flow'] - E['GR']), 1e-8)
+
+
 try:
   import sympy
 except ImportError:

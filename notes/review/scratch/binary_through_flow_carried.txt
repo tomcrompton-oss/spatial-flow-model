@@ -1,0 +1,19 @@
+    mass ratio 1, 100 steps an orbit: step 20 of 100
+    mass ratio 1, 100 steps an orbit: step 40 of 100
+    mass ratio 1, 100 steps an orbit: step 60 of 100
+    mass ratio 1, 100 steps an orbit: step 80 of 100
+    mass ratio 1, 100 steps an orbit: step 100 of 100
+  mass ratio 1    100 steps an orbit: the flow's orbit off EIH's by at most 5.14e+02 m, 4.1e-04 of the first post-Newtonian displacement (1.24e+06 m at the end); periastron turned per orbit 1.318576e-03 rad, EIH stepped 1.319002e-03, Newton stepped 8.1e-05, GR's formula 1.256637e-03: (flow - Newton)/(EIH - Newton) 0.999655; centre of mass moved 5.20e-01 m
+    mass ratio 1, 200 steps an orbit: step 20 of 200
+    mass ratio 1, 200 steps an orbit: step 40 of 200
+    mass ratio 1, 200 steps an orbit: step 60 of 200
+    mass ratio 1, 200 steps an orbit: step 80 of 200
+    mass ratio 1, 200 steps an orbit: step 100 of 200
+    mass ratio 1, 200 steps an orbit: step 120 of 200
+    mass ratio 1, 200 steps an orbit: step 140 of 200
+    mass ratio 1, 200 steps an orbit: step 160 of 200
+    mass ratio 1, 200 steps an orbit: step 180 of 200
+    mass ratio 1, 200 steps an orbit: step 200 of 200
+  mass ratio 1    200 steps an orbit: the flow's orbit off EIH's by at most 5.02e+02 m, 4.1e-04 of the first post-Newtonian displacement (1.24e+06 m at the end); periastron turned per orbit 1.257588e-03 rad, EIH stepped 1.258004e-03, Newton stepped 5.1e-06, GR's formula 1.256637e-03: (flow - Newton)/(EIH - Newton) 0.999668; centre of mass moved 6.99e-01 m
+open in the studio (python3 scripts/studio.py): logs/modelChecks/binaryThroughFlow_2026-12-11_17-49-40/binaryThroughFlow.full.json
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/binaryThroughFlow_2026-12-11_17-49-40
