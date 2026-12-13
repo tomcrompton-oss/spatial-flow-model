@@ -281,6 +281,19 @@ class EIHBinary(Binary):
     e = 0.5*v2 - GM/r + (3/8*(1 - 3*eta)*v2*v2 + GM/(2*r)*((3 + eta)*v2 + eta*rdot*rdot + GM/r))/C**2
     return self.mu*e
 
+  def circle(self, x):
+    """EIH's circular orbit at x = (GM Omega)^(2/3)/c^2, exactly as its own acceleration has it (not the relation
+    truncated at the first order, which starts an orbit eccentric by order x^2): its separation r and Omega"""
+    def at(r):
+      Om = math.sqrt(self.GM/r**3)
+      for _ in range(40):
+        Om = math.sqrt(-self.conservative(np.array([r, 0.0, 0.0, Om*r]))[0]/r)
+      return Om
+    r = self.GM/(C*C*x)
+    for _ in range(40):
+      r *= (self.GM*at(r)/C**3)**(2/3)/x
+    return r, at(r)
+
   def describe(self):
     return Binary.describe(self).replace('binary:', 'binary moving by EIH:')
 

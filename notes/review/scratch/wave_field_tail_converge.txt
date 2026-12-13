@@ -1,0 +1,30 @@
+== WAVE_EDGE=400
+tail 0.004:  harmonic 0.84759; the flow 0.80943; the control 0.44793; the Coulomb wave's (l = 2) 1.00146
+tail 0.002:  harmonic 0.88889; the flow 0.86017; the control 0.46292; the Coulomb wave's (l = 2) 1.00052
+tail 0.001:  harmonic 0.91960; the flow 0.89854; the control 0.47375; the Coulomb wave's (l = 2) 1.00018
+tail 0.0005:  harmonic 0.94211; the flow 0.92695; the control 0.48150; the Coulomb wave's (l = 2) 1.00006
+tail 0.00025:  harmonic 0.95842; the flow 0.94770; the control 0.48701; the Coulomb wave's (l = 2) 1.00002
+  harmonic     terms 1, 1.5, 2, 2.5     c1 +0.0001, c_{3/2} +12.5473 = 0.9985 of 4 pi, c2 -32.839 (largest miss 3e-07 of the largest)
+  the flow     terms 1, 1.5, 2, 2.5     c1 +0.0001, c_{3/2} +12.5558 = 0.9992 of 4 pi, c2 -42.434 (largest miss 4e-07 of the largest)
+  the control  terms 1, 1.5, 2, 2.5     c1 -0.0001, c_{3/2} +6.2953 = 0.5010 of 4 pi, c2 -10.997 (largest miss 3e-07 of the largest)
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldTail_2026-12-12_12-48-25
+== WAVE_SMEARINGS=0.05,0.025
+tail 0.004:  harmonic 0.84680; the flow 0.80943; the control 0.44832; the Coulomb wave's (l = 2) 1.00146
+tail 0.002:  harmonic 0.88810; the flow 0.86017; the control 0.46332; the Coulomb wave's (l = 2) 1.00052
+tail 0.001:  harmonic 0.91881; the flow 0.89854; the control 0.47415; the Coulomb wave's (l = 2) 1.00018
+tail 0.0005:  harmonic 0.94132; the flow 0.92695; the control 0.48189; the Coulomb wave's (l = 2) 1.00006
+tail 0.00025:  harmonic 0.95763; the flow 0.94770; the control 0.48741; the Coulomb wave's (l = 2) 1.00002
+  harmonic     terms 1, 1.5, 2, 2.5     c1 +0.0001, c_{3/2} +12.5374 = 0.9977 of 4 pi, c2 -32.839 (largest miss 3e-07 of the largest)
+  the flow     terms 1, 1.5, 2, 2.5     c1 +0.0001, c_{3/2} +12.5558 = 0.9992 of 4 pi, c2 -42.433 (largest miss 4e-07 of the largest)
+  the control  terms 1, 1.5, 2, 2.5     c1 -0.0001, c_{3/2} +6.3003 = 0.5014 of 4 pi, c2 -10.997 (largest miss 3e-07 of the largest)
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldTail_2026-12-12_12-49-09
+== WAVE_STEP=0.003
+tail 0.004:  harmonic 0.84680; the flow 0.80943; the control 0.44833; the Coulomb wave's (l = 2) 1.00146
+tail 0.002:  harmonic 0.88810; the flow 0.86017; the control 0.46332; the Coulomb wave's (l = 2) 1.00052
+tail 0.001:  harmonic 0.91881; the flow 0.89854; the control 0.47415; the Coulomb wave's (l = 2) 1.00018
+tail 0.0005:  harmonic 0.94131; the flow 0.92695; the control 0.48189; the Coulomb wave's (l = 2) 1.00006
+tail 0.00025:  harmonic 0.95763; the flow 0.94770; the control 0.48741; the Coulomb wave's (l = 2) 1.00002
+  harmonic     terms 1, 1.5, 2, 2.5     c1 +0.0001, c_{3/2} +12.5373 = 0.9977 of 4 pi, c2 -32.839 (largest miss 3e-07 of the largest)
+  the flow     terms 1, 1.5, 2, 2.5     c1 +0.0001, c_{3/2} +12.5558 = 0.9992 of 4 pi, c2 -42.432 (largest miss 4e-07 of the largest)
+  the control  terms 1, 1.5, 2, 2.5     c1 -0.0001, c_{3/2} +6.3002 = 0.5014 of 4 pi, c2 -10.997 (largest miss 3e-07 of the largest)
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldTail_2026-12-12_12-49-42

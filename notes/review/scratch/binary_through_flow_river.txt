@@ -1,0 +1,128 @@
+  model    body 0   r =     0.005   0.00685   0.00939    0.0129    0.0176    0.0241    0.0331    0.0453    0.0621    0.0851     0.117      0.16     0.219       0.3
+                    x:   1.7e+05  7.71e+04  3.51e+04  1.59e+04  7.24e+03  3.28e+03  1.49e+03       673       303       136      60.9      27.4      12.7      6.61
+                    y:  1.24e+06  5.66e+05  2.58e+05  1.17e+05  5.34e+04  2.43e+04  1.11e+04  5.03e+03  2.29e+03  1.04e+03       475       217      99.7      46.5
+                    finite part (-8825.33408, -64733.39934), EIH's (+3.68366, +0.85364): off by 1.7e+04 of it; fit residual 5.1e+02
+  model    body 1   r =     0.005   0.00685   0.00939    0.0129    0.0176    0.0241    0.0331    0.0453    0.0621    0.0851     0.117      0.16     0.219       0.3
+                    x: -1.38e+05  -6.3e+04 -2.86e+04  -1.3e+04  -5.9e+03 -2.68e+03 -1.21e+03      -547      -246      -110     -48.8     -21.8     -10.2      -5.6
+                    y: -1.02e+06 -4.62e+05  -2.1e+05 -9.58e+04 -4.36e+04 -1.98e+04 -9.02e+03 -4.11e+03 -1.87e+03      -851      -388      -177     -81.7     -38.1
+                    finite part (+7205.78107, +52854.22963), EIH's (-5.62648, -1.35578): off by 9.2e+03 of it; fit residual 4.1e+02
+  river    body 0   r =     0.005   0.00685   0.00939    0.0129    0.0176    0.0241    0.0331    0.0453    0.0621    0.0851     0.117      0.16     0.219       0.3
+                    x:      -316      -230      -166      -121     -86.9     -62.4     -44.5     -31.5     -21.9     -14.9     -9.71     -5.87     -2.92    -0.524
+                    y:     0.535       0.8     0.845     0.852     0.854     0.854     0.854     0.855     0.857     0.859     0.864     0.874     0.892     0.929
+                    finite part (+3.68309, +0.85094), EIH's (+3.68366, +0.85364): off by 7.3e-04 of it; fit residual 6.0e-05
+  river    body 1   r =     0.005   0.00685   0.00939    0.0129    0.0176    0.0241    0.0331    0.0453    0.0621    0.0851     0.117      0.16     0.219       0.3
+                    x:       314       228       165       119        85      60.5      42.6      29.5      19.9      12.9       7.7      3.79     0.714     -1.95
+                    y:     -1.28     -1.34     -1.35     -1.36     -1.36     -1.36     -1.36     -1.36     -1.36     -1.36     -1.37     -1.38     -1.41     -1.46
+                    finite part (-5.62739, -1.35581), EIH's (-5.62648, -1.35578): off by 1.6e-04 of it; fit residual 1.5e-05
+  gr       body 0   r =     0.005   0.00685   0.00939    0.0129    0.0176    0.0241    0.0331    0.0453    0.0621    0.0851     0.117      0.16     0.219       0.3
+                    x:      -316      -230      -166      -121     -86.9     -62.4     -44.5     -31.4     -21.9     -14.9     -9.66     -5.77     -2.73    -0.148
+                    y:      1.03     0.886      0.86     0.853     0.852     0.852     0.852     0.853     0.855     0.859     0.866     0.877     0.894     0.909
+                    finite part (+3.68671, +0.84975), EIH's (+3.68366, +0.85364): off by 1.3e-03 of it; fit residual 6.3e-05
+  gr       body 1   r =     0.005   0.00685   0.00939    0.0129    0.0176    0.0241    0.0331    0.0453    0.0621    0.0851     0.117      0.16     0.219       0.3
+                    x:       314       228       165       119        85      60.5      42.6      29.5      19.9      12.8      7.59      3.57       0.3     -2.81
+                    y:      -1.4     -1.36     -1.35     -1.35     -1.35     -1.35     -1.35     -1.36     -1.36     -1.37     -1.38      -1.4     -1.42     -1.43
+                    finite part (-5.63379, -1.34833), EIH's (-5.62648, -1.35578): off by 1.8e-03 of it; fit residual 9.4e-05
+  harmonic body 0   r =     0.005   0.00685   0.00939    0.0129    0.0176    0.0241    0.0331    0.0453    0.0621    0.0851     0.117      0.16     0.219       0.3
+                    x:      -316      -230      -166      -121     -86.9     -62.4     -44.5     -31.5     -21.9     -14.9     -9.71     -5.87     -2.92    -0.524
+                    y:     0.855     0.852     0.854     0.854     0.854     0.854     0.855     0.855     0.857     0.859     0.864     0.874     0.892     0.929
+                    finite part (+3.68345, +0.85319), EIH's (+3.68366, +0.85364): off by 1.3e-04 of it; fit residual 2.5e-05
+  harmonic body 1   r =     0.005   0.00685   0.00939    0.0129    0.0176    0.0241    0.0331    0.0453    0.0621    0.0851     0.117      0.16     0.219       0.3
+                    x:       314       228       165       119        85      60.5      42.6      29.5      19.9      12.9       7.7      3.79     0.714     -1.95
+                    y:     -1.35     -1.36     -1.36     -1.36     -1.36     -1.36     -1.36     -1.36     -1.36     -1.36     -1.37     -1.38     -1.41     -1.46
+                    finite part (-5.62782, -1.35588), EIH's (-5.62648, -1.35578): off by 2.3e-04 of it; fit residual 1.5e-05
+    mass ratio 1, 100 steps an orbit: step 20 of 300
+    mass ratio 1, 100 steps an orbit: step 40 of 300
+    mass ratio 1, 100 steps an orbit: step 60 of 300
+    mass ratio 1, 100 steps an orbit: step 80 of 300
+    mass ratio 1, 100 steps an orbit: step 100 of 300
+    mass ratio 1, 100 steps an orbit: step 120 of 300
+    mass ratio 1, 100 steps an orbit: step 140 of 300
+    mass ratio 1, 100 steps an orbit: step 160 of 300
+    mass ratio 1, 100 steps an orbit: step 180 of 300
+    mass ratio 1, 100 steps an orbit: step 200 of 300
+    mass ratio 1, 100 steps an orbit: step 220 of 300
+    mass ratio 1, 100 steps an orbit: step 240 of 300
+    mass ratio 1, 100 steps an orbit: step 260 of 300
+    mass ratio 1, 100 steps an orbit: step 280 of 300
+    mass ratio 1, 100 steps an orbit: step 300 of 300
+  mass ratio 1    100 steps an orbit: the flow's orbit off EIH's by at most 6.16e+03 m, 1.7e-03 of the first post-Newtonian displacement (3.71e+06 m at the end); periastron turned per orbit 1.022435e-03 rad, EIH stepped 1.022704e-03, Newton stepped 1.0e-04, GR's formula 1.256637e-03: (flow - Newton)/(EIH - Newton) 0.999708; centre of mass moved 5.20e+00 m
+    mass ratio 1, 200 steps an orbit: step 20 of 600
+    mass ratio 1, 200 steps an orbit: step 40 of 600
+    mass ratio 1, 200 steps an orbit: step 60 of 600
+    mass ratio 1, 200 steps an orbit: step 80 of 600
+    mass ratio 1, 200 steps an orbit: step 100 of 600
+    mass ratio 1, 200 steps an orbit: step 120 of 600
+    mass ratio 1, 200 steps an orbit: step 140 of 600
+    mass ratio 1, 200 steps an orbit: step 160 of 600
+    mass ratio 1, 200 steps an orbit: step 180 of 600
+    mass ratio 1, 200 steps an orbit: step 200 of 600
+    mass ratio 1, 200 steps an orbit: step 220 of 600
+    mass ratio 1, 200 steps an orbit: step 240 of 600
+    mass ratio 1, 200 steps an orbit: step 260 of 600
+    mass ratio 1, 200 steps an orbit: step 280 of 600
+    mass ratio 1, 200 steps an orbit: step 300 of 600
+    mass ratio 1, 200 steps an orbit: step 320 of 600
+    mass ratio 1, 200 steps an orbit: step 340 of 600
+    mass ratio 1, 200 steps an orbit: step 360 of 600
+    mass ratio 1, 200 steps an orbit: step 380 of 600
+    mass ratio 1, 200 steps an orbit: step 400 of 600
+    mass ratio 1, 200 steps an orbit: step 420 of 600
+    mass ratio 1, 200 steps an orbit: step 440 of 600
+    mass ratio 1, 200 steps an orbit: step 460 of 600
+    mass ratio 1, 200 steps an orbit: step 480 of 600
+    mass ratio 1, 200 steps an orbit: step 500 of 600
+    mass ratio 1, 200 steps an orbit: step 520 of 600
+    mass ratio 1, 200 steps an orbit: step 540 of 600
+    mass ratio 1, 200 steps an orbit: step 560 of 600
+    mass ratio 1, 200 steps an orbit: step 580 of 600
+    mass ratio 1, 200 steps an orbit: step 600 of 600
+  mass ratio 1    200 steps an orbit: the flow's orbit off EIH's by at most 6.22e+03 m, 1.7e-03 of the first post-Newtonian displacement (3.71e+06 m at the end); periastron turned per orbit 1.424032e-03 rad, EIH stepped 1.424311e-03, Newton stepped 5.3e-06, GR's formula 1.256637e-03: (flow - Newton)/(EIH - Newton) 0.999803; centre of mass moved 1.24e+00 m
+    mass ratio 0.25, 100 steps an orbit: step 20 of 300
+    mass ratio 0.25, 100 steps an orbit: step 40 of 300
+    mass ratio 0.25, 100 steps an orbit: step 60 of 300
+    mass ratio 0.25, 100 steps an orbit: step 80 of 300
+    mass ratio 0.25, 100 steps an orbit: step 100 of 300
+    mass ratio 0.25, 100 steps an orbit: step 120 of 300
+    mass ratio 0.25, 100 steps an orbit: step 140 of 300
+    mass ratio 0.25, 100 steps an orbit: step 160 of 300
+    mass ratio 0.25, 100 steps an orbit: step 180 of 300
+    mass ratio 0.25, 100 steps an orbit: step 200 of 300
+    mass ratio 0.25, 100 steps an orbit: step 220 of 300
+    mass ratio 0.25, 100 steps an orbit: step 240 of 300
+    mass ratio 0.25, 100 steps an orbit: step 260 of 300
+    mass ratio 0.25, 100 steps an orbit: step 280 of 300
+    mass ratio 0.25, 100 steps an orbit: step 300 of 300
+  mass ratio 0.25 100 steps an orbit: the flow's orbit off EIH's by at most 3.73e+03 m, 9.6e-04 of the first post-Newtonian displacement (3.9e+06 m at the end); periastron turned per orbit 1.024996e-03 rad, EIH stepped 1.025183e-03, Newton stepped 1.0e-04, GR's formula 1.256637e-03: (flow - Newton)/(EIH - Newton) 0.999798; centre of mass moved 4.01e+03 m
+    mass ratio 0.25, 200 steps an orbit: step 20 of 600
+    mass ratio 0.25, 200 steps an orbit: step 40 of 600
+    mass ratio 0.25, 200 steps an orbit: step 60 of 600
+    mass ratio 0.25, 200 steps an orbit: step 80 of 600
+    mass ratio 0.25, 200 steps an orbit: step 100 of 600
+    mass ratio 0.25, 200 steps an orbit: step 120 of 600
+    mass ratio 0.25, 200 steps an orbit: step 140 of 600
+    mass ratio 0.25, 200 steps an orbit: step 160 of 600
+    mass ratio 0.25, 200 steps an orbit: step 180 of 600
+    mass ratio 0.25, 200 steps an orbit: step 200 of 600
+    mass ratio 0.25, 200 steps an orbit: step 220 of 600
+    mass ratio 0.25, 200 steps an orbit: step 240 of 600
+    mass ratio 0.25, 200 steps an orbit: step 260 of 600
+    mass ratio 0.25, 200 steps an orbit: step 280 of 600
+    mass ratio 0.25, 200 steps an orbit: step 300 of 600
+    mass ratio 0.25, 200 steps an orbit: step 320 of 600
+    mass ratio 0.25, 200 steps an orbit: step 340 of 600
+    mass ratio 0.25, 200 steps an orbit: step 360 of 600
+    mass ratio 0.25, 200 steps an orbit: step 380 of 600
+    mass ratio 0.25, 200 steps an orbit: step 400 of 600
+    mass ratio 0.25, 200 steps an orbit: step 420 of 600
+    mass ratio 0.25, 200 steps an orbit: step 440 of 600
+    mass ratio 0.25, 200 steps an orbit: step 460 of 600
+    mass ratio 0.25, 200 steps an orbit: step 480 of 600
+    mass ratio 0.25, 200 steps an orbit: step 500 of 600
+    mass ratio 0.25, 200 steps an orbit: step 520 of 600
+    mass ratio 0.25, 200 steps an orbit: step 540 of 600
+    mass ratio 0.25, 200 steps an orbit: step 560 of 600
+    mass ratio 0.25, 200 steps an orbit: step 580 of 600
+    mass ratio 0.25, 200 steps an orbit: step 600 of 600
+  mass ratio 0.25 200 steps an orbit: the flow's orbit off EIH's by at most 3.78e+03 m, 9.7e-04 of the first post-Newtonian displacement (3.9e+06 m at the end); periastron turned per orbit 1.415452e-03 rad, EIH stepped 1.415708e-03, Newton stepped 5.3e-06, GR's formula 1.256637e-03: (flow - Newton)/(EIH - Newton) 0.999819; centre of mass moved 4.01e+03 m
+open in the studio (python3 scripts/studio.py): logs/modelChecks/binaryThroughFlow_2026-12-11_15-39-02/binaryThroughFlow.full.json
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/binaryThroughFlow_2026-12-11_15-39-02

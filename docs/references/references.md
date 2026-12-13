@@ -230,6 +230,15 @@ The radiation-reaction potential (Burke–Thorne) that the model puts into its f
 **K. S. Thorne, "Nonradial pulsation of general-relativistic stellar models. IV. The weak-field limit", *The Astrophysical Journal* 158, 997 (1969).** [doi:10.1086/150259](https://doi.org/10.1086/150259)
 The other half of the Burke–Thorne potential's name. [Part 5](../part5/index.md).
 
+**J. Isenberg, "Waveless approximation theories of gravity" (1978 preprint; [arXiv:gr-qc/0702113](https://arxiv.org/abs/gr-qc/0702113)).**
+The approximation in which space is kept a rescaled flat space, later used by Wilson and Mathews for binary stars. It
+agrees with general relativity to the first order beyond Newton and not beyond. [Part 5](../part5/index.md#the-second-order).
+
+**T. Damour, P. Jaranowski and G. Schäfer, "Dynamical invariants for general relativistic two-body systems at the
+third post-Newtonian approximation", *Physical Review D* 62, 044024 (2000).** [arXiv:gr-qc/9912092](https://arxiv.org/abs/gr-qc/9912092)
+Its equation 57 is Wilson and Mathews' two-body Hamiltonian at the second order beyond Newton, which the model's
+energy without the carried field's near zone matches term by term. [Part 5](../part5/index.md#the-second-order).
+
 ## Hawking and Unruh radiation
 
 **S. W. Hawking, "Black hole explosions?", *Nature* 248, 30–31 (1974).** [doi:10.1038/248030a0](https://doi.org/10.1038/248030a0)

@@ -1,0 +1,28 @@
+the waves' next order, step 1: a circular binary of unequal masses, its field carried in every mode to l = 5, and the waves at once, twice and three times the orbit's frequency
+integrators: each harmonic of the wave equation by differences of fourth order along a stretched radius (engine/wave_field.py harmonicField), 0.004 a near the centre, under 1.5 times that out to a, a 24th of the shortest wavelength (at most a/4) far out, the edge at 242 a with the outgoing wave exact there; the source on Newton's circle at one moment (it turns rigidly), its modes by quadrature on 128 x 256 rings; point bodies by Richardson's rule in W^2 from W = 0.1, 0.05, 0.025, on the field at the edge
+GR's shares: n = 1 (1 - 4 nu) x 25/896, n = 3 (1 - 4 nu) x 1215/896, n = 2 1 + (-107/21 + 55 nu/21) x, each over F_N = (32/5) G mu^2 a^4 Omega^6/c^5
+
+EQUAL 0.002: 1.4 + 1.4 solar masses, x = G M/c^2 a = 0.002, nu = 0.250000, 1 - 4 nu = 0.000000, a = 2067.28 km, 2984 radial points
+  the grid against the exact outgoing solution at the edge, every mode: 3.0e-09 of the largest
+  W = 0.1 and 0.05: n = 2 over F_N 0.9991547, its x term -0.4227 (GR, with the source beyond Newton: -4.4405); n = 1 and 3 over the n = 2 power: 6.2e-37, 1.4e-36 (none expected)
+  W = 0.05 and 0.025: n = 2 over F_N 0.9991549, its x term -0.4226 (GR, with the source beyond Newton: -4.4405); n = 1 and 3 over the n = 2 power: 6.6e-37, 6.5e-36 (none expected)
+QUARTER 0.004: 1.4 + 0.35 solar masses, x = G M/c^2 a = 0.004, nu = 0.160000, 1 - 4 nu = 0.360000, a = 646.023 km, 2984 radial points
+  the grid against the exact outgoing solution at the edge, every mode: 1.7e-08 of the largest
+  W = 0.1 and 0.05: n = 2 over F_N 0.9974962, its x term -0.6260 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.006420, n = 3 0.994664 (exact solution: 1.006420, 0.994664; from l <= 3 only: 1.006420, 0.994670)
+  W = 0.05 and 0.025: n = 2 over F_N 0.9974966, its x term -0.6258 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.006420, n = 3 0.994664 (exact solution: 1.006420, 0.994664; from l <= 3 only: 1.006420, 0.994670)
+QUARTER 0.002: 1.4 + 0.35 solar masses, x = G M/c^2 a = 0.002, nu = 0.160000, 1 - 4 nu = 0.360000, a = 1292.05 km, 2984 radial points
+  the grid against the exact outgoing solution at the edge, every mode: 3.0e-09 of the largest
+  W = 0.1 and 0.05: n = 2 over F_N 0.9987429, its x term -0.6285 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.004669, n = 3 0.997320 (exact solution: 1.004669, 0.997320; from l <= 3 only: 1.004669, 0.997322)
+  W = 0.05 and 0.025: n = 2 over F_N 0.9987431, its x term -0.6284 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.004669, n = 3 0.997320 (exact solution: 1.004669, 0.997320; from l <= 3 only: 1.004669, 0.997322)
+QUARTER 0.001: 1.4 + 0.35 solar masses, x = G M/c^2 a = 0.001, nu = 0.160000, 1 - 4 nu = 0.360000, a = 2584.09 km, 2984 radial points
+  the grid against the exact outgoing solution at the edge, every mode: 5.0e-10 of the largest
+  W = 0.1 and 0.05: n = 2 over F_N 0.9993697, its x term -0.6303 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.003382, n = 3 0.998656 (exact solution: 1.003382, 0.998656; from l <= 3 only: 1.003382, 0.998656)
+  W = 0.05 and 0.025: n = 2 over F_N 0.9993698, its x term -0.6302 (GR, with the source beyond Newton: -4.6762); n = 1 over GR's share 1.003382, n = 3 0.998656 (exact solution: 1.003382, 0.998656; from l <= 3 only: 1.003382, 0.998656)
+TENTH 0.002: 1.4 + 0.14 solar masses, x = G M/c^2 a = 0.002, nu = 0.082645, 1 - 4 nu = 0.669421, a = 1137 km, 2984 radial points
+  the grid against the exact outgoing solution at the edge, every mode: 3.1e-09 of the largest
+  W = 0.1 and 0.05: n = 2 over F_N 0.9983891, its x term -0.8054 (GR, with the source beyond Newton: -4.8788); n = 1 over GR's share 1.004604, n = 3 0.996856 (exact solution: 1.004604, 0.996856; from l <= 3 only: 1.004604, 0.996859)
+  W = 0.05 and 0.025: n = 2 over F_N 0.9983894, its x term -0.8053 (GR, with the source beyond Newton: -4.8788); n = 1 over GR's share 1.004605, n = 3 0.996856 (exact solution: 1.004605, 0.996856; from l <= 3 only: 1.004605, 0.996859)
+the quarter-mass cases, over GR's share less 1, against x (the finest smearing pair):
+  n = 3: -1.654e-05 -1.3301 x (largest miss 4e-06): GR's share as x -> 0
+  n = 1: +0.1120 sqrt(x) -0.1671 x (largest miss 7e-06); as a line in x instead, +2.507e-03 +0.9930 x (largest miss 2e-04): it goes as sqrt(x), to GR's share as x -> 0
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/waveFieldNext_2026-12-12_11-38-40

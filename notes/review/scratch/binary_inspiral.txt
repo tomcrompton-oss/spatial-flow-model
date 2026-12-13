@@ -1,0 +1,29 @@
+    0.0005     1.000743            1.485            1.500           -2.899
+    0.0010     1.001472            1.472            1.500           -2.899
+    0.0020     1.002898            1.449            1.500           -2.899
+    0.0050     1.007093            1.418            1.500           -2.899
+    0.0100     1.013320            1.326            1.500           -2.899
+       0.001     0.985352     0.989855         0.994858    (each over Peters-Mathews)
+       0.002     0.970937     0.979930         0.989717    (each over Peters-Mathews)
+a binary moved by the flow model's motion (EIH) with the reaction riding in the flow (Burke-Thorne)
+
+CIRCULAR: two 1.4 solar-mass bodies, 2000 steps an orbit, 40 orbits; x's rate less a control's, over Peters' leading-order rate
+         x        ratio    (ratio - 1)/x      this motion         GR's 1PN
+    0.0005     1.000743            1.485            1.500           -2.899
+    0.0010     1.001472            1.472            1.500           -2.899
+    0.0020     1.002898            1.449            1.500           -2.899
+    0.0050     1.007093            1.418            1.500           -2.899
+    0.0100     1.013320            1.326            1.500           -2.899
+
+ECCENTRIC: e = 0.6, one orbit, 40000 steps; the reaction's work and torque against Peters and Mathews' leading-order losses
+    GM/c^2 a         work       torque     EIH energy's
+       0.001     0.985352     0.989855         0.994858    (each over Peters-Mathews)
+       0.002     0.970937     0.979930         0.989717    (each over Peters-Mathews)
+  (Peters-Mathews with the orbit's own a and e, from its closest and furthest points: started with Newton's speed, it is 4.2% larger than the a it was started for at GM/c^2 a = 0.001. each ratio is then 1 + O(GM/c^2 a), the leading-order formula against first post-Newtonian motion)
+
+PULSAR B1913+16: masses 1.438 and 1.390, started for P = 27906.98 s, e = 0.6171340; the model orbit's own P = 27911.22 s, e = 0.6171704, and GR's formula with them
+  the model: dP/dt = -2.40225e-12    GR (Peters-Mathews) -2.40227e-12    ratio 0.999993
+  observed, less the Galaxy's part: 0.9983 +- 0.0016 of GR (Weisberg and Huang 2016)
+
+worst: circular 1.7e-03 off 1 + (2 - 2 eta) x; eccentric 2.9e-02 off Peters-Mathews (GM/c^2 a <= 0.002); pulsar 0.999993 of GR
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/binaryInspiral/binaryInspiral_2026-12-12_17-22-50

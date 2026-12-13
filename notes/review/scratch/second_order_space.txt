@@ -1,0 +1,11 @@
+  a change of coordinates, d_i xi_j + d_j xi_i                            0   (0)
+  a rescaling, f delta                                             6.66e-17   (0)
+  a plane wave's TT part                                              0.446   (not 0)
+  one body in the model's slicing, 2U delta - u u                  1.78e-15   (0: flat)
+  the harmonic slice, 2U delta (tide)                                     0   (0)
+  the model's slice, 2U delta - u u, uniform field T z             2.44e-15   
+  the model's slice, 2U delta - u u, tide T (x^2 - y^2)                1.19   
+  uniform field T z                                                3.84e-16   
+  tide T (x^2 - y^2)                                                   3.52   
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderSpace_2026-12-12_23-11-03
+python3 studies/second_order_space.py  17.87s user 0.07s system 99% cpu 17.946 total

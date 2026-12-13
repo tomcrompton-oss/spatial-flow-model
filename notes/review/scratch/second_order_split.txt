@@ -1,0 +1,27 @@
+MASSES 1 AND 1
+  at [0.0, 0.0, 0.0]
+    whole against Fock's closed form   4.4e-05   (largest component 2.000)
+    TT part: trace 2.4e-15, divergence 1.1e-15 (the whole's divergence 0.000; the TT part's size 0.750)
+    the clocks' source W_ij d_i d_j V: whole -96.0000, TT part -35.9992
+  at [0.3, 0.9, 0.2]
+    whole against Fock's closed form   2.4e-05   (largest component 0.773)
+    TT part: trace 1.1e-16, divergence 4.0e-04 (the whole's divergence 0.274; the TT part's size 0.220)
+    the clocks' source W_ij d_i d_j V: whole 1.2964, TT part 0.6695
+  at [-1.4, 0.4, -0.3]
+    whole against Fock's closed form   9.4e-05   (largest component 0.511)
+    TT part: trace 5.6e-16, divergence 4.1e-04 (the whole's divergence 0.257; the TT part's size 0.280)
+    the clocks' source W_ij d_i d_j V: whole -0.6158, TT part -0.6920
+  at [2.0, -1.1, 0.7]
+    whole against Fock's closed form   5.2e-05   (largest component 0.357)
+    TT part: trace 0.0e+00, divergence 1.2e-04 (the whole's divergence 0.059; the TT part's size 0.150)
+    the clocks' source W_ij d_i d_j V: whole -0.0395, TT part -0.0479
+MASSES 1 AND 0.25
+  at [0.0, 0.0, 0.0]
+    whole against Fock's closed form   1.1e-05   (largest component 0.500)
+    TT part: trace 6.0e-16, divergence 2.9e-16 (the whole's divergence 0.000; the TT part's size 0.187)
+    the clocks' source W_ij d_i d_j V: whole -15.0000, TT part -5.6249
+  at [0.3, 0.9, 0.2]
+    whole against Fock's closed form   6.1e-06   (largest component 0.193)
+    TT part: trace 2.7e-17, divergence 1.0e-04 (the whole's divergence 0.068; the TT part's size 0.055)
+    the clocks' source W_ij d_i d_j V: whole 0.3225, TT part 0.1678
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderSplit_2026-12-13_15-00-32
