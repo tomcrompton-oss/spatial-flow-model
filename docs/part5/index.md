@@ -555,8 +555,12 @@ The waves' own source at this order, which the field's energy and stress also en
 
     Without this part, the energy left out is the transverse-traceless (TT) part's. With its field equation solved and
     put back, it is
-    $$H_{\rm TT} = -\frac{4\pi G}{c^4}\int\!\frac{d^3k}{(2\pi)^3}\,\frac{S^*\,\Pi\,S}{k^2}, \qquad
-    S_{ij} = \sum mv_iv_j\,\delta + \frac{\partial_iU\,\partial_jU}{4\pi G},$$
+
+    $$
+    H_{\rm TT} = -\frac{4\pi G}{c^4}\int\!\frac{d^3k}{(2\pi)^3}\,\frac{S^*\,\Pi\,S}{k^2}, \qquad
+    S_{ij} = \sum mv_iv_j\,\delta + \frac{\partial_iU\,\partial_jU}{4\pi G},
+    $$
+
     with $\Pi$ the TT projector. Each body's own stress drops out. On a circle,
     $-H_{\rm TT} = \mu c^2x^3\left(\tfrac54\nu + \tfrac38\nu^2\right)$: $\tfrac38\nu^2$ from the bodies' momentum fluxes
     against each other, $\tfrac34\nu$ from each against the stress, and $\tfrac12\nu$ from the stress against itself.
