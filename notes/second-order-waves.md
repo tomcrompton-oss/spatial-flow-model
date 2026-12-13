@@ -240,6 +240,95 @@ densities of step W2, for any mass ratio:
 - exactly in the test-mass limit;
 - numerically, to between $10^{-9}$ and $10^{-6}$, at four mass ratios, with the error shrinking as the grid is refined.
 
-Each piece of it is either a body's own term or a named part of the field's energy and stress. Next, W4 puts the
-model's own pieces in: $\hat W$'s cross part from the carried near zone, and $\Sigma_{ab}$ from the carried field's
-source. W5 then redoes the flux and the timing.
+## Step W4: the quadrupole split by the model's parts
+
+Built as `studies/second_order_quadrupole_model.py`. The run is `logs/modelChecks/secondOrderQuadrupoleModel_2026-12-13_19-37-57/`, with the output in
+`notes/review/scratch/second_order_quadrupole_model.txt`. It takes about ten minutes.
+
+**What it does.** Step W3's quadrupole is general relativity's, term by term. Each term is made of a few things: the
+bodies, the first-order potentials $V$ and $V_i$, and the parts of $\hat W$. This step tags each of those things and
+sorts the terms by which part of the model supplies them:
+- **The bodies and the first-order field.** Each body's density in the other's metric, and products of $V$ and $V_i$
+  between the two bodies. These are the model's first order (Parts 2 to 4), which is general relativity's.
+- **The carried field's near zone.** $\hat W$'s cross part (Fock's) and its motion part, $\sum m\,v_iv_j/r$. The field
+  the model carries has the near zone $G\psi_{ij} = \hat W_{ij} - \tfrac12\delta_{ij}\hat W_{kk}$, an identity found
+  in step B of `notes/second-order-design.md`. So $\hat W = G\psi - \delta\,G\psi_{kk}$, trace and all.
+- **The carried field's source.** The cross stress in $\Sigma_{ab}$,
+  $(\partial U_1\partial U_2 + \partial U_2\partial U_1 - \delta\,\nabla U_1\cdot\nabla U_2)/4\pi G$. This is the
+  source `engine/wave_source.py` and `engine/wave_field.py` use.
+- **Each body alone.** Anything made of one body's fields only: its own products of $V$, its own part of $\hat W$ with
+  its own potential, and its own stress in $\Sigma_{ab}$. The carried field's source leaves each body's own stress
+  out, on the grounds that it moves rigidly with the body and radiates nothing.
+- **Each body's own $\hat W$ at the other body.** The self part of $\hat W$, $(Gm_a)^2(n_in_j - \delta_{ij})/4r_a^2$, is
+  the body's own field at the second order in harmonic coordinates. Here it meets the other body's fields, or sits at
+  the other body.
+
+Each group is integrated on its own with step W3's integrator. No group has a logarithm left at the bodies or at
+infinity (the largest coefficient is $4\times10^{-15}$). The groups add up to W3's whole, which is the review's.
+
+**The result.** At equal masses:
+
+| Part | $A_2$ | $B_1$ |
+| --- | --- | --- |
+| the bodies and the first-order field | −0.2095 | 2.5306 |
+| the carried field's near zone | −3.7500 | 0.6667 |
+| the carried field's source | 0.0198 | −0.0198 |
+| each body alone | 0 | 0 |
+| each body's own $\hat W$ at the other | 0.5833 | 0 |
+| the whole (the review's) | −3.3564 | 3.1774 |
+
+At four mass ratios each part is a simple quadratic in $\nu$. A fit through the four, one point more than it needs,
+points to these fractions. Every ratio agrees with them to $8\times10^{-7}$ or better, which is the quadrature's accuracy
+(W3 had $6\times10^{-7}$ at $X_1 = 0.85$):
+
+| Part | $A_2$ | $B_1$ |
+| --- | --- | --- |
+| the bodies and the first-order field | $-\tfrac{4685}{1512} + \tfrac{22093}{1512}\nu - \tfrac{18481}{1512}\nu^2$ | $\tfrac{1151}{378} - \tfrac{841}{378}\nu + \tfrac{253}{378}\nu^2$ |
+| the carried field's near zone | $\tfrac{10}{3} - \tfrac{94}{3}\nu + 12\nu^2$ | $\tfrac43 - \tfrac83\nu$ |
+| the carried field's source | $\tfrac{4}{63}(2 - 7\nu + \nu^2)$ | $-\tfrac{4}{63}(2 - 7\nu + \nu^2)$ |
+| each body alone | 0 | 0 |
+| each body's own $\hat W$ at the other | $-\tfrac23 + 5\nu$ | 0 |
+
+The bodies' fractions are the review's less the others'. In the run, that row is the computed whole less the other parts, and it agrees with those fractions to $8\times10^{-7}$.
+
+**The retardation.** The grid carries each $\ell$ of the source by its wave equation. So the source is weighted by
+$j_\ell(kr)$, with $k = \omega/c$:
+- for $\ell = 2$, $15\,j_2(z)/z^2 = 1 - z^2/14 + z^4/504 - \dots$;
+- for $\ell = 3$, $105\,j_3(z)/z^3 = 1 - z^2/18 + \dots$.
+
+These are exactly Theorem 7's retardation terms: $r^2/14c^2$ and $r^4/504c^4$ on $\Sigma$, and $r^2/18c^2$ on
+$\Sigma_k$. So the grid supplies them, as it supplied the $1/14$ at the first order in the seventh experiment.
+
+**What this answers.**
+1. **The carried field's near zone is the largest single part of the second-order quadrupole.** For equal masses it is
+   −3.75 of −3.36 in $A_2$. The model has it exactly, through step B's identity. A model without the carried field
+   would lack this part.
+2. **Leaving each body's own stress out of the carried field's source is right for the waves.** Each body's own fields
+   alone contribute exactly 0. This includes the finite part at infinity taken about the centre of mass, where a
+   moving body's own terms could have given something.
+3. **One part does not come from the carried field: each body's own $\hat W$ at the other body.** It gives
+   $-\tfrac23 + 5\nu$ in $A_2$. Because each body's own stress is left out of the carried field's source, the
+   carried field's near zone does not contain the body's self part of $\hat W$. In the model, each body's own space is
+   its exact one-body flow, which is Schwarzschild's. Written in harmonic coordinates, that space has exactly this
+   self part. So the model has it, but from the one-body solution put into the moments' coordinates, not from the
+   carried field. This is the same bookkeeping the note already flagged for the orbit, which the model has in ADM's
+   coordinates while these moments are in harmonic ones.
+4. **Every piece of general relativity's second-order quadrupole now has a named source in the model.** The parts
+   are:
+   - the first order and the bodies' clocks;
+   - the carried field's near zone and source;
+   - the grid's retardation;
+   - each body's own exact field, written in harmonic coordinates.
+
+   None is missing, and none needs a new rule.
+
+**What is not done.**
+- **The model's own construction, end to end.** That would mean carrying $\Sigma$, with its non-compact field terms,
+  on the grid and reading the wave far away. Theorem 7's finite part at infinity then has to be matched to what a
+  finite grid does with a source that falls off as $1/r^4$. This is a design question for W5, not settled here.
+- **The carried field's near zone was not recomputed point by point for these integrals.** It is general relativity's
+  by step B's identity, and step E2's quadrature (`crossField`) matched Fock's form to $10^{-5}$ to $10^{-4}$ at
+  points. Doing that inside every integral here would only repeat that check.
+
+**Next: W5.** The flux and the timing, with the orbit (model 5.3, in ADM's coordinates) and these moments (harmonic)
+put into the same coordinates. Then step D's orbit count is redone with the model's own flux at the second order.
