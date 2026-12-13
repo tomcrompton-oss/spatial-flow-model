@@ -1,0 +1,28 @@
+THE FIELDS (lap W_ij = -d_i V d_j V, lap X = W_ij d_i d_j V)
+  W_ij, on the z axis: W_zz = 0, W_xx = -T*m*r - m**2/(4*r**2)
+  X, on the z axis: -T*m**2/2 + m**3/(12*r**3)
+
+VACUUM: the largest coefficient left in R_00 (to c^-6) and R_ij (to c^-4), over three points
+  general relativity's metric                      R_00 0   R_ij 0
+  without X (the clocks' c^-6 part)                R_00 0.147   R_ij 0
+  without W (the field's stress in space)          R_00 0.147   R_ij 1.68
+  without either                                   R_00 0   R_ij 1.68
+
+THE FREE-FALL TIME: grad S = S'(r) n + T (G'(r) ANG n + G(r) grad ANG), ANG = (2z^2 - x^2 - y^2)/r^2
+  order c^-1   one body S' = sqrt(2)*sqrt(m)/sqrt(r)
+              the tide G' = sqrt(2)*r**(5/2)/(2*sqrt(m))
+  order c^-3   one body S' = 3*sqrt(2)*m**(3/2)/(2*r**(3/2))
+              the tide G' = 9*sqrt(2)*sqrt(m)*r**(3/2)/4
+  order c^-5   one body S' = 11*sqrt(2)*m**(5/2)/(8*r**(5/2))
+              the tide G' = 39*sqrt(2)*m**(3/2)*sqrt(r)/16
+              G, counted from the body = sqrt(2)*r**(7/2)/(7*sqrt(m))
+              G, counted from the body = 9*sqrt(2)*sqrt(m)*r**(5/2)/10
+              G, counted from the body = 13*sqrt(2)*m**(3/2)*r**(3/2)/8
+
+THE SECOND CORRECTION'S SOURCE (the tide's part of S5's equation, 2 g^rr S1' G5' = source): by origin
+  G5' whole:                     39*sqrt(2)*m**(3/2)*sqrt(r)/16
+  local (no X, no W):            145*sqrt(2)*m**(3/2)*sqrt(r)/48
+  from X, the clocks' c^-6 part: -7*sqrt(2)*m**(3/2)*sqrt(r)/12
+  from W directly, through g^ij:  0   (n.W.n is 0 here: W enters only through X, whose source it is)
+  X's part in m^2 T is -U1^2 U2/4; with V^3/6 the clocks' c^-6 cross term is 8(X + V^3/6) = 2 U1^2 U2
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderFlow_2026-12-13_14-19-29

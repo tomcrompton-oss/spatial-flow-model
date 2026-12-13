@@ -444,3 +444,68 @@ $\hat R_i$ and the non-TT part of $\hat W_{ij}$, and would give a definite, comp
   second order, and fails first at the third. Check against Blanchet's review.
 - Counting $\chi_4$ from the body, as model 2.3 counts $\chi$. Along the line between the bodies the flow lines pass
   near the other body, and the same choice has to be made again.
+
+## Step E1: what was found
+
+Built as `studies/second_order_flow.py`. The run is `logs/modelChecks/secondOrderFlow_2026-12-13_14-19-29/`, with
+the output in `notes/review/scratch/second_order_flow.txt`. It uses sympy, exactly, with checks at three points.
+
+**The setting** is step A's: a body of mass $m$ in a static tide $U_2 = T(2z^2 - x^2 - y^2)$, to first order in $T$.
+- $\hat W_{ij}$ and $\hat X$ are found from their Poisson equations by matching coefficients. $\hat W$'s own part is
+  $(m^2/4r^2)(n_in_j - \delta_{ij})$, and $\hat X$'s own part is $m^3/12r^3$.
+- $\hat X$'s part in $m^2T$ is $-U_1^2U_2/4$. It is taken with the tide's angular shape only. A constant $m^2T$ is a
+  uniform change in the clocks' rate, which the far bodies fix, and is left out.
+
+**The metric is vacuum.** With general relativity's metric to second order, as quoted in step E, $R_{00}$ to
+$c^{-6}$ and $R_{ij}$ to $c^{-4}$ are exactly zero. That checks the metric, which was quoted from memory, at least
+for bodies at rest. Leaving parts out shows what each of Einstein's equations asks for:
+
+| Metric | $R_{00}$ (the ball law) | $R_{ij}$ (space) |
+| --- | --- | --- |
+| general relativity's | 0 | 0 |
+| without $\hat X$ | 0.147 | 0 |
+| without $\hat W$ | 0.147 | 1.68 |
+| without either | 0 | 1.68 |
+
+- **Space needs the field's stress.** Without $\hat W$, space's equations fail. Their TT part is the carried field;
+  the rest belongs to the constraints and the choice of coordinates.
+- **The ball law then needs $\hat X$, and only because of $\hat W$.** With neither, the ball law holds. With $\hat W$
+  in space, it holds only with $\hat X$, whose source is $\hat W_{ij}\partial_i\partial_jV$. So the clocks' $c^{-6}$
+  cross term, $8(\hat X + V^3/6) = 2U_1^2U_2$, is fixed by the ball law, given space.
+
+**The free-fall time and the flow's second correction.** These come from Hamilton and Jacobi's equation, worked along
+the body's radial rays and counted from the body. With $\mathrm{ANG} = (2z^2 - x^2 - y^2)/r^2$, the tide's part of
+$S$ is $G(r)\,\mathrm{ANG}$:
+
+| Order | One body, $S'$ | The tide, $G$ |
+| --- | --- | --- |
+| $c^{-1}$ | $\sqrt{2m/r}$ | $\sqrt2\,r^{7/2}/7\sqrt m$ |
+| $c^{-3}$ | $\tfrac32\sqrt2\,m^{3/2}/r^{3/2}$ | $\tfrac{9}{10}\sqrt2\,m^{1/2}r^{5/2}$ |
+| $c^{-5}$ | $\tfrac{11}{8}\sqrt2\,m^{5/2}/r^{5/2}$ | $\tfrac{13}{8}\sqrt2\,m^{3/2}r^{3/2}$ |
+
+The one body's column is Part 1's exact flow in harmonic coordinates, as it should be.
+
+The tide's part of the second correction, $G_5'$, splits by where its source comes from:
+
+| Source of $G_5' = \tfrac{39}{16}\sqrt2\,m^{3/2}r^{1/2}$ | Share |
+| --- | --- |
+| local: $V$, $V^2$, $V^3$ and the flow's lower orders | $\tfrac{145}{48}$ |
+| the clocks' $c^{-6}$ part, $\hat X$ | $-\tfrac{7}{12}$ (a quarter of the whole) |
+| $\hat W$ directly, through $g^{ij}$ | 0 (here $n\cdot\hat W\cdot n = 0$) |
+
+**What this answers.**
+1. **The flow's second correction depends on the field's stress, through the clocks.** A rule that builds the flow
+   from products of potentials alone gives $\tfrac{145}{48}$ instead of $\tfrac{117}{48}$. That is not general
+   relativity. The model's own ball law gives the right answer, but only once space has the field's stress in it.
+2. **So the flow and the field are not separate at this order.** The carried field feeds space, and space feeds the
+   flow through the ball law. Model 5.3, which adds the field's energy to the Hamiltonian, includes this. A model
+   that fed the field into space but kept the first-order flow would not.
+3. **In this setting "local" and "non-local" cannot be told apart.** Every term near one body in a tide is a power of
+   $r$, so $\hat X$'s part, $-U_1^2U_2/4$, looks like a product. The coefficient, though, comes from Poisson's
+   equation, and a rule of products would have to be told it. For two bodies the difference is real: Fock's
+   $\ln(r_1 + r_2 + r_{12})$ functions appear. That is for E2.
+
+**Still open for E2.** Which part of $\hat W$, its TT part or the rest, the clocks' $\hat X$ needs. The rest of
+$\hat W$ comes from the constraints, so this decides whether the flow alone, without the carried field, already
+gets part of $\hat X$. Splitting the tidal $\hat W$ into its TT part needs the global field, not a tidal expansion, so
+it is done in E2 on the two-body grids.
