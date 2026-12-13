@@ -1,0 +1,25 @@
+PART BY PART: what each adds to the x and x^2 coefficients of F/F_N
+  the Newtonian quadrupole, on Newton's circle               x: 0                          x^2: 0
+  the orbit at the first order (Kepler's law)                x: 4*(nu - 3)/3               x^2: 10*(nu - 3)**2/9
+  the quadrupole at the first order (A1, B0)                 x: (27*nu - 23)/21            x^2: (8541*nu**2 - 28458*nu + 11869)/1764
+  the octupole and current quadrupole, Newtonian             x: -155*(4*nu - 1)/112        x^2: -155*(nu - 3)*(4*nu - 1)/56
+  the orbit at the second order                              x: 0                          x^2: (65*nu - 12)/3
+  the quadrupole at the second order (A2, B1)                x: 0                          x^2: -(1157*nu**2 + 11671*nu + 6889)/756
+  the octupole and current quadrupole at the first order     x: 0                          x^2: -(4*nu - 1)*(8152*nu - 7799)/3024
+  the hexadecapole and current octupole, Newtonian           x: 0                          x^2: 9280*(3*nu - 1)**2/3969
+
+THE SUM
+  x:   -35*nu/12 - 1247/336   (general relativity: -35*nu/12 - 1247/336; difference 0)
+  x^2: 65*nu**2/18 + 9271*nu/504 - 44711/9072   (general relativity: 65*nu**2/18 + 9271*nu/504 - 44711/9072; difference 0)
+
+EQUAL MASSES (nu = 1/4): each part of f2
+  the Newtonian quadrupole, on Newton's circle               +0.00000
+  the orbit at the first order (Kepler's law)                +8.40278
+  the quadrupole at the first order (A1, B0)                 +2.99791
+  the octupole and current quadrupole, Newtonian             +0.00000
+  the orbit at the second order                              +1.41667
+  the quadrupole at the second order (A2, B1)                -13.06754
+  the octupole and current quadrupole at the first order     +0.00000
+  the hexadecapole and current octupole, Newtonian           +0.14613
+  f2                                                         -0.10406
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderFlux_2026-12-13_15-41-45
