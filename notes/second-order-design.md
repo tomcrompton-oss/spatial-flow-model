@@ -358,3 +358,89 @@ eq. 59. The GR formula was quoted from memory, and these runs confirm it.
 
 **Still not built: the waves' own source at the second order.** So the flux, and with it an inspiral's timing at the
 second order, are the model's only through the orbit's part (step D).
+
+## Step E: the flow's own rule at the second order (draft)
+
+Model 5.3 takes the flow's own terms at the second order from the literature: Wilson and Mathews' Hamiltonian, as the
+terms that space without the field's part gives. This step writes the model's rule at that order down, so that those
+terms can be worked out from the flow and not taken.
+
+**What the first order already is.** The model's first-order rules are Einstein's equations, written in the slicing
+where clocks falling with space keep the time ($N = 1$), and split by job. `studies/flow_field_equations.py` and
+`studies/field_from_bodies.py` show this:
+
+| Rule | What it fixes | Einstein's equation |
+| --- | --- | --- |
+| clocks moving with space keep the time | the slicing | $N = 1$, a choice of time |
+| the ball law, $u^2/2 = \Phi$, and model 2.3's $\chi$ | the flow's divergence | the trace of the evolution equation (Raychaudhuri's) |
+| the moving potentials, $4U_j$ | the flow's curl | the momentum constraint |
+| space stretched across the flow, at the scale $1 + 2U$ | space | the Hamiltonian constraint |
+| each body's own field, boosted and set in the others' clocks and rulers | what happens at each body | the equations' solution near each body |
+
+So **the rule at the second order is the same rule at the next order.** Each of these equations is kept to one more
+order in $1/c^2$. The carried field (step 5.2) is the evolution equation's trace-free part. Nothing new is chosen,
+which is the same claim the first order made: "the flow fixes everything".
+
+**What the second order needs.** A body moves with its averaged space (model 4.1), so its proper time is
+$d\tau^2 = dT^2 - \gamma_{ij}w^iw^j/c^2$, with $\mathbf w = \mathbf v - \mathbf u$. Expanding the square root, the motion
+at the second order needs:
+- space, $\gamma_{ij}$, to $c^{-4}$;
+- the flow, $\mathbf u$, to $c^{-4}$ beyond its Newtonian size. That is one order past model 2.3's $\chi$. Call it the
+  flow's second correction, $\chi_4$.
+
+In the harmonic slice, general relativity's near-zone metric to that order is, from memory (check against Blanchet's
+review):
+$$g_{00} = -1 + \frac{2V}{c^2} - \frac{2V^2}{c^4} + \frac{8}{c^6}\Big(\hat X + V_iV_i + \frac{V^3}{6}\Big), \quad
+g_{0i} = -\frac{4V_i}{c^3} - \frac{8\hat R_i}{c^5}, \quad
+g_{ij} = \delta_{ij}\Big(1 + \frac{2V}{c^2} + \frac{2V^2}{c^4}\Big) + \frac{4\hat W_{ij}}{c^4}.$$
+The free-fall time solves $g^{\mu\nu}\partial_\mu T\,\partial_\nu T = -1/c^2$, Hamilton and Jacobi's equation for
+observers falling from rest far away. To find $\chi_4$ it needs $g_{00}$ to $c^{-6}$, $g_{0i}$ to $c^{-5}$ and
+$g_{ij}$ to $c^{-4}$. So the second correction depends on $\hat X$ and $\hat R_i$, and on $\hat W_{ij}$ as well,
+through $g^{ij}\partial_iT\,\partial_jT$.
+
+**What is new at this order: the sources are not local.** At the first order every cross term between the bodies was
+a product of their potentials, such as $U_1U_2$ and $\psi$'s binding part. Those meet the ball law algebraically
+(`field_from_bodies.py`, part C). At the second order the cross terms also have sources quadratic in the fields'
+gradients:
+- the field's stress, $\partial_iU_1\,\partial_jU_2$, in $\hat W_{ij}$;
+- $\hat W_{ij}\,\partial_{ij}V$ and the field's energy, in $\hat X$;
+- $\partial_iU\,\partial_jU_k$-type terms, in $\hat R_i$.
+
+These need Poisson's equation to be solved, giving functions like Fock's $\ln(r_1 + r_2 + r_{12})$. In the flow's
+terms they are the flow's own shear and expansion squared, $K_{ij}K^{ij}$ and $K^2$. Those appear as sources in
+Raychaudhuri's equation and in the Hamiltonian constraint at this order. So **the flow alone at the second order is
+not a local rule.** Its second correction is built up by solving Poisson's equation with the flow's own stress as
+source, just as the carried field is built from the field's stress.
+
+**What this predicts.** The rule is Einstein's equations, split by job, with the trace-free evolution carried
+separately as a field. If that is right, then:
+- the flow alone (the rule without the carried field) is general relativity with the field's TT part removed;
+- by step A item 2, that part does not mix with the slicing before $c^{-6}$;
+- so the dynamics are Wilson and Mathews', in whatever slicing.
+
+So working the terms out should give back what model 5.3 assumed. It is a check of the bookkeeping, not a place where
+the model can part from general relativity. **The model could part from general relativity at this order only if its
+rule were narrower than Einstein's equations.** An example would be a local superposition: each body's own field,
+boosted and set in the others' clocks and rulers, plus products of potentials, with no Poisson solves. The first-order
+recipe of `field_from_bodies.py` read literally is such a rule. It would miss the non-local parts of $\hat X$ and
+$\hat R_i$ and the non-TT part of $\hat W_{ij}$, and would give a definite, computable difference.
+
+**The checks proposed.**
+1. **E1, local (sympy, like step A).** One body in a static tide, to first order in the tide. Take general
+   relativity's metric to $g_{00} \sim c^{-6}$ in the harmonic slice. Find the free-fall time to its second
+   correction, and from it the flow and space. Then check that Raychaudhuri's equation and the constraints, written in
+   the flow's terms, hold at that order, and list every source term in them. This shows what the rule asks of
+   $\chi_4$, and which of its sources need a Poisson solve. Cost: a day.
+2. **E2, two bodies (numerical, on step B's sphere grids).** Solve the rule's equations at the second order for two
+   bodies on a circle: Poisson's equation for $\chi_4$ and for space's scale, with the flow's own stress as source.
+   Move the bodies by model 4.1's averaged flow, and find the circle's $E(\Omega)$. Without the carried field this
+   should give Wilson and Mathews' $e_2 = -2.1120$ for equal masses; with it, general relativity's $-2.7839$. Cost:
+   several days, most of it in the Hadamard averaging at this order.
+3. **E3, the narrower rule.** Run E2 with the second-order sources truncated to products of potentials, the literal
+   first-order recipe. This gives the size of what a local rule misses. It is worth a page only if E2 agrees.
+
+**Not settled.**
+- Whether Hadamard's averaging (model 4.1) is still unambiguous at this order. In general relativity it is at the
+  second order, and fails first at the third. Check against Blanchet's review.
+- Counting $\chi_4$ from the body, as model 2.3 counts $\chi$. Along the line between the bodies the flow lines pass
+  near the other body, and the same choice has to be made again.
