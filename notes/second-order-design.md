@@ -580,6 +580,6 @@ equation, which the rule from Einstein's equations has.
 - **The flow's second correction is not local.** It needs Poisson's equation, and it needs the carried field through
   the clocks.
 - **Not done:**
-  - the direct solve for two bodies on a circle;
+  - the direct solve for two bodies on a circle, planned in `notes/second-order-flow-design.md`;
   - the averaging (Hadamard's) at this order, which is taken from general relativity's practice;
   - the waves' own source at this order.
