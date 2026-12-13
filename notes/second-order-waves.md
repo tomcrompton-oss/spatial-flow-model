@@ -413,3 +413,99 @@ nothing at the digits shown.
 - **The two pieces not built,** listed in the table.
 - **The website.** No page is changed by these steps. A page that quotes the model's second-order flux would need the
   usual footnote naming these studies, and the scorecards would need a line.
+
+## Step W6: the model's own second-order wave on the grid (design)
+
+**The aim.** Steps W3 to W5 showed that every piece of the second-order quadrupole has a named source in the model.
+But they took each piece in general relativity's closed form: Fock's function for $\hat W$, point bodies with
+Hadamard's partie finie, and the expanded retardation. W6 would do what the seventh experiment did at the first order:
+- carry the source on the grid, with the model's own fields in it;
+- let the grid's wave equation supply the retardation;
+- read the $n = 2$ wave far away.
+
+The answer is expected to be W4's, so this is a check that the model's machinery delivers it, not a new test against
+general relativity.
+
+**What is carried.** As in the seventh experiment, a scalar on the grid, $\Box\phi = -4\pi\Sigma$, in its $(\ell, m) =
+(2, -2)$ harmonic. Its far amplitude is $-4\pi\int j_2(kr)\,\Sigma_{2,-2}\,r^2\,dr$, and $15j_2(z)/z^2 = 1 - z^2/14 +
+z^4/504$ gives the first line of Theorem 7 with no retardation put in (W4).
+- **$\Sigma_k$** goes the same way in $\ell = 3$. There $105j_3(z)/z^3 = 1 - z^2/18$ gives its $r^2/18$ term.
+- **The $\Sigma_{ab}$ term** ($\tfrac{5}{54}$, $\ell = 4$) is taken directly from the bodies and the carried field's
+  source, as the seventh experiment took the momentum term. It needs no retardation at this order.
+
+**$\Sigma$'s ingredients, all the model's.** These are W2's terms, built point by point on the rings of the grid:
+- **$V$ and $V_i$.** The bodies' first-order potentials, with $V$'s $c^{-2}$ retardation. These are the model's first
+  order. On the grid, $V$'s own retarded solve gives them.
+- **$\hat W$'s cross and motion parts.** The carried field's near zone, $\hat W = G\psi - \delta\,G\psi_{kk}$. Here
+  $\psi$ is solved by Poisson's equation mode by mode from the cross stress and the bodies' momentum flux, as
+  `studies/second_order_field.py` does (step B: $10^{-4}$ from Fock's form, with point bodies by Richardson's rule). This
+  is the piece the carried field supplies through the second solve, and it is worth 9 orbits (W5).
+- **$\hat W$'s self parts.** Each body's own field written in harmonic coordinates, in closed form (W4). They are needed
+  only where they meet the other body.
+- **Each body's own terms are left out.** W4 found they give exactly 0. Leaving them out also takes away the worst of
+  the singularities.
+- **The bodies' weights.** Each body's density in the other's metric to $c^{-4}$, exact, from W3's compact terms. These
+  are placed on Gaussian bodies as the seventh experiment placed its first-order weights.
+
+**Question 1: a finite grid and the finite part at infinity.** This is the main risk, and it decides the design.
+Theorem 7's field terms are the near zone's: they are right only where $r \ll \lambda$. Carried out into the wave zone
+on the grid, they go wrong. For example, $\Sigma$'s $c^{-2}$ part is $-\nabla^2(V^2)/2\pi G$ plus compact terms. Its
+$\ell = 2$ part, against $j_2$, becomes $(k^2/2\pi G)\int j_2(kr)\,(V^2)_{2}\,r^2dr$. Far out, $(V^2)_2 \approx
+2GM\cdot GQ/r^4$, and $\int j_2(kr)\,r^{-2}\,dr$ is of order $k$, not $k^2$. So the grid would add a term of relative size
+$GMk/c^2 \sim x^{3/2}$. That is the size of the tail, $4\pi x^{3/2}$, but it is not the tail: the tail comes from the
+retarded field in the wave zone (the sixth experiment), not from the near zone's instantaneous $V$ carried there. The
+finite part at infinity is exactly what removes such terms from the source moments. So:
+- **Carry $\Sigma$'s field terms only inside a radius $R_n$ in the near zone,** with $a \ll R_n \ll \lambda$, say
+  $R_n = 10a$ to $20a$ at $x \le 0.002$. The bodies' compact terms are carried as now.
+- **Outside $R_n$, add the field terms' finite part analytically.** Their $\ell = 2$ part is a series in $1/r$ whose
+  coefficients W3's far expansion (the Cauchy sum in $1/r$) already gives exactly. The finite part of $\int_{R_n}^\infty$
+  of each power is $-R_n^{q+1}/(q+1)$.
+- **The check is that the sum does not depend on $R_n$.** Inside, the grid's retardation is exact; outside, it is
+  expanded. So the two meet only to $(kR_n)^6$ and $GM/R_n$ beyond this order.
+
+So on this point the model takes general relativity's practice, as it does for the bodies' regularization at this
+order (step E2): the near zone's field ends where the far zone's own field, with its tail, takes over.
+
+**Question 2: the singularities at the bodies.** With each body's own terms gone, what is left near body $a$ is a mixed
+product such as $U_b\,|\nabla U_a|^2$. It goes as $\rho^{-4}$, which is not integrable, and Hadamard's partie finie
+assigns it a value. There are two ways, and doing both is itself a check:
+- **A: subtract.** W3's local expansion at each body gives the singular powers exactly. Subtract them with a smooth
+  cut-off, carry the bounded remainder on the grid, and add their partie finie back as point weights. This is
+  precise, and it is the recommended way.
+- **B: smear and extrapolate.** Gaussian bodies of width $W$ make every term finite. The result is then
+  $c_{-1}/W + c_0 + c_2W^2 + \dots$, a self-energy pole plus the answer. Fit it at three widths and keep $c_0$. General
+  relativity's results at this order are known not to depend on the regularization (the ambiguities start at the
+  third order), so A and B should agree. That would show the model's smeared bodies give the same answer.
+
+**Precision: one piece at a time.** The $x^2$ term of the flux is $10^{-6}$ of it at $x = 0.001$, beyond what a grid
+reads directly. But the far amplitude is linear in the source, so each piece of $\Sigma$ can be carried on its own:
+- the $c^{-4}$ field terms by W4's groups;
+- the compact terms;
+- the $V^2$ term.
+
+Then each piece's amplitude is read at its own leading order in $k$, against W3's and W4's numbers for that piece. The
+precision needed is then that of the piece, about $10^{-4}$, not of the whole flux. Only the sum is checked against
+$A_2$ and $B_1$.
+
+**What would count.**
+1. **The carried near zone's part, against W4.** That is $A_2 = \tfrac{10}{3} - \tfrac{94}{3}\nu + 12\nu^2$ and
+   $B_1 = \tfrac43 - \tfrac83\nu$, at two mass ratios, to $10^{-3}$. This is the piece that only the second solve gives.
+2. **The other parts, against W4's table,** to the same accuracy.
+3. **The sum, against eq. 449.**
+4. **No dependence on $R_n$** (question 1), **and A agreeing with B** (question 2).
+
+**Cost and order.** About two days:
+1. The bodies' weights and $\Sigma$'s $c^{-2}$ part on the grid, against the seventh experiment and W3. Half a day.
+2. The carried near zone's $\hat W$ on the rings, and the $\hat W$ terms of $\Sigma$, by way A. A day.
+3. The rest of $\Sigma$, $\Sigma_k$, the $R_n$ test and way B. Half a day.
+
+The reusable parts already exist:
+- `engine/wave_field.py`: `harmonicField` and the stretched line;
+- `studies/second_order_field.py`: the mode-by-mode Poisson solve;
+- W3's local and far expansions.
+
+**Whether to do it.** W4 and W5 already settle the physics: every piece is named, each is the model's, and the flux
+is general relativity's. W6 would show the machinery working end to end, with the model's own near zone in the
+waves' source. That is worth having before a page claims "the model's own waves at the second order". It is not
+needed for the claim that the model's flux at this order is general relativity's, which the note can make now with
+its footnotes. If it is done, start with item 1 of "What would count", which is the one with something new in it.
