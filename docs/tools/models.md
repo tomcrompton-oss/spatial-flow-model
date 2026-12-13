@@ -108,9 +108,10 @@ print(sim.places())
 | Model | Python | Parameters | Used in |
 | --- | --- | --- | --- |
 | 5.A A plane wave as a flow of flat space | `SpecialFlowCalculator([], 2, wave=PlaneWave(...))` | `plus`, `cross`: the strains; `frequency`; `phasePlus`, `phaseCross`; `start`; `centre`; `along`, a direction in the plane for a wave crossing it (none: through it) | [Part 5](../part5/index.md) |
-| A wave with space curved, or in general relativity's form | `MetricCalculator(WaveSpacetime(wave, form))` | `form='flow'` or `'tt'` | [Part 5](../part5/index.md) |
-| 5.3 The near zone fed back | `engine/second_order.py`: `TwoBodies(nu, model)`, two bodies at the second order beyond Newton by Hamilton's equations; `fieldConstants`, the field's pull found by quadrature | `model`: `'GR'`, `'flow'` (the flow alone, Wilson and Mathews') or `'flow+field'`; `nr`, `nt`, `nphi`, the quadrature | [Part 5](../part5/index.md#the-second-order) |
+| A wave in the model: the flow, with space curved as in 2.2 (or general relativity's form, as a check) | `MetricCalculator(WaveSpacetime(wave, form))` | `form='flow'` or `'tt'` | [Part 5](../part5/index.md) |
+| 5.1 The reaction carried by the flow | `SpecialFlowCalculator([body], 2, wave=ReactionFlow(body, m))`, with `ReactionFlow` from `engine/radiation.py` | `body`, the heavy body, at rest; `m`, the mass of the light body whose orbit makes the waves | [Part 5](../part5/index.md#losing-energy-through-the-flow) |
 | 5.2 The waves carried as a field | `engine/wave_field.py`: `WaveField` (stepped in time), `harmonicField` (one harmonic at a time), `harmonicFieldOn` (the same, on another background, such as the flowing space round a mass) | `l`, the mode; `k`, the harmonic's wavenumber; `line`, the stretched radial grid (`Line`); `sigmas`, the source on it | [Part 5](../part5/index.md#carrying-the-waves) |
+| 5.3 The near zone fed back | `engine/second_order.py`: `TwoBodies(nu, model)`, two bodies at the second order beyond Newton by Hamilton's equations; `fieldConstants`, the field's pull found by quadrature | `model`: `'GR'`, `'flow'` (the flow alone, Wilson and Mathews') or `'flow+field'`; `nr`, `nt`, `nphi`, the quadrature | [Part 5](../part5/index.md#the-second-order) |
 
 ```python
 from engine.waves import PlaneWave
@@ -146,7 +147,7 @@ wave's flow at each place and time.
 | Each Body in the Others' Flow | `carried_bodies.py` (its tests on the command line: `binary`, `nordtvedt`, `plots`), `lapse_moon.py` |
 | Moving With Its Own Space | `binary_regularized.py`, `eccentric_bodies.py` (on `eccentric_flow.py`'s flow) |
 | Spinning Bodies | `frame_dragging.py` |
-| Part 5 | `grav_wave.py`, `grav_wave_curved.py`, `wave_source.py`, `flow_reaction.py`, `binary_inspiral.py`, `binary_waves.py`, `binary_outgoing.py`, `wave_field.py`, `wave_field_inspiral.py`, `wave_field_reaction.py`, `wave_field_eccentric.py`, `wave_field_next.py`, `wave_field_tail.py`, `wave_field_pn.py`, `wave_field_chirp.py`, `second_order_space.py`, `second_order_field.py`, `second_order_energy.py`, `second_order_phasing.py`, `second_order_feedback.py`, `second_order_flow.py`, `second_order_split.py` |
+| Part 5 | `grav_wave.py`, `grav_wave_curved.py`, `wave_source.py`, `flow_reaction.py`, `binary_inspiral.py`, `binary_waves.py`, `binary_outgoing.py`, `wave_field.py`, `wave_field_inspiral.py`, `wave_field_reaction.py`, `wave_field_eccentric.py`, `wave_field_next.py`, `wave_field_tail.py`, `wave_field_pn.py`, `wave_field_chirp.py`, `second_order_space.py`, `second_order_field.py`, `second_order_energy.py`, `second_order_phasing.py`, `second_order_feedback.py`, `second_order_flow.py`, `second_order_split.py`; the waves at the second order: `second_order_flux.py`, `second_order_source.py`, `second_order_quadrupole.py`, `second_order_quadrupole_any.py`, `second_order_quadrupole_model.py`, `second_order_timing.py`, `second_order_wave_grid.py`, `second_order_odd_moments.py` |
 | Part 6 | `horizon_peeling.py` |
 | The Expanding Universe | `space_as_substance.py` (part C) |
 | Round a Star | `space_as_substance.py` (part C), `dark_energy_checks.py` (parts 1 and 6), `dark_energy_runs.py` (part 1) |

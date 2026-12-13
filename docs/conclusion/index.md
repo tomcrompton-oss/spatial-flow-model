@@ -57,6 +57,7 @@ Every test the kept models were run on, in the order the Parts took them.
 | How fast a binary's inspiral speeds up, at the first order beyond Newton | general relativity: $-2.899x$ | ✅ $-2.903x$, with the tail from the flowing space | 5 |
 | A binary's energy at the second order beyond Newton | general relativity: $e_2 = -2.784$ for equal masses | ✅ $-2.784$ with the carried field fed back, whose pull, found by integrating over the field, is what general relativity needs to 1 part in 10⁷. ❌ $-2.112$ with space from the flow alone, Wilson and Mathews' approximation, taken from the literature | 5 |
 | An orbit's turning at the second order beyond Newton | general relativity | ✅ with the carried field fed back, including the part of the pull that only an eccentric orbit feels | 5 |
+| The energy a binary's waves carry at the second order beyond Newton | general relativity: the term in $x^2$ is $-0.104$ for equal masses | ✅ $-0.104$, built piece by piece from the model's own parts, each to 2 parts in 10,000 or better. The carried field's part near the bodies has to be in the waves' source: without it, about 9 orbits too few from 10 Hz | 5 |
 | A universe of dark energy alone, and of matter and dark energy | general relativity, exactly | ✅ exact, by algebra | 7 |
 | A star in an expanding universe, with a seam at its zero-gravity radius | general relativity, exactly, with no matter on the seam | ✅ exact, by algebra; a body's own time through the seam to better than 1 part in 10⁷ | 7 |
 | The Local Group's zero-gravity radius | 1.3 to 1.6 million parsecs, with a slightly larger density for dark energy | ✅ 1.4 to 1.8 million parsecs | 7 |
@@ -74,7 +75,8 @@ second order beyond Newton moves as in a known approximation that leaves out par
 carries holds that part, and fed back into the space the bodies move in it makes their motion general relativity's
 ([Part 5](../part5/index.md#the-second-order)). The flow's own terms at that order follow from the same
 equations as at the first order and are checked for a body in a tide, but they are not solved for two bodies, so
-these rows test the field's part more than the flow's. Part 7's rows put the density of dark energy in at
+these rows test the field's part more than the flow's. The waves at that order come out as general relativity's too,
+once the same part of the field is put into their source. Part 7's rows put the density of dark energy in at
 its measured value, so they test the flow and the simulator, not a prediction of how much dark energy there is.
 
 ## The pages that follow
