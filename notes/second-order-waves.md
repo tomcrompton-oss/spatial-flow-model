@@ -187,6 +187,59 @@ $-\tfrac{4\pi}{3}\delta_{ab}\delta$ at the light body, as the field equation giv
 because their shells at $r = d$ cancel in this product. Taking the ordinary derivative instead would leave out
 $-\tfrac{2}{3}\gamma^2$ from $A$, and the check would fail.
 
-**Next: any mass ratio.** This adds the heavy body's motion, the two bodies' self terms with Hadamard's
-regularization, and the cross part of $\hat W$ with both bodies moving. The check is eq. 449 in full. After that,
-W4 puts the model's own pieces in, and W5 redoes the flux and the timing.
+## Step W3, second part: any mass ratio
+
+Built as `studies/second_order_quadrupole_any.py`. The run is `logs/modelChecks/secondOrderQuadrupoleAny_2026-12-13_19-08-27/`, with the output in
+`notes/review/scratch/second_order_quadrupole_any.txt`. It takes a few minutes.
+
+**What changes from the test mass.** Both bodies now move and neither sits at the centre. So the time derivatives act
+on both bodies' fields, the $V_i$ products count, and every body's self terms enter. The integrals now need two
+regularizations:
+- **Hadamard's partie finie at each body.** This matters because $\hat x_{ij}$ no longer vanishes at the bodies.
+- **The finite part at infinity, about the centre of mass.** The integrals that diverge there depend on the centre
+  of their regulator, so the centre has to be the one Theorem 7 uses.
+
+**The bodies' terms are exact.** They are done in sympy for any $X_1 = m_1/m$. They include each body's density in
+the other's metric to $c^{-4}$, and the point terms of the second derivatives at the other body:
+$\tfrac43 m_a(\hat W_{kk})_a$ and $-\tfrac83 m_a\,V_b\cdot v_a$. At the first order they give the review's
+$A_1 = -\tfrac1{42} - \tfrac{13}{14}\nu$ and $B_0 = \tfrac{11}{21} - \tfrac{11}{7}\nu$ for every $X_1$, with a
+difference of 0.
+
+**The field's terms are numerical.** All of $\Sigma$'s, $\Sigma_k$'s and $\Sigma_{ab}$'s field terms are kept,
+together with self terms and Fock's cross part of $\hat W$. They are integrated as follows:
+- **Inside a ball about each body and outside $r = 4$.** The integrand's angular integral is expanded exactly, in
+  powers of $\rho$ near a body or of $1/r$ far out, by a Cauchy sum on a circle in the complex plane. The partie finie
+  and finite part of each power are then taken exactly.
+- **In between.** A smooth partition of unity and Gauss–Legendre in spherical coordinates about the centre of mass.
+
+No logarithm appears at the bodies or at infinity: the largest $1/\rho$ or $1/r$ coefficient is about $10^{-15}$.
+
+**One trap.** Fock's cross part must be written with $r_1$ and $r_2$ themselves, not with half powers of $r_a^2$. At
+complex points the half powers fall on the wrong branch, and the expansion then shows a spurious logarithm.
+
+**The result.**
+
+| $X_1$ | $\nu$ | $A_2$ here | $A_2$, review | difference | $B_1$ here | $B_1$, review | difference |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.50 | 0.2500 | −3.356357474 | −3.356357474 | −8×10⁻¹⁰ | 3.177414021 | 3.177414021 | −9×10⁻¹² |
+| 0.60 | 0.2400 | −3.233916404 | −3.233916402 | −1×10⁻⁹ | 3.218916402 | 3.218916402 | −2×10⁻¹¹ |
+| 0.70 | 0.2100 | −2.866784473 | −2.866784458 | −2×10⁻⁸ | 3.344150528 | 3.344150529 | −1×10⁻⁹ |
+| 0.85 | 0.1275 | −1.858651573 | −1.858650963 | −6×10⁻⁷ | 3.694167038 | 3.694167146 | −1×10⁻⁷ |
+
+The differences are the quadrature error of the middle region, which grows as the bodies become unequal and the
+light body's neighbourhood gets sharper. Making that grid 1.25 times finer at $X_1 = 0.7$ cut the difference in $A_2$
+from $1.5\times10^{-8}$ to $1.2\times10^{-9}$, and in $B_1$ from $1.2\times10^{-9}$ to $3\times10^{-11}$. The other
+regions are good to $10^{-10}$ or better.
+
+With the test-mass values fixed, a fit in $\nu$ and $\nu^2$ through the four rows gives:
+- for $A_2$: $-12.16601\,\nu - 0.15936\,\nu^2$, against the review's $-\tfrac{18395}{1512}\nu - \tfrac{241}{1512}\nu^2 = -12.16601\,\nu - 0.15939\,\nu^2$;
+- for $B_1$: $-4.44709\,\nu + 0.60583\,\nu^2$, against $-\tfrac{1681}{378}\nu + \tfrac{229}{378}\nu^2 = -4.44709\,\nu + 0.60582\,\nu^2$.
+
+**Where this leaves step W3.** General relativity's second-order quadrupole for circles is now rebuilt from the source
+densities of step W2, for any mass ratio:
+- exactly in the test-mass limit;
+- numerically, to between $10^{-9}$ and $10^{-6}$, at four mass ratios, with the error shrinking as the grid is refined.
+
+Each piece of it is either a body's own term or a named part of the field's energy and stress. Next, W4 puts the
+model's own pieces in: $\hat W$'s cross part from the carried near zone, and $\Sigma_{ab}$ from the carried field's
+source. W5 then redoes the flux and the timing.
