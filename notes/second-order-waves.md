@@ -509,3 +509,55 @@ is general relativity's. W6 would show the machinery working end to end, with th
 waves' source. That is worth having before a page claims "the model's own waves at the second order". It is not
 needed for the claim that the model's flux at this order is general relativity's, which the note can make now with
 its footnotes. If it is done, start with item 1 of "What would count", which is the one with something new in it.
+
+## Step W6, first part: the carried near zone on the grid
+
+**What was done.** Item 1 of the design's "What would count": the carried field's near zone in the waves' source, with
+$\hat W$'s cross part taken from the model's own field instead of Fock's closed form. The study is
+`studies/second_order_wave_grid.py`.
+- **The cross part of $\hat W$ is solved on the grid.** Poisson's equation is solved mode by mode, on spheres about the
+  centre of mass, from the cross stress of two Gaussian-smeared bodies, as `studies/second_order_field.py` does.
+- **The motion part, $\sum m\,(v v - \delta v^2)/r$, is each smeared body's potential times $(vv - \delta v^2)$.** That
+  is a closed form, so the grid has nothing to add to it.
+- **Both go into the terms of $\Sigma$ where $\hat W$ appears,** $-(1/\pi)[\hat W_{ab}\,\partial_a\partial_b V +
+  \nabla V\cdot\nabla\hat W_{kk}]$, with $V$ the smeared bodies' potential. The term is integrated on rings against the
+  quadrupole's two projections. One gives $A_2$ and the other $B_1$.
+- **Beyond a near-zone radius $R_n$, the finite part is added from W3's far expansion** (the design's question 1).
+- **The bodies are smeared and the result is taken to zero width** (the design's way B). The bodies' own $\hat W_{kk}$
+  terms are then not added separately: the smeared field's integral already holds them, as the point terms of
+  $\partial_a\partial_b V$ at each body. One piece grows as $1/w$: each body's own motion field meeting its own
+  potential, a smeared body's self-energy. Its coefficient is known exactly, $\sum_a \tfrac{16}{3} m_a^2 v_a^2
+  y_a^2/\sqrt\pi$, and Hadamard's partie finie drops it, so it is taken away. The rest is fitted as $c_0 + c_1 w + c_2w^2$
+  through five widths, from 0.1 to 0.025 separations, and read at $w = 0$.
+
+The grid's retarded wave equation is not used here. These terms enter the quadrupole at its leading order, where no
+retardation is needed. Reading the $\ell = 2$ wave far away belongs to items 2 and 3.
+
+**Results.** The near zone's share of $A_2$ and $B_1$, against W4's fractions from Fock's $\hat W$:
+
+| $X_1$ | $\nu$ | $A_2$, grid ($R_n = 4$) | $A_2$, W4 | $B_1$, grid | $B_1$, W4 |
+| --- | --- | --- | --- | --- | --- |
+| 0.5 | 0.25 | $-3.7474$ | $-3.7500$ | $0.66660$ | $0.66667$ |
+| 0.7 | 0.21 | $-2.7148$ | $-2.7175$ | $0.77326$ | $0.77333$ |
+
+- **$B_1$ agrees to $7\times10^{-5}$.** It comes from the motion part alone; the cross part gives none, as in W4.
+- **$A_2$ agrees to $2.7\times10^{-3}$, or $7\times10^{-4}$ of its size.** That is within the spread of the zero-width
+  fits, which is $3\times10^{-3}$ in $A_2$. Nearly all of it is in the cross part, whose value at one width falls off
+  slowly with the width (as $w$, not $w^2$).
+- **The answer does not depend on $R_n$.** With $R_n = 8$ the zero-width $A_2$ is $-3.7538$ and $-2.7212$, now on the
+  other side of W4's values and again within its fits' spread, which is larger there ($1.2\times10^{-2}$). At one width
+  the two radii differ by more. Smearing changes the far field of $\hat W$'s cross part at order $w^2$ (1.2% from
+  Fock's at width 0.05), and that change sits between the two radii. It goes away at zero width.
+- **The grid is converged.** Dividing the radial step by 1.5 and raising $L$ by half moves the cross part by
+  $1\times10^{-4}$ at width 0.05, and the motion part by less than $10^{-6}$.
+
+So the field the model carries, solved by its own Poisson step from its own cross stress, gives the near zone's share
+of the second-order quadrupole as Fock's closed form does. That is the share worth 9 orbits in W5. The precision is
+limited by the extrapolation in width. The design's way A, subtracting the singular part at each body, would remove
+that limit and is the way to take if a page needs more than three figures.
+
+Run: `logs/modelChecks/secondOrderWaveGrid_2026-12-13_21-32-47` (both ratios, about 40 minutes); its output is in
+`notes/review/scratch/second_order_wave_grid.txt`.
+
+**Not done.** Items 2 to 4 of the design: the other parts of $\Sigma$ on the grid, the $\ell = 2$ and $\ell = 3$ waves
+read far away with the grid's own retardation, the sum against eq. 449, and way A at the bodies.

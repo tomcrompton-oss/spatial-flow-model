@@ -1,0 +1,45 @@
+X1 = 0.500, nu = 0.2500
+  near-zone radius 4
+     width     L     step       R_n   alpha cross    beta cross  alpha motion   beta motion
+    0.1000    32  0.00400    4.0412   -0.97179392    0.00000000    0.13980414    0.21487395   (17s)
+    0.0750    43  0.00300    4.0434   -0.97872945    0.00000000    0.14238720    0.20190564   (25s)
+    0.0500    64  0.00200    4.0438   -0.99941873    0.00000000    0.14428405    0.18954151   (56s)
+    0.0375    85  0.00150    4.0184   -1.01494843    0.00000000    0.14495829    0.18358967   (141s)
+    0.0250   128  0.00100    4.0341   -1.03418832    0.00000000    0.14544325    0.17779275   (504s)
+  at zero width (spread of the fits): alpha cross -1.08275 (8e-04), alpha motion 0.14591 (9e-05), beta motion 0.16665 (2e-05), beta cross -0.00000
+  the near zone's share: A2 -3.74739 (step W4, from Fock's W: -3.75000; difference 2.6e-03), B1 0.66660 (W4: 0.66667; difference -6.5e-05)
+  check at width 0.05: a finer grid (step / 1.5, L x 1.5) moves alpha cross by 1.1e-04, alpha motion by 4.1e-07, beta motion by -3.5e-07
+  near-zone radius 8
+     width     L     step       R_n   alpha cross    beta cross  alpha motion   beta motion
+    0.1000    32  0.00400    8.1007   -1.06745266   -0.00000000    0.13980416    0.21487333   (3s)
+    0.0750    43  0.00300    8.0184   -1.03139536    0.00000000    0.14238722    0.20190504   (11s)
+    0.0500    64  0.00200    8.0419   -1.02295848   -0.00000000    0.14428406    0.18954090   (45s)
+    0.0375    85  0.00150    8.0430   -1.02827435   -0.00000000    0.14495831    0.18358906   (133s)
+    0.0250   128  0.00100    8.0368   -1.04007826   -0.00000000    0.14544327    0.17779214   (505s)
+  at zero width (spread of the fits): alpha cross -1.08436 (3e-03), alpha motion 0.14591 (9e-05), beta motion 0.16665 (2e-05), beta cross -0.00000
+  check of R_n: at zero width, R_n = 8 gives A2 -3.75380 and B1 0.66660, -6.4e-03 and -2.5e-06 from R_n = 4 (at one width the two differ by order w^2, the smeared bodies' change to the far field)
+  (1138s)
+
+X1 = 0.700, nu = 0.2100
+  near-zone radius 4
+     width     L     step       R_n   alpha cross    beta cross  alpha motion   beta motion
+    0.1000    32  0.00400    4.0412   -0.74490607   -0.00000000    0.23111804    0.19774610   (3s)
+    0.0750    43  0.00300    4.0434   -0.74356271   -0.00000000    0.23430825    0.18801656   (11s)
+    0.0500    64  0.00200    4.0438   -0.75364738   -0.00000000    0.23663744    0.17887573   (43s)
+    0.0375    85  0.00150    4.0184   -0.76300054   -0.00000000    0.23746272    0.17452966   (128s)
+    0.0250   128  0.00100    4.0341   -0.77544159   -0.00000000    0.23805543    0.17033453   (493s)
+  at zero width (spread of the fits): alpha cross -0.80870 (7e-04), alpha motion 0.23860 (9e-05), beta motion 0.16238 (2e-05), beta cross -0.00000
+  the near zone's share: A2 -2.71476 (step W4, from Fock's W: -2.71747; difference 2.7e-03), B1 0.77326 (W4: 0.77333; difference -7.5e-05)
+  check at width 0.05: a finer grid (step / 1.5, L x 1.5) moves alpha cross by 8.9e-05, alpha motion by 4.6e-07, beta motion by -2.9e-07
+  near-zone radius 8
+     width     L     step       R_n   alpha cross    beta cross  alpha motion   beta motion
+    0.1000    32  0.00400    8.1007   -0.82529037   -0.00000000    0.23111805    0.19774558   (3s)
+    0.0750    43  0.00300    8.0184   -0.78781930   -0.00000000    0.23430827    0.18801605   (12s)
+    0.0500    64  0.00200    8.0419   -0.77342846   -0.00000000    0.23663746    0.17887522   (46s)
+    0.0375    85  0.00150    8.0430   -0.77419871   -0.00000000    0.23746273    0.17452914   (134s)
+    0.0250   128  0.00100    8.0368   -0.78039108   -0.00000000    0.23805545    0.17033402   (506s)
+  at zero width (spread of the fits): alpha cross -0.81005 (3e-03), alpha motion 0.23860 (9e-05), beta motion 0.16238 (2e-05), beta cross -0.00000
+  check of R_n: at zero width, R_n = 8 gives A2 -2.72117 and B1 0.77326, -6.4e-03 and -2.5e-06 from R_n = 4 (at one width the two differ by order w^2, the smeared bodies' change to the far field)
+  (1127s)
+
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/modelChecks/secondOrderWaveGrid_2026-12-13_21-32-47
