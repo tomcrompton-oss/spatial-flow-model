@@ -1,5 +1,5 @@
 """
-the rotating-hole river model (engine/kerr.py's KerrFlowCalculator, second order, adaptive steps) against exact
+the rotating-hole river model (engine/kerr.py's KerrFlowCalculator, its momentum step, adaptive steps) against exact
 Kerr, in the hole's equatorial plane (engine/exact.py), for a 4e6 MS hole (all sizes in M = GM/c^2):
 
 1. light bending, passing with the spin and against it, at impact parameters from 100 M in to 12 M, for spins 0 to
@@ -125,7 +125,7 @@ def orbits(log):
 
 if __name__ == '__main__':
   log = Log('kerrComparison', True, False)
-  log.print('the rotating-hole river model (KerrFlowCalculator, second order, adaptive steps, fraction %g) against exact Kerr' % FRACTION)
+  log.print('the rotating-hole river model (KerrFlowCalculator, momentum step, adaptive steps, fraction %g) against exact Kerr' % FRACTION)
   log.print()
   light(log)
   orbits(log)
