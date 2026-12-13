@@ -79,3 +79,27 @@ what the model must make its own.
 own evolution equation, and its source is general relativity's pseudo-tensor written in the flow's terms. So
 agreement is expected. The work is to make each piece the model's own, and to find any place where the model's
 construction leaves a piece out, as the flow alone left out the field's part of space (step C).
+
+## Step W2: the source density, from the field's own equation
+
+Built as `studies/second_order_source.py`. The run is `logs/modelChecks/secondOrderSource_2026-12-13_15-44-56/` (with `sigma.txt`, the densities
+as sympy's srepr), and the output is in `notes/review/scratch/second_order_source.txt`. It uses sympy, exactly, with
+the potentials any functions.
+
+In harmonic coordinates $\tau^{\alpha\beta} = (c^4/16\pi G)\,\Box h^{\alpha\beta}$. Applying $\Box$ to
+$h^{\alpha\beta}$ built from eq. 161, and putting in each potential's own wave equation, gives the three densities
+the moments need:
+- $h^{00} + h^{ii} = -4V/c^2 - 8V^2/c^4 - (32V^3/3 + 8V\hat W_{kk} + 16\hat X)/c^6$. The $\hat Z$ and $V_iV_i$ terms
+  cancel. This agrees with Blanchet's $h^{00}$ and $h^{ij}$ added together.
+- $\Sigma = \sigma + c^{-2}\big(4V\sigma - |\nabla V|^2/\pi G\big) + c^{-4}(\dots)$. The $c^{-4}$ part has the field's
+  energy and stress in it: $V|\nabla V|^2$, $\hat W_{ab}\partial_{ab}V$, $\nabla V\cdot\nabla\hat W_{kk}$, the $V_i$
+  gradients and $(\partial_tV)^2$. The full expression is in the output.
+- $\Sigma_i = \sigma_i + c^{-2}\big(4V\sigma_i + \tfrac{3}{4\pi G}\partial_tV\,\partial_iV
+  + \tfrac{1}{\pi G}\partial_kV(\partial_iV_k - \partial_kV_i)\big)$.
+- $\Sigma_{ab} = \sigma_{ab} + \big(\partial_aV\,\partial_bV - \tfrac12\delta_{ab}|\nabla V|^2\big)/4\pi G$. This is the
+  field's stress, the very stress the model's carried field is sourced by.
+
+**The check.** At $c^{-2}$, $\Sigma$'s field term is $-\nabla^2(V^2)/2\pi G$ plus compact terms that cancel
+$4V\sigma$ exactly: the study gives 0. A Laplacian integrates to nothing against $\hat x_L$. So the mass moments
+need only the bodies at the first order, as the review's eq. 138 says, and the field's energy enters them first at the
+second order.
