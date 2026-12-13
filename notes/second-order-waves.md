@@ -662,7 +662,7 @@ Runs: `logs/modelChecks/secondOrderWaveGrid_2026-12-13_23-24-33` (both ratios, a
 
 ## Step W7: the two pieces of $f_2$ that were still general relativity's
 
-Built as `studies/second_order_odd_moments.py`. The run is `logs/modelChecks/secondOrderOddMoments_2026-12-14_07-32-20`,
+Built as `studies/second_order_odd_moments.py`. The run is `logs/modelChecks/secondOrderOddMoments_2026-12-14_08-02-09`,
 with the output in `notes/review/scratch/second_order_odd_moments.txt`. It takes about 25 minutes: 6 for the first
 part on one core, and 20 for the second on three.
 
@@ -730,18 +730,23 @@ Each power is divided by $(1 - 3\nu)^2x^2F_N$ and taken to $x = 0$ through four 
 
 As $f_2$'s piece this is $0.14611$ for equal masses, against general relativity's $0.14613$.
 
-**The fifth experiment's components.** That study carries four of the field's components: $\psi^{xx} - \psi^{yy}$,
-$\psi^{xy}$, $\psi^{xx} + \psi^{yy}$ and $\psi^{zz}$. It leaves out $\psi^{xz}$ and $\psi^{yz}$, because the bodies'
-momentum flux has none. The field's cross stress does have them, off the orbit's plane. Here they are carried as well.
+**The fifth experiment's components.** That study carried four of the field's components: $\psi^{xx} - \psi^{yy}$,
+$\psi^{xy}$, $\psi^{xx} + \psi^{yy}$ and $\psi^{zz}$. It left out $\psi^{xz}$ and $\psi^{yz}$, because its design note
+said reflection in the orbit's plane makes them zero. Reflection only makes them odd in $z$, and the field's cross
+stress gives them a source off the plane. They are now carried in that study, as $Q = \psi^{xz} + i\psi^{yz}$, and this
+study uses them from there.
 - **The hexadecapole at twice the frequency needs them.** Without them it comes out as $0.0109$ for equal masses and
   $0.00102$ for 1.4 and 0.35, instead of $0.00126$. A wave built from the hexadecapole alone confirmed the cause: read
   through the four components, 76% of it shows up as $\ell = 2$.
-- **The fifth experiment's own result is affected.** Without these components, the wave at the orbit's frequency
-  comes out $1.0024$ to $1.0064$ of general relativity's share for 1.4 and 0.35, with a gap that goes as $\sqrt x$.
-  That study put the gap down to the source's reach. With the components, the ratio is $0.99943$ to $0.99993$, and the
-  gap goes as $x$ and closes at $x = 0$. Both read general relativity's share at $x = 0$, so Part 5's statement stands,
-  but the study's explanation of the $\sqrt x$ is wrong. The wave at three times the frequency moves by $6\times10^{-4}$ at $x = 0.004$,
-  and by less than $10^{-4}$ at $x = 0.0005$.
+- **The fifth experiment's own result was affected.** Without these components, the wave at the orbit's frequency
+  came out $1.0024$ to $1.0064$ of general relativity's share for 1.4 and 0.35, with a gap that goes as $\sqrt x$, which
+  that study had put down to the source's reach. With them, the ratio is $0.99943$ to $0.99993$, and the gap goes as
+  $x$ and closes at $x = 0$. Both read general relativity's share at $x = 0$, so Part 5's statement stands. The wave
+  at three times the frequency moves by $6\times10^{-4}$ at $x = 0.004$, and by less than $10^{-4}$ at $x = 0.0005$.
+  The fifth experiment's study and its section of `notes/trace-free-field-design.md` are corrected, and its rerun is
+  `logs/modelChecks/waveFieldNext_2026-12-14_08-17-37`.
+- **The tail does not change.** The sixth experiment (`studies/wave_field_tail.py`) uses the same grid. Rerun with
+  $Q$, its tail is the same to the digits quoted: $0.9992$ of $4\pi$ for the flow.
 - **The source's reach and the modes' cut-off make no difference.** At $x = 0.001$, a reach of 120 or 480
   separations, in place of 240, and modes to $\ell = 4$ or 8, in place of 6, change nothing at the digits shown.
 
@@ -752,6 +757,4 @@ orders, and the odd and higher moments at both orders. Each is checked against g
 second-order flux is general relativity's piece by piece, with no part taken from it.
 
 **Not done.**
-- **The fifth experiment's study** still reads four components, and its notes still give the wrong cause for the
-  $\sqrt x$. Its stated result holds, as above.
 - **The website.** As after W5, no page quotes the second-order flux yet.

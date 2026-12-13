@@ -14,9 +14,12 @@ frequency and three times it
 
 the grid: the fourth experiment's (wave_field_eccentric.py), one harmonic at a time (engine/wave_field.py
 harmonicField), with the outgoing wave exact at the edge. on a circle the source turns rigidly, so one moment gives
-every harmonic: a scalar's mode m goes as e^{-i m Omega t} (harmonic n = -m) and H's as e^{i (2 - m) Omega t}
-(n = 2 - m), since H = psi^xx - psi^yy + 2i psi^xy turns with twice the angle. carried: H, P = psi^xx + psi^yy and
-Z = psi^zz, in every (l, m) with l <= LMAX. the source as before: the bodies' momentum flux, smeared into Gaussians of
+every harmonic: a scalar's mode m goes as e^{-i m Omega t} (harmonic n = -m), H's as e^{i (2 - m) Omega t}
+(n = 2 - m), since H = psi^xx - psi^yy + 2i psi^xy turns with twice the angle, and Q's as e^{i (1 - m) Omega t}, since
+Q = psi^xz + i psi^yz turns with the angle once. carried: H, Q, P = psi^xx + psi^yy and Z = psi^zz, in every (l, m)
+with l <= LMAX. Q comes only from the cross stress off the orbit's plane (the bodies' momentum flux has none), and an
+earlier version left it out: the n = 1 wave then had a gap of 0.11 sqrt(x) of its share, wrongly put down to the
+source's reach, and the octupole's and hexadecapole's m = 2 parts were wrong (notes/second-order-waves.md, step W7). the source as before: the bodies' momentum flux, smeared into Gaussians of
 width W a, and the field's cross stress (g1 g2 + g2 g1 - delta g1 . g2)/4 pi G; point bodies by Richardson's rule in
 W^2, applied to the field at the edge (it is linear in the source), before any power is formed
 
@@ -26,18 +29,17 @@ the exact outgoing solution for the same source
 cases: two 1.4-solar-mass bodies (the control: nothing at n = 1 or 3), 1.4 and 0.35 (q = 1/4, 1 - 4 nu = 0.36) at
 x = 0.004, 0.002 and 0.001, and 1.4 and 0.14 (q = 1/10, 1 - 4 nu = 0.669) at x = 0.002
 
-the source's reach. the cross stress's n = 1 part falls off only as r^-5, so its moment converges only as 1/R: cut at
-30 a it leaves 5e-3 of the n = 1 wave at every x. it has to reach past a wavelength (199 a at x = 0.001), where the
-retardation's oscillation ends it. what is left then goes as sqrt(x), the orbit over the wavelength: the Newtonian
-stress taken instantly out past a wavelength, which a source beyond Newton would retard
+the source's reach. the cross stress's n = 1 part falls off only as r^-5, so its moment converges only as 1/R: it has
+to reach past a wavelength (199 a at x = 0.001), where the retardation's oscillation ends it. reaches of 120 a and
+480 a, in place of 240 a, change nothing at the digits shown
 
 settings (environment): WAVE_SMEARINGS (W, default 0.1,0.05,0.025), WAVE_LMAX (5), WAVE_STEP (the radial step near the
 centre, in a: 0.004), WAVE_RINGS (the rings' theta and phi points: 128,256), WAVE_REACH (the source's reach, in a: 240)
 
 writes logs/modelChecks/waveFieldNext_<datetime>/summary.log and harmonics.csv
 
-expected: the n = 3 power over GR's share 1 - 1.34 x; the n = 1 power 1 + 0.11 sqrt(x) - 0.19 x; both 1 as x -> 0. the
-equal masses' n = 1 and n = 3 zero to rounding
+expected: the n = 3 power over GR's share 1 - 1.48 x; the n = 1 power 1 - 0.14 x; both 1 as x -> 0. the equal masses'
+n = 1 and n = 3 zero to rounding
 
 run: python3 studies/wave_field_next.py [cases, comma separated]      (a few minutes on 9 cores)
 """
@@ -73,9 +75,9 @@ GR = {1: 25/896, 3: 1215/896}                     #each over (1 - 4 nu) x F_N
 GR2 = lambda nu: -107/21 + 55*nu/21                #n = 2's x term, over F_N
 
 #every mode carried, with its harmonic; the still ones (n = 0) radiate nothing and are left out
-MODES = [(c, l, m) for c in 'HPZ' for l in range(LMAX + 1) for m in range(-l, l + 1)
-         if (2 - m if c == 'H' else -m) != 0]
-HARM = np.array([2 - m if c == 'H' else -m for c, l, m in MODES])
+TURNS = {'H': 2, 'Q': 1, 'P': 0, 'Z': 0}         #how many times each component turns with the angle
+MODES = [(c, l, m) for c in 'HQPZ' for l in range(LMAX + 1) for m in range(-l, l + 1) if TURNS[c] - m != 0]
+HARM = np.array([TURNS[c] - m for c, l, m in MODES])
 
 
 def orbitOf(name):
@@ -127,7 +129,7 @@ def source(job):
   for start in range(0, len(rows), 8):
     idx = rows[start:start + 8]
     X = line.r[idx][:, None, None, None]*n[None]
-    comp = {c: np.zeros(X.shape[:3], dtype=complex) for c in 'HPZ'}
+    comp = {c: np.zeros(X.shape[:3], dtype=complex) for c in 'HQPZ'}
     gs = []
     for b in range(2):
       d = X - pos[b]
@@ -144,6 +146,7 @@ def source(job):
     dot = np.einsum('...i,...i->...', g1, g2)
     t = lambda i, j: (g1[..., i]*g2[..., j] + g2[..., i]*g1[..., j] - (dot if i == j else 0.0))/(4*math.pi*G)
     comp['H'] += t(0, 0) - t(1, 1) + 2j*t(0, 1)
+    comp['Q'] += t(0, 2) + 1j*t(1, 2)
     comp['P'] += t(0, 0) + t(1, 1)
     comp['Z'] += t(2, 2)
     spectra = {c: np.fft.fft(f, axis=2) for c, f in comp.items()}
@@ -198,11 +201,14 @@ def powers(o, far, ls=None):
     total = 0.0
     for s in (nh, -nh):
       Hf, Hc, Pf, Zf = field('H', s), np.conj(field('H', -s)), field('P', s), field('Z', s)
+      Qf, Qc = field('Q', s), np.conj(field('Q', -s))
       psi = np.zeros(TH.shape + (3, 3), dtype=complex)
       psi[..., 0, 0] = (Pf + (Hf + Hc)/2)/2
       psi[..., 1, 1] = (Pf - (Hf + Hc)/2)/2
       psi[..., 0, 1] = psi[..., 1, 0] = (Hf - Hc)/(4j)
       psi[..., 2, 2] = Zf
+      psi[..., 0, 2] = psi[..., 2, 0] = (Qf + Qc)/2
+      psi[..., 1, 2] = psi[..., 2, 1] = (Qf - Qc)/(2j)
       tt = Pr @ psi @ Pr - 0.5*Pr*np.trace(Pr @ psi, axis1=-2, axis2=-1)[..., None, None]
       dt = 1j*s*o['Om']*tt
       e = G/(2*math.pi*C**5)*np.sum(np.abs(dt)**2, axis=(-2, -1))
@@ -270,9 +276,9 @@ def main():
     lines += ['', 'the quarter-mass cases, over GR\'s share less 1, against x (the finest smearing pair):',
               '  n = 3: %+.3e %+.4f x (largest miss %.0e): GR\'s share as x -> 0' %
               (d0, d1, np.abs(d0 + d1*xs - g3).max()),
-              '  n = 1: %+.4f sqrt(x) %+.4f x (largest miss %.0e); as a line in x instead, %+.3e %+.4f x (largest miss'
-              ' %.0e): it goes as sqrt(x), to GR\'s share as x -> 0' %
-              (A, B, np.abs(A*np.sqrt(xs) + B*xs - g1).max(), c0, c1, np.abs(c0 + c1*xs - g1).max())]
+              '  n = 1: %+.3e %+.4f x (largest miss %.0e): GR\'s share as x -> 0; as %+.4f sqrt(x) %+.4f x instead'
+              ' (largest miss %.0e) the sqrt(x) term is nil' %
+              (c0, c1, np.abs(c0 + c1*xs - g1).max(), A, B, np.abs(A*np.sqrt(xs) + B*xs - g1).max())]
     print('\n'.join(lines[-3:]), flush=True)
   with open(os.path.join(folder, 'harmonics.csv'), 'w', newline='') as f:
     w = csv.writer(f)

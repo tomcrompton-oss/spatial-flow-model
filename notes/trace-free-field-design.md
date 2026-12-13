@@ -61,8 +61,12 @@ right one here. In harmonic gauge, each Cartesian component of the trace-reverse
 scalar wave equation with source $\tau_{ij}$. The grid carries those components, and the TT part is taken only where
 it is read. Far away that is algebraic: project across the direction $\mathbf n$ and remove the trace.
 
-For a binary in the plane $z = 0$, reflection in that plane makes $\bar h_{xz}$ and $\bar h_{yz}$ zero. That leaves
-$\bar h_{xx}$, $\bar h_{xy}$, $\bar h_{yy}$ and $\bar h_{zz}$. It is simpler to carry the combinations
+For a binary in the plane $z = 0$, reflection in that plane makes $\bar h_{xz}$ and $\bar h_{yz}$ odd in $z$. This
+note first said it makes them zero, which is wrong: they vanish in the plane but not off it, and the field's stress
+gives them a source there. They carry nothing at the leading order, and the first four experiments do without them,
+but the waves' next order needs them (the fifth experiment's correction, below). They are carried as
+$Q = \bar h_{xz} + i\bar h_{yz}$, which turns with the angle once, so its $m$-th part goes as $e^{i(1-m)\Omega t}$.
+The rest are $\bar h_{xx}$, $\bar h_{xy}$, $\bar h_{yy}$ and $\bar h_{zz}$. It is simpler to carry the combinations
 $H = \bar h_{xx} - \bar h_{yy} + 2i\bar h_{xy}$, $\bar h_{xx} + \bar h_{yy}$ and $\bar h_{zz}$. A binary turning
 at $\Omega$ makes $H(\mathbf x, t) = e^{2i\Omega t}H(\text{turned }\mathbf x, 0)$, so $H$'s $m$-th part goes as
 $e^{i(2-m)\Omega t}$ and radiates at $2\Omega$ in $m = 0$. The trace parts go as $e^{-im\Omega t}$ and radiate in
@@ -514,56 +518,64 @@ more modes. Then the tail, which changes only the wave's equation. Then step 2, 
 ## The fifth experiment: the next order's odd harmonics
 
 Built as `studies/wave_field_next.py`, step 1 of the design above. The run is
-`logs/modelChecks/waveFieldNext_2026-12-12_11-38-40/`, with the output in `notes/review/scratch/wave_field_next.txt`.
-The convergence runs are the four after it, with their output in `notes/review/scratch/wave_field_next_converge.txt`.
+`logs/modelChecks/waveFieldNext_2026-12-14_08-17-37/`, with the output in `notes/review/scratch/wave_field_next.txt`.
+The convergence runs, made before the correction below, have their output in
+`notes/review/scratch/wave_field_next_converge.txt`.
 
 **What was run.**
 - **The orbits.** Circles on Newton's orbit, with unequal masses: 1.4 and 0.35 solar masses ($q = 1/4$,
   $1 - 4\nu = 0.36$) at $x = 0.004$, 0.002 and 0.001, and 1.4 and 0.14 ($q = 1/10$) at 0.002. An equal-mass pair is
   the control.
-- **What is carried.** $H$, $P$ and $Z$ in every $(\ell, m)$ with $\ell \le 5$. On a circle the source turns
-  rigidly, so one moment gives every harmonic: a scalar's mode $m$ is the harmonic $n = -m$, and $H$'s is $n = 2 - m$.
+- **What is carried.** $H$, $Q$, $P$ and $Z$ in every $(\ell, m)$ with $\ell \le 5$. On a circle the source turns
+  rigidly, so one moment gives every harmonic: a scalar's mode $m$ is the harmonic $n = -m$, $H$'s is $n = 2 - m$, and
+  $Q$'s is $n = 1 - m$.
 - **The grid.** The fourth experiment's grid, one harmonic at a time, with the outgoing wave exact at the edge. It
   matches the exact outgoing solution to $3\times10^{-8}$ or better. Point bodies come from Richardson's rule on the
   field.
 
+**A correction (December 14).** The study first carried only $H$, $P$ and $Z$. It left out
+$Q = \psi^{xz} + i\psi^{yz}$, which the field's cross stress has off the orbit's plane (the bodies' momentum flux has
+none). Without $Q$, the $n = 1$ wave was $1.0064$, $1.0047$ and $1.0034$ of GR's share at $x = 0.004$, 0.002 and
+0.001, a gap of $0.11\sqrt x$, and this note put that gap down to the source's reach. Step W7 of
+`notes/second-order-waves.md` found the cause while reading the hexadecapole, whose $m = 2$ part needs $Q$. The study
+now carries $Q$ too, and the figures below are from the rerun, `logs/modelChecks/waveFieldNext_2026-12-14_08-17-37/`.
+The conclusions are unchanged: both odd harmonics go to GR's share as $x \to 0$.
+
 **The source must reach past a wavelength.** The cross stress's part at the orbit's frequency falls off only as
-$r^{-5}$, so its moment converges only as $1/R$. With the source cut at $30a$, as before, the $n = 1$ wave was
-$5\times10^{-3}$ too strong at every $x$, and so did not go to GR's share. It has to reach past a wavelength (199 $a$
-at $x = 0.001$), where retardation ends it by oscillation. The runs use $240a$; $360a$ changes $n = 1$ by $10^{-5}$.
-The earlier experiments' $n = 2$ waves are hardly affected: the equal-mass $n = 2$ changes by $10^{-6}$.
+$r^{-5}$, so its moment converges only as $1/R$. With the source cut at $30a$, as before, it was $5\times10^{-3}$ too
+strong at every $x$. It has to reach past a wavelength (199 $a$ at $x = 0.001$), where retardation ends it by
+oscillation. The runs use $240a$. With $Q$ carried, reaches of $120a$ and $480a$ change nothing at the digits shown.
 
 **The odd harmonics against GR's share.** Each is the grid's power over GR's share of the $x$ term, $(1 - 4\nu)\,x\,F_N$
 times $25/896$ for $n = 1$ and $1215/896$ for $n = 3$.
 
 | Masses | $x$ | $n = 1$ | $n = 3$ | $n = 2$'s $x$ term (Newtonian source) | GR's $n = 2$ $x$ term |
 | --- | --- | --- | --- | --- | --- |
-| 1.4 + 0.35 | 0.004 | 1.006420 | 0.994664 | $-0.626$ | $-4.676$ |
-| 1.4 + 0.35 | 0.002 | 1.004669 | 0.997320 | $-0.628$ | $-4.676$ |
-| 1.4 + 0.35 | 0.001 | 1.003382 | 0.998656 | $-0.630$ | $-4.676$ |
-| 1.4 + 0.14 | 0.002 | 1.004605 | 0.996856 | $-0.805$ | $-4.879$ |
-| 1.4 + 1.4 | 0.002 | none ($10^{-36}$) | none | $-0.423$ | $-4.440$ |
+| 1.4 + 0.35 | 0.004 | 0.999425 | 0.994042 | $-0.717$ | $-4.676$ |
+| 1.4 + 0.35 | 0.002 | 0.999713 | 0.997002 | $-0.721$ | $-4.676$ |
+| 1.4 + 0.35 | 0.001 | 0.999856 | 0.998495 | $-0.723$ | $-4.676$ |
+| 1.4 + 0.14 | 0.002 | 0.999648 | 0.996540 | $-0.897$ | $-4.879$ |
+| 1.4 + 1.4 | 0.002 | none ($10^{-36}$) | none | $-0.515$ | $-4.440$ |
 
-- **$n = 3$ is GR's share.** What is left is $-1.33x$, to within $4\times10^{-6}$, with $-2\times10^{-5}$ at
+- **$n = 3$ is GR's share.** What is left is $-1.48x$, to within $5\times10^{-6}$, with $-3\times10^{-5}$ at
   $x = 0$. It is the octupole wave's own next order.
-- **$n = 1$ is GR's share too, with a gap that goes as $\sqrt x$.** The gap is $0.112\sqrt x - 0.16x$, to within
-  $10^{-6}$. A straight line in $x$ misses by $2\times10^{-4}$. $\sqrt x$ is the orbit over the wavelength. The
-  Newtonian cross stress is taken as instantaneous out past a wavelength, where a source beyond Newton would retard it.
-  It adds $0.11(1 - 4\nu)(25/896)\,x^{3/2}$ to the flux, which is $3\times10^{-3}$ of GR's tail term. So it is of no
-  account at this order, but it is not GR's.
+- **$n = 1$ is GR's share.** What is left is $-0.144x$, to within $2\times10^{-8}$, with $-8\times10^{-8}$ at
+  $x = 0$. There is no $\sqrt x$ term.
 - **The mass ratio enters as $1 - 4\nu$.** At $x = 0.002$, the two mass ratios' $n = 1$ waves agree to
-  $6\times10^{-5}$ of the share.
-- **$n = 2$ needs the source beyond Newton.** With Newton's source, $n = 2$'s $x$ term is $-0.42$ to $-0.81$, against
+  $7\times10^{-5}$ of the share.
+- **$n = 2$ needs the source beyond Newton.** With Newton's source, $n = 2$'s $x$ term is $-0.52$ to $-0.90$, against
   GR's $-4.44$ to $-4.88$. The difference is step 2's work: the EIH orbit, the bodies' energy, and the field's own
-  energy in the source.
+  energy in the source. ($Q$ moves this term by about $-0.1$; without it the term was $-0.42$ to $-0.81$.)
 
-**Convergence.** Each of the following leaves every figure above the same to six figures:
+**Convergence.** The convergence runs were made before $Q$ was added. Each of the following left every figure the
+same to six figures:
 - a radial step of $0.003a$ in place of $0.004a$;
 - $\ell \le 6$ in place of $\le 5$;
 - rings of $160\times320$ in place of $128\times256$;
 - the two smearing pairs. The finer pair is quoted.
 
-The modes with $\ell \le 3$ alone give the same to $6\times10^{-6}$.
+With $Q$, the two smearing pairs still agree to six figures, and the grid matches the exact outgoing solution to
+$2\times10^{-8}$.
 
 **What it shows.** The field carries, from Newton's source alone, the part of GR's next order that belongs to the odd
 harmonics. That is $(1 - 4\nu)(1395/1008)x$ of the flux, and it vanishes for equal masses. The rest of GR's
@@ -575,8 +587,10 @@ $-1247/336 - 35\nu/12$ is the $n = 2$ wave's $-107/21 + 55\nu/21$, which needs t
 ## The sixth experiment: the tail
 
 Built as `studies/wave_field_tail.py`, step 3 of the design above. The run is
-`logs/modelChecks/waveFieldTail_2026-12-12_12-46-57/`, with the output in `notes/review/scratch/wave_field_tail.txt`.
-The convergence runs are the three after it, with their output in `notes/review/scratch/wave_field_tail_converge.txt`.
+`logs/modelChecks/waveFieldTail_2026-12-14_08-01-14/`, with the output in `notes/review/scratch/wave_field_tail.txt`.
+It was rerun on December 14, when the fifth experiment's grid gained $Q$ (above): every figure below is the same to
+the digits shown. The first run was `logs/modelChecks/waveFieldTail_2026-12-12_12-46-57/`. The convergence runs are
+the three after that one, with their output in `notes/review/scratch/wave_field_tail_converge.txt`.
 
 **What the tail is.** On its way out, the wave crosses the binary's own field and is scattered by it. At the first
 order in $GM$ the outgoing wave is a Coulomb wave. Its power is larger than a flat wave's by

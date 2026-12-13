@@ -31,17 +31,15 @@ are at a given r, so the orbit's own first order is not in them (it is W1's orbi
 
 part "high": the Newtonian hexadecapole and current octupole from the model's own wave. the carried field of
 studies/wave_field_next.py (the fifth experiment): the bodies' momentum flux and the field's cross stress, smeared,
-carried in every mode up to l = WAVE_LMAX by the wave equation with its own retardation, read far away. that study
-carries psi^xx - psi^yy + 2i psi^xy, psi^xx + psi^yy and psi^zz only; here psi^xz + i psi^yz is carried as well, from
-the cross stress off the orbit's plane (the hexadecapole's m = 2 part needs it: without it that part comes out wrong,
-and the output shows by how much). the TT wave at each harmonic is split by l on spin-weighted harmonics: at n = 4
+carried in every mode up to l = WAVE_LMAX by the wave equation with its own retardation, read far away. its
+psi^xz + i psi^yz, from the cross stress off the orbit's plane, was added for this step: the hexadecapole's m = 2 part
+needs it, and the output shows what each part comes to without it. the TT wave at each harmonic is split by l on spin-weighted harmonics: at n = 4
 the l = 4 part is the hexadecapole's m = 4, at n = 2 the l = 4 part its m = 2 and the l = 3 part the current
 octupole's m = 2 (on a plane orbit mass moments have l + m even, current ones l + m odd). each power over
 (1 - 3 nu)^2 x^2 F_N against general relativity's share:
   the hexadecapole at n = 4   8960/3969      at n = 2   5/3969      the current octupole at n = 2   5/63
 (sum 9280/3969), fitted as c0 + c1 x + c2 x^2 through four x and read at x = 0. the odd harmonics are read too, with
-psi^xz and psi^yz and without them: without them the n = 1 wave has a gap going as sqrt(x), which the fifth experiment
-put down to the source's reach; with them the gap goes as x
+psi^xz and psi^yz and without them: without them the n = 1 wave has a gap going as sqrt(x); with them the gap goes as x
 
 expected: d, F and h to about 1e-4 of general relativity's, and the high moments' shares to about 1e-3
 
@@ -329,74 +327,10 @@ def spinHarmonic(s, l, m, th, ph):
   return (-1)**s*math.sqrt((2*l + 1)/(4*math.pi))*wignerd(l, m, -s, th)*np.exp(1j*m*ph)
 
 
-#the components the fifth experiment's grid leaves out: Q = psi^xz + i psi^yz, sourced by the field's cross stress off
-#the orbit's plane (the bodies' momentum flux has none). Q turns with the angle once, so its mode m goes as
-#e^{i (1 - m) Omega t}: harmonic 1 - m. the harmonics read here are 1 to 4, so Q's modes are m = -3 to 5
-QMODES = [(l, m) for l in range(wfn.LMAX + 1) for m in range(-3, 6) if abs(m) <= l and m != 1]
-QHARM = np.array([1 - m for _, m in QMODES])
-
-
-def _sourceQ(job):
-  """Q's modes on the line at t = 0, for smearing W (as wave_field_next.source)"""
-  name, case, W = job
-  wfn.CASES[name] = case
-  o = wfn.orbitOf(name)
-  line = wfn.lineFor(name)
-  a, w = o['a'], W*o['a']
-  pos = np.array([[o['m2']/o['M']*a, 0.0, 0.0], [-o['m1']/o['M']*a, 0.0, 0.0]])
-  masses = (o['m1'], o['m2'])
-  ct, wt = np.polynomial.legendre.leggauss(wfn.N_THETA)
-  theta = np.arccos(ct)
-  phi = 2*math.pi*np.arange(wfn.N_PHI)/wfn.N_PHI
-  T, F = np.meshgrid(theta, phi, indexing='ij')
-  n = np.stack([np.sin(T)*np.cos(F), np.sin(T)*np.sin(F), np.cos(T)], axis=-1)
-  Y = [np.conj(wfn.harmonic(l, m, theta, 0.0))*wt*2*math.pi/wfn.N_PHI for l, m in QMODES]
-  out = np.zeros((len(QMODES), len(line)), dtype=complex)
-  rows = np.nonzero((line.r > 0) & (line.r <= wfn.SOURCE_REACH*a))[0]
-  for start in range(0, len(rows), 8):
-    idx = rows[start:start + 8]
-    X = line.r[idx][:, None, None, None]*n[None]
-    gs = []
-    for b in range(2):
-      d = X - pos[b]
-      dd = np.einsum('...i,...i->...', d, d)
-      dist = np.sqrt(dd)
-      g = np.exp(-dd/(2*w*w))
-      share = wfn.erf(dist/(math.sqrt(2)*w)) - math.sqrt(2/math.pi)*(dist/w)*g
-      gs.append(-wfn.G*masses[b]*(share/np.maximum(dist, 1e-300)**3)[..., None]*d)
-    g1, g2 = gs
-    t = lambda i, j: (g1[..., i]*g2[..., j] + g2[..., i]*g1[..., j])/(4*math.pi*wfn.G)
-    spec = np.fft.fft(t(0, 2) + 1j*t(1, 2), axis=2)
-    for i, (l, m) in enumerate(QMODES):
-      out[i, idx] = spec[:, :, m % wfn.N_PHI] @ Y[i]
-  return W, out
-
-
-def _solveQ(job):
-  """Q's modes far away, by the grid and by the exact outgoing solution (as wave_field_next.solve)"""
-  name, case, W, sig = job
-  wfn.CASES[name] = case
-  o = wfn.orbitOf(name)
-  line = wfn.lineFor(name)
-  rE = line.r[-1]
-  out = {}
-  for which in ('grid', 'exact'):
-    far = np.zeros(len(QMODES), complex)
-    for i, (l, m) in enumerate(QMODES):
-      nh = QHARM[i]
-      k = abs(nh)*o['Om']/wfn.C
-      s = sig[i] if nh > 0 else np.conj(sig[i])
-      f = harmonicField(l, k, line, s)[0, -1] if which == 'grid' else wfn.exact(l, k, line, s, rE)
-      A = wfn.amplitudeAtInfinity(l, k, rE, f)
-      far[i] = A if nh > 0 else np.conj(A)
-    out[which] = far
-  return W, out['grid'], out['exact']
-
-
-def byL(o, far, farQ, lmax):
-  """the power at harmonics n = 2 and 4, split by l: the TT wave on a sphere, its power as
-  wave_field_next.powers (G/(2 pi c^5) times the sphere's integral of |d/dt (r psi^TT)|^2), with psi^xz and psi^yz
-  from Q, and each l's share from the projection of m-bar m-bar psi on the spin -2 harmonics"""
+def byL(o, far, lmax):
+  """the power at harmonics n = 1 to 4, split by l: the TT wave on a sphere, its power as wave_field_next.powers
+  (G/(2 pi c^5) times the sphere's integral of |d/dt (r psi^TT)|^2), and each l's share from the projection of
+  m-bar m-bar psi on the spin -2 harmonics"""
   nq = 2*lmax + 12
   ct, wt = np.polynomial.legendre.leggauss(nq)
   th = np.arccos(ct)
@@ -414,16 +348,13 @@ def byL(o, far, farQ, lmax):
   def field(c, nh):
     return sum((far[i]*Y[(l, m)] for i, (cc, l, m) in enumerate(wfn.MODES) if cc == c and wfn.HARM[i] == nh),
                np.zeros(TH.shape, dtype=complex))
-  def fieldQ(nh):
-    return sum((farQ[i]*Y[(l, m)] for i, (l, m) in enumerate(QMODES) if QHARM[i] == nh),
-               np.zeros(TH.shape, dtype=complex))
   out = {}
   for nh in (1, 2, 3, 4):
     share = np.zeros(lmax + 1)
     power = 0.0
     for s in (nh, -nh):
       Hf, Hc, Pf, Zf = field('H', s), np.conj(field('H', -s)), field('P', s), field('Z', s)
-      Qf, Qc = fieldQ(s), np.conj(fieldQ(-s))
+      Qf, Qc = field('Q', s), np.conj(field('Q', -s))
       psi = np.zeros(TH.shape + (3, 3), dtype=complex)
       psi[..., 0, 0] = (Pf + (Hf + Hc)/2)/2
       psi[..., 1, 1] = (Pf - (Hf + Hc)/2)/2
@@ -472,11 +403,10 @@ def partHigh(cases, say):
         o = wfn.orbitOf(name)
         sig = dict(pool.map(_source, [(name, case, W) for W in wfn.SMEARINGS]))
         res = {r[0]: r[1:] for r in pool.map(_solve, [(name, case, W, sig[W]) for W in wfn.SMEARINGS])}
-        sigQ = dict(pool.map(_sourceQ, [(name, case, W) for W in wfn.SMEARINGS]))
-        resQ = {r[0]: r[1:] for r in pool.map(_solveQ, [(name, case, W, sigQ[W]) for W in wfn.SMEARINGS])}
-        p = byL(o, rich(res[W0][2], res[W1][2]), rich(resQ[W0][0], resQ[W1][0]), wfn.LMAX + 2)
-        px = byL(o, rich(res[W0][3], res[W1][3]), rich(resQ[W0][1], resQ[W1][1]), wfn.LMAX + 2)
-        p0 = byL(o, rich(res[W0][2], res[W1][2]), 0*resQ[W0][0], wfn.LMAX + 2)
+        far = rich(res[W0][2], res[W1][2])
+        p = byL(o, far, wfn.LMAX + 2)
+        px = byL(o, rich(res[W0][3], res[W1][3]), wfn.LMAX + 2)
+        p0 = byL(o, np.where(np.array([c == 'Q' for c, _, _ in wfn.MODES]), 0, far), wfn.LMAX + 2)
         k = (1 - 3*nu)**2*x*x*o['FN']
         if 1 - 4*nu > 1e-9:
           q = (1 - 4*nu)*x*o['FN']
