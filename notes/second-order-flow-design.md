@@ -2,7 +2,7 @@
 
 December 2026. A working note, not a website page. It follows step E of `notes/second-order-design.md`, which wrote
 down the flow's rule at the second order beyond Newton and checked it for one body in a tide. That step left the
-two-body case argued and not solved. This note plans the solve. Nothing here has been run yet.
+two-body case argued and not solved. This note plans the solve and records each step's results. Step F2 is done.
 
 ## What is open
 
@@ -143,6 +143,78 @@ constraint. It is worth doing only if F4 agrees.
 - **The averaging:** the smeared bodies' values taken to zero width agree with Hadamard's finite part computed in
   closed form in F2.
 
+## Step F2: what was found
+
+Built as `studies/second_order_redshift.py`. The run is `logs/modelChecks/secondOrderRedshift_2026-12-14_14-14-12/`,
+with the output in `notes/review/scratch/second_order_redshift.txt`. It uses sympy, exactly, and takes a few seconds.
+
+**Three ways to the same target.** Each body's redshift on a circle, through $x^3$, was found three ways:
+- **From the Hamiltonian:** $z_1 = \partial H/\partial m_1$ at fixed canonical variables, on the circle. It uses the
+  Hamiltonians that `engine/second_order.py` already holds: ADM's for general relativity, and Wilson and Mathews'
+  for the flow alone.
+- **From the energy, by the first law:** $\delta M - \Omega\,\delta J = z_1\delta m_1 + z_2\delta m_2$. With
+  $\mathcal M = M - \Omega J$, the relations $\partial\mathcal M/\partial\Omega = -J$ and
+  $E = \mathcal M - \tfrac{2x}{3}\partial\mathcal M/\partial x$ fix $\mathcal M(x)$ from the circle's energy alone.
+  Then $z_1 = \partial\mathcal M/\partial m_1$ at fixed $\Omega$.
+- **From the literature:** general relativity's $u^t_1$ for any mass ratio, Blanchet, Detweiler, Le Tiec and Whiting
+  (2010), eq. 63, read from the paper's text. They found it from the harmonic metric at the body with the
+  singularities regularized. Their $\Delta = (m_2 - m_1)/m$.
+
+With $X_1 = m_1/M$ the first body's share of the mass:
+
+| | $x$ | $x^2$ | $x^3$ |
+| --- | --- | --- | --- |
+| both | $-\tfrac12(1 - X_1)(3 - X_1)$ | $-\tfrac{1}{24}(1 - X_1)(27 + 15X_1 - 11X_1^2 + 5X_1^3)$ | |
+| general relativity | | | $\tfrac{1}{16}(1 - X_1)(-27 + 11X_1 - 58X_1^2 + 22X_1^3 - 3X_1^4 + X_1^5)$ |
+| the flow alone | | | $-\tfrac{1}{16}(1 - X_1)(27 - 51X_1 + 100X_1^2 + 12X_1^3 - 51X_1^4 + 17X_1^5)$ |
+
+- **General relativity: all three agree exactly**, for any mass ratio. So the metric's redshift at the body, with the
+  singularities regularized, is $\partial H/\partial m_1$. That is the equality step F4 relies on.
+- **The flow alone: the Hamiltonian and the first law agree exactly.**
+- **Both energies are Part 5's:** $e_2 = -\tfrac{27}{8} + \tfrac{19}{8}\nu - \tfrac{1}{24}\nu^2$ and
+  $-\tfrac{27}{8} + \tfrac{39}{8}\nu + \tfrac{17}{24}\nu^2$, with a difference of 0.
+- **A light body** gives $\sqrt{1 - 3x}$ in both, to this order.
+
+**The difference the solve has to see.** The flow alone differs from general relativity first at $x^3$, by
+$$z_1^{\rm WM} - z_1^{\rm GR} = \tfrac18X_1(1 - X_1)^2(20 - X_1 - 18X_1^2 + 9X_1^3)\,x^3.$$
+
+| | $x^3$ coefficient, general relativity | the flow alone | difference |
+| --- | --- | --- | --- |
+| equal masses | $-1069/1024 = -1.0439$ | $-811/1024 = -0.7920$ | $+0.2520$ |
+| 1.4 and 0.35, the lighter | $-1.3474$ | $-1.0410$ | $+0.3064$ |
+| 1.4 and 0.35, the heavier | $-0.5620$ | $-0.5128$ | $+0.0492$ |
+
+The difference is about a quarter of the coefficient for the lighter or equal bodies, and a tenth for the heavier.
+To tell the two apart at the 1% level, step F4 needs each body's clock at $x^3$ to a few parts in 1,000 of that
+coefficient. The aim of $10^{-4}$ in "What would count" leaves a wide margin.
+
+**The metric's own redshift is taken from the paper.** The plan was to work out general relativity's metric at the
+body in-house too, with step W3's tools. It is not done here. The paper's eq. 63 is that calculation, and it agrees
+exactly with the other two routes. The same machinery, in the model's own terms, is step F4's work.
+
+**The first law and the truncation.** The first law holds for both Hamiltonians, as an identity on the circle. What
+it does not show is that the truncated metric's own redshift is $\partial H/\partial m_1$ for the flow alone. There is
+an argument that it is:
+- Wilson and Mathews' Hamiltonian comes from an action: Einstein's with $h^{\rm TT} = 0$ imposed, and the remaining
+  fields solved.
+- For any such action, the derivative with respect to a body's mass, at fixed paths, is that body's
+  $-c^2\,d\tau/dt$. The fields' own variation vanishes because they are solved.
+- And $\partial H/\partial m$ at fixed momenta is $-\partial L/\partial m$ at fixed velocities.
+
+The argument needs the regularization to commute with these steps, as it does for general relativity at this order.
+Step F4 tests it.
+
+**Hadamard's regularization at this order.** Blanchet's review (Sec. 1.2.1) puts the first ambiguity in the equations
+of motion at the third order, where Hadamard's method is incomplete and dimensional regularization is needed. It says
+nothing explicit about the second order, and its Sec. 3.1.1 was not read in full. At the second order the regularized
+redshift above agrees exactly with the Hamiltonians, so no ambiguity shows there. And step W6 found that smeared
+bodies taken to zero width give Hadamard's finite part for the waves' source at this order.
+
+**What F2 leaves for the later steps.**
+- **F1** should give the redshift in the model's variables, $z_a = \sqrt{1 - \gamma_{ij}w^iw^j/c^2}$, to $c^{-4}$.
+- **F4's target** is the table above. With the carried field, the general-relativity column; without it, the
+  flow-alone column.
+
 ## Order and cost
 
 F2, then F1, then F3 and F4 together. That is about two weeks in all, most of it F3 and F4. F1 and F2 are worth doing
@@ -151,9 +223,9 @@ the energy in the truncated theory.
 
 ## Not settled
 
-- **Whether the first law holds for the truncation.** It is proved for general relativity's point-particle
-  Hamiltonians. Wilson and Mathews' truncation has a Hamiltonian, so it should hold, but the redshift from the
-  truncated metric has to be shown to be $\partial(E - \Omega J)/\partial m_a$. F2 can test this on general relativity first.
+- **Whether the first law holds for the truncation.** F2 found that it holds for both Hamiltonians, and that for
+  general relativity the metric's redshift is $\partial H/\partial m_1$. For the flow alone that equality is argued
+  (F2), not computed. F4 tests it.
 - **The seams.** The plan assumes that the seams between the bodies do not reach the finite part at each body at this
   order. F1 should check it.
 - **The spatial gauge.** Conformally flat space plus the carried field is proposed. The redshift does not depend on

@@ -1,0 +1,28 @@
+step F2 (notes/second-order-flow-design.md): each body's redshift z_a = 1/u^t_a on a circle, through x^3, exactly (sympy)
+body 1 has mass X1 M; nu = X1 (1 - X1); x = (G M Omega/c^3)^(2/3)
+
+general relativity (ADM's Hamiltonian)
+  the circle's energy: E/mu c^2 = -x/2 [1 + e1 x + e2 x^2], e1 = -nu/12 - 3/4, e2 = -nu**2/24 + 19*nu/8 - 27/8 (Part 5's: -nu**2/24 + 19*nu/8 - 27/8; difference 0)
+  z_1, body 1 of mass X1 M:
+    x^0  1
+    x^1  -(X1 - 3)*(X1 - 1)/2
+    x^2  (X1 - 1)*(5*X1**3 - 11*X1**2 + 15*X1 + 27)/24
+    x^3  -(X1 - 1)*(X1**5 - 3*X1**4 + 22*X1**3 - 58*X1**2 + 11*X1 - 27)/16
+  the first law from E(x) against dH/dm_1: difference 0
+  Blanchet, Detweiler, Le Tiec and Whiting eq 63 against dH/dm_1: difference 0
+
+the flow alone (Wilson and Mathews')
+  the circle's energy: E/mu c^2 = -x/2 [1 + e1 x + e2 x^2], e1 = -nu/12 - 3/4, e2 = 17*nu**2/24 + 39*nu/8 - 27/8 (Part 5's: 17*nu**2/24 + 39*nu/8 - 27/8; difference 0)
+  z_1, body 1 of mass X1 M:
+    x^0  1
+    x^1  -(X1 - 3)*(X1 - 1)/2
+    x^2  (X1 - 1)*(5*X1**3 - 11*X1**2 + 15*X1 + 27)/24
+    x^3  (X1 - 1)*(17*X1**5 - 51*X1**4 + 12*X1**3 + 100*X1**2 - 51*X1 + 27)/16
+  the first law from E(x) against dH/dm_1: difference 0
+
+the flow alone against general relativity, z_1(WM) - z_1(GR): x^0 0, x^1 0, x^2 0, x^3 X1*(X1 - 1)**2*(9*X1**3 - 18*X1**2 - X1 + 20)/8
+  equal masses (X1 = 1/2): x^3 coefficient GR -1069/1024, WM -811/1024, difference 129/512
+  1.4 and 0.35, the lighter (X1 = 1/5): x^3 coefficient GR -42107/31250, WM -32531/31250, difference 4788/15625
+  1.4 and 0.35, the heavier (X1 = 4/5): x^3 coefficient GR -140491/250000, WM -128203/250000, difference 768/15625
+
+a light body 1 (X1 -> 0), against sqrt(1 - 3x): GR 0, WM 0
