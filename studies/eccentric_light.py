@@ -18,11 +18,16 @@ cases (each against GR's metric with the same bodies, engine/metric.py PostNewto
   corrected, e = 0.5    Jupiter at periastron of an ellipse with e = 0.5 (moving 1.22 times as fast)
   carried, e = 0.5      the carried flow uncorrected, its space from u relative to its body (light_two_rays.py's
                         'carried, space from u'): the control, which does not have GR's light
+  ..., one clock, ...   each of these with the seam crossed by one clock: the regions share harmonic time, each
+                        region's own time being it less phi/c^2, and the event and the momentum p_mu are kept across
+                        the seam (engine/metric.py crossClock; notes/moving-streams-design.md, stage 3). the others
+                        keep each region's own time across it, which turns the light (see L.H below)
 
 run: python3 studies/eccentric_light.py [H in AU] [step]     (H and step as light_two_rays.py: default 0.3 AU (see
      L.H below: at 0.6 AU the rays cross the carried flow's seam) and 0.002 of the distance to the nearest body; the
-     study runs the step given and half of it, to show the answer has converged. about 40 minutes on 8 cores. prints,
-     and writes logs/modelChecks/eccentricLight_<datetime>/summary.log)
+     study runs the step given and half of it, to show the answer has converged. about 40 minutes on 8 cores: at 0.6
+     AU, all six cases took 37, sharing the cores with another study. prints, and writes logs/modelChecks/
+     eccentricLight_<datetime>/summary.log)
 """
 import math
 import os
@@ -88,18 +93,21 @@ def ellipse(e):
 def spacetime(case):
   e = 0.0 if 'e = 0 ' in case + ' ' else ECC
   B = ellipse(e)
+  clock = 'one clock' in case
   if case.startswith('GR'):
     from engine.metric import PostNewtonian
     return PostNewtonian(B)
   if case.startswith('corrected'):
     from engine.carried import FreeFallPN
-    return FreeFallPN(B, lapse=True)
+    return FreeFallPN(B, lapse=True, commonClock=clock)
   from engine.carried import CarriedSpacetime
-  return CarriedSpacetime(B, transverse='source')
+  return CarriedSpacetime(B, transverse='source', commonClock=clock)
 
 
 #light_two_rays.py's measurement, with these cases (set here, at import, so that the pool's workers have them too)
-L.CASES = {'corrected, e = 0': 'GR, e = 0', 'corrected, e = 0.5': 'GR, e = 0.5', 'carried, e = 0.5': 'GR, e = 0.5'}
+L.CASES = {'corrected, e = 0': 'GR, e = 0', 'corrected, e = 0.5': 'GR, e = 0.5', 'carried, e = 0.5': 'GR, e = 0.5',
+           'corrected, one clock, e = 0': 'GR, e = 0', 'corrected, one clock, e = 0.5': 'GR, e = 0.5',
+           'carried, one clock, e = 0.5': 'GR, e = 0.5'}
 L.spacetime = spacetime
 STEP = L.FRACTION                   #from the command line, as light_two_rays.py reads it
 
@@ -107,7 +115,10 @@ STEP = L.FRACTION                   #from the command line, as light_two_rays.py
 #the rays' ends, H either side of Jupiter: 0.3 AU by default, not light_two_rays.py's 0.6, so that every ray stays in
 #Jupiter's region. the carried flow's regions each keep their own time (the body pulling hardest by its tide,
 #GM/r^3: the seam is 0.5 AU from Jupiter), and a ray crossing the seam is turned by the jump in time there - the
-#carried flow's fault (docs/rabbit-holes/one-time-or-many.md: 200,000 uas at 0.6 AU, which this study gives too)
+#carried flow's fault (docs/rabbit-holes/one-time-or-many.md: 200,000 uas at 0.6 AU, which this study gives too).
+#the one-clock cases carry harmonic time across the seam instead, and at 0.6 AU the corrected ones are under 1 uas
+#off GR (logs/modelChecks/eccentricLight_2026-12-14_14-17-46; notes/moving-streams-design.md, stage 3). a ray that
+#stays in Jupiter's region crosses no seam, so there the two kinds of case are stepped alike
 L.H = (float(sys.argv[1]) if len(sys.argv) > 1 else 0.3)*L.AU
 L.T0 = L.H/L.C
 
@@ -129,7 +140,9 @@ def main():
   lines = ['light past Jupiter at periastron of an ellipse (e = %.1f, periastron %.2f AU from the Sun, held still), and'
            ' on a circle: the angle at one observer between a ray passing Jupiter at b and one at %d R_J, the emitters'
            ' and the observer %.1f AU either side; against GR\'s for the same observer (moving with the flow there);'
-           ' rays stepped by the midpoint rule, each step %.4g and %.4g of the distance to the nearest body'
+           ' rays stepped by the midpoint rule, each step %.4g and %.4g of the distance to the nearest body; "one clock":'
+           ' the seam crossed keeping the event and the momentum p_mu, the regions sharing one clock (engine/metric.py'
+           ' crossClock), the others keeping each region\'s own time across it'
            % (ECC, L.XJ/L.AU, L.REFERENCE, L.H/L.AU, *steps)]
   for f in steps:
     rays = {(c, b): v for (c, b, ff), v in got.items() if ff == f}

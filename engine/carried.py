@@ -68,9 +68,12 @@ class CarriedSpacetime(Spacetime):
 
   timedSeams = True
 
-  def __init__(self, bodies, transverse=False, slower=True, tides=True):
+  def __init__(self, bodies, transverse=False, slower=True, tides=True, commonClock=False):
+    """commonClock: the regions share one clock, t = T + phi_k/c^2 (clock), and a seam is crossed keeping the event
+    and the momentum p_mu (engine/metric.py crossClock); by default each region keeps its own time across it"""
     self.bodies = list(bodies)
     self.transverse, self.slower, self.tides = transverse, slower, tides
+    self.commonClock = commonClock
     self.static = False
     self.centre = None
 
@@ -204,13 +207,19 @@ class CarriedSpacetime(Spacetime):
     return np.array([8*(v[0] - v[1]) - (v[2] - v[3]), 8*(v[4] - v[5]) - (v[6] - v[7])])/(12*e)
 
   def ownFlow(self, k, x, t):
-    """the flow relative to body k (its river and the tide), in k's region"""
-    d = x - self.bodies[k].at(t)
+    """the flow relative to body k (its river and the tide), in k's region: into a black body, and out of a white one
+    (engine/flow.py Body), where the river and the tide's flow are both turned round (s . grad sigma = Phi_T either
+    way: Bernoulli's equation holds for both)"""
+    b = self.bodies[k]
+    d = x - b.at(t)
     r = length(d)
-    w = -math.sqrt(2*self.bodies[k].GM/r)*d/r
+    w = -math.sqrt(2*b.GM/r)*d/r
     if self.tides == 'transported' and len(self.bodies) > 1:
+      if not getattr(b, 'black', True):
+        raise ValueError("the transported tide is worked for space falling in, into a black body")
       return w + self.transportedFlow(k, x, t)
-    return w + self.tidalFlow(k, x, t)
+    w = w + self.tidalFlow(k, x, t)
+    return w if getattr(b, 'black', True) else -w
 
   def flow(self, x, t, region=None):
     k = self.region(x, t) if region is None else region
@@ -237,6 +246,30 @@ class CarriedSpacetime(Spacetime):
     as it is for the flows whose seams are where the two sides' speeds are equal)"""
     grad, _ = self.seamGradient(x, t)
     return grad/length(grad)
+
+  def clock(self, x, t, region=None):
+    """
+    phi and grad phi at x, at time t in the region's own time: phi is the potential of region k's flow, zero at its
+    body, u = V_k + s_k + grad sigma = grad phi, so phi = V_k . d - 2 sqrt(2 GM_k r) + sigma, sigma the tide's
+    integral (see the module notes). the region's time is T = t - phi/c^2, t the clock the regions share (FreeFallPN:
+    harmonic time, which its metric is GR's in); engine/metric.py crossClock crosses a seam by it
+    """
+    k = self.region(x, t) if region is None else region
+    b = self.bodies[k]
+    d = x - b.at(t)
+    r = length(d)
+    V = velocityOf(b, t)
+    own = -2*math.sqrt(2*b.GM*r)
+    if self.tides and len(self.bodies) > 1:
+      if self.tides == 'transported':
+        own += float(self.transported(k, d[None, :], t)[0] + self.squared(k, d[None, :], t)[0])
+      else:
+        #sigma = -integral over r' < r of Phi_T/s(r') dr', s(r') = sqrt(2 GM/r'), by tidalFlow's quadrature
+        rr = r*(NODES + 1)/2
+        PhiT = self.tidalPotential(k, np.outer(rr, d/r), np.full(len(rr), t))
+        own -= float(np.sum(WEIGHTS*r/2*PhiT/np.sqrt(2*b.GM/rr)))
+    #out of a white body, the river and the tide turned round (ownFlow)
+    return V @ d + (own if getattr(b, 'black', True) else -own), V + self.ownFlow(k, x, t)
 
   def seamVelocity(self, x, t=0.0):
     """the seam's velocity across itself at x: the seam is where ln(GM_a/d_a^3) = ln(GM_b/d_b^3), for the two largest"""
@@ -519,16 +552,22 @@ class FreeFallPN(Spacetime):
 
   timedSeams = True
 
-  def __init__(self, bodies, lapse=True, retarded=True, tides=True, keep=('space', 'scale', 'moving', 'psi'), chi=None):
+  def __init__(self, bodies, lapse=True, retarded=True, tides=True, keep=('space', 'scale', 'moving', 'psi'), chi=None,
+               commonClock=False):
     """keep: GR's pieces kept beyond the carried flow, to see what each does - 'space' (gamma), 'scale' (u0's
     (phi_T - 2U)/c^2) 'moving' (the moving bodies' 4 U_j/c^2) and 'psi' (GR's psi in the lapse). chi: the index of a body round which the time is
     shifted by chi/c^4 (ChiTable), taking the lapse to 1 there and its 1PN part into the flow; lapse then keeps only
-    what the table leaves"""
+    what the table leaves. commonClock: a seam is crossed keeping the event and the momentum p_mu, each region's
+    time being harmonic time less phi/c^2 (CarriedSpacetime.clock; engine/metric.py crossClock), not keeping each
+    region's own time across it (without chi: its chi/c^4 is not in the crossing)"""
     from engine.metric import PostNewtonian
+    if commonClock and chi is not None:
+      raise ValueError("the crossing by one clock leaves out chi's part of the time")
     self.keep = set(keep)
     self.chiBody, self.chiTable = chi, None
     self.bodies = list(bodies)
     self.carried = CarriedSpacetime(self.bodies, tides=tides)
+    self.commonClock = commonClock
     self.tides = tides
     self.pn = PostNewtonian(self.bodies)
     self.useLapse = lapse
@@ -548,6 +587,10 @@ class FreeFallPN(Spacetime):
   def seamNormal(self, x, t=0.0):
     return self.carried.seamNormal(x, t)
 
+  def clock(self, x, t, region=None):
+    """phi and grad phi = u0, the region's time being T = t - phi/c^2, t harmonic (CarriedSpacetime.clock)"""
+    return self.carried.clock(x, t, region)
+
   def shift(self, x, t, region):
     """
     the potential's change from GR's metric being at harmonic time t + Delta/c^2, not at t: Delta = phi(x) - phi(body),
@@ -559,7 +602,7 @@ class FreeFallPN(Spacetime):
     b = self.bodies[region]
     d = x - b.at(t)
     r = math.sqrt(d @ d)
-    delta = bodyVelocityAt(b, t) @ d - 2*math.sqrt(2*b.GM*r)
+    delta = bodyVelocityAt(b, t) @ d - (1.0 if getattr(b, 'black', True) else -1.0)*2*math.sqrt(2*b.GM*r)
     rate = 0.0
     for o in self.bodies:
       e = x - o.at(t)

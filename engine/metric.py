@@ -518,7 +518,8 @@ class MetricCalculator(Calculator):
   """
   particles on a Spacetime's paths (see the module notes): the midpoint rule (or order=4, Runge-Kutta's) on Hamilton's equations, from the side of
   any seam the step starts on; across a seam the momentum along it is kept and the energy H (as engine/flow.py's
-  crossSeam). p.q is the momentum, p.v the velocity, p.u the flow there and p.w = v - u, for the step sizes and logs
+  crossSeam), or, where the regions share one clock (a spacetime with commonClock), the event and the momentum p_mu
+  (crossClock). p.q is the momentum, p.v the velocity, p.u the flow there and p.w = v - u, for the step sizes and logs
   """
   runspeed = 8000
 
@@ -543,6 +544,18 @@ class MetricCalculator(Calculator):
 
   def region(self, pos, t=0.0):
     return self.spacetime.region(pos, t)
+
+  def regionOf(self, p):
+    """
+    the region p is in now. where the regions keep their own times and share one clock (a spacetime with
+    commonClock: see crossClock), the seam is placed in the shared time, so that both sides agree where it is: in
+    their own times the seam is where the bodies are at different times (light past Jupiter: ~0.3 s apart, in which
+    the seam moves ~5 km), and a particle just across it, in the new region's time, could be back on the old side
+    """
+    S = self.spacetime
+    if not getattr(S, 'commonClock', False):
+      return S.region(p.pos, p.t)
+    return S.region(p.pos, p.t + S.clock(p.pos, p.t, self.sideOf(p))[0]/C**2)
 
   def seamVelocity(self, pos):
     return self.spacetime.seamVelocity(pos)
@@ -624,9 +637,13 @@ class MetricCalculator(Calculator):
     self.keep(p)
 
   def crossSeam(self, p, before):
-    """across a seam (seamStep): the momentum along it kept, the momentum across it changed to keep H"""
-    after = self.region(p.pos, p.t)
+    """across a seam (seamStep): the momentum along it kept, the momentum across it changed to keep H (with a
+    spacetime whose regions share one clock, crossClock instead)"""
+    after = self.regionOf(p)
     if after == before:
+      return
+    if getattr(self.spacetime, 'commonClock', False):
+      self.crossClock(p, before, after)
       return
     p.region = after
     S = self.spacetime
@@ -663,6 +680,30 @@ class MetricCalculator(Calculator):
       if abs(change) <= 1e-15*max(abs(x), length(along)):
         break
     p.q = along + x*n
+    self.keep(p)
+
+  def crossClock(self, p, before, after):
+    """
+    across a seam between regions that each keep their own time, T_k = t - phi_k/c^2, where t is the clock they share
+    and phi_k the potential of region k's flow (the spacetime's clock(x, t, region) gives phi_k and grad phi_k, at x
+    and the region's own time). the event and the momentum p_mu are kept, and only their description changes:
+
+      T_after = T_before + (phi_before - phi_after)/c^2
+      p_i(after) = p_i(before) - H grad(phi_after - phi_before)/c^2      (H = -p_T, the rest energy in)
+
+    so the momentum changes along the jump's whole gradient. crossSeam keeps the momentum along the seam, which is
+    this rule only where phi_after - phi_before is the same all along the seam. the energy in the new region's time
+    comes out as H (1 + d(phi_after - phi_before)/dt/c^2) (notes/moving-streams-design.md, step 2)
+    """
+    S = self.spacetime
+    x, T = p.pos, p.t
+    phiB, gradB = S.clock(x, T, before)
+    Ta = T + (phiB - S.clock(x, T, after)[0])/C**2
+    phiA, gradA = S.clock(x, Ta, after)          #again at the event's time in the new region: the bodies move
+    H = S.energy(x, p.q, T, p.light, before) + (0.0 if p.light else C*C)
+    p.q = p.q - H*(gradA - gradB)/C**2
+    p.t = T + (phiB - phiA)/C**2
+    p.region = after
     self.keep(p)
 
   def conserved(self, p):

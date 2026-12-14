@@ -9,13 +9,14 @@ carries a moving thing, which is "the seam under another name". The Waves and Ha
 both waves are counted on one clock, general relativity's harmonic time.
 
 This note asks how the wave picture could be taken to bodies that move, and what would make it more than a second
-account of the seam picture. It covers four things:
+account of the seam picture. It covers five things:
 
 - how each stream would be built for a moving body, and how the two are added;
 - a rule for what carries a moving thing, built from the waves alone, and how to test it;
 - which of the moving-body corrections that models 2.3 and 3.3 copy from general relativity's metric the streams
   could supply;
-- a first study, `studies/streams_pair.py`, which has been run. Its results are below.
+- a first study, `studies/streams_pair.py`, which has been run. Its results are below;
+- stage 3, the rule tried in the seam picture, which has been built and run. Its results are below too.
 
 A second session is building the same corrections inside the seam picture, from the model's four sources. Its note
 is `notes/corrections-from-parts.md`, in that session's worktree and not yet committed. The section "Where the two
@@ -43,7 +44,10 @@ routes should agree" lists the numbers on which the two can be compared.
   - the carried flow's 200,000 µas;
   - one potential existing only for circles.
 
-  The rule carries straight back to the seam picture, and its decisive test takes about a day.
+  The rule carries straight back to the seam picture, and stage 3 has tested it there. Light past Jupiter that
+  crosses the carried flow's seam was 200,000 µas off general relativity, and with the rule it is under a
+  microarcsecond. A white body beside a black one, moving, now comes as near general relativity as two black bodies
+  do.
 - **Nothing here can give a prediction that differs from general relativity.**
 
 ## Where the wave picture stands
@@ -295,6 +299,108 @@ the velocities.
 - **Had L, T failed,** the boost-and-Tolman account would be wrong, and the wave route would have nothing to offer
   the corrections. It did not fail.
 
+## Stage 3: the crossing by one clock
+
+Stage 3 was built and run before stages 1 and 2, because it carries straight back to the seam picture.
+
+**What was built.** Each change is an option. The quick regression tests pass, and so do the slower ones, which rerun
+studies against the published runs.
+
+- `engine/metric.py` has a second way to cross a seam, `crossClock`. It is used for a spacetime whose regions share
+  one clock, which is the option `commonClock`. The event is kept, and so is the momentum, taken as a covector. In
+  the new region's own time, the time moves by the jump between the two regions' potentials. The momentum changes by
+  the energy times that jump's gradient, in whatever direction the gradient points.
+- The seam itself is placed in the shared time (`regionOf`, which `engine/flow.py`'s seam step now asks for). In the
+  regions' own times, the seam is drawn with the bodies at moments about 0.3 s apart, for light past Jupiter, and in
+  that time the seam moves about 5 km. Without this, light just across the seam could be counted as back on the side
+  it had left.
+- `engine/carried.py` gives each region's potential and its gradient (`clock`), including the tide's part. It has the
+  option `commonClock` for the carried flow and for general relativity written in the carried flow's time
+  (`FreeFallPN`). A body can now be white as well, with its river and its tide flowing out.
+
+**A check at the seam.** If the two regions' metrics are one spacetime written in two times, the momentum that the
+rule gives must carry the energy that the rule predicts, $H\,(1 + \partial_t\Delta\phi/c^2)$. At four points, on
+three seams, it does, to within the error expected of each:
+
+| Where | Jump in time | The momentum's direction changes by | The energy's difference from the rule's |
+| --- | --- | --- | --- |
+| A white body and a black one going round each other, 30,000 km off the line | 7.1 ms | 9.5 × 10⁻⁴ rad | 3 × 10⁻¹¹ |
+| The same, 300,000 km off the line | 7.6 ms | 1.6 × 10⁻³ rad | 1 × 10⁻¹⁰ |
+| Two black bodies going round each other, 30,000 km off the line | 0.38 ms | 3.8 × 10⁻³ rad | 1 × 10⁻⁶ |
+| The Sun and Jupiter at periastron, 0.5 AU before Jupiter | 0.30 s | 6.1 × 10⁻⁵ rad | 3 × 10⁻⁹ |
+
+The 3 × 10⁻⁹ is the drift of Jupiter's own clock against harmonic time, $(U_\odot + V^2/2)/c^2$. That drift is the
+same all over Jupiter's region, so it turns nothing. The 10⁻⁶ for two black bodies is the size of the carried flow's
+own error at the seam. There, the other body's tide is as large as the body's own pull, and the carried flow keeps
+the tide only to first order.
+
+**Light past Jupiter at 0.6 AU.** This is the test the stage was built for. `studies/eccentric_light.py` has three
+more cases, its three cases crossed by one clock. With the rays' ends at the pages' 0.6 AU either side of Jupiter,
+each ray crosses the seam between Jupiter's region and the Sun's, about 0.5 AU from Jupiter, on its way in and again
+on its way out. The run is `logs/modelChecks/eccentricLight_2026-12-14_14-17-46/`, by the midpoint rule, with steps
+of 0.002 and 0.001 of the distance to the nearest body.
+
+| Case | Off GR at 1 R_J (µas) | At 10 R_J (µas) |
+| --- | --- | --- |
+| Corrected, Jupiter on a circle, each region keeping its own time | +200,202.9, +200,202.3 | +182,218.9, +182,218.7 |
+| Corrected, $e = 0.5$, own times | +250,370.4, +250,369.8 | +227,459.9, +227,459.8 |
+| The carried flow without its corrections, $e = 0.5$, own times | +250,418.7, +250,418.2 | +227,503.8, +227,503.6 |
+| Corrected, Jupiter on a circle, one clock | +1.37, +0.78 | +0.71, +0.52 |
+| Corrected, $e = 0.5$, one clock | +1.26, +0.73 | +0.72, +0.53 |
+| The carried flow without its corrections, $e = 0.5$, one clock | +36.8, +36.2 | +33.1, +32.9 |
+
+*Each cell gives the step 0.002 first, then 0.001. "Corrected" is general relativity's metric written in the carried
+flow's time (`FreeFallPN`).*
+
+- **It passes.** With one clock, the 200,000 to 250,000 µas falls to under a microarcsecond at the finer step: 0.73 to
+  0.78 µas at 1 R_J, and 0.52 to 0.53 µas at 10 R_J.
+- **What is left is mostly the step's.** Halving the step moves every row by about the same amount, 0.5 to 0.7 µas at
+  1 R_J and 0.2 to 0.3 µas at 10 R_J, whichever way the seam is crossed. So that part comes from stepping along the
+  path, not from the crossing. The quick check at the step 0.004 gave +3.81 and +2.44 µas for $e = 0.5$. Over the
+  three steps the error falls a little faster than the step squared, and what would be left with no step at all is
+  about 0.6 µas at 1 R_J and 0.5 µas at 10 R_J.
+- **That is the same size as with no seam at all.** With the rays' ends at 0.3 AU, inside Jupiter's region, the
+  corrected flow was +0.21 and −0.64 µas off at 1 R_J, at the same two steps (stage 1 of the earlier sessions,
+  `notes/stage1-unrun-cases.md`). So the crossing adds nothing that this test can see at a microarcsecond.
+- **The ellipse and the circle now agree,** to 0.1 µas at each step. With each region keeping its own time, the
+  ellipse, where Jupiter moves 1.22 times as fast, was a quarter worse than the circle.
+- **The control still misses,** by 33 to 37 µas, the same size as its 41 to 45 µas at 0.3 AU. Its light is not
+  general relativity's, and the test still sees that.
+
+**A white body beside a black one, moving.** `studies/white_black_moving.py` is new. It sends light across the seam
+between a white body and a black one, each of a solar mass, 200,000 km apart and going round each other at 576 km/s.
+In each region the metric is general relativity's, written in that region's free-fall time (`FreeFallPN`, with the
+white body's river flowing out). Each ray is compared with general relativity's over 1.1 million km, from the same
+event and in the same direction. Two black bodies, also going round each other, are the control. Every figure below
+is the same at two steps, to within a couple of metres.
+
+| Light, compared with general relativity's | White and black: own times | White and black: one clock | Two black: own times | Two black: one clock |
+| --- | --- | --- | --- | --- |
+| across the middle, 30,000 km off the line | 560 km, 9.3 × 10⁻⁴ rad | 6.4 km, 1.5 × 10⁻⁵ rad | 2,310 km, 3.8 × 10⁻³ rad | 4.6 km, 3.9 × 10⁻⁶ rad |
+| across, 300,000 km off the line | 937 km, 1.5 × 10⁻³ rad | 32.5 km, 6.0 × 10⁻⁵ rad | 2,340 km, 3.8 × 10⁻³ rad | 23.9 km, 4.8 × 10⁻⁶ rad |
+| at 45° to the seam | 362 km, 6.1 × 10⁻⁴ rad | 4.4 km, 1.7 × 10⁻⁵ rad | 3,240 km, 5.4 × 10⁻³ rad | 3.3 km, 9.8 × 10⁻⁶ rad |
+| across the middle the other way | 573 km, 9.6 × 10⁻⁴ rad | 6.4 km, 1.5 × 10⁻⁵ rad | 2,310 km, 3.8 × 10⁻³ rad | 4.0 km, 5.3 × 10⁻⁶ rad |
+
+*Each cell gives how far the ray ends from general relativity's, across its direction, and the angle between their
+directions there.*
+
+- **The times.** With each region keeping its own time, the white-and-black pair's light arrives 7.1 to 7.6 ms off,
+  which is the jump in time at the seam, as at rest. With one clock it arrives 28 to 56 µs early, and the two black
+  bodies' light 26 to 51 µs early. About 34 µs of that, on every ray, is each region's clock drifting against
+  harmonic time at its body's rate, $(GM/D + V^2/2)/c^2$, which the conversion to harmonic time leaves out. Both
+  regions drift alike, so the drift plays no part in the crossing. What is left is within 22 µs.
+- **The crossing that carried flows have used fails for moving bodies,** black or white. It keeps the momentum along
+  the seam and the energy in the seam's own frame, and the light is turned by 6 × 10⁻⁴ to 5 × 10⁻³ rad. This is the
+  failure One Time or Many predicted for the white body beside a black one, and it happens for two black bodies too.
+- **With one clock, the white-and-black pair comes about as near general relativity as the black pair does,** a few
+  kilometres in 1.1 million. What is left is the carried flow's own error at the seam, where the other body's tide is
+  as large as the body's own pull. With the tide carried more exactly (`tides='transported'`, which exists only for a
+  black body; run at the coarser step alone), the black pair's light comes to within 1.2 to 16 km and 1 to 4 × 10⁻⁶
+  rad, and its time, less the clocks' drift, to within 4 µs. So most of that error belongs to the flow, not to the
+  crossing.
+- **So a white body beside a black one does not fail once the bodies move, as long as harmonic time is carried across
+  the seam.** At rest, carrying the static time was this rule's special case.
+
 ## Where the two routes should agree
 
 These are the numbers on which the other session's results and this note's can be compared.
@@ -333,28 +439,27 @@ These are the numbers on which the other session's results and this note's can b
 | 0 | The field law the waves need (`studies/streams_pair.py`) | L, T alone passes | done, in about 70 seconds |
 | 1 | The carrier at rest. Each stream with its own $\chi_k$ table, from `studies/seam_unit_lapse.py`, over the whole plane. Light and the fast mass carried in stream 1 alone, in stream 2 alone, and with switches by the rule on surfaces that are not seams: planes at several angles, and spheres round each body. A ray straight down each stream's tail. The fold regions mapped from each wave's $q$. | Every choice within 1.8 m for two equal bodies. For ten to one, switching to the heavy body's stream behind it brings 42 m down towards 4.6 to 11 m, or else it doesn't, and the grid is the cause. | about half a day to build; about an hour to run, mostly the tables (about 50 minutes) |
 | 2 | Moving streams on circles. Each branch of the turning flow as a stream, with its own $\chi$ table from the branch's lapse. Light past moving Jupiter, in each usable branch and with switches by the rule. | Within One Potential's 0.4 and 0.1 µas, whichever branch carries the light | one to two days |
-| 3 | The common clock across the carried flow's seam, off circles. A new crossing in `engine/metric.py`'s `crossSeam`, as an option, keeping the published runs as they are: the time shifted by the jump, the energy changed by the jump's rate, and the momentum changed along the jump's whole gradient. Then `studies/eccentric_light.py` at the pages' 0.6 AU, where the rays cross the seam 0.5 AU from Jupiter. Then the white body beside a black one, moving, which the seams interlude has not run. | 200,000 µas falls to under 1 µas, as for rays that stay in Jupiter's region (stage 1 of the earlier sessions: under 1 µas at $e = 0.5$) | about a day, with the regression tests and the seam-crossing runs checked |
+| 3 | The common clock across the carried flow's seam, off circles. A new crossing in `engine/metric.py`'s `crossSeam`, as an option, keeping the published runs as they are: the time shifted by the jump, the energy changed by the jump's rate, and the momentum changed along the jump's whole gradient. Then `studies/eccentric_light.py` at the pages' 0.6 AU, where the rays cross the seam 0.5 AU from Jupiter. Then the white body beside a black one, moving, which the seams interlude has not run. | 200,000 µas falls to under 1 µas, as for rays that stay in Jupiter's region (stage 1 of the earlier sessions: under 1 µas at $e = 0.5$) | done, and it passed ("Stage 3" above). The two studies take about 40 and 10 minutes on 8 cores |
 | 4 | Streams off circles in their own right. $S_k$ that changes with time, from rays out of rest far away; densities from continuity; the waves added on harmonic time; the carrier rule on eccentric orbits. | The fringes move with the bodies, and the carrier rule holds to the levels of stages 2 and 3 | several days to a week |
 
-**How likely each is to pass.** These are judgements, not results.
+**How likely each is to pass.** These are judgements, not results, except for stage 3, which has been run.
 
 - **Stage 1: likely, about four in five.** The whole-plane streams already give 1.8 m. At rest, the rule is the
   crossing rule plus a change of momentum along the switch surface, which is a change of coordinates.
 - **Stage 2: likely, about two in three,** if each branch's $\chi$ table can be built where its branch is usable.
-- **Stage 3: likely, about three in four,** and it is the most useful stage. Each region of the carried flow is
-  general relativity's metric written in that region's time. The covector rule is then an exact change of
-  coordinates, and the 200,000 µas should go. If it does not, the fault is in the regions' metrics, not in their
-  times, and that is worth knowing too.
+- **Stage 3: run, and it passed.** It had been judged about three in four, and the most useful stage. Each region of
+  the corrected carried flow is general relativity's metric written in that region's time, so the covector rule is
+  an exact change of coordinates, and the 200,000 µas went.
 - **Stage 4: uncertain, about even.** Rays and folds that change with time are the hardest numerical work here.
 
 ## What it would mean for the main line
 
-- **If stage 3 passes,** the seam picture keeps its one flow at each place but carries harmonic time across every
-  seam. Four things follow:
+- **Stage 3 has passed,** so the seam picture can keep its one flow at each place and carry harmonic time across
+  every seam. Four things follow:
   - the condition that the times must agree on a moving seam goes;
-  - the carried flow works off circles;
+  - the corrected carried flow works off circles, across its seam as well as inside each region;
   - one potential is no longer needed for moving bodies, though it stays the neatest way for circles;
-  - the white and black bodies should work in motion too.
+  - the white and black bodies work in motion too, to the carried flow's own error at the seam.
 
   The pages this would touch, when the pause on pages lifts, are One Time or Many, whose "What it taught" gains a
   third way, Seams: Conditions, White and Black, and Part 3's account of why one potential is needed.
@@ -371,3 +476,13 @@ These are the numbers on which the other session's results and this note's can b
   it copies check D's `finitePart` and its Lagrange equations from the `pn-term-split` branch, since check D is not
   yet on main.
 - `logs/streamsPair/streamsPair_2026-12-14_11-31-22/summary.log`: its run.
+- Stage 3:
+  - `engine/metric.py`: `MetricCalculator.crossClock`, the crossing by one clock, and `regionOf`, which places the
+    seam in the shared time;
+  - `engine/flow.py`: the seam step asks `regionOf`, which is the old test unless the regions share a clock;
+  - `engine/carried.py`: `CarriedSpacetime.clock`, the option `commonClock` there and in `FreeFallPN`, and white
+    bodies;
+  - `studies/eccentric_light.py`: three cases with one clock;
+  - `studies/white_black_moving.py`: the white body beside a black one, moving;
+  - their runs: `logs/modelChecks/eccentricLight_2026-12-14_14-17-46/` and
+    `logs/whiteBlackMoving/whiteBlackMoving_2026-12-14_14-31-11/`.
