@@ -1,0 +1,26 @@
+step F4a (notes/second-order-flow-design.md): the clocks' mass-weighted sum read from the carried field, against the first law (F2)
+the TT kernel K_yyyy at unit separation along x: 0.01492078 (32 pi K = 1.500000)
+
+exact (ADM less Wilson and Mathews): alpha = 0.029842 (32 pi alpha = 3.00000), c0 = 0.039789 (8 pi c0 = 1.00000)
+  X1     at fixed configuration   orbit moved   direct sum   first law (F2)   3 H_TT   direct - first law
+  0.50   -1.109375                +0.101563     -1.007812    -1.007812        -1.007813 +4.09e-09
+  0.20   -0.699200                +0.070400     -0.628800    -0.628800        -0.628800 +2.63e-09
+  0.80   -0.699200                +0.070400     -0.628800    -0.628800        -0.628800 +2.63e-09
+  0.05   -0.203567                +0.022904     -0.180663    -0.180663        -0.180663 +7.89e-10
+
+quadrature {'nr': 48, 'nt': 48, 'nphi': 96}: alpha = 0.029842 (32 pi alpha = 3.00000), c0 = 0.039789 (8 pi c0 = 1.00000)
+  X1     at fixed configuration   orbit moved   direct sum   first law (F2)   3 H_TT   direct - first law
+  0.50   -1.109375                +0.101563     -1.007813    -1.007812        -1.007813 -3.89e-07
+  0.20   -0.699200                +0.070400     -0.628800    -0.628800        -0.628800 -2.49e-07
+  0.80   -0.699200                +0.070400     -0.628800    -0.628800        -0.628800 -2.49e-07
+  0.05   -0.203567                +0.022904     -0.180663    -0.180663        -0.180663 -7.39e-08
+
+quadrature {'nr': 72, 'nt': 72, 'nphi': 144}: alpha = 0.029842 (32 pi alpha = 3.00000), c0 = 0.039789 (8 pi c0 = 1.00000)
+  X1     at fixed configuration   orbit moved   direct sum   first law (F2)   3 H_TT   direct - first law
+  0.50   -1.109375                +0.101562     -1.007812    -1.007812        -1.007812 +6.68e-08
+  0.20   -0.699200                +0.070400     -0.628800    -0.628800        -0.628800 +4.28e-08
+  0.80   -0.699200                +0.070400     -0.628800    -0.628800        -0.628800 +4.28e-08
+  0.05   -0.203567                +0.022904     -0.180663    -0.180663        -0.180663 +1.27e-08
+
+each figure is sum_a m_a (z_a^GR - z_a^alone)/(mu x^3), the same at every x (all terms scale as x^3; checked at x = 1e-3). per body the split needs X^TT at each body, its own integral: not computed here
+no integrator or step: the quadrature is engine/second_order.py's, at the two resolutions shown

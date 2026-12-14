@@ -2,7 +2,7 @@
 
 December 2026. A working note, not a website page. It follows step E of `notes/second-order-design.md`, which wrote
 down the flow's rule at the second order beyond Newton and checked it for one body in a tide. That step left the
-two-body case argued and not solved. This note plans the solve and records each step's results. Steps F2 and F1 are done.
+two-body case argued and not solved. This note plans the solve and records each step's results. Steps F2, F1 and F4a (for the clocks' sum) are done.
 
 ## What is open
 
@@ -322,6 +322,48 @@ that it makes separate the flow alone from general relativity.
 - **F4a comes first,** before the full motion.
 - **Not checked numerically:** the argument about the finite part of the quotient. F4, which reads the clocks from the
   model's own smeared fields, checks it.
+
+## Step F4a: what was found
+
+Built as `studies/second_order_clock_field.py`. The run is `logs/modelChecks/secondOrderClockField_2026-12-14_15-44-52/`, with the output in
+`notes/review/scratch/second_order_clock_field.txt`. It takes about half a minute.
+
+**A shortcut.** Reading one body's clock directly needs $\hat X^{\rm TT}$ at that body, which is an integral of its own.
+The sum of the clocks weighted by mass does not need it. With $V = \sum_a Gm_a/|\mathbf x - \mathbf y_a|$, integrating
+by parts twice gives
+$$\sum_a m_a\hat X^{\rm TT}(\mathbf y_a) = \frac{1}{4\pi G}\int\hat W^{\rm TT}_{ij}\,\partial_iV\,\partial_jV\,d^3x
+ = 4\pi G\,Q(S, C_\times),\qquad \sum_a m_a\hat W^{\rm TT}_{ij}(\mathbf y_a)v_a^iv_a^j = 4\pi G\,Q(S, A).$$
+- **The first identity.** $\hat W^{\rm TT}$ is transverse, so one term goes. Each body's own field stress has no TT
+  part, so only the cross stress is left.
+- **What the sum needs.** It is built from model 5.3's own pieces: the kernel, $\alpha$ and $c_0$.
+- **A shift of the centre of mass** cancels in the sum, since $\sum_am_a\mathbf v_a = 0$.
+
+**What the study compares.** At a fixed orbital frequency, two things move the clocks' sum:
+- **At a fixed configuration,** the field changes the sum by $-8\pi G\,Q(S,A) - 16\pi G\,Q(S,C_\times)$.
+- **The orbit moves** under the field's force, which changes the sum by $\mu\Omega^2r\,\delta r$.
+
+| Mass share $X_1$ | At a fixed configuration | Orbit moved | Direct sum | First law (F2) |
+| --- | --- | --- | --- | --- |
+| 0.5 | −1.10938 | +0.10156 | −1.00781 | −1.00781 |
+| 0.2 or 0.8 | −0.69920 | +0.07040 | −0.62880 | −0.62880 |
+| 0.05 | −0.20357 | +0.02290 | −0.18066 | −0.18066 |
+
+Each figure is $\sum_am_a(z_a^{\rm GR} - z_a^{\rm alone})/(\mu x^3)$. For equal masses the first law's figure is
+$-129/128$.
+- **With quadrature:** the two agree to $4\times10^{-7}$ at the coarser resolution and $7\times10^{-8}$ at the finer one.
+- **With the exact $\alpha$ and $c_0$:** they agree to $4\times10^{-9}$, which is the finite difference's error.
+
+**What this does and does not show.**
+- **Why the sum agrees.** Written out, the direct sum is exactly $3H_{\rm TT}$ on the circle, whatever $\alpha$ and
+  $c_0$ are. That is the first law's statement $\sum_am_az_a = \mathcal M - 2\Omega J$, applied to the field's part,
+  so its agreement with F2 needs no further numerical luck.
+- **What it does confirm.** F1's clock formula, with $\hat W^{\rm TT}$ normalised from the field equation and not from
+  the Hamiltonian, gives the same clocks as the first law applied to $H_{\rm TT}$. The difference E2 attributes to
+  $\hat W^{\rm TT}$ and $\hat X^{\rm TT}$ is therefore all of Wilson and Mathews' difference, for the sum.
+- **Not shown: each body's own clock.** That needs $\hat X^{\rm TT}$ at one body, a nested integral, and the shift of
+  the centre of mass. At unequal masses the split between the bodies is not tested. At equal masses symmetry gives
+  each body half the sum, so there the test is complete: each clock differs by $129/512\,x^3$, as F2 says.
+- **Not shown: the model's own averaging,** which is still the rest of F4.
 
 ## Order and cost
 
