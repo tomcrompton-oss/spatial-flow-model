@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "whiteHorizon.prefs.json",
+  "config": "whiteHorizon.config.json"
+}

@@ -94,3 +94,7 @@ These pages answer questions that the main text does not need to ask.
 - **[One Time or Many](one-time-or-many.md)** *Dead end.* What goes wrong at a moving seam when the two sides' times don't agree.
 - **[The Step and the Geodesic](step-and-geodesic.md)** *Lookout.* Where the flow has curl, Part 1's procedure and the true path
   through flowing space part company.
+- **[A White Hole's Horizon](white-horizon.md)** *Open passage.* Part 6's measure gives a white hole the same
+  temperature as a black hole. But light piles up on a white hole's horizon instead of peeling away from it, and
+  what known physics finds there is a runaway, not a glow. A spinning black hole has a horizon of the same kind inside
+  it.

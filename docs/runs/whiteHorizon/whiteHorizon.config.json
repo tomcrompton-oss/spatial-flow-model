@@ -1,0 +1,147 @@
+{
+  "kind": "config",
+  "version": 1,
+  "results": [
+    {
+      "relative": "ray_from_3rs.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "t (rs/c) / log10 distance from the horizon (rs)": [
+          "#b5d4f4",
+          "solid",
+          "#b5d4f4"
+        ]
+      },
+      "selection": [
+        [
+          "t (rs/c)",
+          "log10 distance from the horizon (rs)"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    },
+    {
+      "relative": "ray_from_2rs.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "t (rs/c) / log10 distance from the horizon (rs)": [
+          "#5ea0e6",
+          "solid",
+          "#5ea0e6"
+        ]
+      },
+      "selection": [
+        [
+          "t (rs/c)",
+          "log10 distance from the horizon (rs)"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    },
+    {
+      "relative": "ray_from_1.5rs.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "t (rs/c) / log10 distance from the horizon (rs)": [
+          "#185fa5",
+          "solid",
+          "#185fa5"
+        ]
+      },
+      "selection": [
+        [
+          "t (rs/c)",
+          "log10 distance from the horizon (rs)"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    },
+    {
+      "relative": "ray_from_0.9rs.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "t (rs/c) / log10 distance from the horizon (rs)": [
+          "#f2b38a",
+          "solid",
+          "#f2b38a"
+        ]
+      },
+      "selection": [
+        [
+          "t (rs/c)",
+          "log10 distance from the horizon (rs)"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    },
+    {
+      "relative": "ray_from_0.6rs.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "t (rs/c) / log10 distance from the horizon (rs)": [
+          "#eb6834",
+          "solid",
+          "#eb6834"
+        ]
+      },
+      "selection": [
+        [
+          "t (rs/c)",
+          "log10 distance from the horizon (rs)"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    },
+    {
+      "relative": "ray_from_0.3rs.csv",
+      "visible": true,
+      "straight": false,
+      "ends": false,
+      "periapsis": false,
+      "apoapsis": false,
+      "styles": {
+        "t (rs/c) / log10 distance from the horizon (rs)": [
+          "#a8441b",
+          "solid",
+          "#a8441b"
+        ]
+      },
+      "selection": [
+        [
+          "t (rs/c)",
+          "log10 distance from the horizon (rs)"
+        ]
+      ],
+      "group": null,
+      "hiddenOrbits": []
+    }
+  ],
+  "selected": null,
+  "background": null,
+  "timeInterval": ""
+}

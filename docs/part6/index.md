@@ -162,3 +162,4 @@ finds that it glows for the same reason.
 
 !!! example "Going further"
     - [References: Hawking and Unruh radiation](../references/references.md#hawking-and-unruh-radiation): the original papers.
+    - [A White Hole's Horizon](../rabbit-holes/white-horizon.md): what Part 6's measure says about a white hole, where light piles up instead of peeling away.
