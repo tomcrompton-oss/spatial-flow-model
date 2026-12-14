@@ -441,16 +441,21 @@ body. The results, with the dropped term's computed value shown as a measure of 
 | (12, 8, 16) | (12, 12, 24) | 0.03065 ($-4\%$) | 0.00987 ($+23\%$) | $+0.0042$, $-0.0020$ |
 | (12, 8, 16) | (16, 16, 32) | 0.03001 ($-6\%$) | 0.01002 ($+25\%$) | $+0.0052$, $-0.0010$ |
 | (16, 12, 24) | (16, 16, 32) | 0.03355 ($+5\%$) | 0.00741 ($-7\%$) | $-0.0019$, $+0.0418$ |
+| (24, 16, 32) | (12, 12, 24) | 0.03141 ($-1.8\%$) | 0.00830 ($+3.7\%$) | $+0.0002$, $-0.0254$ |
 | split | | 0.032 | 0.008 | |
 
 The inner quadrature moves the answer by about $2\%$; the outer one is the limit. A breakdown by distance shows that
 the region within 0.3 of either body changes little between the outer resolutions, so the spread comes from the bulk
-between the bodies. Refining the outer grid moved both values from opposite sides towards the split. This is
-consistent with the split, but it is not yet a check to better than about $7\%$.
+between the bodies. Refining the outer grid makes both values swing about the split with shrinking
+amplitude: at body 1, $-6\%$, $+5\%$, $-1.8\%$; at body 2, $+25\%$, $-7\%$, $+3.7\%$. The finest run, at 110,592
+outer points, took about 10 hours. The cross piece therefore confirms the split to about $4\%$, which is the inner
+quadrature's own error of about $2\%$ plus what is left of the outer one. The dropped term's computed value stays
+large and erratic ($-0.025$ at body 2 in the finest run), which is why leaving it out by the argument above was
+needed.
 
 **Where this leaves F4a.** The velocity pieces confirm the split to $2\times10^{-4}$, including each body's singular
 own field. The cross piece is free of any term at the bodies by the argument above, and its quadrature approaches the
-split. The per-body clocks also match F2 exactly.
+split to about $4\%$, converging as the outer grid is refined. The per-body clocks also match F2 exactly.
 
 ## Order and cost
 
