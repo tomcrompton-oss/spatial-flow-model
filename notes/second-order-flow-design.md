@@ -2,7 +2,7 @@
 
 December 2026. A working note, not a website page. It follows step E of `notes/second-order-design.md`, which wrote
 down the flow's rule at the second order beyond Newton and checked it for one body in a tide. That step left the
-two-body case argued and not solved. This note plans the solve and records each step's results. Step F2 is done.
+two-body case argued and not solved. This note plans the solve and records each step's results. Steps F2 and F1 are done.
 
 ## What is open
 
@@ -62,7 +62,17 @@ truncation, and the solve has found something worth a section.
 ### F1: the rule's equations at the second order, in the model's variables (sympy)
 
 Write the metric in the model's form, $ds^2 = -c^2dT^2 + \gamma_{ij}(dx^i - u^idT)(dx^j - u^jdT)$. The spatial
-coordinates still need a choice at this order. The proposal is **space conformally flat, plus the carried field**:
+coordinates still need a choice at this order.
+
+**Correction (step F1).** The proposal below cannot work, and F1 uses another gauge. Step A of
+`notes/second-order-design.md` had already found that the model's first-order space, $(1 + 2U)\delta_{ij} - u_iu_j$, is
+not conformally flat where there is a tide. The free-fall slicing puts a part into space at the first order that no
+change of coordinates removes. So in the model's slicing space cannot be "conformally flat plus the carried field",
+since that would leave no room for the stretch across the flow. F1 keeps the harmonic spatial coordinates and changes
+only the time, so the model's space is general relativity's harmonic space seen on the free-fall slices. The
+original proposal follows, for the record.
+
+The proposal was **space conformally flat, plus the carried field**:
 $\gamma_{ij} = \psi^4\delta_{ij} + h^{\rm TT}_{ij}$. There are three reasons:
 - Without the field this is literally "space a rescaled flat space", which is how Part 5 describes Wilson and
   Mathews' approximation.
@@ -115,6 +125,16 @@ mode by mode (`studies/second_order_wave_grid.py`). In order:
 Every equation's residual is checked on the grid. Cost: several days.
 
 ### F4: the bodies, and the circle
+
+**A quicker first test (added after F1).** F1 found that, at each body, the flow alone's clock differs from general
+relativity's by $2\hat W^{\rm TT}_{ij}v^iv^j + 4\hat X^{\rm TT}$, read at the body with its own singular parts dropped.
+So the truncation can be tested before the whole of F4 is built:
+- **F4a.** Compute those two values at body 1 on a circle, on W6's grid with smeared bodies taken to zero width. Then
+  compare the result with F2's difference, $\tfrac18X_1(1 - X_1)^2(20 - X_1 - 18X_1^2 + 9X_1^3)\,x^3$, which is
+  $0.2520\,x^3$ for equal masses.
+
+If F4a agrees, the truncation is Wilson and Mathews' at this order, by a direct computation and not by argument. The
+rest of F4 then checks that the model's own averaging reads the clocks correctly.
 
 Each body's flow and space are averaged at the body. The averaging uses W6's method: smeared bodies taken to zero
 width through several widths, with the poles in $1/w$ taken away using their exact coefficients. W6 showed that this
@@ -215,6 +235,94 @@ bodies taken to zero width give Hadamard's finite part for the waves' source at 
 - **F4's target** is the table above. With the carried field, the general-relativity column; without it, the
   flow-alone column.
 
+## Step F1: what was found
+
+Built as `studies/second_order_flow_rule.py`. The run is `logs/modelChecks/secondOrderFlowRule_2026-12-14_14-53-52/`,
+with the output in `notes/review/scratch/second_order_flow_rule.txt`. It uses sympy, exactly, and takes about a
+minute and a half.
+
+**The gauge.** As the correction above says, conformally flat space plus the carried field is not available in the
+model's slicing. F1 changes only the time: $T = t + S(\mathbf x, t)/c$, with the spatial coordinates kept. The model's
+space is then general relativity's harmonic space seen on the free-fall slices. This is the first order's "space
+stretched across the flow", carried one order further. The study works at a point, with the harmonic potentials $V$,
+$V_i$, $\hat W_{ij}$, $\hat R_i$, $\hat X$ and the gradients of $S$ as symbols, counted in powers of $1/c$. All of
+it is algebra; no derivatives of the potentials are needed.
+
+**The free-fall time.** Lapse 1 is the statement that $T$ is the free-fall time:
+$g^{\mu\nu}\partial_\mu(cT)\,\partial_\nu(cT) = -1$. With $\partial_iS = a_i/c + b_i/c^3 + c_i/c^5$ and
+$\partial_{ct}S = p/c^2 + q/c^4 + r/c^6$, order by order:
+- $c^{-2}$: $\tfrac12|\mathbf a|^2 - p = V$. This is Bernoulli's equation, the model's ball law $u^2/2 = \Phi$.
+- $c^{-4}$: fixes $\mathbf a\cdot\mathbf b$ from $V$, $V_i$ and the lower orders.
+- $c^{-6}$: fixes $\mathbf a\cdot\mathbf c$, and holds $V$, $V_i$, $\hat W_{ij}$, $\hat R_i$ and $\hat X$. Each enters
+  once: $-4\hat W_{ij}a_ia_j$ and $-8\hat X$.
+
+The study checks that this equation is exactly what makes the transformed metric's lapse 1.
+
+**The flow and space.** With the rates $p$, $q$ and $r$ eliminated by the free-fall equation:
+$$\frac{u_i}{c} = -\frac{a_i}{c} + \frac{2Va_i + 4V_i - b_i}{c^3}
+ + \frac{8\hat R_i - 2V^2a_i - 4VV_i + 2Vb_i + 2V_i|\mathbf a|^2 + 4\hat W_{ij}a_j - c_i}{c^5}$$
+$$\gamma_{ij} = \delta_{ij} + \frac{2V\delta_{ij} - a_ia_j}{c^2} + \frac{4\hat W_{ij} + \dots}{c^4}$$
+The $c^{-4}$ part of $\gamma$ holds $V$, $V_i$ and $\hat W$, and $\hat W$ enters additively as $4\hat W_{ij}$, as step A
+found. The flow at $c^{-5}$ holds $\hat W$ directly and through $\mathbf c$, and it holds $\hat X$ through
+$\mathbf c$.
+
+**The clock.** For a body moving at $\mathbf v$, the model's clock is $(d\tau/dT)^2 = 1 - \gamma_{ij}w^iw^j/c^2$, with
+$\mathbf w = \mathbf v - \mathbf u$. It equals general relativity's $(d\tau/dt)^2(dt/dT)^2$ exactly, once the free-fall
+equation holds; the study finds the difference is 0. The rate $dT/dt = 1 + \partial_{ct}S + \mathbf v\cdot\nabla S/c$
+along a path is 1 along each body on a circle, because the configuration turns rigidly and $S$ is fixed in the
+turning frame. So the model's redshift at a body is $\sqrt{1 - \gamma_{ij}w^iw^j/c^2}$ read there, and to reach $x^3$
+it needs $\gamma$ to $c^{-4}$ and $\mathbf u$ to $c^{-5}$.
+
+**The flow alone's clock.** In the model's variables, the flow alone replaces $\hat W$ with $\hat W - \hat W^{\rm TT}$
+and $\hat X$ with $\hat X - \hat X^{\rm TT}$ (step E2), with the free-fall equation kept. The study finds that the
+change in $(d\tau/dT)^2$ is exactly $4\hat W^{\rm TT}_{ij}v^iv^j + 8\hat X^{\rm TT} - 2\mathbf v\cdot\delta\mathbf c$:
+- **The inflow drops out.** Every term in $\mathbf a$, the singular inflow near each body, cancels between space, the
+  flow and the free-fall equation.
+- **The last term goes on a circle.** $\mathbf v\cdot\delta\mathbf c$ is the change in the rate $dT/dt$, less the
+  change in $\partial_{ct}S$. Along a body on a circle the rate is 1 with or without the field, so it cancels there.
+
+So, at each body,
+$$z^{\rm alone} - z^{\rm GR} = 2\hat W^{\rm TT}_{ij}v^iv^j + 4\hat X^{\rm TT},$$
+the same as in harmonic time, where $g_{ij}$ loses $4\hat W^{\rm TT}/c^4$ and $g_{00}$ loses $8\hat X^{\rm TT}/c^6$.
+This is what F4a computes.
+
+**The model's averaging and the clock.** This part is argued, not computed. The model reads each body's clock as the
+finite part at the body of $\sqrt{1 - \gamma w w}$, and general relativity reads it as the finite part of
+$\sqrt{-g_{\mu\nu}v^\mu v^\nu}$. The two expressions are equal at every point, divided by the rate $dT/dt$. A finite
+part of a quotient need not be the quotient of the finite parts, so the rate's form near the body matters:
+- **Near a body,** the free-fall offset is $S = \mathbf V_b\cdot\boldsymbol\xi + S_E(|\boldsymbol\xi|)$ plus the other
+  body's tide, which enters as $r^{7/2}$ at $c^{-1}$ (`studies/binary_model_time.py`) and as $r^{3/2}$ at $c^{-5}$
+  (E1).
+- **Its singular part moves with the body.** So the rate is $1 + \mathbf a_b\cdot\boldsymbol\xi/c^2 + O(r^{1/2})$ near
+  the body.
+- **What that leaves.** The odd term averages to zero against the clock's even singular terms. A product that is even
+  and finite needs $(\mathbf a_b\cdot\boldsymbol\xi)^2$ against $m^2/r^2$, which is of order $c^{-8}$, beyond this
+  step.
+- **The Newtonian check.** The finite part of $|\mathbf u_{\rm self}|^2 = 2m/r + 2E$ at the body is $2E$, with
+  $E = U_{\rm other} + V_b^2/2$. That gives $z = 1 - U_{\rm other} - v^2/2$, general relativity's Newtonian clock.
+
+**The seams** do not reach the finite part at this order. The other body's influence on $S$ near a body vanishes
+there, as $r^{3/2}$ or faster, so the seam between the two bodies' flows is felt only at a distance.
+
+**What the rule's equations are, at this order.** In this gauge the model's rule is:
+- the free-fall equation above, which is the ball law at the first order and holds $\hat X$ at the second;
+- the harmonic potentials' Poisson equations;
+- the time change itself.
+
+The jobs "the Hamiltonian constraint fixes space's scale" and "the momentum constraint fixes the flow's curl" are
+held inside the potentials. $V$ and $V_i$ have compact sources and closed forms. $\hat W$, $\hat R_i$ and $\hat X$
+have sources outside the bodies and need Poisson solves. Of these, only $\hat W^{\rm TT}$ and the $\hat X^{\rm TT}$
+that it makes separate the flow alone from general relativity.
+
+**What F1 changes in the plan.**
+- **The gauge.** Conformally flat space plus the carried field is dropped. Harmonic space on the free-fall slices
+  replaces it.
+- **F3 is smaller.** The flow alone's difference needs only $\hat W^{\rm TT}$ and $\hat X^{\rm TT}$ at each body, not
+  every field on the grid.
+- **F4a comes first,** before the full motion.
+- **Not checked numerically:** the argument about the finite part of the quotient. F4, which reads the clocks from the
+  model's own smeared fields, checks it.
+
 ## Order and cost
 
 F2, then F1, then F3 and F4 together. That is about two weeks in all, most of it F3 and F4. F1 and F2 are worth doing
@@ -226,10 +334,10 @@ the energy in the truncated theory.
 - **Whether the first law holds for the truncation.** F2 found that it holds for both Hamiltonians, and that for
   general relativity the metric's redshift is $\partial H/\partial m_1$. For the flow alone that equality is argued
   (F2), not computed. F4 tests it.
-- **The seams.** The plan assumes that the seams between the bodies do not reach the finite part at each body at this
-  order. F1 should check it.
-- **The spatial gauge.** Conformally flat space plus the carried field is proposed. The redshift does not depend on
-  this choice, but the equations' form does, and so does how close they stay to the model's first-order wording.
+- **The seams.** F1 argues that they do not reach the finite part at each body at this order: the other body's part
+  of the free-fall offset vanishes at the body as $r^{3/2}$ or faster. This is not computed for two bodies.
+- **The spatial gauge.** Settled by F1: harmonic space seen on the free-fall slices. Conformally flat space plus the
+  carried field is not available in the model's slicing.
 
 ## The website, when it is done
 

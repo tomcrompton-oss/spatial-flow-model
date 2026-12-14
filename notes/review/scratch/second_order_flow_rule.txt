@@ -1,0 +1,48 @@
+step F1 (notes/second-order-flow-design.md): the model's free-fall time, flow, space and clocks at the second order, from the harmonic metric, exactly
+
+LAPSE 1: the free-fall time's equation, g^{mu nu} d_mu(cT) d_nu(cT) + 1 = 0, order by order (a, b, c: the gradients of S at eps, eps^3, eps^5; p, q, r its rate at eps^2, eps^4, eps^6):
+  eps^2: -2*V + a_x**2 + a_y**2 + a_z**2 - 2*p = 0
+  eps^4: -2*V**2 - 2*V*a_x**2 - 2*V*a_y**2 - 2*V*a_z**2 - 4*V*p - 8*V_x*a_x - 8*V_y*a_y - 8*V_z*a_z + 2*a_x*b_x + 2*a_y*b_y + 2*a_z*b_z - p**2 - 2*q = 0
+  eps^6: -16*R_x*a_x - 16*R_y*a_y - 16*R_z*a_z - 4*V**3/3 + 2*V**2*a_x**2 + 2*V**2*a_y**2 + 2*V**2*a_z**2 - 4*V**2*p - 4*V*a_x*b_x - 4*V*a_y*b_y - 4*V*a_z*b_z - 2*V*p**2 - 4*V*q + 8*V_x**2 - 8*V_x*a_x*p - 8*V_x*b_x + 8*V_y**2 - 8*V_y*a_y*p - 8*V_y*b_y + 8*V_z**2 - 8*V_z*a_z*p - 8*V_z*b_z - 4*W_xx*a_x**2 - 8*W_xy*a_x*a_y - 8*W_xz*a_x*a_z - 4*W_yy*a_y**2 - 8*W_yz*a_y*a_z - 4*W_zz*a_z**2 - 8*X + 2*a_x*c_x + 2*a_y*c_y + 2*a_z*c_z + b_x**2 + b_y**2 + b_z**2 - 2*p*q - 2*r = 0
+
+THE FLOW, u^i/c, order by order (x component; the others alike):
+  eps^1: -a_x
+  eps^3: 4*V*a_x + 4*V_x - a_x**3 - a_x*a_y**2 - a_x*a_z**2 + 2*a_x*p - b_x
+  eps^5: 8*R_x - 8*V**2*a_x - 8*V*V_x + 8*V*a_x**3 + 8*V*a_x*a_y**2 + 8*V*a_x*a_z**2 - 8*V*a_x*p + 4*V*b_x + 12*V_x*a_x**2 + 4*V_x*a_y**2 + 4*V_x*a_z**2 - 4*V_x*p + 8*V_y*a_x*a_y + 8*V_z*a_x*a_z + 4*W_xx*a_x + 4*W_xy*a_y + 4*W_xz*a_z - a_x**5 - 2*a_x**3*a_y**2 - 2*a_x**3*a_z**2 + 4*a_x**3*p - 3*a_x**2*b_x - a_x*a_y**4 - 2*a_x*a_y**2*a_z**2 + 4*a_x*a_y**2*p - 2*a_x*a_y*b_y - a_x*a_z**4 + 4*a_x*a_z**2*p - 2*a_x*a_z*b_z - 3*a_x*p**2 + 2*a_x*q - a_y**2*b_x - a_z**2*b_x + 2*b_x*p - c_x
+
+SPACE, gamma_ij, order by order (xx and xy components):
+  eps^2: xx 2*V - a_x**2;  xy -a_x*a_y
+  eps^4: xx 2*(V**2 + V*a_x**2 + 4*V_x*a_x + 2*W_xx + a_x**2*p - a_x*b_x);  xy 2*V*a_x*a_y + 4*V_x*a_y + 4*V_y*a_x + 4*W_xy + 2*a_x*a_y*p - a_x*b_y - a_y*b_x
+
+check: g'^00 + 1 against the free-fall equation's left side: difference 0
+check: the model's clock, 1 - gamma_ij w^i w^j, against general relativity's (d tau/dt)^2 (dt/dT)^2, with the free-fall equation used: difference 0
+
+THE CLOCK in the model's terms: (d tau/dT)^2 = 1 - gamma_ij w^i w^j/c^2, w = v - u, with the free-fall rate dT/dt = 1 + sigma + s.v/c along the path. the redshift through x^3 needs:
+  u to eps^5 (the c_i, fixed at eps^6 by the free-fall equation, which holds X), gamma to eps^4 (which holds W)
+  on a circle with the configuration turning rigidly, the offset S is fixed in the turning frame, so dT/dt = 1 along each body and z_a = d tau/dT = sqrt(1 - gamma w w) at the body
+
+THE FLOW, with the free-fall equation used for the rates p, q, r (x component):
+  eps^1: -a_x
+  eps^3: 2*V*a_x + 4*V_x - b_x
+  eps^5: 8*R_x - 2*V**2*a_x - 4*V*V_x + 2*V*b_x + 2*V_x*a_x**2 + 2*V_x*a_y**2 + 2*V_x*a_z**2 + 4*W_xx*a_x + 4*W_xy*a_y + 4*W_xz*a_z - c_x
+SPACE, likewise (xx, xy):
+  eps^2: xx 2*V - a_x**2;  xy -a_x*a_y
+  eps^4: xx 2*V**2 + 8*V_x*a_x + 4*W_xx + a_x**4 + a_x**2*a_y**2 + a_x**2*a_z**2 - 2*a_x*b_x;  xy 4*V_x*a_y + 4*V_y*a_x + 4*W_xy + a_x**3*a_y + a_x*a_y**3 + a_x*a_y*a_z**2 - a_x*b_y - a_y*b_x
+
+WHAT ENTERS (the potentials in each order of u and gamma, after the free-fall equation fixes p, q, r):
+  u at eps^1: none (only the gradients of S)
+  u at eps^3: V, V_i
+  u at eps^5: V, V_i, W_ij, R_i
+  gamma_xx at eps^2: V
+  gamma_xx at eps^4: V, V_i, W_ij
+  gamma_xy at eps^2: none (only the gradients of S)
+  gamma_xy at eps^4: V_i, W_ij
+  the free-fall equation at eps^2: V
+  the free-fall equation at eps^4: V, V_i
+  the free-fall equation at eps^6: V, V_i, W_ij, R_i, X
+
+THE FLOW ALONE (W -> W - W^TT, X -> X - X^TT): W enters space at eps^4 additively and the free-fall equation at eps^6 through g^ij; X enters the free-fall equation at eps^6 only. so removing them changes gamma at eps^4 by -4 W^TT and the flow at eps^5, directly (+4 W_ij a_j) and through c_i, and nothing at lower order
+  check: d gamma_xy/d W_xy at eps^4 = 4; d(free-fall eq at eps^6)/dX = -8
+
+THE FLOW ALONE'S CLOCK. with W -> W - W^TT, X -> X - X^TT and the free-fall equation kept, the change in (d tau/dT)^2 at eps^6, less 4 W^TT_ij v^i v^j + 8 X^TT - 2 v.dc: 0
+  so the inflow a drops out, and z_alone - z_GR = 2 W^TT_ij v^i v^j + 4 X^TT - v.dc at each point. on a circle the offset S is fixed in the turning frame along the body, so the rate dT/dt is 1 there with or without the field, and -v.dc is the change in sigma, which cancels it: at the body, z_alone - z_GR = 2 W^TT_ij v^i v^j + 4 X^TT, as in harmonic time (there: g_ij loses 4 W^TT/c^4 and g_00 loses 8 X^TT/c^6)
