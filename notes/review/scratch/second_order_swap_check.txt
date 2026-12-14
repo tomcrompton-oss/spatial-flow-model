@@ -48,3 +48,39 @@ probe: W^TT of Cx near body 1 (X1 = 0.2), crossField at y1 + rho n, components x
   n = y: rho 0.05 [-0.113 0.057 0.0005 0]; 0.01 [-0.1147 0.0576 0.0034 0]; 0.002 [-0.1147 0.0575 0.003 0]
   n = x: rho 0.05 [-0.1143 0.0569 0 0]; 0.01 [-0.1117 0.0559 0 0]; 0.002 [-0.111 0.0556 0 0]
   the limit at the body depends on the direction
+F4a's split of X^TT between the bodies, checked by quadrature. X1 = 0.20, unit separation, Omega = 1
+CROSS PIECE (W^TT of Cx by quadrature at each point): X_Cx(y_a), direct against the split
+  outer quadrature {'nr': 12, 'nt': 8, 'nphi': 16}
+  outer points: 13824; each needs a quadrature of its own (inner {'nr': 16, 'nt': 16, 'nphi': 32})
+  the field at the outer points took 1807 s
+    at body 1: the other body's potential gives +0.030013; its own (exactly 0, left out) computes as +0.005199
+    at body 2: the other body's potential gives +0.010017; its own (exactly 0, left out) computes as -0.001021
+    X_Cx(y1): direct +0.030013, split +0.032000, difference -1.99e-03 (-6.21%)
+    X_Cx(y2): direct +0.010017, split +0.008000, difference +2.02e-03 (25.22%)
+    m1 X_Cx(y1) - m2 X_Cx(y2): -2.01e-03 (split: 0)
+no integrator or step: quadrature only, at the resolutions shown
+written to logs/modelChecks/secondOrderSwapCheck_2026-12-14_19-51-32
+F4a's split of X^TT between the bodies, checked by quadrature. X1 = 0.20, unit separation, Omega = 1
+CROSS PIECE (W^TT of Cx by quadrature at each point): X_Cx(y_a), direct against the split
+  outer quadrature {'nr': 16, 'nt': 12, 'nphi': 24}
+  outer points: 41472; each needs a quadrature of its own (inner {'nr': 16, 'nt': 16, 'nphi': 32})
+  the field at the outer points took 5764 s
+    at body 1: the other body's potential gives +0.033547; its own (exactly 0, left out) computes as -0.001912
+    at body 2: the other body's potential gives +0.007412; its own (exactly 0, left out) computes as +0.041821
+    X_Cx(y1): direct +0.033547, split +0.032000, difference +1.55e-03 (4.83%)
+    X_Cx(y2): direct +0.007412, split +0.008000, difference -5.88e-04 (-7.35%)
+    m1 X_Cx(y1) - m2 X_Cx(y2): +7.80e-04 (split: 0)
+no integrator or step: quadrature only, at the resolutions shown
+written to logs/modelChecks/secondOrderSwapCheck_2026-12-14_20-21-40
+F4a's split of X^TT between the bodies, checked by quadrature. X1 = 0.20, unit separation, Omega = 1
+CROSS PIECE (W^TT of Cx by quadrature at each point): X_Cx(y_a), direct against the split
+  outer quadrature {'nr': 12, 'nt': 8, 'nphi': 16}
+  outer points: 13824; each needs a quadrature of its own (inner {'nr': 12, 'nt': 12, 'nphi': 24})
+  the field at the outer points took 599 s
+    at body 1: the other body's potential gives +0.030652; its own (exactly 0, left out) computes as +0.004175
+    at body 2: the other body's potential gives +0.009868; its own (exactly 0, left out) computes as -0.002009
+    X_Cx(y1): direct +0.030652, split +0.032000, difference -1.35e-03 (-4.21%)
+    X_Cx(y2): direct +0.009868, split +0.008000, difference +1.87e-03 (23.36%)
+    m1 X_Cx(y1) - m2 X_Cx(y2): -1.76e-03 (split: 0)
+no integrator or step: quadrature only, at the resolutions shown
+written to logs/modelChecks/secondOrderSwapCheck_2026-12-14_21-59-48

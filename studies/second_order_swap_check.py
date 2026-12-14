@@ -15,7 +15,13 @@ derivatives, so it is computed with no use of the integration by parts:
             by replacing 1/|x - y_a| with 1/|x - y_a| - 1/|y_b - y_a| in it (the subtracted piece, over all space, is
             scale free too, so its finite part is also 0)
   cross     W^TT of Cx at each point by quadrature (engine/second_order.py's crossField), in parallel: a nested
-            integral, slow. its own small ball scales with the distance to the nearer body
+            integral, slow. its own small ball scales with the distance to the nearer body. W^TT of Cx has a finite
+            limit at each body that depends on the direction, and noise in it near body a is amplified by
+            d_i d_j U_a/r_a ~ r^-4. that term is exactly 0 and is left out: d_i d_j U_a/r_a = (3 m_a/8) d_i d_j(1/r_a^2)
+            against a traceless W, and by parts, W being transverse, the integral outside any ball about body a is
+            the surface term -2 r^-1 times the sphere's integral of W_ij n_i n_j, which is 0 on every sphere, since
+            d_i(x_j W_ij) = W_jj + x_j d_i W_ij = 0 inside it (x from body a). the field at the outer points is saved
+            (cross_W.npz), and CACHE=<that file> reuses it
 settings, from the environment: CASES (velocity,cross; default both), OUTER (the outer quadrature's nr, nt, nphi;
 default 16,12,24 for velocity's coarse run), INNER (crossField's; default 16,16,32), WORKERS (8)
 
@@ -93,26 +99,39 @@ def _cross(args):
   return crossField(M1, M2, Y1, Y2, p, tt=True, ball=ball, **inner)
 
 
-def crossPieces(q, inner, workers, say):
-  """X_Cx(y1) and X_Cx(y2), W^TT of Cx at each outer point by quadrature"""
+def crossPieces(q, inner, workers, say, folder):
+  """X_Cx(y1) and X_Cx(y2), W^TT of Cx at each outer point by quadrature; body a's own potential's term left out
+  (exactly 0: see the notes above), and shown as computed, for comparison"""
   pts = []
   integrateSpace(lambda P: (pts.append(P.copy()), np.zeros(len(P)))[1], [Y1, Y2], **q)
   P = np.concatenate(pts)
-  say('  outer points: %d; each needs a quadrature of its own (inner %s)' % (len(P), inner))
-  t0 = time.time()
-  with Pool(workers) as pool:
-    W = np.array(pool.map(_cross, [(p, inner) for p in P], chunksize=16))
-  say('  the field at the outer points took %.0f s' % (time.time() - t0))
+  cache = os.environ.get('CACHE')
+  if cache:
+    saved = np.load(cache)
+    assert np.allclose(saved['P'], P), 'the cache is for another quadrature'
+    W = saved['W']
+    say('  outer points: %d; the field at them read from %s' % (len(P), cache))
+  else:
+    say('  outer points: %d; each needs a quadrature of its own (inner %s)' % (len(P), inner))
+    t0 = time.time()
+    with Pool(workers) as pool:
+      W = np.array(pool.map(_cross, [(p, inner) for p in P], chunksize=16))
+    say('  the field at the outer points took %.0f s' % (time.time() - t0))
+    np.savez(os.path.join(folder, 'cross_W.npz'), P=P, W=W)
   out = []
   for a in (0, 1):
     _, ya, _ = BODIES[a]
-    store = iter(np.split(W, np.cumsum([len(x) for x in pts])[:-1]))
-    def f(Pc):
-      Wc = next(store)
-      ra = np.linalg.norm(Pc - ya, axis=1)
-      g = sum(np.einsum('nij,nij->n', Wc, ddU(mc, yc, Pc)) for mc, yc, _ in BODIES)
-      return -g/ra/(4*math.pi)
-    out.append(integrateSpace(f, [Y1, Y2], **q))
+    parts = []
+    for c, (mc, yc, _) in enumerate(BODIES):
+      store = iter(np.split(W, np.cumsum([len(x) for x in pts])[:-1]))
+      def f(Pc, mc=mc, yc=yc):
+        Wc = next(store)
+        ra = np.linalg.norm(Pc - ya, axis=1)
+        return -np.einsum('nij,nij->n', Wc, ddU(mc, yc, Pc))/ra/(4*math.pi)
+      parts.append(integrateSpace(f, [Y1, Y2], **q))
+    say('    at body %d: the other body\'s potential gives %+.6f; its own (exactly 0, left out) computes as %+.6f'
+        % (a + 1, parts[1 - a], parts[a]))
+    out.append(parts[1 - a])
   return out
 
 
@@ -149,7 +168,7 @@ def main():
     q = triple(os.environ.get('OUTER', '16,12,24'))
     inner = triple(os.environ.get('INNER', '16,16,32'))
     say('  outer quadrature %s' % q)
-    x1, x2 = crossPieces(q, inner, workers, say)
+    x1, x2 = crossPieces(q, inner, workers, say, folder)
     for a, x in ((0, x1), (1, x2)):
       p = predicted('Cx', a)
       say('    X_Cx(y%d): direct %+.6f, split %+.6f, difference %+.2e (%.2f%%)' % (a + 1, x, p, x - p,

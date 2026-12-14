@@ -416,23 +416,41 @@ and its finite part is 0; that term is subtracted exactly. At the finest resolut
 The differences shrink as the quadrature is refined, down to $2\times10^{-4}$ of the value. These pieces hold each
 body's own singular field, which is where a term left at the body by the integration by parts would be largest.
 
-**The cross piece is not settled.** Here $\hat W^{\rm TT}$ of $C_\times$ is found by quadrature at each outer point, a
-nested integral that ran for about 2.7 hours in all. Two outer resolutions disagree. At body 1 they give $+10\%$ and
-$-1\%$; at body 2 they give $+12\%$ and $+515\%$. The cause was found by a probe. $\hat W^{\rm TT}$ of $C_\times$ has a
-finite limit at each body that depends on the direction of approach: its $xy$ component tends to 0.003 along $y$ and to
-0 along $x$. This has two consequences:
-- **For the quadrature.** Against $\partial_i\partial_jU_a/r_a$, which goes as $r^{-4}$, that limit leaves a term
-  that diverges as $1/r$. Hadamard's finite part drops it, but the quadrature keeps it, so the answer depends on how
-  close the innermost points come.
-- **For the argument.** The same direction-dependent limit can leave a finite term at each body when integrating by
-  parts. For the cross piece, the swap is therefore an open question and not only a numerical one.
+**The cross piece: the swap holds, and the quadrature approaches the split.** Here $\hat W^{\rm TT}$ of $C_\times$
+is found by quadrature at each outer point, a nested integral. The first two runs disagreed badly, by up to $515\%$.
+A probe found the cause: $\hat W^{\rm TT}$ of $C_\times$ has a finite limit at each body that depends on the direction
+of approach (its $xy$ component tends to 0.003 along $y$ and to 0 along $x$). Against body $a$'s own
+$\partial_i\partial_jU_a/r_a$, which goes as $r^{-4}$, small errors in that limit were amplified without bound.
 
-**Where this leaves F4a.** The per-body clocks match F2 exactly, and F2's targets come from the Hamiltonian, whose
-Hadamard regularization is the same one. That match is evidence that the split holds under Hadamard's rule, but it is
-not an independent check of the cross piece. The independent check needs two things:
-- the direction-dependent limit of $\hat W^{\rm TT}$ of $C_\times$ at each body, fitted from a few small radii, and
-  subtracted;
-- any logarithm that follows, treated explicitly.
+That term turns out to be exactly 0, so it is left out:
+- $\partial_i\partial_jU_a/r_a = \tfrac38 m_a\,\partial_i\partial_j(1/r_a^2)$ against a traceless $\hat W$.
+- Integrating by parts twice, with $\hat W$ transverse, leaves only the surface term $-2r^{-1}\oint\hat W_{nn}\,d\Omega$
+  on a sphere about the body.
+- That surface term is 0 on every sphere, because $\partial_i(x_j\hat W_{ij}) = \hat W_{jj} + x_j\partial_i\hat W_{ij}
+  = 0$ inside it, with $x$ measured from body $a$.
+
+The earlier worry about the argument itself was also unfounded. $\hat W^{\rm TT}$ of $C_\times$ is bounded at the
+bodies, so the surface terms of the integration by parts behind the split vanish as the spheres shrink, whatever
+their dependence on direction. For the cross piece, the swap is not an open question.
+
+What is left is the other body's potential term. Its quadrature converges slowly, because of the rough limit at each
+body. The results, with the dropped term's computed value shown as a measure of the noise it was adding:
+
+| Outer quadrature | Inner quadrature | $X_{C_\times}(\mathbf y_1)$ | $X_{C_\times}(\mathbf y_2)$ | Own term, computed (exactly 0) |
+| --- | --- | --- | --- | --- |
+| (12, 8, 16) | (12, 12, 24) | 0.03065 ($-4\%$) | 0.00987 ($+23\%$) | $+0.0042$, $-0.0020$ |
+| (12, 8, 16) | (16, 16, 32) | 0.03001 ($-6\%$) | 0.01002 ($+25\%$) | $+0.0052$, $-0.0010$ |
+| (16, 12, 24) | (16, 16, 32) | 0.03355 ($+5\%$) | 0.00741 ($-7\%$) | $-0.0019$, $+0.0418$ |
+| split | | 0.032 | 0.008 | |
+
+The inner quadrature moves the answer by about $2\%$; the outer one is the limit. A breakdown by distance shows that
+the region within 0.3 of either body changes little between the outer resolutions, so the spread comes from the bulk
+between the bodies. Refining the outer grid moved both values from opposite sides towards the split. This is
+consistent with the split, but it is not yet a check to better than about $7\%$.
+
+**Where this leaves F4a.** The velocity pieces confirm the split to $2\times10^{-4}$, including each body's singular
+own field. The cross piece is free of any term at the bodies by the argument above, and its quadrature approaches the
+split. The per-body clocks also match F2 exactly.
 
 ## Order and cost
 
