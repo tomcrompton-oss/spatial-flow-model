@@ -171,7 +171,7 @@ and $z = 2\sqrt{2GMr}/\kappa$. The study checks that it solves the wave equation
 better. It carries no space in or out, and it is finite at the centre, where each stream on its own is not. Its
 density falls to nothing on a set of shells round the body. Two Flows at Once listed outward flows among the
 things it had not done, and this is the simplest case of one. It stands still in the static time, the average of
-the two streams' times, which round a body at rest is general relativity's harmonic time
+the two flows' times, which round a body at rest is general relativity's harmonic time
 ([The Waves and Harmonic Time](waves-harmonic-time.md)).
 
 **Weight closes the streams into a halo.** A standing wave round a bare body still has the density of Two Flows

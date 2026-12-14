@@ -475,6 +475,10 @@
    "text": "Rotation in a flow: its curl. A flow with no swirl is the slope of a single potential."
   },
   {
+   "term": "stream",
+   "text": "A flow with an amount added: a density, so that it carries a certain amount through each square metre every second. Several streams can share a place and pass through each other, where the model's single flow cannot."
+  },
+  {
    "term": "Schwarzschild radius",
    "text": "2GM/c²: the distance from a body at which space flows in at the speed of light."
   },

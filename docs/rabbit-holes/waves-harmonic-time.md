@@ -6,7 +6,7 @@
     - The two waves are measured against one clock, the clocks held still. For bodies at rest that clock gives general relativity's harmonic time, so the waves are drawn on harmonic time.
     - The fringes, and so the seams, lie where the two streams' clocks differ by fixed amounts. Harmonic time cancels out of them.
     - A flow's own time is never harmonic near a body, because the clocks that keep it crowd together as they fall. A stream's density grows along each falling clock at exactly the rate by which the flow's time fails the harmonic rule.
-    - For one body, harmonic time is the average of the inward flow's time and the outward flow's. Added as waves, the two flows make the standing wave of [Streams That Cross](crossing-streams.md), which carries no space in or out.
+    - For one body, harmonic time is the average of the inward flow's time and the outward flow's. Added as waves, the two streams make the standing wave of [Streams That Cross](crossing-streams.md), which carries no space in or out.
     - None of this fixes the waves' constant, and like the rest of the wave picture it has been worked out only for bodies at rest.
 
 This page is worked out from the equations of [The Streams as Waves](waves-equation.md). Nothing on it has been run.
@@ -27,9 +27,9 @@ own falling clocks and so its own phase, but both phases are counted from the sa
 For bodies at rest, the time of the clocks held still is the static time $t$
 ([Clocks and Coordinates](../explanatory-notes/clocks-and-coordinates.md)), and that is general relativity's
 harmonic time. The rule for a harmonic time is that it obeys the wave equation, and the static time does so simply:
-nothing changes with it, and nothing in the metric joins time to space. So the two waves are the two flows' times,
-each written as its lead over one harmonic time. Both stand still in that time, because a thing that falls from rest
-far away has no energy to spare. The shared clock is what makes the two flows into one steady pattern.
+nothing changes with it, and nothing in the metric joins time to space. So the two waves' phases are the two flows'
+times, each written as its lead over one harmonic time. Both stand still in that time, because a thing that falls from
+rest far away has no energy to spare. The shared clock is what makes the two streams into one steady pattern.
 
 The seam picture needs no shared clock. It keeps one flow's time in each region, and the seam is where it changes
 from one to the other.
@@ -65,8 +65,8 @@ exactly the average of the two flows' times.
 
 The waves say the same. [Streams That Cross](crossing-streams.md#the-two-streams-as-waves) adds the wave of the inward
 stream to the same wave run backwards, and gets one wave that stands still. It carries no space in or out, so it
-describes space at rest, and the clocks it goes with are the clocks held still. For one body, harmonic time is the
-two flows at once, one in and one out, with nothing moving on balance.
+describes space at rest, and the clocks it goes with are the clocks held still. For one body, harmonic time is the time
+of the two streams kept at once, one in and one out, with nothing moving on balance.
 
 ## The working, for those who want it
 

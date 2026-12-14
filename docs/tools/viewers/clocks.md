@@ -134,7 +134,7 @@ stretch at a low rate takes up only a little of the face.
 
 A clock does not have to move to be shown. A result whose path stays at one place is drawn as a clock at that
 place. In the player below, three clocks are held still at 1.25, 3 and 8 Schwarzschild radii from the same black
-hole, while the rings of falling space stream in past them.
+hole, while the rings of falling space sweep in past them.
 
 <iframe src="../../../viewer/index.html?player&run=../runs/clocks/held.full.json" width="100%" height="520" loading="lazy" title="Three clocks held still near a black hole, with space falling in past them"></iframe>
 
