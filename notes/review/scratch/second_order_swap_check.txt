@@ -1,0 +1,50 @@
+F4a's split of X^TT between the bodies, checked by quadrature. X1 = 0.20, unit separation, Omega = 1
+
+VELOCITY PIECES (W^TT of A_b closed): X_{A_b}(y_a), direct against the split
+  outer quadrature {'nr': 24, 'nt': 16, 'nphi': 32}
+    X_A1(y1): direct +0.01913395, split +0.01920000, difference -6.60e-05
+    X_A1(y2): direct +0.00480317, split +0.00480000, difference +3.17e-06
+    X_A2(y1): direct +0.00482974, split +0.00480000, difference +2.97e-05
+    X_A2(y2): direct +0.00121585, split +0.00120000, difference +1.58e-05
+  outer quadrature {'nr': 48, 'nt': 24, 'nphi': 48}
+    X_A1(y1): direct +0.01920549, split +0.01920000, difference +5.49e-06
+    X_A1(y2): direct +0.00480068, split +0.00480000, difference +6.76e-07
+    X_A2(y1): direct +0.00479293, split +0.00480000, difference -7.07e-06
+    X_A2(y2): direct +0.00119833, split +0.00120000, difference -1.67e-06
+  outer quadrature {'nr': 96, 'nt': 32, 'nphi': 64}
+    X_A1(y1): direct +0.01920356, split +0.01920000, difference +3.56e-06
+    X_A1(y2): direct +0.00480015, split +0.00480000, difference +1.49e-07
+    X_A2(y1): direct +0.00479800, split +0.00480000, difference -2.00e-06
+    X_A2(y2): direct +0.00119911, split +0.00120000, difference -8.87e-07
+
+no integrator or step: quadrature only, at the resolutions shown
+
+F4a's split of X^TT between the bodies, checked by quadrature. X1 = 0.20, unit separation, Omega = 1
+
+CROSS PIECE (W^TT of Cx by quadrature at each point): X_Cx(y_a), direct against the split
+  outer quadrature {'nr': 12, 'nt': 8, 'nphi': 16}
+  outer points: 13824; each needs a quadrature of its own (inner {'nr': 16, 'nt': 16, 'nphi': 32})
+  the field at the outer points took 1519 s
+    X_Cx(y1): direct +0.035212, split +0.032000, difference +3.21e-03 (10.04%)
+    X_Cx(y2): direct +0.008997, split +0.008000, difference +9.97e-04 (12.46%)
+    m1 X_Cx(y1) - m2 X_Cx(y2): -1.55e-04 (split: 0)
+
+no integrator or step: quadrature only, at the resolutions shown
+
+F4a's split of X^TT between the bodies, checked by quadrature. X1 = 0.20, unit separation, Omega = 1
+
+CROSS PIECE (W^TT of Cx by quadrature at each point): X_Cx(y_a), direct against the split
+  outer quadrature {'nr': 16, 'nt': 12, 'nphi': 24}
+  outer points: 41472; each needs a quadrature of its own (inner {'nr': 16, 'nt': 16, 'nphi': 32})
+  the field at the outer points took 8049 s
+    X_Cx(y1): direct +0.031635, split +0.032000, difference -3.65e-04 (-1.14%)
+    X_Cx(y2): direct +0.049233, split +0.008000, difference +4.12e-02 (515.42%)
+    m1 X_Cx(y1) - m2 X_Cx(y2): -3.31e-02 (split: 0)
+
+no integrator or step: quadrature only, at the resolutions shown
+
+probe: W^TT of Cx near body 1 (X1 = 0.2), crossField at y1 + rho n, components xx, yy, xy, xz:
+  n = z: rho 0.05 [-0.1129 0.0562 0 -0.0006]; 0.01 [-0.1147 0.0575 0 0.0032]; 0.002 [-0.1147 0.0575 0 0.003]
+  n = y: rho 0.05 [-0.113 0.057 0.0005 0]; 0.01 [-0.1147 0.0576 0.0034 0]; 0.002 [-0.1147 0.0575 0.003 0]
+  n = x: rho 0.05 [-0.1143 0.0569 0 0]; 0.01 [-0.1117 0.0559 0 0]; 0.002 [-0.111 0.0556 0 0]
+  the limit at the body depends on the direction

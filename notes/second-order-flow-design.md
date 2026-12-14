@@ -399,6 +399,41 @@ also matches. For example, at $X_1 = 0.2$ the two clocks differ by $-0.306432\,x
 
 **Not shown:** the model's own averaging at the bodies, which is the rest of F4.
 
+### The swap, checked by quadrature
+
+Built as `studies/second_order_swap_check.py`, with the output in `notes/review/scratch/second_order_swap_check.txt`.
+It computes each body's $\hat X^{\rm TT}$ directly, $-\tfrac1{4\pi}\int\hat W^{\rm TT}_{ij}\,\partial_i\partial_jV/r_a$,
+with no integration by parts. It works piece by piece of the source, at $X_1 = 0.2$.
+
+**The velocity pieces agree.** These are the parts from $A_1$ and $A_2$, whose $\hat W^{\rm TT}$ is in closed form, and
+each is a single integral. Where a body's own field meets its own potential, the term is a pure power of the distance
+and its finite part is 0; that term is subtracted exactly. At the finest resolution all four values match the split:
+- $X_{A_1}(\mathbf y_1) = 0.0192036$ against $0.0192$;
+- $X_{A_1}(\mathbf y_2) = 0.0048002$ against $0.0048$;
+- $X_{A_2}(\mathbf y_1) = 0.0047980$ against $0.0048$;
+- $X_{A_2}(\mathbf y_2) = 0.0011991$ against $0.0012$.
+
+The differences shrink as the quadrature is refined, down to $2\times10^{-4}$ of the value. These pieces hold each
+body's own singular field, which is where a term left at the body by the integration by parts would be largest.
+
+**The cross piece is not settled.** Here $\hat W^{\rm TT}$ of $C_\times$ is found by quadrature at each outer point, a
+nested integral that ran for about 2.7 hours in all. Two outer resolutions disagree. At body 1 they give $+10\%$ and
+$-1\%$; at body 2 they give $+12\%$ and $+515\%$. The cause was found by a probe. $\hat W^{\rm TT}$ of $C_\times$ has a
+finite limit at each body that depends on the direction of approach: its $xy$ component tends to 0.003 along $y$ and to
+0 along $x$. This has two consequences:
+- **For the quadrature.** Against $\partial_i\partial_jU_a/r_a$, which goes as $r^{-4}$, that limit leaves a term
+  that diverges as $1/r$. Hadamard's finite part drops it, but the quadrature keeps it, so the answer depends on how
+  close the innermost points come.
+- **For the argument.** The same direction-dependent limit can leave a finite term at each body when integrating by
+  parts. For the cross piece, the swap is therefore an open question and not only a numerical one.
+
+**Where this leaves F4a.** The per-body clocks match F2 exactly, and F2's targets come from the Hamiltonian, whose
+Hadamard regularization is the same one. That match is evidence that the split holds under Hadamard's rule, but it is
+not an independent check of the cross piece. The independent check needs two things:
+- the direction-dependent limit of $\hat W^{\rm TT}$ of $C_\times$ at each body, fitted from a few small radii, and
+  subtracted;
+- any logarithm that follows, treated explicitly.
+
 ## Order and cost
 
 F2, then F1, then F3 and F4 together. That is about two weeks in all, most of it F3 and F4. F1 and F2 are worth doing
