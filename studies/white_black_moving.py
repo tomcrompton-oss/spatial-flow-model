@@ -12,7 +12,7 @@ description changes (engine/metric.py crossClock)
 
 the pairs: a white body (left) and a black one; and two black bodies, the control, where the jump in time at the seam
 comes from the bodies' motion alone. each body is a solar mass, the two 200,000 km apart (as in studies/
-white_black_pair.py), going round their centre of mass on Newton's circle (575 km/s each, a turn in 18 minutes)
+white_black_pair.py), going round their centre of mass on Newton's circle (576 km/s each, a turn in 18 minutes)
 
 the crossings: 'one clock' (crossClock), and 'own times' (each region keeping its own time across the seam:
 MetricCalculator.crossSeam's rule, which carried flows have used until now)

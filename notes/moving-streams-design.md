@@ -359,6 +359,11 @@ flow's time (`FreeFallPN`).*
   path, not from the crossing. The quick check at the step 0.004 gave +3.81 and +2.44 µas for $e = 0.5$. Over the
   three steps the error falls a little faster than the step squared, and what would be left with no step at all is
   about 0.6 µas at 1 R_J and 0.5 µas at 10 R_J.
+- **A finer step bears this out.** The one-clock cases were run again at the steps 0.001 and 0.0005
+  (`EL_CASES='corrected, one clock'`, `logs/modelChecks/eccentricLight_2026-12-14_17-02-34/`). At 0.0005 they are
+  +0.65 and +0.54 µas on the circle and +0.64 and +0.53 µas on the ellipse, at 1 and 10 R_J. Halving the step moved
+  them by at most 0.14 µas. With no step at all, about 0.60 µas would be left at 1 R_J and 0.53 µas at 10 R_J. One
+  Time or Many quotes the step 0.0005.
 - **That is the same size as with no seam at all.** With the rays' ends at 0.3 AU, inside Jupiter's region, the
   corrected flow was +0.21 and −0.64 µas off at 1 R_J, at the same two steps (stage 1 of the earlier sessions,
   `notes/stage1-unrun-cases.md`). So the crossing adds nothing that this test can see at a microarcsecond.
@@ -461,8 +466,16 @@ These are the numbers on which the other session's results and this note's can b
   - one potential is no longer needed for moving bodies, though it stays the neatest way for circles;
   - the white and black bodies work in motion too, to the carried flow's own error at the seam.
 
-  The pages this would touch, when the pause on pages lifts, are One Time or Many, whose "What it taught" gains a
-  third way, Seams: Conditions, White and Black, and Part 3's account of why one potential is needed.
+  The pages have been brought up to date, at the user's word:
+  - One Time or Many gains a section on carrying one time across, with the Jupiter figures, and its white and black
+    paragraph now gives the run;
+  - White and Black gains a section, "In motion", which sets out the rule with its working in a derivation box, and
+    gives the white-and-black run;
+  - What Makes a Seam, What a Seam Means and the Seams overview no longer say that the times must agree on a moving
+    seam;
+  - One Potential's link to One Time or Many says what that page now holds. One Potential never said that one
+    potential is the only way, so nothing else on it needed changing;
+  - the Tools pages list the two studies, `FreeFallPN` and the new crossing.
 - **The wave picture is then the reason the rule works, not a rival to the seam picture.** Both waves are drawn on one
   clock, so changing stream is changing the reference phase. A seam becomes a place where one chooses to change
   description, and nothing happens there.
@@ -482,7 +495,9 @@ These are the numbers on which the other session's results and this note's can b
   - `engine/flow.py`: the seam step asks `regionOf`, which is the old test unless the regions share a clock;
   - `engine/carried.py`: `CarriedSpacetime.clock`, the option `commonClock` there and in `FreeFallPN`, and white
     bodies;
-  - `studies/eccentric_light.py`: three cases with one clock;
+  - `studies/eccentric_light.py`: three cases with one clock, and the setting `EL_CASES`, which runs only the cases
+    whose names contain its text;
   - `studies/white_black_moving.py`: the white body beside a black one, moving;
-  - their runs: `logs/modelChecks/eccentricLight_2026-12-14_14-17-46/` and
+  - their runs: `logs/modelChecks/eccentricLight_2026-12-14_14-17-46/`,
+    `logs/modelChecks/eccentricLight_2026-12-14_17-02-34/` (the one-clock cases at the finer steps) and
     `logs/whiteBlackMoving/whiteBlackMoving_2026-12-14_14-31-11/`.

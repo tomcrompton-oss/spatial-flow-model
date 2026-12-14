@@ -28,6 +28,11 @@ run: python3 studies/eccentric_light.py [H in AU] [step]     (H and step as ligh
      study runs the step given and half of it, to show the answer has converged. about 40 minutes on 8 cores: at 0.6
      AU, all six cases took 37, sharing the cores with another study. prints, and writes logs/modelChecks/
      eccentricLight_<datetime>/summary.log)
+settings (environment variable):
+  EL_CASES  run only the cases whose names contain this text, with their GR references (all the cases). for example,
+            EL_CASES='corrected, one clock' python3 studies/eccentric_light.py 0.6 0.001 runs the two corrected cases
+            crossed by one clock, at the steps 0.001 and 0.0005 (71 minutes on 8 cores, sharing them with two other
+            studies)
 """
 import math
 import os
@@ -132,7 +137,9 @@ def ray(job):
 def main():
   folder = os.path.join(LOG_DIR, 'modelChecks', 'eccentricLight_' + datetime.now().strftime('%Y-%m-%d_%H-%M-%S'))
   os.makedirs(folder, exist_ok=True)
-  cases = list(L.CASES) + sorted(set(L.CASES.values()))
+  only = os.environ.get('EL_CASES', '')
+  chosen = [c for c in L.CASES if only in c]
+  cases = chosen + sorted(set(L.CASES[c] for c in chosen))
   steps = (STEP, STEP/2)
   jobs = [(c, b, f) for f in steps for c in cases for b in L.NEAR + (L.REFERENCE,)]
   with Pool(8) as pool:
@@ -147,7 +154,7 @@ def main():
   for f in steps:
     rays = {(c, b): v for (c, b, ff), v in got.items() if ff == f}
     lines.append('  step %.4g: the rays reach the observer to %.2f m' % (f, max(abs(r[3]) for r in rays.values())))
-    for case in L.CASES:
+    for case in chosen:
       m = L.measured(case, rays)
       lines.append('    %-22s %s' % (case, '   '.join('%d R_J: %+.3f uas off GR (GR %.2f)' % (b, m[b][0] - m[b][1], m[b][1])
                                                   for b in L.NEAR)))

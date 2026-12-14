@@ -175,5 +175,5 @@ finer one was run from notes/review/scratch/moon27/lapse_kept.py).*
 
 !!! example "Going further"
     - [Flows With Curl](../rabbit-holes/flows-with-curl.md): the other way out of the problem of one constant.
-    - [One Time or Many](../rabbit-holes/one-time-or-many.md): light past Jupiter with the two sides' times kept apart.
+    - [One Time or Many](../rabbit-holes/one-time-or-many.md): light past Jupiter with the two sides' times kept apart, and with one time carried across between them.
     - [References: measurements](../references/references.md#measurements): lunar laser ranging, Cassini and the Jupiter experiment.

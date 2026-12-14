@@ -3,7 +3,7 @@
 !!! abstract "Key points"
     - A seam is a boundary between two ways of setting clocks, and the crossing rule is what a change of clocks does to a moving thing.
     - The rule must use the direction of the flow's jump. Each body must stay in its own region.
-    - Once bodies move, the two regions' times must also agree on the seam.
+    - Once bodies move, the two regions' times must also agree on the seam, unless whatever crosses it carries general relativity's time across.
     - A seam belongs to the observers who set the clocks, not to the bodies. Observers arriving from one direction give even a single body a seam.
 
 Two parts of this page use moving bodies, which the main text reaches in [Part 3](../part3/dynamic-models.md). They
@@ -27,10 +27,13 @@ and something crossing carries its moment across. Three conditions follow.
 
 How firm is each one?
 
-- **The first matters only when something changes with time.** With bodies at rest, a boundary where the two times
-  disagree still works, as the next part shows, provided the crosser carries the static time $t$ across and not the
-  flow's time. The static time is the time that general relativity uses for bodies at rest. A white body beside a black body has exactly such a seam, and no choice of seam removes the
-  disagreement ([A White Body Beside a Black Body](white-and-black.md)). With bodies that move, the times must agree.
+- **The first matters only when something changes with time, and then only for the simulation's usual rule.** With
+  bodies at rest, a boundary where the two times disagree still works, as the next part shows, provided the crosser
+  carries the static time $t$ across and not the flow's time. The static time is the time that general relativity uses for bodies at rest. A white body beside a black body has exactly such a seam, and no choice of seam removes the
+  disagreement ([A White Body Beside a Black Body](white-and-black.md)). With bodies that move there is no static
+  time. But general relativity's description of moving bodies has a time of its own, and carrying that across works
+  in the same way ([A White Body Beside a Black Body](white-and-black.md#in-motion)). Only the simulation's usual
+  rule, which carries the flow's time across, needs the times to agree once bodies move.
 - **The second always matters.** Every test on this page and the last fails without it.
 - **The third is a matter of accuracy, not of principle.** A seam can be closed round a body at any size, and only
   the limit, where the region vanishes, breaks the condition. That limit has been run
@@ -67,10 +70,12 @@ light passes.*
 | a circle fixed in space | 77,000 km | 0.05–0.09 rad |
 
 Where the times disagree, the light carries the wrong moment across, and meets the body where it isn't. Where they
-agree, the light follows general relativity to a few millionths of its path. An earlier model ran into this at its
-own seams, with light past a moving Jupiter off by seconds of arc
-([One Time or Many](../rabbit-holes/one-time-or-many.md)). (The kilometre or so left is tens of thousands of times
-smaller than the failures. It may be the next order, and wasn't chased.)
+agree, the light follows general relativity to a few millionths of its path. (The kilometre or so left is tens of
+thousands of times smaller than the failures. It may be the next order, and wasn't chased.) An earlier model ran
+into this at its own seams, with light past a moving Jupiter off by a fifth of a second of arc
+([One Time or Many](../rabbit-holes/one-time-or-many.md)). With general relativity's time carried across instead of
+the flow's, and that model's flow corrected, the light comes within a microarcsecond. The moving body on this page
+has not been run that way.
 
 ## In other frames of reference
 
@@ -111,4 +116,5 @@ paths cross many times, and the seams are too tangled for the simulation to map 
 they aren't the seam of the bodies at rest.)
 
 *The code: studies/seam_rules.py (the rule away from seams), studies/seam_moving.py (a moving body),
-studies/seam_frames.py (other observers), studies/seam_players.py (the players on this page).*
+studies/seam_frames.py (other observers), studies/seam_players.py (the players on this page),
+studies/eccentric_light.py (the earlier model's light past Jupiter, with general relativity's time carried across).*
