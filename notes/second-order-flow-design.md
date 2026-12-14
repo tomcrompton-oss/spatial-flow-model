@@ -2,7 +2,7 @@
 
 December 2026. A working note, not a website page. It follows step E of `notes/second-order-design.md`, which wrote
 down the flow's rule at the second order beyond Newton and checked it for one body in a tide. That step left the
-two-body case argued and not solved. This note plans the solve and records each step's results. Steps F2, F1 and F4a (for the clocks' sum) are done.
+two-body case argued and not solved. This note plans the solve and records each step's results. Steps F2, F1 and F4a are done.
 
 ## What is open
 
@@ -360,10 +360,44 @@ $-129/128$.
 - **What it does confirm.** F1's clock formula, with $\hat W^{\rm TT}$ normalised from the field equation and not from
   the Hamiltonian, gives the same clocks as the first law applied to $H_{\rm TT}$. The difference E2 attributes to
   $\hat W^{\rm TT}$ and $\hat X^{\rm TT}$ is therefore all of Wilson and Mathews' difference, for the sum.
-- **Not shown: each body's own clock.** That needs $\hat X^{\rm TT}$ at one body, a nested integral, and the shift of
-  the centre of mass. At unequal masses the split between the bodies is not tested. At equal masses symmetry gives
-  each body half the sum, so there the test is complete: each clock differs by $129/512\,x^3$, as F2 says.
+- **Each body's own clock** is shown in the next section.
 - **Not shown: the model's own averaging,** which is still the rest of F4.
+
+### F4a for each body
+
+Built as `studies/second_order_clock_bodies.py`. The run is `logs/modelChecks/secondOrderClockBodies_2026-12-14_16-12-52/`, with the output in
+`notes/review/scratch/second_order_clock_bodies.txt`. It uses sympy, exactly, and takes a few seconds.
+
+**Each body's $\hat X^{\rm TT}$, without a nested integral.** At body 1,
+$\hat X^{\rm TT}(\mathbf y_1) = -\tfrac{1}{4\pi}\int\hat W^{\rm TT}_{ij}\,\partial_i\partial_jV/r_1$. Three facts settle it:
+- **Only body 2's potential counts.** Body 1's part is centred on body 1, so it has no TT part.
+- **The roles of the bodies can be swapped.** Because $\hat W^{\rm TT}$ is transverse, integrating by parts twice gives
+  $\int(1/r_2)\,\partial_i\partial_j(1/r_1)\,\hat W^{\rm TT}_{ij} = \int(1/r_1)\,\partial_i\partial_j(1/r_2)\,\hat W^{\rm TT}_{ij}$.
+- **The two orders add up to the cross stress.** The sum of the two orders is
+  $\partial_i\partial_j(1/r_1r_2) - 2\partial_{(i}(1/r_1)\,\partial_{j)}(1/r_2)$, whose TT part is the cross stress's.
+
+So $m_1\hat X^{\rm TT}(\mathbf y_1) = m_2\hat X^{\rm TT}(\mathbf y_2) = 2\pi G\,Q(S, C_\times)$: each body takes half of
+the sum checked above.
+
+**The orbit and the centre.** At a fixed frequency, the field's force moves each body's distance from the centre. Each
+body's own equation of motion, under the field's Lagrangian $L_{\rm TT} = -H_{\rm TT}$, gives the move. The field's
+force across the orbit is zero, as it should be.
+
+**Result.** Body 1's clock, $z^{\rm GR} - z^{\rm alone}$ over $x^3$, has two parts:
+- **at a fixed configuration:** $\tfrac18X_1(1 - X_1)^2(3X_1^2 + 3X_1 - 20)$;
+- **from the orbit and the centre moving:** $-\tfrac18X_1^2(1 - X_1)^2(9X_1^2 - 15X_1 + 2)$.
+
+Their total is exactly F2's first-law difference, $-\tfrac18X_1(1 - X_1)^2(20 - X_1 - 18X_1^2 + 9X_1^3)$. Body 2's total
+also matches. For example, at $X_1 = 0.2$ the two clocks differ by $-0.306432\,x^3$ and $-0.049152\,x^3$.
+
+**What it rests on.**
+- **Exact values.** $\alpha$, $\beta$ and $c_0$ take their exact values, which model 5.3's quadrature reproduces.
+- **The integration by parts.** It assumes Hadamard's finite part at the bodies allows it. The surface terms vanish
+  because of the TT projection and because $\hat W^{\rm TT}$ is traceless, but the swap is not checked by quadrature.
+- **What it confirms.** At the second order, the flow alone's clocks are Wilson and Mathews' at every mass ratio,
+  computed from the field. Leaving out $\hat W^{\rm TT}$ and $\hat X^{\rm TT}$ is the whole difference.
+
+**Not shown:** the model's own averaging at the bodies, which is the rest of F4.
 
 ## Order and cost
 
