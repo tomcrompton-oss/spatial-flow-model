@@ -19,8 +19,8 @@ account of the seam picture. It covers eight things:
 - stage 1, the rule tried in the streams themselves for bodies at rest, which has been built and run;
 - stage 2, the rule tried in streams that move, for bodies on circles, which has been built and run;
 - stage 3, the rule tried in the seam picture, which has been built and run;
-- stage 4, streams off circles, each worked out from its own body's path, which has been built and run for light,
-  though its densities and waves are not built yet.
+- stage 4, streams off circles, each worked out from its own body's path, which has been built and run, for light
+  and for the waves.
 
 The results of all five are below.
 
@@ -82,7 +82,10 @@ routes should agree" lists the numbers on which the two can be compared.
   exactly in its own time, every carrier comes within 0.05 µas of general relativity. On circles, the light that ends
   in the Sun's stream, which in stage 2 was up to 0.11 µas further off, is now within 0.04 µas of the light that
   Jupiter's stream carries all the way. That points to Jupiter's stream as stage 2 took it from the engine, and not to
-  the rule. The densities and the waves are not built yet.
+  the rule. The densities and the waves are built too, for the waves pages' pair of bodies. On circles the fringes
+  stand still in the frame that turns with the bodies, and on an ellipse they come back after each orbit, so the
+  fringes move with the bodies and stage 4 passes. The streams' combined current, less the space each carries along
+  with its body, points along Newton's pull about as closely as for bodies held still, with the same little swirl.
 - **Nothing here can give a prediction that differs from general relativity.**
 
 ## Where the wave picture stands
@@ -100,7 +103,8 @@ For bodies at rest, the wave picture has four things.
   outflow's.
 
 One result already rules out the most natural carrier. The two streams' currents added together point along Newton's
-pull to within a degree or two, but they are 1% to 7% smaller and have a little swirl (Waves and Streams). A flow
+pull to within a degree or two, but they are 1% to 7% smaller and have a little swirl (Waves and Streams). Stage 4
+found the same for bodies that move, once the current each stream carries along with its body is taken off. A flow
 with swirl is not a free-fall flow, so a thing carried by the combined current would not fall as Newton says. The
 carrier has to be one of the streams, or a rule that makes the choice of stream not matter.
 
@@ -155,8 +159,8 @@ There are two ways to build it.
 **How the two streams are added.** There are two kinds of adding, and they should be kept apart.
 
 - **The waves add as waves.** $\Psi = \psi_1 + \psi_2$, on the common clock, with strengths set by the intake rule.
-  The fringes move with the bodies. On circles they stand still in the turning frame. The sum's current carries
-  nothing, as the section above showed.
+  The fringes move with the bodies. On circles they stand still in the turning frame. Stage 4 found both. The sum's
+  current carries nothing, as the section above showed.
 - **The bodies' fields join by a field law.** The field is the spacetime both streams fall through. Each body's field
   is its own field, boosted. The fields join by rule L of the first study: the logarithms of a still clock's rates
   add, and the shifts and the spaces add.
@@ -838,8 +842,8 @@ directions there.*
 Stage 4 asks stage 2's question for bodies that are not on circles. On circles each stream was a branch of the
 turning flow, which is steady in the frame that turns with the bodies, so it could be read off a table. Off circles
 no frame makes the flow steady, and each stream has to be worked out from its own body's path. The study is
-`studies/streams_eccentric.py`. The densities and the waves, which the table of stages also puts in stage 4, are not
-built yet ("What it did not do", below).
+`studies/streams_eccentric.py`. The densities and the waves, which the table of stages also puts in stage 4, are
+`studies/streams_waves.py` ("The waves", below).
 
 **What was built.**
 
@@ -1021,26 +1025,105 @@ The flow form:
 - **So stage 4 passes for light.** Its pass asks for the carrier rule to hold to the levels of stages 2 and 3, about
   0.2 µas and 0.6 µas. Whichever stream carries the light, and wherever it changes, the angle moves by at most
   0.062 µas, or by 0.16 µas from the two coarser steps. The other half of the pass, fringes that move with the bodies,
-  waits for the waves.
+  is the waves' ("The waves", below).
 - The runs took 89 minutes on the ellipse, on 5 processes, and 86 on circles, on 4, on a machine that another study
   was also using. Building the streams took 16 and 6 minutes of that.
 
+**The waves.** The second half of stage 4 is `studies/streams_waves.py`. It gives each stream a density, writes each
+stream as a wave and adds the two. It does so for the waves pages' bodies, not for the Sun and Jupiter: two of a solar
+mass, and a solar mass with a tenth of one, 200,000 km apart. They are held still, put on circles round their centre
+of mass, and put on an ellipse of eccentricity 0.5 whose semi-major axis is that distance.
+
+- **Each stream is built as in the light run, with a density.** Its paths are stage 4's: one arrives at the body at
+  each moment from each direction, with its clocks showing harmonic time, and each is followed back in time, as in
+  `studies/streams_eccentric.py`. These are not quite option B's clocks, which start at rest far away. A clock that
+  reaches a body moving at a steady speed showing harmonic time comes in from far away at the body's speed, relative
+  to the body, so it is not at rest there. Each body takes in space evenly from every direction in its own frame, at a
+  rate in proportion to its mass (rule T). A stream's density along a path is that intake divided by how far apart the
+  neighbouring paths are, and that spacing is followed along each path with the path itself. At a place, the
+  stream's $S$, density and flow are those of the path through it, which Newton's method finds, so nothing is
+  interpolated.
+- **The waves use each stream proper.** A path that has crossed its neighbours has been through a fold. The paths
+  that have not make the stream proper, which is what the waves use. On the ellipse, at one moment, the lighter body's
+  stream proper reaches the places round the darkest place twice. There a path that goes the long way round, with a
+  twentieth of the density, crosses the direct ones without a fold, and the direct one is taken.
+- **Held still, the streams are the waves pages' streams.** Each matches `studies/flow_superposition.py` to within
+  3 parts in 10¹⁰ in $S$, 2 × 10⁻⁵ in density, or 1.7 × 10⁻⁴ for the lighter body's stream, and 0.9 m/s in flow.
+  The densities are equal where the pulls cancel. For equal bodies that is the centre of mass. For the other pair the
+  two places are within 6 km of each other, which is about as much as the lighter body's density differs from
+  `flow_superposition.py`'s.
+- **On circles the fringes stand still in the turning frame.** An eighth of a turn later, at the same places relative
+  to the bodies, $S$ has moved by at most 100 m²/s and the density by 2 × 10⁻⁹. For equal bodies the darkest place is
+  still the centre of mass. For the other pair the densities are equal 0.0124 D, about 2,500 km, nearer the lighter
+  body than where the pulls cancel, and the fringes have moved with that place. $S_0 - S_1$ there is what it is at the
+  darkest place of the bodies held still, to within a difference that would move the fringes by 7 km. The fringes
+  lean 15 to 16 degrees from square to the line through the bodies.
+- **On the ellipse the fringes come back after each orbit.** A whole orbit later everything is the same, to within
+  37 m²/s in $S$ and 2 × 10⁻⁹ in density. For equal bodies the centre of mass is the darkest place at every moment,
+  with $S_0 = S_1$ there, by symmetry. For the other pair the darkest place stays 0.008 to 0.014 D nearer the lighter
+  body than where the pulls cancel, and the fringes lean 11 to 19 degrees.
+- **At the darkest place the fringes sweep out and back.** For the second pair, $S_0 - S_1$ there goes from
+  2.23 × 10¹⁴ m²/s at periastron to 3.86 × 10¹⁴ m²/s at apastron. At those two moments it is what it would be for the
+  bodies held still at that distance apart, to within 0.03%, and that grows as the square root of the distance. So as
+  the bodies go round, fringes cross the darkest place and come back. How many cross it in each half orbit is
+  1.6 × 10¹⁴ m²/s divided by $2\pi\kappa$, which is left open. In between, $S_0 - S_1$ there differs from the
+  held-still value by up to 4.5%, in proportion to how fast the bodies move apart or together, and with the opposite
+  sign on the way in. Between 84% and 88% of that difference is the term each stream gains from its own body's motion
+  along the line between them, $-\mathbf V_k\cdot(\mathbf x - \mathbf X_k)$.
+- **The steps.** Halving the step moves $S$ by at most 16,000 m²/s, the density by 6 × 10⁻⁶ and the darkest place by
+  17 m. The paths found miss their places by at most 4 mm, and the flows keep Hamilton and Jacobi's equation to within
+  2 parts in 10⁹ of $\Phi$.
+- **So the fringes move with the bodies, and stage 4 passes.** Its pass asks for fringes that move with the bodies,
+  and for the carrier rule to hold to the levels of stages 2 and 3, which the light run showed.
+- **The net flow of space.** The study also adds the two streams' currents, $\rho_0\mathbf u_0 + \rho_1\mathbf u_1$,
+  which keeps the amount of space, and sets the sum against Newton's pull, scaled so that the two are the same for one
+  body alone. It does so at places 0.25 D apart, out to 1.5 D from the centre of mass, with the bodies held still, on
+  circles, and on the ellipse at periastron, a quarter orbit on and apastron. Held still, the sum of the streams proper
+  points along the pull to within 3.2 degrees at half the places for equal bodies, and to within 1.2 degrees for the
+  other pair. Within 1 D of the centre of mass it is 1% to 7% smaller for equal bodies, as Waves and Streams found.
+- **As the bodies move, most of the difference is the space each body carries along.** As it is, the sum departs from
+  the pull by 1.1 to 9.6 degrees at half the places. Each stream moves with its own body, so its current includes
+  $\rho_k\mathbf V_k$. For one body alone, the current less that is exactly the pull, moving or not. For the two
+  bodies, the sum less those two currents is within 0.65 to 2.1 degrees of the pull at half the places, no further
+  from it than with the bodies held still. Within 1 D of the centre of mass it is within 10% of the pull's size,
+  except at periastron, where it is up to 32% smaller for equal bodies and 15% smaller for the other pair.
+- **A few places depart much further.** For the second pair, they are where the two pulls nearly cancel. Next to where
+  they cancel at apastron, the pull is 1% of the two bodies' pulls added, and the sum is 14 times the scaled pull. For
+  equal bodies at periastron, when the bodies are closest and fastest, places in two opposite quarters, 1.3 to 2.3 D
+  from the bodies, depart by 20 to 72 degrees, even less the carried current. The study does not show why.
+- **The swirl stays.** The sum has a little swirl, moving or not. At half the places its curl is 1% to 13% of the
+  size of its gradient, with the bodies held still or less the carried current. So it is not a free-fall flow, and
+  it still cannot be the carrier.
+- **The folded sheets carry space too.** With the bodies held still, they are found wherever the streams proper are,
+  and adding them brings the sum nearer the pull. For equal bodies it is then within 2.7 degrees of the pull within
+  1 D of the centre of mass, and between 6% smaller and 2% larger. As the bodies move, the grid of paths resolves the
+  folded sheets at none to three quarters of the places, so the sum over every sheet is given only there.
+- The runs took an hour and three quarters on 8 processes of a machine that another study was also using: 9 minutes
+  for the check with the bodies held still, 12 for the circles, 41 for the ellipses and 34 for the net flow.
+
 **What it did not do.**
 
-- **The densities, the waves and the fringes.** The table of stages puts them in stage 4 too: each stream's density
-  from continuity, each stream written as a wave, the two waves added on harmonic time, and the fringes followed as the
-  bodies move. None of it is built. The paths already give what the densities need. A stream's density along a path is
-  its body's intake, spread evenly over the directions it arrives from, divided by how far apart neighbouring paths
-  are. That spacing can be followed along each path with the path itself.
+- **The waves behind each body.** The waves use each stream proper. Behind each body, where the other body's stream
+  is focused and folds, the waves are not given, and no Bessel wave is put there, as the waves pages do for bodies at
+  rest.
+- **The $1/c^2$ part of harmonic time.** The streams are at Newton's order, where every clock here shows the same
+  time. Counting both waves on harmonic time, which differs from each stream's own time at order $1/c^2$, is not
+  built.
+- **The Sun and Jupiter.** The waves are built for the waves pages' bodies, 200,000 km apart, and not for the light
+  run's Sun and Jupiter.
+- **$\kappa$.** Where the fringes lie is given as lengths that do not depend on $\kappa$. How far apart they are,
+  $2\pi\kappa/|\mathbf u_0 - \mathbf u_1|$, is left open, as on the waves pages.
 - **The fold behind Jupiter.** The Sun's paths that pass within 0.03 AU of Jupiter are left out of its fit, because
   Jupiter turns them across the others, as in stage 2. So the Sun's stream is not fitted behind Jupiter, where it
   folds, and no carrier asks for it there.
 - **The $\chi$ tables.** As in stage 2, the exact form stands in for a perfect $\chi$ table, and none was built.
 
-**What comes next.** The rest of stage 4 is the waves ("What it did not do", above), and with them the other half of
-its pass, the fringes moving with the bodies. A smaller question is left on the ellipse. A fourth step, 0.00025, would
-say whether its carriers agree to within 0.06 µas, as the finest pair of steps says, or only to within 0.16 µas, as the
-coarser pair says. With the streams reused, it would take about 40 minutes on eight free cores.
+**What comes next.** Stage 4 is done in both halves, and three smaller things are left. A fourth step, 0.00025, on the
+ellipse would say whether the light's carriers there agree to within 0.06 µas, as the finest pair of steps says, or
+only to within 0.16 µas, as the coarser pair says. With the streams reused, it would take about 40 minutes on eight
+free cores. The waves could be given behind each body, where each stream folds, with the waves pages' Bessel wave.
+And they could be counted on harmonic time to order $1/c^2$, which is where the one clock that The Waves and Harmonic
+Time found would first show.
 
 ## Where the two routes should agree
 
@@ -1085,10 +1168,9 @@ These are the numbers on which the other session's results and this note's can b
 | 1 | The carrier at rest. Each stream with its own $\chi_k$ table, from `studies/seam_unit_lapse.py`, over the whole plane. Light and the fast mass carried in stream 1 alone, in stream 2 alone, and with switches by the rule on surfaces that are not seams: planes at several angles, and spheres round each body. A ray straight down each stream's tail. The fold regions mapped from each wave's $q$. | Every choice within 1.8 m for two equal bodies. For ten to one, switching to the heavy body's stream behind it brings 42 m down towards 4.6 to 11 m, or else it doesn't, and the grid is the cause. | done, and it passed ("Stage 1" above). The run takes about 55 minutes on six cores, with the tables already built, and the check with no grid about 50 minutes |
 | 2 | Moving streams on circles. Each branch of the turning flow as a stream, with its own $\chi$ table from the branch's lapse. Light past moving Jupiter, in each usable branch and with switches by the rule. | Within One Potential's 0.4 and 0.1 µas, whichever branch carries the light | done, without the $\chi$ tables, and it passed all but 0.11 µas ("Stage 2" above). The run takes about 40 minutes on 8 cores |
 | 3 | The common clock across the carried flow's seam, off circles. A new crossing in `engine/metric.py`'s `crossSeam`, as an option, keeping the published runs as they are: the time shifted by the jump, the energy changed by the jump's rate, and the momentum changed along the jump's whole gradient. Then `studies/eccentric_light.py` at the pages' 0.6 AU, where the rays cross the seam 0.5 AU from Jupiter. Then the white body beside a black one, moving, which the seams interlude has not run. | 200,000 µas falls to under 1 µas, as for rays that stay in Jupiter's region (stage 1 of the earlier sessions: under 1 µas at $e = 0.5$) | done, and it passed ("Stage 3" above). The two studies take about 40 and 10 minutes on 8 cores |
-| 4 | Streams off circles in their own right. $S_k$ that changes with time, from rays out of rest far away; densities from continuity; the waves added on harmonic time; the carrier rule on eccentric orbits. | The fringes move with the bodies, and the carrier rule holds to the levels of stages 2 and 3 | the streams built, and the light run with all eight carriers on both orbits, which passed ("Stage 4" above). The densities and the waves are not built. Each run took about an hour and a half on 4 or 5 cores of a busy machine, of which building the streams took 6 minutes on circles and 16 on the ellipse |
+| 4 | Streams off circles in their own right. $S_k$ that changes with time, from rays out of rest far away; densities from continuity; the waves added on harmonic time; the carrier rule on eccentric orbits. | The fringes move with the bodies, and the carrier rule holds to the levels of stages 2 and 3 | done, and it passed ("Stage 4" above): the streams built, the light run with all eight carriers on both orbits, and the densities and the waves. Each light run took about an hour and a half on 4 or 5 cores of a busy machine, of which building the streams took 6 minutes on circles and 16 on the ellipse. The waves and the net flow took an hour and three quarters on 8 cores of a busy machine |
 
-**How likely each is to pass.** These are judgements, not results, except for stages 1, 2 and 3 and stage 4's light,
-which have been run.
+**How likely each is to pass.** These are judgements, not results, except for stages 1 to 4, which have been run.
 
 - **Stage 1: run, and it passed.** It had been judged about four in five. With each stream written exactly in its
   own time, the rule is an exact change of coordinates. Light and a fast mass then come within 0.4 m and 0.9 m of
@@ -1102,12 +1184,13 @@ which have been run.
 - **Stage 3: run, and it passed.** It had been judged about three in four, and the most useful stage. Each region of
   the corrected carried flow is general relativity's metric written in that region's time, so the covector rule is
   an exact change of coordinates, and the 200,000 µas went.
-- **Stage 4: the light run, and it passed; the waves not built.** It had been judged about even, with rays and folds
-  that change with time the hardest numerical work here. The rays that change with time are built. Each stream is
-  worked out from its own body's path, and wherever it carries the light it follows paths it was not fitted to within
-  10⁻⁵ m/s, on circles and on the ellipse. Whichever stream carries the light, and wherever it changes, the angle
-  moves by at most 0.062 µas on either orbit, where stage 2's moved by 0.17 µas. The folds, the densities and the
-  waves are not built.
+- **Stage 4: run, and it passed.** It had been judged about even, with rays and folds that change with time the
+  hardest numerical work here. The rays that change with time are built. Each stream is worked out from its own
+  body's path, and wherever it carries the light it follows paths it was not fitted to within 10⁻⁵ m/s, on circles and
+  on the ellipse. Whichever stream carries the light, and wherever it changes, the angle moves by at most 0.062 µas on
+  either orbit, where stage 2's moved by 0.17 µas. With the densities, the fringes stand still in the turning frame on
+  circles and come back after each orbit on the ellipse, so they move with the bodies. The streams' folds are found,
+  but the waves leave them out.
 
 ## What it would mean for the main line
 
@@ -1198,7 +1281,15 @@ which have been run.
     the quick light runs with Jupiter's stream carrying the light, and `compare_runs.py`, which sets the full runs'
     carriers beside stage 2's. The streams they saved, in `.npz` files, are not kept in the repository;
   - `engine/turning.py` is unchanged. Its `LocalTurningFlow` keeps Jacobi's constant at +76 m²/s² round Jupiter
-    ("Stage 4" above, which gives the cause and a mend on another branch).
+    ("Stage 4" above, which gives the cause and a mend on another branch);
+  - `studies/streams_waves.py`: the densities, the waves and the net flow of space, for the waves pages' bodies;
+  - its runs: `logs/streamsWaves/streamsWaves_2026-12-15_23-07-59/` (the check, the circles and the ellipses; at one
+    moment on the ellipse for masses 1 and 0.1 it left the darkest place blank),
+    `logs/streamsWaves/streamsWaves_2026-12-16_00-18-28/` (that ellipse again, with the most direct path taken where a
+    stream proper reaches a place twice) and `logs/streamsWaves/streamsWaves_2026-12-16_00-52-57/` (the net flow);
+  - their printed output is in `notes/review/scratch/moving-streams/stage4-waves/`, with a README, and so is
+    `darkest_place.py`, which finds how much of $S_0 - S_1$'s difference at the darkest place, from its value for the
+    bodies held still, is each stream's term from its body's motion.
 - The measurement corrected:
   - `studies/light_two_rays.py`: `measured` has one observer measure both rays, and the summary gives the step, the
     integrator and three decimals. `studies/eccentric_light.py` and `studies/streams_turning.py` say so in their notes;

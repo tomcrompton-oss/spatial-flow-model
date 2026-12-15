@@ -1,0 +1,85 @@
+streams_waves: each stream as a wave, for bodies that move (stage 4 of notes/moving-streams-design.md)
+D = 200000000 m, paths from R0 = 1000000 m, stopped within 400000 m of the other body; RK4, step 0.002 of the time to the nearest body (and 0.001 to check); families 100 x 300 (arrival times x directions); 3 Newton steps
+S in 1e12 m^2/s in the tables; a density of 1 is a solar mass alone at D; s along each line from the centre of mass, in D; cells: how many cells of each family hold the place, of the stream proper + of its folded sheets, for body 0's stream / body 1's (where the stream proper holds it more than once, the most direct is shown)
+
+the net flow of space: the streams' combined current, rho_0 u_0 + rho_1 u_1, added over the streams proper, as the waves take them, and over every sheet of each stream where the family's grid resolves the folded ones, against Newton's pull scaled so that the two are the same for one body alone. places on a square grid 0.25 D apart, out to 1.5 D from the centre of mass and 0.1 D or more from each body. the angle is anticlockwise from the pull to the current, and the swirl is |curl j| over the size of j's gradient (0 for no swirl)
+  masses 1 and 1:
+    held still (the bodies 1.0000 D apart):
+      the streams proper, at 158 places of 167 (a folded sheet passes 156 of them):
+        as it is: angle from the pull half within 3.21 degrees, all within 13.68; size over the pull's 0.8872 to 1.2251; swirl half within 0.0432, all within 0.5198 (within 1 D of the centre of mass, angle within 4.26 and size 0.9265 to 0.9856)
+      every sheet, the folded ones too, at 158 places of 167 (a folded sheet passes 156 of them):
+        as it is: angle from the pull half within 2.35 degrees, all within 4.25; size over the pull's 0.9097 to 1.5046; swirl half within 0.0584, all within 0.7559 (within 1 D of the centre of mass, angle within 2.71 and size 0.9404 to 1.0205)
+      along the line across, at the centre of mass (the streams proper: angle, size): -1.50 D: -0.00 deg, 0.887, -1.25 D: -0.00 deg, 0.899, -1.00 D: +0.00 deg, 0.912, -0.75 D: +0.00 deg, 0.927, -0.50 D: -0.00 deg, 0.941, -0.25 D: -0.00 deg, 0.954, +0.25 D: +0.00 deg, 0.954, +0.50 D: +0.00 deg, 0.941, +0.75 D: +0.00 deg, 0.927, +1.00 D: -0.00 deg, 0.912, +1.25 D: -0.00 deg, 0.899, +1.50 D: -0.00 deg, 0.887
+    on circles (the bodies 1.0000 D apart):
+      the streams proper, at 162 places of 167 (a folded sheet passes 156 of them):
+        as it is: angle from the pull half within 5.96 degrees, all within 23.22; size over the pull's 0.4208 to 1.9438; swirl half within 0.1442, all within 0.5154 (within 1 D of the centre of mass, angle within 11.79 and size 0.7726 to 1.1613)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 1.48 degrees, all within 29.63; size over the pull's 0.5660 to 1.8521; swirl half within 0.0345, all within 0.2423 (within 1 D of the centre of mass, angle within 14.35 and size 0.9046 to 0.9816)
+      every sheet, the folded ones too, at 6 places of 167 (a folded sheet passes 0 of them):
+        as it is: angle from the pull half within 5.56 degrees, all within 6.18; size over the pull's 0.9738 to 1.0423; swirl half within 0.0375, all within 0.1018 (no place within 1 D of the centre of mass)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 1.17 degrees, all within 1.24; size over the pull's 0.8441 to 0.9008; swirl half within 0.0449, all within 0.0859 (no place within 1 D of the centre of mass)
+      along the line across, at the centre of mass (the streams proper: angle, size): -1.50 D: +4.55 deg, 0.810, -1.25 D: +3.70 deg, 0.836, -1.00 D: +2.70 deg, 0.866, -0.75 D: +1.63 deg, 0.894, -0.50 D: +0.74 deg, 0.921, -0.25 D: +0.23 deg, 0.941, +0.25 D: +0.23 deg, 0.941, +0.50 D: +0.74 deg, 0.921, +0.75 D: +1.63 deg, 0.894, +1.00 D: +2.70 deg, 0.866, +1.25 D: +3.70 deg, 0.836, +1.50 D: +4.55 deg, 0.810
+    on the ellipse, at periastron (the bodies 0.5000 D apart):
+      the streams proper, at 166 places of 167 (a folded sheet passes 124 of them):
+        as it is: angle from the pull half within 9.55 degrees, all within 37.47; size over the pull's 0.4550 to 4.4835; swirl half within 0.2007, all within 0.6936 (within 1 D of the centre of mass, angle within 13.05 and size 0.6147 to 1.2587)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 2.05 degrees, all within 72.37; size over the pull's 0.4481 to 2.6119; swirl half within 0.1335, all within 1.0621 (within 1 D of the centre of mass, angle within 13.36 and size 0.6794 to 0.9959)
+      every sheet, the folded ones too, at 62 places of 167 (a folded sheet passes 42 of them):
+        as it is: angle from the pull half within 8.64 degrees, all within 18.58; size over the pull's 0.9302 to 1.7025; swirl half within 0.2923, all within 1.1665 (within 1 D of the centre of mass, angle within 13.05 and size 0.9302 to 1.2587)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 6.92 degrees, all within 58.29; size over the pull's 0.8569 to 1.6696; swirl half within 0.2723, all within 0.9502 (within 1 D of the centre of mass, angle within 13.23 and size 0.8569 to 1.0000)
+      along the line across, at the centre of mass (the streams proper: angle, size): -1.50 D: -17.85 deg, 0.548, -1.25 D: -28.50 deg, 0.574, -1.00 D: +7.30 deg, 0.992, -0.75 D: +5.00 deg, 0.894, -0.50 D: +2.97 deg, 0.898, -0.25 D: +0.91 deg, 0.930, +0.25 D: +0.91 deg, 0.930, +0.50 D: +2.97 deg, 0.898, +0.75 D: +5.00 deg, 0.894, +1.00 D: +7.30 deg, 0.992, +1.25 D: -28.50 deg, 0.574, +1.50 D: -17.85 deg, 0.548
+    on the ellipse, a quarter orbit on (the bodies 1.2176 D apart):
+      the streams proper, at 158 places of 169 (a folded sheet passes 98 of them):
+        as it is: angle from the pull half within 5.19 degrees, all within 26.67; size over the pull's 0.7452 to 1.1406; swirl half within 0.1086, all within 0.6066 (within 1 D of the centre of mass, angle within 9.65 and size 0.8005 to 1.1406)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 1.98 degrees, all within 26.62; size over the pull's 0.7397 to 1.0899; swirl half within 0.0402, all within 0.4002 (within 1 D of the centre of mass, angle within 4.84 and size 0.9382 to 1.0018)
+      every sheet, the folded ones too, at 130 places of 169 (a folded sheet passes 82 of them):
+        as it is: angle from the pull half within 5.58 degrees, all within 15.20; size over the pull's 0.8206 to 1.1577; swirl half within 0.1008, all within 1.2549 (within 1 D of the centre of mass, angle within 10.12 and size 0.8326 to 1.1394)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 1.28 degrees, all within 13.31; size over the pull's 0.8394 to 1.1843; swirl half within 0.0462, all within 0.7637 (within 1 D of the centre of mass, angle within 6.42 and size 0.9069 to 1.0046)
+      along the line across, at the centre of mass (the streams proper: angle, size): -1.50 D: +2.47 deg, 0.878, -1.25 D: +1.85 deg, 0.898, -1.00 D: +1.23 deg, 0.916, -0.75 D: +0.70 deg, 0.933, -0.50 D: +0.32 deg, 0.948, -0.25 D: +0.11 deg, 0.958, +0.25 D: +0.11 deg, 0.958, +0.50 D: +0.32 deg, 0.948, +0.75 D: +0.70 deg, 0.933, +1.00 D: +1.23 deg, 0.916, +1.25 D: +1.85 deg, 0.898, +1.50 D: +2.47 deg, 0.878
+    on the ellipse, at apastron (the bodies 1.5000 D apart):
+      the streams proper, at 152 places of 167 (a folded sheet passes 152 of them):
+        as it is: angle from the pull half within 3.53 degrees, all within 16.87; size over the pull's 0.7709 to 1.1027; swirl half within 0.0821, all within 0.5327 (within 1 D of the centre of mass, angle within 9.26 and size 0.8061 to 1.1027)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 1.65 degrees, all within 14.32; size over the pull's 0.8108 to 1.0927; swirl half within 0.0357, all within 0.3133 (within 1 D of the centre of mass, angle within 2.85 and size 0.9164 to 0.9817)
+      every sheet, the folded ones too: at no place of 167
+      along the line across, at the centre of mass (the streams proper: angle, size): -1.50 D: +2.16 deg, 0.823, -1.25 D: +1.52 deg, 0.858, -1.00 D: +0.95 deg, 0.887, -0.75 D: +0.51 deg, 0.911, -0.50 D: +0.22 deg, 0.930, -0.25 D: +0.08 deg, 0.941, +0.25 D: +0.08 deg, 0.941, +0.50 D: +0.22 deg, 0.930, +0.75 D: +0.51 deg, 0.911, +1.00 D: +0.95 deg, 0.887, +1.25 D: +1.52 deg, 0.858, +1.50 D: +2.16 deg, 0.823
+    (889 s)
+  masses 1 and 0.1:
+    held still (the bodies 1.0000 D apart):
+      the streams proper, at 159 places of 167 (a folded sheet passes 156 of them):
+        as it is: angle from the pull half within 1.23 degrees, all within 9.68; size over the pull's 0.9347 to 1.0800; swirl half within 0.0166, all within 0.4455 (within 1 D of the centre of mass, angle within 2.44 and size 0.9681 to 1.0140)
+      every sheet, the folded ones too, at 159 places of 167 (a folded sheet passes 156 of them):
+        as it is: angle from the pull half within 0.70 degrees, all within 5.57; size over the pull's 0.9468 to 1.2119; swirl half within 0.0195, all within 0.6856 (within 1 D of the centre of mass, angle within 1.74 and size 0.9704 to 1.0423)
+      along the line across, at the centre of mass (the streams proper: angle, size): -1.50 D: -0.02 deg, 0.971, -1.25 D: +0.12 deg, 0.976, -1.00 D: +0.27 deg, 0.981, -0.75 D: +0.42 deg, 0.986, -0.50 D: +0.47 deg, 0.990, -0.25 D: +0.31 deg, 0.994, +0.25 D: -0.31 deg, 0.994, +0.50 D: -0.47 deg, 0.990, +0.75 D: -0.42 deg, 0.986, +1.00 D: -0.27 deg, 0.981, +1.25 D: -0.12 deg, 0.976, +1.50 D: +0.02 deg, 0.971
+    on circles (the bodies 1.0000 D apart):
+      the streams proper, at 143 places of 167 (a folded sheet passes 86 of them):
+        as it is: angle from the pull half within 1.86 degrees, all within 36.00; size over the pull's 0.7133 to 2.1370; swirl half within 0.0447, all within 0.6176 (within 1 D of the centre of mass, angle within 36.00 and size 0.7133 to 1.2779)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 0.75 degrees, all within 16.19; size over the pull's 0.7127 to 2.0501; swirl half within 0.0143, all within 0.5434 (within 1 D of the centre of mass, angle within 4.85 and size 0.9377 to 1.0328)
+      every sheet, the folded ones too, at 68 places of 167 (a folded sheet passes 14 of them):
+        as it is: angle from the pull half within 1.87 degrees, all within 36.00; size over the pull's 0.9137 to 2.1370; swirl half within 0.0442, all within 0.4302 (within 1 D of the centre of mass, angle within 36.00 and size 0.9521 to 1.2779)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 0.76 degrees, all within 4.90; size over the pull's 0.8980 to 2.0501; swirl half within 0.0183, all within 0.3882 (within 1 D of the centre of mass, angle within 4.85 and size 0.9377 to 1.0328)
+      along the line across, at the centre of mass (the streams proper: angle, size): -1.50 D: +1.84 deg, 0.938, -1.25 D: +1.24 deg, 0.939, -1.00 D: +0.80 deg, 0.946, -0.75 D: +0.50 deg, 0.952, -0.50 D: +0.24 deg, 0.958, -0.25 D: -0.25 deg, 0.967, +0.25 D: -0.66 deg, 1.022, +0.50 D: -0.27 deg, 1.022, +0.75 D: +0.16 deg, 1.017, +1.00 D: +0.48 deg, 1.011, +1.25 D: +0.65 deg, 1.001, +1.50 D: +0.75 deg, 0.984
+    on the ellipse, at periastron (the bodies 0.5000 D apart):
+      the streams proper, at 159 places of 167 (a folded sheet passes 92 of them):
+        as it is: angle from the pull half within 3.11 degrees, all within 16.11; size over the pull's 0.8089 to 1.2380; swirl half within 0.0598, all within 0.6666 (within 1 D of the centre of mass, angle within 16.11 and size 0.8193 to 1.1042)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 0.81 degrees, all within 12.00; size over the pull's 0.7864 to 1.2022; swirl half within 0.0324, all within 0.6307 (within 1 D of the centre of mass, angle within 11.70 and size 0.8540 to 1.0244)
+      every sheet, the folded ones too, at 88 places of 167 (a folded sheet passes 30 of them):
+        as it is: angle from the pull half within 3.53 degrees, all within 14.35; size over the pull's 0.8640 to 1.1720; swirl half within 0.0569, all within 1.1700 (within 1 D of the centre of mass, angle within 14.35 and size 0.9660 to 1.1698)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 0.89 degrees, all within 29.49; size over the pull's 0.8630 to 1.1346; swirl half within 0.0342, all within 0.6874 (within 1 D of the centre of mass, angle within 29.49 and size 0.8630 to 1.0033)
+      along the line across, at the centre of mass (the streams proper: angle, size): -1.25 D: -0.10 deg, 0.866, -1.00 D: +2.62 deg, 1.086, -0.75 D: -1.10 deg, 0.974, -0.50 D: -6.39 deg, 1.003, -0.25 D: +0.27 deg, 0.952, +0.25 D: -0.38 deg, 1.030, +0.50 D: +0.28 deg, 1.020, +0.75 D: +0.67 deg, 1.001, +1.00 D: +1.44 deg, 0.960, +1.25 D: +3.28 deg, 0.949
+    on the ellipse, a quarter orbit on (the bodies 1.2176 D apart):
+      the streams proper, at 145 places of 169 (a folded sheet passes 101 of them):
+        as it is: angle from the pull half within 1.77 degrees, all within 32.25; size over the pull's 0.6005 to 1.3172; swirl half within 0.0265, all within 0.6730 (within 1 D of the centre of mass, angle within 32.25 and size 0.8205 to 1.0541)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 0.70 degrees, all within 9.63; size over the pull's 0.9495 to 1.1141; swirl half within 0.0070, all within 0.3273 (within 1 D of the centre of mass, angle within 5.53 and size 0.9743 to 1.0197)
+      every sheet, the folded ones too, at 95 places of 169 (a folded sheet passes 53 of them):
+        as it is: angle from the pull half within 1.52 degrees, all within 5.43; size over the pull's 0.9524 to 1.0496; swirl half within 0.0192, all within 0.2800 (within 1 D of the centre of mass, angle within 1.87 and size 0.9637 to 1.0392)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 0.36 degrees, all within 5.35; size over the pull's 0.9519 to 1.0267; swirl half within 0.0078, all within 0.3457 (within 1 D of the centre of mass, angle within 4.79 and size 0.9833 to 1.0071)
+      along the line across, at the centre of mass (the streams proper: angle, size): -1.50 D: +0.14 deg, 0.952, -1.25 D: +0.05 deg, 0.958, -1.00 D: -0.05 deg, 0.963, -0.75 D: -0.20 deg, 0.967, -0.50 D: -0.44 deg, 0.970, -0.25 D: -0.79 deg, 0.979, +0.25 D: -0.06 deg, 1.018, +0.50 D: +0.22 deg, 1.016, +0.75 D: +0.49 deg, 1.011, +1.00 D: +0.79 deg, 1.005, +1.25 D: +1.08 deg, 1.000, +1.50 D: +1.32 deg, 0.995
+    on the ellipse, at apastron (the bodies 1.5000 D apart):
+      the streams proper, at 137 places of 169 (a folded sheet passes 82 of them):
+        as it is: angle from the pull half within 1.07 degrees, all within 78.19; size over the pull's 0.6114 to 13.7243; swirl half within 0.0267, all within 0.2917 (within 1 D of the centre of mass, angle within 3.19 and size 0.9660 to 1.0158)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 0.65 degrees, all within 7.75; size over the pull's 0.8737 to 2.8226; swirl half within 0.0079, all within 0.0833 (within 1 D of the centre of mass, angle within 1.30 and size 0.9850 to 1.0012)
+      every sheet, the folded ones too, at 50 places of 169 (a folded sheet passes 3 of them):
+        as it is: angle from the pull half within 0.87 degrees, all within 4.02; size over the pull's 0.9327 to 1.1303; swirl half within 0.0262, all within 0.2394 (within 1 D of the centre of mass, angle within 1.80 and size 0.9660 to 1.0150)
+        less the current each stream carries along with its body, rho_k V_k: angle from the pull half within 1.00 degrees, all within 3.51; size over the pull's 0.9180 to 1.0043; swirl half within 0.0108, all within 0.0607 (within 1 D of the centre of mass, angle within 1.52 and size 0.9850 to 1.0043)
+      along the line across, at the centre of mass (the streams proper: angle, size): -1.50 D: +0.18 deg, 0.943, -1.25 D: +0.14 deg, 0.953, -1.00 D: +0.14 deg, 0.960, -0.75 D: +0.13 deg, 0.966, -0.50 D: +0.01 deg, 0.971, -0.25 D: -0.32 deg, 0.979, +0.00 D: -0.78 deg, 0.998, +0.25 D: -0.60 deg, 1.012, +0.50 D: -0.40 deg, 1.014, +0.75 D: -0.11 deg, 1.013, +1.00 D: +0.22 deg, 1.009, +1.25 D: +0.52 deg, 1.004, +1.50 D: +0.71 deg, 0.997
+    (1134 s)
+
+wrote /Users/tom/code/.claude/worktrees/stoic-thompson-075cf5/logs/streamsWaves/streamsWaves_2026-12-16_00-52-57/summary.log
