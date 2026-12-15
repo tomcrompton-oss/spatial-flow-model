@@ -775,9 +775,8 @@ the grid. A stepped wave would have to be read to about 1 part in a million to s
   a time, each at its own leading order, for circular orbits. It is not a single wave stepped forward on the grid, and
   the bodies are smeared balls taken to points, not points from the start.
 - **The second order, for two bodies.** The solve for two bodies at the second order is for circular orbits. It
-  finds the model's fields at each body by integrals over space, not by stepping the flow forward on a grid. One small
-  piece, the stress between the two bodies' fields acting on itself, takes its value for point bodies rather than
-  being computed for smeared ones. The bodies' motion in the simulations still uses Wilson and Mathews' Hamiltonian
+  finds the model's fields at each body by integrals over space, not by stepping the flow forward on a grid. The
+  bodies' motion in the simulations still uses Wilson and Mathews' Hamiltonian
   for the flow's own terms, which the solve confirms at this order.
 - **The near zone from the grid.** The field's pull at the second order is worked out from the carried field's source,
   as its instantaneous part near the bodies. The field stepped on the grid carries only the parts that radiate.
@@ -796,8 +795,8 @@ second_order_feedback.py; the flow's rule, second_order_flow.py,
 second_order_split.py and second_order_flow_rule.py. Two bodies on a circle, solved: second_order_redshift.py (the
 clocks' targets), second_order_clock_bodies.py and second_order_clock_smeared.py (the clock without the field),
 second_order_clock_whole.py (each body's whole clock), second_order_motion_smeared.py (the motion),
-second_order_circle_smeared.py (the clocks on the circle, with the field) and second_order_alone_smeared.py (the
-same without it). The waves at the second order: second_order_flux.py (general relativity's flux and its seven
+second_order_circle_smeared.py (the clocks on the circle, with the field), second_order_alone_smeared.py (the
+same without it) and second_order_cross_self.py (the stress between the bodies' fields acting on itself). The waves at the second order: second_order_flux.py (general relativity's flux and its seven
 pieces), second_order_source.py (the source densities), second_order_quadrupole.py and second_order_quadrupole_any.py
 (the main wave's source at that order), second_order_quadrupole_model.py (that source split by the model's parts),
 second_order_wave_grid.py (the same on a grid, from the model's fields), second_order_odd_moments.py (the odd

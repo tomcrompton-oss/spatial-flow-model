@@ -482,7 +482,7 @@ $Q_w$:
 - **$Q_w(C_\times,C_\times)$** involves no body's density, only the smeared potentials. It tends to its point value
   as $w\to0$. A smeared body's pull is never stronger than the point body's, so the smeared cross stress converges
   under a bound for which Hardy, Littlewood and Sobolev's inequality controls $Q$. It is taken at its point value and
-  not computed.
+  not computed here. It was computed later: see "The cross stress against itself, computed", after F4e.
 
 ??? derivation "The smoothed kernel"
     The TT kernel is $\Pi/k^2$. Smoothing it by a Gaussian of width $s$ multiplies it by $e^{-k^2s^2/2}$. In space,
@@ -778,7 +778,8 @@ So everything is F4a's $Q_w$ pieces and their derivatives:
 - The derivatives in the position are differences of order four, on a step of 0.01, with the quadrature moving with
   the bodies.
 - Each body's own $Q_w(A_a,A_a)$ is a pure pole and is dropped.
-- $Q_w(C_\times,C_\times)$ takes its point value, as in F4a.
+- $Q_w(C_\times,C_\times)$ takes its point value, as in F4a. It is computed after F4e, and it differs from the point
+  value only by terms in $w^2$.
 
 **The assembly** is F4d's, run on BFP's exact values for general relativity with these differences added. The
 momentum and force differences enter the circle's condition at $c^{-4}$, and the clock's at $c^{-6}$. F4d has already
@@ -813,11 +814,53 @@ this order:
 - **The averaging.** The model's averaging gives Hadamard's finite part, for the clocks and for the motion.
 
 **Caveats.**
-- **$Q_w(C_\times, C_\times)$** takes its point value, with F4a's argument rather than a computation.
+- **$Q_w(C_\times, C_\times)$** takes its point value. This is settled by the next section: the smeared value
+  differs from it only by terms in $w^2$.
 - **Fock's cross field** is used unsmeared in F4b and F4c.
 - **$e_2$ rests on the first law,** which F2 showed holds for both Hamiltonians.
 - **The flow alone's general-relativity part** uses BFP's exact values, with F4d's agreement quoted beside it, rather
   than recomputed.
+
+## The cross stress against itself, computed
+
+Built as `studies/second_order_cross_self.py` (about two minutes), with the output in
+`notes/review/scratch/second_order_cross_self.txt`. F4a and F4e took $Q_w(C_\times, C_\times)$ at its point value,
+$c_0m_1^2m_2^2/r^3$ with $c_0 = 1/(8\pi)$, on an argument. Here it is computed for Gaussian bodies, along with its
+derivative in body 1's position, which F4e's force uses.
+
+**The point field in closed form.** $Q(C_\times, C_\times) = \int C_\times:(K*C_\times)$. For point bodies,
+$4\pi K*C_\times = \Pi W$, where $W$ is Fock's cross field. $W$'s divergence is
+$\partial_jW_{ij} = \tfrac12\partial_iT + D_i$. Here $T = W_{kk} = -U_1U_2 + (m_1m_2/r_{12})(1/r_1 + 1/r_2)$, and
+$D_i = c_{1i}/r_1 + c_{2i}/r_2$ comes from each body's source meeting the other's field. So the projection is a
+closed form:
+$$\Pi W = W - \tfrac14\delta T - \tfrac14\partial\partial\Delta^{-1}T - (\partial_iE_j + \partial_jE_i)
++ \tfrac12\delta\,\partial\cdot E + \tfrac12\partial\partial\,\partial\cdot F,$$
+with $\Delta^{-1}T = -m_1m_2\ln(r_1 + r_2 + r_{12}) + (m_1m_2/2r_{12})(r_1 + r_2)$, $E = \sum c_ar_a/2$ and
+$F = \sum c_ar_a^3/24$. It was checked two ways:
+- **Against the quadrature.** It agrees with the engine's quadrature of the same field (`crossField`) to
+  $2\times10^{-5}$.
+- **Against $c_0$.** It gives $(1/4\pi)\int C_\times:\Pi W = 0.0397891$, against $1/(8\pi) = 0.0397887$.
+
+**The smeared value.** With $\delta C_\times = C_{\times,w} - C_\times$, which lives within a few widths of each body,
+$$Q_w(C_\times,C_\times) - Q(C_\times,C_\times) = \tfrac{2}{4\pi}\int\delta C_\times:\Pi W +
+Q(\delta C_\times,\delta C_\times).$$
+Near body 1, $\delta C_\times$ starts as $\mathrm{sym}(\delta\mathbf g_1\,\mathbf g_2(\mathbf y_1))/4\pi$. Its
+transform is proportional to $\mathbf k\mathbf G + \mathbf G\mathbf k$, which $\Pi$ removes, so this term gives
+nothing in either piece. The next term is of size $m_1|\nabla\mathbf g_2|$ over a region of size $w$. So the first
+piece should fall as $w^2$, and $Q(\delta C_\times,\delta C_\times)$ as $w^3$.
+
+**The results.** The first piece, computed at widths from 0.04 to 0.005, falls exactly as $w^2$, and so does its
+derivative in body 1's position:
+
+| | $Q_w - Q$ | the derivative's change |
+| --- | --- | --- |
+| $X_1 = 0.2$ | $-0.0182\,w^2$ (point value 0.00102) | $+0.091\,w^2$ (point value $-0.00306$) |
+| $X_1 = 0.5$ | $-0.0445\,w^2$ (point value 0.00249) | $+0.222\,w^2$ (point value $-0.00746$) |
+
+A finer quadrature gives the same numbers to four figures. So $Q_w(C_\times, C_\times)$ and its derivative tend to
+the point values, with no finite part beside them. Fits of the form $c_0 + c_1w + c_2w^2$, like F4a's and F4e's,
+would absorb these terms entirely, so F4a's and F4e's results are unchanged. The last assumption in F4 is now a
+computation.
 
 ## Order and cost
 

@@ -1,0 +1,23 @@
+the cross stress against itself, Q_w(Cx, Cx), with smeared bodies, against its point value c0 m1^2 m2^2/r^3
+the balls about the bodies: 12 Gauss points per radial panel, 32 x 64 on the sphere; widths [0.04, 0.02, 0.01, 0.005]
+
+the closed form of Pi W against crossField's quadrature (masses 0.3 and 0.7, a unit apart):
+  at [0.2 0.9 0.4]: largest difference 4.8e-06, of a largest component 0.0430
+  at [ 1.6 -0.5  0.3]: largest difference 2.3e-05, of a largest component 0.0558
+  (1/4 pi) integral Cx : Pi W, two unit masses a unit apart: 0.0397891; c0 = 1/(8 pi) = 0.0397887; difference 3.7e-07
+
+X1 = 0.20: the point value 0.0010186, and its derivative in body 1's position -0.0030558
+  w = 0.0400: Q_w less the point value -2.811e-05 (-0.0176 w^2); its derivative +1.394e-04 (+0.0871 w^2)  (6 s)
+  w = 0.0200: Q_w less the point value -7.174e-06 (-0.0179 w^2); its derivative +3.572e-05 (+0.0893 w^2)  (6 s)
+  w = 0.0100: Q_w less the point value -1.813e-06 (-0.0181 w^2); its derivative +9.045e-06 (+0.0905 w^2)  (6 s)
+  w = 0.0050: Q_w less the point value -4.558e-07 (-0.0182 w^2); its derivative +2.276e-06 (+0.0911 w^2)  (6 s)
+
+X1 = 0.50: the point value 0.0024868, and its derivative in body 1's position -0.0074604
+  w = 0.0400: Q_w less the point value -6.862e-05 (-0.0429 w^2); its derivative +3.403e-04 (+0.2127 w^2)  (6 s)
+  w = 0.0200: Q_w less the point value -1.751e-05 (-0.0438 w^2); its derivative +8.720e-05 (+0.2180 w^2)  (6 s)
+  w = 0.0100: Q_w less the point value -4.426e-06 (-0.0443 w^2); its derivative +2.208e-05 (+0.2208 w^2)  (6 s)
+  w = 0.0050: Q_w less the point value -1.113e-06 (-0.0445 w^2); its derivative +5.558e-06 (+0.2223 w^2)  (6 s)
+
+each falls as w^2, so Q_w(Cx, Cx) and its derivative tend to the point values with no finite part beside them
+no integrator or step: quadrature only, at the resolution shown
+written to logs/modelChecks/secondOrderCrossSelf_2026-12-15_22-57-13
