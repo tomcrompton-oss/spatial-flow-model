@@ -66,6 +66,22 @@ general relativity's to better than 1 part in 10⁹ of itself, which shows that 
 column for the flow alone uses Wilson and Mathews' terms, taken from the literature, as the ones space without the
 field's part gives. Solving for two bodies on a circle, below, confirms that it does.
 
+The player below shows the turning. Two bodies of 10 solar masses each go round each other on an orbit of
+eccentricity 0.3, coming within 450 km of each other and going out to 840 km, deep enough in their field for
+the second order to show. Three
+copies start the same way. One is moved by general relativity (grey, dotted), one by space from the flow alone (red,
+model 5.B), and one with the carried field fed back (blue and orange, model 5.3). The orbit turns a little each time
+round, by about 60°. The copy moved with the field fed back stays on general relativity's, to a millionth of a
+radian after 20 orbits. The copy moved by the flow alone turns more slowly and falls behind, by about 37° after 20
+orbits.
+
+<iframe src="../../viewer/index.html?player&run=../runs/secondOrderPlayer/secondOrderPlayer.full.json" width="100%" height="560" loading="lazy" title="An eccentric orbit at the second order: the flow alone, the field fed back, and general relativity"></iframe>
+
+*Press Play: 20 orbits, each earlier one fainter. Blue and orange: the two bodies moved with the carried field fed
+back (5.3). Grey, dotted: general relativity, which 5.3's paths cover. Red: the flow alone (5.B). The waves are left out
+here, so the orbit keeps its size and only its turning shows. The results are the same when the step is halved.*
+[Open full screen](../../viewer/index.html?run=../runs/secondOrderPlayer/secondOrderPlayer.full.json){ target=_blank }
+
 **The flow at this order.** The flow's own terms at this order are not new rules. At the first order the model's
 rules are Einstein's equations, written in the time kept by clocks falling with space and split by job:
 - the ball law fixes how the flow spreads;
@@ -191,7 +207,7 @@ The waves' own source at this order, which the field's energy and stress also en
 
 *The code: engine/second_order.py. The studies: second_order_space.py (the part of space from the field's stress),
 second_order_field.py (the carried field against it), second_order_energy.py (a circle's energy without it),
-second_order_phasing.py (the timing) and, fed back, second_order_feedback.py; the flow's rule, second_order_flow.py,
+second_order_phasing.py (the timing) and, fed back, second_order_feedback.py, with second_order_player.py for the player; the flow's rule, second_order_flow.py,
 second_order_split.py and second_order_flow_rule.py. Two bodies on a circle, solved: second_order_redshift.py (the
 clocks' targets), second_order_clock_bodies.py and second_order_clock_smeared.py (the clock without the field),
 second_order_clock_whole.py (each body's whole clock), second_order_motion_smeared.py (the motion),

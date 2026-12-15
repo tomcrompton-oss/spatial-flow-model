@@ -1,0 +1,3 @@
+open in the studio (python3 scripts/studio.py): logs/binaryWaves/binaryWaves_2026-12-16_07-14-47/binaryWaves.full.json
+viewer: 83423 steps for the ring, to t = 2.0511 s
+written to /Users/tom/code/.claude/worktrees/waves-groundwork-29ab7b/logs/binaryWaves/binaryWaves_2026-12-16_07-14-47

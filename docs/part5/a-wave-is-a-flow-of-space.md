@@ -78,6 +78,19 @@ wave across the plane is held as well as the wave through it:
 
 The wave is still a flow of space. Space is curved by how that flow varies along the wave.
 
+The player below shows the difference. A wave travels from left to right across the plane, exaggerated to a strain
+of 0.1. Rows of free particles move along with it at half the speed of light. General relativity says each particle
+keeps its place across the wave, apart from the wave's own small stretch. With space curved (blue), the particles do
+that, to within 0.6% of their distance from the middle line, which is the size of the terms this large strain adds.
+In flat space (red, dotted), they wander off by up to a third of that distance.
+
+<iframe src="../../viewer/index.html?player&run=../runs/waveAcrossPlayer/waveAcrossPlayer.full.json" width="100%" height="560" loading="lazy" title="Fast particles in a wave across the plane, with flat space and with curved space"></iframe>
+
+*Press Play: a 100 Hz wave travelling from left to right, with its strain exaggerated to 0.1, and free particles
+moving along it at half the speed of light, 300 to 900 km either side of its middle line. Blue: the model with space
+curved. Red, dotted: model 5.A, the same flow in flat space. The results are the same when the step is halved.*
+[Open full screen](../../viewer/index.html?run=../runs/waveAcrossPlayer/waveAcrossPlayer.full.json){ target=_blank }
+
 ??? derivation "The wave across the plane, and the curved space it needs"
     A wave travelling within the plane, written the same way, is
 
@@ -106,7 +119,8 @@ A wave is a flow of space. Through the plane, a flow of flat space is enough. Ac
 space, and the model's space, curved as Part 2 curved it, holds that too. The next page asks where such waves come from.
 
 *The code: engine/waves.py and engine/metric.py (WaveSpacetime). The studies: grav_wave.py (the wave through the plane,
-and the player) and grav_wave_curved.py (the wave across the plane, flat and curved).*
+and the player) and grav_wave_curved.py (the wave across the plane, flat and curved) and wave_across_player.py (the
+player of the wave across the plane).*
 
 !!! example "Going further"
     - [5.A Wave Flow in Flat Space](../rabbit-holes/wave-flow.md): why a wave across the plane needs curved space.
