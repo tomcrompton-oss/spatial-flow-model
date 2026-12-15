@@ -78,9 +78,9 @@ json ([File Formats](formats.md)), and can be downloaded from the
 
 | Run | Page | Study | Open |
 | --- | --- | --- | --- |
-| Rings of free particles in a wave through the plane | [Part 5 – Gravitational Waves](../part5/index.md) | `grav_wave.py` | [explorer](../../viewer/index.html?run=../runs/gravWave/gravWave.full.json){ target=_blank } |
-| A binary's inspiral and a ring in its waves | [Part 5 – Gravitational Waves](../part5/index.md) | `binary_waves.py` | [explorer](../../viewer/index.html?run=../runs/binaryWaves/binaryWaves.full.json){ target=_blank } |
-| A binary's waves travelling outward across its plane | [Synopsis](../synopsis.md) and [Part 5 – Gravitational Waves](../part5/index.md) | `binary_outgoing.py` | [explorer](../../viewer/index.html?run=../runs/binaryOutgoing/binaryOutgoing.full.json){ target=_blank } |
+| Rings of free particles in a wave through the plane | [Part 5 – Gravitational Waves](../part5/a-wave-is-a-flow-of-space.md) | `grav_wave.py` | [explorer](../../viewer/index.html?run=../runs/gravWave/gravWave.full.json){ target=_blank } |
+| A binary's inspiral and a ring in its waves | [Part 5 – Gravitational Waves](../part5/losing-energy-through-the-flow.md) | `binary_waves.py` | [explorer](../../viewer/index.html?run=../runs/binaryWaves/binaryWaves.full.json){ target=_blank } |
+| A binary's waves travelling outward across its plane | [Synopsis](../synopsis.md) and [Part 5 – Gravitational Waves](../part5/where-waves-come-from.md) | `binary_outgoing.py` | [explorer](../../viewer/index.html?run=../runs/binaryOutgoing/binaryOutgoing.full.json){ target=_blank } |
 | Light peeling off a black hole's horizon | [Part 6 – Hawking and Unruh Radiation](../part6/index.md) | `horizon_peeling.py` | [explorer](../../viewer/index.html?run=../runs/horizonPeeling/horizonPeeling.full.json){ target=_blank } |
 
 ### Appendix C

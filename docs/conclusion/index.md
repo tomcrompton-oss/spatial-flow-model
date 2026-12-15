@@ -73,7 +73,7 @@ are general relativity's, so the two wave rows test how the model carries its wa
 general relativity. The two rows after them go one order further. With space from its flow alone, a binary at the
 second order beyond Newton moves as in a known approximation that leaves out part of space. The field the model
 carries holds that part, and fed back into the space the bodies move in it makes their motion general relativity's
-([Part 5](../part5/index.md#the-second-order)). The flow's own terms at that order follow from the same
+([Part 5](../part5/the-second-order.md)). The flow's own terms at that order follow from the same
 equations as at the first order and are checked for a body in a tide, but they are not solved for two bodies, so
 these rows test the field's part more than the flow's. The waves at that order come out as general relativity's too,
 once the same part of the field is put into their source. Part 7's rows put the density of dark energy in at

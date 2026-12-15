@@ -125,13 +125,13 @@ one body.
 
 ## 5. Waves
 
-**5.1 Radiation reaction** ([Part 5](../part5/index.md)). Far from the bodies, Einstein's evolution equation for space is a
+**5.1 Radiation reaction** ([Part 5](../part5/losing-energy-through-the-flow.md)). Far from the bodies, Einstein's evolution equation for space is a
 wave equation, and the flow drops out of it: waves are space alone. The energy they carry off leaves through the
 flow: the radiation-reaction potential, put into Bernoulli's equation, changes the flow slightly, and the bodies,
 moving with their space, feel it. The Hulse–Taylor pulsar's orbital period then shrinks at 1.0000 ± 0.0001 of general
 relativity's rate.
 
-**5.2 The waves carried** ([Part 5](../part5/index.md#carrying-the-waves)). The wave equation is solved as a field,
+**5.2 The waves carried** ([Part 5](../part5/carrying-the-waves.md)). The wave equation is solved as a field,
 with the bodies and the stress between them as its source, in place of the quadrupole formula. Far away it gives the
 quadrupole formula, and half of the wave comes from the stress. At the bodies, the part of the field that does work on
 them is Burke and Thorne's potential, so step 5.1's reaction now comes from the waves. With it, the pulsar's period
@@ -141,7 +141,7 @@ tail. A binary drained at that flux speeds up at $-2.903x$ against general relat
 order beyond Newton, space from the flow alone lacks a part that the field's own stress makes, and a binary then moves
 as in Wilson and Mathews' approximation, not general relativity. Near the bodies the carried field is that part.
 
-**5.3 The near zone fed back** ([Part 5](../part5/index.md#the-second-order)). The carried field's part near the
+**5.3 The near zone fed back** ([Part 5](../part5/the-second-order.md)). The carried field's part near the
 bodies is added to the space they move in. Its pull, worked out from the field's source, is a known shape and three
 numbers found by integrating over the field, and with it the flow's Hamiltonian becomes general relativity's at the
 second order, term by term. A circle's energy and an eccentric orbit's turning then match general relativity's. The
@@ -149,7 +149,7 @@ flow's own second-order terms come from the same equations as the first order's.
 with the bodies shrunk to points, they give each body's clock as Wilson and Mathews' approximation does without the
 carried field, and as general relativity does with it. The same part of the field, with the field's own energy and momentum, goes into
 the waves' source at that order, and the energy the waves carry then comes out as general relativity's, piece by
-piece ([Part 5](../part5/index.md#the-waves-at-the-second-order)). Left out of the waves' source, it costs about 9
+piece ([Part 5](../part5/the-waves-at-the-second-order.md)). Left out of the waves' source, it costs about 9
 orbits from 10 Hz.
 
 ## And Part 6

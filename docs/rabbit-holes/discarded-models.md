@@ -1,7 +1,8 @@
 # The Discarded Models
 
-Eight models were tried in the main text and not kept. Each has a page of its own here. The main text says briefly
-why each was worth trying and why it failed, and these pages give the full account.
+Ten models were tried in the main text and not kept. Eight of them have a page of their own here. The main text says
+briefly why each was worth trying and why it failed, and these pages give the full account. The last two, 5.B and
+5.C, are told in full in Part 5 itself, because the model that replaces them is built from the same runs.
 
 ## How the models are numbered
 
@@ -22,12 +23,14 @@ why each was worth trying and why it failed, and these pages give the full accou
 | 4.A | [Bodies in each other's flow](bodies-in-each-others-flow.md) | Move each body in the other bodies' flow, leaving its own out | An equal-mass binary's orbit turns 17% too fast | 4.1 Moving with its own space | Wrong turn |
 | 4.B | [Bodies in each other's flow, curved](bodies-in-each-others-flow-curved.md) | The same, with space stretched across the flow | The same binary turns 33% too fast | 4.1 Moving with its own space | Dead end |
 | 5.A | [Wave flow in flat space](wave-flow.md) | A gravitational wave as a flow of flat space | Light crossing a wave at an angle is out by up to half the wave's effect | The same flow with space curved, as model 2.2 curves it | Wrong turn |
+| 5.B | [Space from the flow alone](../part5/the-second-order.md) | At the second order beyond Newton, build space near two bodies from the flow alone | A binary's energy comes out as Wilson and Mathews' approximation, $e_2 = -2.112$ for equal masses against $-2.784$, and a neutron-star binary makes about 7 orbits too few | 5.3 The near zone fed back | Wrong turn |
+| 5.C | [The near zone in the motion only](../part5/the-waves-at-the-second-order.md) | Feed the carried field's near zone into the bodies' motion but not into the waves' source | The waves' energy at the second order is $+8.73$ for equal masses against $-0.104$, and a neutron-star binary makes about 9 orbits too few | 5.3 The near zone fed back | Wrong turn |
 
 *The ratings are explained on [the appendix's front page](index.md#how-the-pages-are-rated). In this table, mas stands for milliarcseconds. A milliarcsecond is a thousandth of an arcsecond.*
 
 ## What the failures have in common
 
-Read together, the eight pages say three things.
+Read together, the failures say four things.
 
 - **The flow has to fall at Newton's $g$.** Models 2.A, 2.B and 3.A all fail here. A flow whose speed or direction is
   slightly wrong makes space speed up at the wrong rate, and everything in it falls wrongly.
@@ -35,6 +38,9 @@ Read together, the eight pages say three things.
   wrong for the Sun. Curving space hides that from light and from nothing else.
 - **A body's own field cannot be left out.** Models 4.A and 4.B leave it out to avoid the place where it is infinite,
   and lose the part of general relativity in which each body's field changes how the other's acts.
+- **The carried field is part of space.** Models 5.B and 5.C leave the field the model carries for the waves out of
+  the space near the bodies, in one place or in both. At the second order beyond Newton that field is the part of
+  space the flow cannot make, and it is needed everywhere space is.
 
 ## Models that were never in the main text
 
