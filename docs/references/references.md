@@ -215,29 +215,29 @@ Frame dragging and de Sitter's precession turning gyroscopes in orbit round the 
 [Publisher](https://global.oup.com/academic/product/gravitational-waves-9780198570745)
 The transverse-traceless (TT) gauge, the proper detector frame and geodesic deviation: the general relativity results
 the wave studies check against, and the change to proper distance that turns a wave through the plane into a flow of
-space. [Part 5](../part5/index.md).
+space. [Part 5](../part5/a-wave-is-a-flow-of-space.md).
 
 **P. C. Peters and J. Mathews, "Gravitational radiation from point masses in a Keplerian orbit", *Physical Review*
 131, 435–440 (1963)** · **P. C. Peters, "Gravitational radiation and the motion of two point masses", *Physical
 Review* 136, B1224–B1232 (1964).** [doi:10.1103/PhysRev.131.435](https://doi.org/10.1103/PhysRev.131.435) ·
 [doi:10.1103/PhysRev.136.B1224](https://doi.org/10.1103/PhysRev.136.B1224)
-The energy and angular momentum a binary loses to waves, and how fast its orbit shrinks. [Part 5](../part5/index.md).
+The energy and angular momentum a binary loses to waves, and how fast its orbit shrinks. [Part 5](../part5/losing-energy-through-the-flow.md).
 
 **W. L. Burke, "Gravitational radiation damping of slowly moving systems calculated using matched asymptotic
 expansions", *Journal of Mathematical Physics* 12, 401–418 (1971).** [doi:10.1063/1.1665603](https://doi.org/10.1063/1.1665603)
-The radiation-reaction potential (Burke–Thorne) that the model puts into its flow. [Part 5](../part5/index.md).
+The radiation-reaction potential (Burke–Thorne) that the model puts into its flow. [Part 5](../part5/losing-energy-through-the-flow.md).
 
 **K. S. Thorne, "Nonradial pulsation of general-relativistic stellar models. IV. The weak-field limit", *The Astrophysical Journal* 158, 997 (1969).** [doi:10.1086/150259](https://doi.org/10.1086/150259)
-The other half of the Burke–Thorne potential's name. [Part 5](../part5/index.md).
+The other half of the Burke–Thorne potential's name. [Part 5](../part5/losing-energy-through-the-flow.md).
 
 **J. Isenberg, "Waveless approximation theories of gravity" (1978 preprint; [arXiv:gr-qc/0702113](https://arxiv.org/abs/gr-qc/0702113)).**
 The approximation in which space is kept a rescaled flat space, later used by Wilson and Mathews for binary stars. It
-agrees with general relativity to the first order beyond Newton and not beyond. [Part 5](../part5/index.md#the-second-order).
+agrees with general relativity to the first order beyond Newton and not beyond. [Part 5](../part5/the-second-order.md).
 
 **T. Damour, P. Jaranowski and G. Schäfer, "Dynamical invariants for general relativistic two-body systems at the
 third post-Newtonian approximation", *Physical Review D* 62, 044024 (2000).** [arXiv:gr-qc/9912092](https://arxiv.org/abs/gr-qc/9912092)
 Its equation 57 is Wilson and Mathews' two-body Hamiltonian at the second order beyond Newton, which the model's
-energy without the carried field's near zone matches term by term. [Part 5](../part5/index.md#the-second-order).
+energy without the carried field's near zone matches term by term. [Part 5](../part5/the-second-order.md).
 
 ## Hawking and Unruh radiation
 

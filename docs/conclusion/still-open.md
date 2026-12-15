@@ -55,7 +55,7 @@ The pages of Parts 1 to 7 each say where their own model stops. This page gather
 - **Waves beyond the first order.** The waves are carried as a field, and they and the energy they carry are right
   to the first order beyond Newton, with the tail, for circular orbits. At that order the orbit loses energy at the
   rate the waves carry it away, and the pull at the bodies is not built. Eccentric orbits at that order are not done.
-  ([Part 5](../part5/index.md#what-is-left))
+  ([Part 5](../part5/conclusion.md#what-is-left))
 - **The second order beyond Newton.** There, space from the flow alone lacks a part made by the field's own stress,
   and a binary moves as in Wilson and Mathews' approximation: its energy is off by about a quarter of the coefficient
   for equal masses, and a neutron-star binary's timing by about 5 of the waves' cycles. The field the model carries
@@ -65,7 +65,7 @@ The pages of Parts 1 to 7 each say where their own model stops. This page gather
   relativity does with it, to 1 part in 10,000. That solve is for circular orbits, by integrals over space rather
   than on a grid. The waves' own source at that order is built from the model's parts,
   one piece at a time, and gives general relativity's flux, but not as one wave stepped forward on the grid.
-  ([Part 5](../part5/index.md#the-waves-at-the-second-order))
+  ([Part 5](../part5/the-waves-at-the-second-order.md))
 - **One body in an expanding universe.** The seam round a star in Part 7 is exact for one body. Round two galaxies
   the outward flow needs paths of its own, with one number left to choose. A body that formed, with matter still
   falling round it, needs the clocks to run at different rates from place to place.
@@ -84,7 +84,7 @@ space moves as in Wilson and Mathews' approximation, which is known to be wrong 
 on a circle confirms this. The model is not left
 without the missing part, though: the field it already carries for the waves holds it exactly. Fed back into the
 space the bodies move in, it makes the bodies' motion general relativity's at that order too, on circles and on
-ellipses ([Part 5](../part5/index.md#the-second-order)).
+ellipses ([Part 5](../part5/the-second-order.md)).
 
 The places where the picture is under most strain are the seams, where the flow from one body meets the flow from
 another and its direction jumps. [Seams](../seams/index.md) finds that a seam is a fold in how the flow's time is
