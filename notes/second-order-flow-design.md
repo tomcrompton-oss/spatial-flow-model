@@ -685,6 +685,68 @@ frequency is their 8.6. No logarithm appears, and the poles are $1/w$ and $1/w^2
 configurations all have $\mathbf n_{12}\cdot\mathbf v = 0$, which is all a circle needs.
 
 **Not shown: the assembly (F4d).** This is $z_a(x)$ rebuilt from F4b's clock with F4c's frequency, and then $e_2$.
+F4d, below, does that.
+
+## Step F4d: what was found
+
+Built as `studies/second_order_circle_smeared.py` (about half an hour at the default resolution, longer on a busy
+machine), with the output in `notes/review/scratch/second_order_circle_smeared.txt`. It builds each body's clock on
+the circle, $z_a(x)$ through $x^3$, from smeared bodies alone. The clock is read as in F4b, at the frequency the
+averaged motion gives, as in F4c. The result is compared with F2's table for general relativity, and $e_2$ is rebuilt
+from it by the first law.
+
+**The steps.**
+- **Three speeds.** At each mass ratio, the clock and body 1's momentum and force are computed at three speeds,
+  $s = \Omega^2 = 0.64$, 1 and 1.69, in units where $G = m = r_{12} = 1$. Each coefficient is a low-degree polynomial
+  in $s$, so the quadratic through the three speeds gives its value and slope at $s = 1$ exactly. This is needed
+  because changing from the configuration to $x$ moves along the speed.
+- **The circle, both bodies at once.** At the second order the centre of mass is not where the Newtonian split puts
+  it. Body 1 turns at radius $X_2 + \delta$ and body 2 at $X_1 - \delta$, with $\delta$ of order $\gamma^2$. So
+  the two bodies' circle conditions, $F_x + \Omega P_y = 0$, are solved together for $\Omega^2$ and $\delta$. Body 2
+  is body 1 of the mirrored ratio $1 - X_1$. The offset also enters each clock at $x^3$, through $v^2$.
+- **The change to $x$.** With $x = \Omega^{2/3}\gamma$, $z_a$ is re-expanded in $x$.
+- **$e_2$.** The first law's Euler relation on the circle, $M - 2\Omega J = m_1z_1 + m_2z_2$, with $dE = \Omega\,dJ$,
+  gives $e_2$ from the $x^3$ coefficient.
+
+**The bookkeeping, checked apart from the smearing.** The same assembly run on BFP's exact values (7.6, B2, B3) gives
+F2's coefficients for both bodies, their frequency 8.6 and $e_2 = -2.783854$, all to rounding. The offset comes out as
+$\delta = -0.288\gamma^2$ at $X_1 = 0.2$. Leaving the offset out had put $\Omega^2$'s $\gamma^2$ term off by
+$-0.36$ there.
+
+**The results.** These are the smeared values at the finer resolution:
+
+| | $x^3$ coefficient, smeared | general relativity (F2) | difference | the flow alone (F2) |
+| --- | --- | --- | --- | --- |
+| equal masses, each body | $-1.0439312$ | $-1.0439453$ | $1.4\times10^{-5}$ | $-0.7920$ |
+| 1.4 and 0.35, the lighter | $-1.3474000$ | $-1.3474240$ | $2.4\times10^{-5}$ | $-1.0410$ |
+| 1.4 and 0.35, the heavier | $-0.5619761$ | $-0.5619640$ | $1.2\times10^{-5}$ | $-0.5128$ |
+
+- **Lower orders.** The $x$ coefficients agree to $10^{-13}$ and the $x^2$ ones to $5\times10^{-6}$.
+- **The frequency.** The $\gamma$ term of $\Omega^2$ is within $6\times10^{-5}$ of 8.6, and the $\gamma^2$ term
+  within $3.5\times10^{-4}$, of 7.67 and 8.63.
+- **The energy.** For equal masses the rebuilt $e_2$ is $-2.783817$, against general relativity's $-2.783854$: a
+  difference of $3.8\times10^{-5}$.
+
+At the default resolution the $x^3$ differences were $5.5\times10^{-5}$, $1.6\times10^{-4}$ and $6.9\times10^{-5}$,
+and $e_2$'s was $1.5\times10^{-4}$. So they shrink as the quadrature is refined. They are 10,000 times smaller than
+the gap to the flow alone.
+
+**What this settles.** With the carried field, the model's own reading of two smeared bodies on a circle gives
+general relativity's clocks through $x^3$, to $10^{-4}$ or better at both mass ratios: the aim in "What would count".
+The rebuilt $e_2$ is $-2.784$. Nothing here is taken from a Hamiltonian: the clocks and the frequency are both the
+averaged model's.
+
+**Caveats.**
+- **F4b's and F4c's caveats carry over:** Fock's cross field is used unsmeared, and the weights are BFP's effective
+  masses.
+- **$e_2$ uses the first law.** For general relativity, F2 showed it holds.
+- **The model's variables.** The fields are general relativity's in harmonic coordinates. That the model's flow and
+  space give the same clock at every point, once the rate is divided out, is F1's result.
+
+**Not shown: the flow alone, smeared.** "What would count" also asks for the case without the carried field. F4a
+settled the clock difference at a fixed configuration with smeared bodies. The motion without the field needs the
+averaged gradients of $\hat W^{\rm TT}$ and $\hat X^{\rm TT}$, which have not been computed. So the flow alone's
+$z_a(x)$ and its $e_2 = -2.112$ are not rebuilt here from smeared bodies.
 
 ## Order and cost
 
