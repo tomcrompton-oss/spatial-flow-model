@@ -78,9 +78,16 @@ class LocalTurningFlow:
   with fine RK4 steps, all at once; at each Chebyshev node in ln r the paths' w is fitted round the circle with a
   Fourier series (least squares, more paths than harmonics), so w(r, theta) is smooth, a Chebyshev series in ln r of
   Fourier series in theta. the bodies are where they are at t = 0, in the turning frame
+
+  each path starts as the body's own inflow (launch), and u at each step is counted from the last node, not added up
+  step by step. a running sum rounds every step alike (the step is the same each time, and so is the spacing of the
+  numbers near u from r = 3 km to 9,000 km), so u drifts from the steps the paths are moved by, by a fraction eps of
+  each, and every path gains energy eps GM/r0 whatever the step: J came out +76 m^2/s^2 round Jupiter from
+  r0 = 1 km, the flow 0.15 to 3 mm/s fast. from 100 km the rounding left is under 0.01 m^2/s^2 round Jupiter (|w|
+  there is 1,600 km/s, not 16,000)
   """
 
-  def __init__(self, bodies, omega, J, k=None, r0=1e3, rlo=1e6, rhi=3e9, nodes=48, harmonics=12, paths=96, step=5e-4):
+  def __init__(self, bodies, omega, J, k=None, r0=1e5, rlo=1e6, rhi=3e9, nodes=48, harmonics=12, paths=96, step=5e-4):
     self.bodies = list(bodies)
     self.omega, self.J = omega, J
     self.k = min(range(len(self.bodies)), key=lambda i: self.bodies[i].mass) if k is None else k
@@ -98,9 +105,9 @@ class LocalTurningFlow:
     for i, target in enumerate(us):
       n = max(1, int(math.ceil((target - u)/step)))
       h = (target - u)/n
-      for _ in range(n):
-        th, vx, vy = self.rk4(u, h, th, vx, vy)
-        u += h
+      for j in range(n):
+        th, vx, vy = self.rk4(u + j*h, h, th, vx, vy)                  #not u += h, whose rounding adds up
+      u = target
       r = math.exp(u)
       c, s = np.cos(th), np.sin(th)
       wr, wt = -(vx*c + vy*s), -(-vx*s + vy*c)                        #w = -v, along and across the radius
@@ -123,9 +130,13 @@ class LocalTurningFlow:
     return 2*(U + self.omega**2*(x*x + y*y)/2 + self.J)
 
   def launch(self, a, r0):
+    """the paths at r0, at angles a, as the body's own inflow: radial relative to the body in the lab (the others'
+    tide at 100 km is 1e-13 of the Earth's own pull, 2e-18 of Jupiter's), so w = -v_r n - Omega x d relative to the
+    turning frame, with v_r^2 = |w|^2 - Omega^2 r0^2; v = -w. paths started radially in the turning frame would carry
+    a circulation 2 pi Omega r0^2 out with them, and the flow would turn round the body at Omega r0^2/r"""
     c, s = np.cos(a), np.sin(a)
-    v = np.sqrt(self.w2(r0, c, s))
-    return a.copy(), v*c, v*s
+    vr, vt = np.sqrt(self.w2(r0, c, s) - (self.omega*r0)**2), self.omega*r0
+    return a.copy(), vr*c - vt*s, vr*s + vt*c
 
   def rates(self, u, th, vx, vy):
     r = math.exp(u)
