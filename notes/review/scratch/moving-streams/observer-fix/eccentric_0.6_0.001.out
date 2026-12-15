@@ -1,0 +1,9 @@
+light past Jupiter at periastron of an ellipse (e = 0.5, periastron 5.20 AU from the Sun, held still), and on a circle: the angle at one observer between a ray passing Jupiter at b and one at 100 R_J, the emitters and the observer 0.6 AU either side; against GR's for the same observer (moving with the flow there); rays stepped by the midpoint rule, each step 0.001 and 0.0005 of the distance to the nearest body; "one clock": the seam crossed keeping the event and the momentum p_mu, the regions sharing one clock (engine/metric.py crossClock), the others keeping each region's own time across it
+  step 0.001: the rays reach the observer to 0.01 m
+    corrected, one clock, e = 0 1 R_J: +0.798 uas off GR (GR -16230771594.13)   10 R_J: +0.531 uas off GR (GR -14760539173.52)
+    corrected, one clock, e = 0.5 1 R_J: +0.748 uas off GR (GR -16230771594.28)   10 R_J: +0.552 uas off GR (GR -14760539173.59)
+  step 0.0005: the rays reach the observer to 0.02 m
+    corrected, one clock, e = 0 1 R_J: +0.664 uas off GR (GR -16230771594.14)   10 R_J: +0.554 uas off GR (GR -14760539173.61)
+    corrected, one clock, e = 0.5 1 R_J: +0.663 uas off GR (GR -16230771594.30)   10 R_J: +0.547 uas off GR (GR -14760539173.65)
+written to /Users/tom/code/.claude/worktrees/stoic-thompson-075cf5/logs/modelChecks/eccentricLight_2026-12-15_16-15-59
+env EL_CASES='corrected, one clock' python3 studies/eccentric_light.py 0.6   11490.84s user 37.19s system 430% cpu 44:40.25 total

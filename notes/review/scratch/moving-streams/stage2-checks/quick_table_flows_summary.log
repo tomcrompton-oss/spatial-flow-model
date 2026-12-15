@@ -1,0 +1,46 @@
+Moving streams on circles: light past Jupiter on its orbit, carried by the Sun's stream or Jupiter's (the turning flow with J = 0, its table out to 6 AU), changing stream by the rule (the event and p_mu kept: engine/metric.py crossClock). The angle at one observer between a ray passing Jupiter at b and one at 100 R_J, the emitters and the observer 0.6 AU either side, less general relativity's for the same observer, in uas. The midpoint rule, at steps of 0.002 of the distance to the nearest body, and extrapolated to no step. The rays reach the observer to 8.9 mm. 529 minutes on 6 processes.
+
+General relativity written in each stream's own time (FreeFallTurning, its lapse kept):
+  Jupiter's stream all the way
+     1 R_J: +3.043 uas extrapolated (+3.043 at 0.002); light through Jupiter's
+    10 R_J: +3.228 uas extrapolated (+3.228 at 0.002); light through Jupiter's
+    100 R_J: light through Jupiter's
+  one potential's seam
+     1 R_J: +0.311 uas extrapolated (+0.311 at 0.002), -2.732 from the first carrier; light through the Sun's to Jupiter's
+    10 R_J: +1.406 uas extrapolated (+1.406 at 0.002), -1.822 from the first carrier; light through the Sun's to Jupiter's
+    100 R_J: light through the Sun's to Jupiter's
+  the Sun's beyond 0.3 AU of Jupiter
+     1 R_J: +305.414 uas extrapolated (+305.414 at 0.002), +302.371 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +288.633 uas extrapolated (+288.633 at 0.002), +285.406 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's beyond 0.1 AU of Jupiter
+     1 R_J: +988.862 uas extrapolated (+988.862 at 0.002), +985.818 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +1660.869 uas extrapolated (+1660.869 at 0.002), +1657.642 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's before a line 0.3 AU short of Jupiter, at 45 degrees
+     1 R_J: +1.045 uas extrapolated (+1.045 at 0.002), -1.999 from the first carrier; light through the Sun's to Jupiter's
+    10 R_J: +1.721 uas extrapolated (+1.721 at 0.002), -1.507 from the first carrier; light through the Sun's to Jupiter's
+    100 R_J: light through the Sun's to Jupiter's
+
+One potential's flow model, space curved (model 3.2), in each stream:
+  Jupiter's stream all the way
+     1 R_J: +4.046 uas extrapolated (+4.046 at 0.002); light through Jupiter's
+    10 R_J: +2.570 uas extrapolated (+2.570 at 0.002); light through Jupiter's
+    100 R_J: light through Jupiter's
+  one potential's seam
+     1 R_J: +1.334 uas extrapolated (+1.334 at 0.002), -2.712 from the first carrier; light through the Sun's to Jupiter's
+    10 R_J: +0.740 uas extrapolated (+0.740 at 0.002), -1.830 from the first carrier; light through the Sun's to Jupiter's
+    100 R_J: light through the Sun's to Jupiter's
+  the Sun's beyond 0.3 AU of Jupiter
+     1 R_J: +306.439 uas extrapolated (+306.439 at 0.002), +302.394 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +287.988 uas extrapolated (+287.988 at 0.002), +285.418 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's beyond 0.1 AU of Jupiter
+     1 R_J: +989.844 uas extrapolated (+989.844 at 0.002), +985.798 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +1660.244 uas extrapolated (+1660.244 at 0.002), +1657.674 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's before a line 0.3 AU short of Jupiter, at 45 degrees
+     1 R_J: +2.074 uas extrapolated (+2.074 at 0.002), -1.972 from the first carrier; light through the Sun's to Jupiter's
+    10 R_J: +1.059 uas extrapolated (+1.059 at 0.002), -1.511 from the first carrier; light through the Sun's to Jupiter's
+    100 R_J: light through the Sun's to Jupiter's
+

@@ -1,0 +1,13 @@
+ten to one, line 20, light path 0 (steps 2, 1, 0.5 ms)
+  ref RK4 0.5 ms furthest across   146.839   37.012    9.277   extrapolated (h, h/2)   0.402   (h/2, h/4)   0.032   ratio 12.56   twice extrapolated: as h^3   0.021, as h^4   0.007
+                later (ns)   +21.783    +5.464    +1.369   extrapolated (h, h/2)   +0.024   (h/2, h/4)   +0.004
+  ref RK4 0.25 ms furthest across   146.839   37.012    9.277   extrapolated (h, h/2)   0.402   (h/2, h/4)   0.032   ratio 12.56   twice extrapolated: as h^3   0.021, as h^4   0.007
+                later (ns)   +21.782    +5.463    +1.368   extrapolated (h, h/2)   +0.023   (h/2, h/4)   +0.003
+two equal bodies, circle right swapped, light path 0 (steps 2, 1, 0.5 ms)
+  ref RK4 0.5 ms furthest across    34.164    8.685    2.139   extrapolated (h, h/2)   0.193   (h/2, h/4)   0.043   ratio  4.51   twice extrapolated: as h^3   0.076, as h^4   0.058
+                later (ns)    +3.325    +0.843    +0.209   extrapolated (h, h/2)   +0.016   (h/2, h/4)   -0.002
+two equal bodies, circle left, mass path 1 (steps 0.05, 0.025, 0.0125 s)
+  ref RK4 0.05 s furthest across  2451.163  613.463  153.373   extrapolated (h, h/2)   0.896   (h/2, h/4)   0.026   ratio 34.91   twice extrapolated: as h^3   0.117, as h^4   0.049
+                later (ns) -373967.825 -92878.168 -23321.120   extrapolated (h, h/2) +818.384   (h/2, h/4) -135.438
+  ref RK4 0.025 s furthest across  2451.162  613.462  153.372   extrapolated (h, h/2)   0.895   (h/2, h/4)   0.024   ratio 38.07   twice extrapolated: as h^3   0.118, as h^4   0.050
+                later (ns) -373679.229 -92589.572 -23032.513   extrapolated (h, h/2) +1106.980   (h/2, h/4) +153.173

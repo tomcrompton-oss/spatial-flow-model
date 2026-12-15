@@ -23,6 +23,12 @@ cases (each against GR's metric with the same bodies, engine/metric.py PostNewto
                         the seam (engine/metric.py crossClock; notes/moving-streams-design.md, stage 3). the others
                         keep each region's own time across it, which turns the light (see L.H below)
 
+the angles are measured by light_two_rays.py's measured, which since 15 December 2026 has one observer measure both
+rays, moving with the flow when the reference ray arrives. before that it measured the model's near ray with the flow
+when that ray arrived. at 0.3 AU, where the observer is in Jupiter's region, that read 0.77 to 0.82 uas too low at
+1 R_J and 0.65 to 0.70 uas too low at 10 R_J (notes/stage1-unrun-cases.md). at 0.6 AU, in the Sun's region, it read
+0.02 uas too low (logs/modelChecks/eccentricLight_2026-12-15_16-15-59 against _2026-12-14_17-02-34)
+
 run: python3 studies/eccentric_light.py [H in AU] [step]     (H and step as light_two_rays.py: default 0.3 AU (see
      L.H below: at 0.6 AU the rays cross the carried flow's seam) and 0.002 of the distance to the nearest body; the
      study runs the step given and half of it, to show the answer has converged. about 40 minutes on 8 cores: at 0.6
@@ -31,8 +37,8 @@ run: python3 studies/eccentric_light.py [H in AU] [step]     (H and step as ligh
 settings (environment variable):
   EL_CASES  run only the cases whose names contain this text, with their GR references (all the cases). for example,
             EL_CASES='corrected, one clock' python3 studies/eccentric_light.py 0.6 0.001 runs the two corrected cases
-            crossed by one clock, at the steps 0.001 and 0.0005 (71 minutes on 8 cores, sharing them with two other
-            studies)
+            crossed by one clock, at the steps 0.001 and 0.0005 (45 to 71 minutes on 8 cores, sharing them with
+            other studies)
 """
 import math
 import os

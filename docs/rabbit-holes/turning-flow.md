@@ -88,7 +88,7 @@ Two more tests, described on [One Potential](../part3/one-potential.md), go agai
 | Test | The turning flow | Measured |
 | --- | --- | --- |
 | The Moon's de Sitter turn, $k$ (0 is general relativity's) | +0.47, with 0.28 m left after the fit | under 0.01 |
-| Light past a moving Jupiter, at 10 Jupiter radii | 23.2 µas off | to about 10 µas |
+| Light past a moving Jupiter, at 10 Jupiter radii | 23.3 µas off | to about 10 µas |
 
 *In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
 

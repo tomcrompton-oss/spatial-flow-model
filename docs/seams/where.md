@@ -238,13 +238,20 @@ body's flow over the whole plane, and the same light is sent past again.
 *(Furthest from general relativity's path, over about 1.4 million km, at a step of 1 millisecond by the midpoint
 rule. At 2 milliseconds the first row of each block changes by less than 1% where it is large. The other rows are
 four times larger at 2 milliseconds, so they are the step's own error, except the two figures of 42 m. Those are
-27 m at 2 milliseconds, so they are not the step's error. They are most likely set by the grid the correction is
-kept on for this page, which covers the whole plane 0.02 $D$ apart, but that has not been shown.)*
+27 m at 2 milliseconds, so they are not the step's error. They come from the grid that the correction is kept on
+for this page, which covers the whole plane 0.02 $D$ apart, as shown below.)*
 
 - **With the flow corrected, the seam can be put anywhere.** Light follows general relativity's path as closely
   as general relativity written exactly in the flow's time does, wherever the seam is, including the limit where
   one body has no region at all. Its clocks are slowed only by their speed. The one case that is further out, 42 m
-  for the ten to one pair, does not shrink with the step and is most likely the error of the grid.
+  for the ten to one pair, does not shrink with the step. It comes from the grid, not from where the seam is.
+- **The 42 m comes from the grid.** A later study ran the same light at steps of 2 and 1 milliseconds, and took out
+  the step's own error by extrapolating to no step. Carried by the right body's flow all the way, the light is then
+  3 cm from general relativity's path with general relativity written exactly in the flow's time, but 47 m from it
+  with the flow corrected. The two differ only in the correction, which is read from the grid. Close to the left
+  body the right body's correction is about 5,500 metres a second, and the grid has it wrong by 25 metres a second.
+  The left body's grid is out by only 0.2 metres a second there. When each body's own flow carries the light round
+  it, the flow corrected comes within 1.8 m of general relativity's path.
 - **The correction is small.** Round two equal bodies it is about 80 to 140 metres a second, where the flow is
   between 2,200 and 2,500 kilometres a second: 4 to 6 parts in 100,000.
 - **In a body's own region it points almost straight back along the flow,** to within 2° to 7°. A correction along
@@ -295,6 +302,7 @@ with a particle.
 more bodies, does not have it, and neither does the viewer's own drawing of a seam. The players on this page draw
 the tail from the study's own lines.)*
 
-*The code: studies/seam_unit_lapse.py (the flow corrected), studies/seam_rules.py (placement), studies/seam_smallest.py (how far the seam can be moved, and a body in
-the other body's flow), studies/seam_sweep.py (the players that sweep the seam), studies/seam_players.py (the
-placement player).*
+*The code: studies/seam_unit_lapse.py (the flow corrected), studies/streams_carrier.py (the 42 m and the grid),
+studies/seam_rules.py (placement), studies/seam_smallest.py (how far the seam can be moved, and a body in the other
+body's flow), studies/seam_sweep.py (the players that sweep the seam), studies/seam_players.py (the placement
+player).*

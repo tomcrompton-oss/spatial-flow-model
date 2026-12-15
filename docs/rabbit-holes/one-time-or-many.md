@@ -21,12 +21,12 @@ it on a huge scale:
 
 | Light past a moving Jupiter: how far each model is from general relativity (µas) | Passing at 1 Jupiter radius | At 10 Jupiter radii |
 | --- | --- | --- |
-| One potential, space curved | 0.4 | 0.1 |
+| One potential, space curved | 1.0 | 0.4 |
 | The carried flow, flat space | 200,000 | 180,000 |
 
 *In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
 
-That is a fifth of a second of arc, where one potential is within half a millionth of one. The test is the one on [One Potential](../part3/one-potential.md): the angle between a ray passing close to Jupiter and one passing 100 Jupiter radii out, with each ray 0.6 AU either side of Jupiter. The carried flow's figures are the same at three step sizes.
+That is a fifth of a second of arc, where one potential is within a millionth of one. The test is the one on [One Potential](../part3/one-potential.md): the angle between a ray passing close to Jupiter and one passing 100 Jupiter radii out, with each ray 0.6 AU either side of Jupiter. The carried flow's figures are the same at three step sizes.
 
 **What it taught.** A model's regions have to share one time, or meet only where their times agree. Part 3's one
 potential does the first: one $S$ for the whole plane, so the time can't jump. [Seams](../seams/index.md) does the
@@ -50,8 +50,8 @@ or from a small error in how the flow carries the other body's tide:
 | Light past a moving Jupiter, the carried flow corrected: how far from general relativity (µas) | Passing at 1 Jupiter radius | At 10 Jupiter radii |
 | --- | --- | --- |
 | Each region's own time carried across | 200,202 | 182,219 |
-| General relativity's time carried across | 0.65 | 0.54 |
-| General relativity's time carried across, with Jupiter on an ellipse | 0.64 | 0.53 |
+| General relativity's time carried across | 0.66 | 0.55 |
+| General relativity's time carried across, with Jupiter on an ellipse | 0.66 | 0.55 |
 
 *(The test is the same as above, with rays 0.6 AU either side of Jupiter. They cross the seam about 0.5 AU from Jupiter,
 on the way in and on the way out. The rays are stepped by the midpoint rule, each step a thousandth of the distance

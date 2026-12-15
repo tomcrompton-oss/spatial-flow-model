@@ -62,14 +62,14 @@ Jupiter and one 100 Jupiter radii out. Each ray starts 0.6 AU before Jupiter and
 
 | Light passing Jupiter at | Jupiter held still, space curved (2.2) | Jupiter moving, the turning flow, space curved (3.C) |
 | --- | --- | --- |
-| 1 Jupiter radius | 0.1 µas off | 9.1 µas off |
-| 10 Jupiter radii | 0.1 µas off | 23.4 µas off |
+| 1 Jupiter radius | 0.1 µas off | 9.0 µas off |
+| 10 Jupiter radii | 0.1 µas off | 23.5 µas off |
 
 With Jupiter held still, Part 2's flow passes. With Jupiter moving, the turning flow is off by twice the radio
 telescopes' precision at 10 Jupiter radii, and is only just inside it at 1 Jupiter radius.
 
 Rays of 0.6 AU are as long as the simulation can take. With rays of 2 AU, general relativity itself, written in the
-model's time and run through the same simulation, comes out 13 microarcseconds from general relativity at 1 Jupiter radius. So
+model's time and run through the same simulation, comes out 12 microarcseconds from general relativity at 1 Jupiter radius. So
 longer rays would test the simulation, not the model.
 
 ## Why: the constant
@@ -136,8 +136,8 @@ Part 4 depends on it: without it, a binary of two equal masses turns a third as 
 | Test | Measured to | 3.C The turning flow, space curved | One potential |
 | --- | --- | --- | --- |
 | Light grazing the Sun, at 2 solar radii | 0.01 mas | ✅ 0.0012 mas over | ✅ 0.0000 mas |
-| Light past moving Jupiter, at 1 Jupiter radius | about 10 µas | ✅ 9.1 µas off | ✅ 0.4 µas off |
-| Light past moving Jupiter, at 10 Jupiter radii | about 10 µas | ❌ 23.4 µas off | ✅ 0.1 µas off |
+| Light past moving Jupiter, at 1 Jupiter radius | about 10 µas | ✅ 9.0 µas off | ✅ 1.0 µas off |
+| Light past moving Jupiter, at 10 Jupiter radii | about 10 µas | ❌ 23.5 µas off | ✅ 0.4 µas off |
 | The Moon's de Sitter turn, $k$ | under 0.01 (the method resolves about 0.001) | ❌ +0.48 | ✅ −0.009 |
 | The Moon over 90 days, left after the fit | the method's floor, 0.0005 m | 0.28 m | 0.027 m |
 

@@ -9,14 +9,18 @@ carries a moving thing, which is "the seam under another name". The Waves and Ha
 both waves are counted on one clock, general relativity's harmonic time.
 
 This note asks how the wave picture could be taken to bodies that move, and what would make it more than a second
-account of the seam picture. It covers five things:
+account of the seam picture. It covers seven things:
 
 - how each stream would be built for a moving body, and how the two are added;
 - a rule for what carries a moving thing, built from the waves alone, and how to test it;
 - which of the moving-body corrections that models 2.3 and 3.3 copy from general relativity's metric the streams
   could supply;
-- a first study, `studies/streams_pair.py`, which has been run. Its results are below;
-- stage 3, the rule tried in the seam picture, which has been built and run. Its results are below too.
+- a first study, `studies/streams_pair.py`, which has been run;
+- stage 1, the rule tried in the streams themselves for bodies at rest, which has been built and run;
+- stage 2, the rule tried in streams that move, for bodies on circles, which has been built and run;
+- stage 3, the rule tried in the seam picture, which has been built and run.
+
+The results of all four are below.
 
 A second session is building the same corrections inside the seam picture, from the model's four sources. Its note
 is `notes/corrections-from-parts.md`, in that session's worktree and not yet committed. The section "Where the two
@@ -48,6 +52,24 @@ routes should agree" lists the numbers on which the two can be compared.
   crosses the carried flow's seam was 200,000 µas off general relativity, and with the rule it is under a
   microarcsecond. A white body beside a black one, moving, now comes as near general relativity as two black bodies
   do.
+
+  Stage 1 has tested the rule in the streams themselves, for bodies at rest. With each stream written exactly in its
+  own time, light and a fast mass come within 0.4 m and 0.9 m of general relativity's paths. That holds for all
+  twelve carriers tried, wherever they change stream, and with a third, shorter step the worst of them come within
+  5 cm. In the flow model's streams, what is left is the grid of the correction $\chi$. Where each body's stream
+  carries round it, that is a few centimetres to 1.8 m for light. A fast mass that changes stream where the two grids
+  differ most can be up to 900 m off.
+
+  Stage 2 has tested the rule in streams that move: the two branches of One Potential's turning flow, for light past
+  Jupiter on its orbit round the Sun. Whichever branch carries the light, and wherever it changes branch, the angle
+  comes out the same to within 0.17 µas. It comes as near general relativity as One Potential's own light, except
+  that light ending in the Sun's branch is up to 0.11 µas further off at 1 Jupiter radius, for a reason not yet
+  found. Stage 2 also found a fault in `light_two_rays.py`, the study behind One Potential's light. It measured the
+  model's two rays with the flow at two moments 1.5 to 1.9 seconds apart, but general relativity's with one. That alone
+  put One Potential's light 0.61 and 0.50 µas further below general relativity than one observer would. At the user's
+  word the study now measures both rays with one observer, and the pages that quote it have been corrected. One
+  Potential's light is 1.0 and 0.4 µas off general relativity at the pages' step, where the pages said 0.4 and 0.1, and
+  about 0.7 and 0.15 µas with the step's error taken out ("The measurement corrected", in stage 2).
 - **Nothing here can give a prediction that differs from general relativity.**
 
 ## Where the wave picture stands
@@ -167,7 +189,8 @@ exactly wherever it is exact.
 measure $q$ is small. Behind body $j$, stream $k$'s clocks are focused. The light body's stream is seven times denser
 behind the heavy body than on its own side, and on the axis it becomes the Bessel tail wave. There stream $k$'s flow
 is not a free-fall flow, and stream $j$ is used instead. Near and behind each body its own stream can be used, so
-every place should have at least one. Stage 1 checks that the two streams' fold regions do not overlap.
+every place should have at least one. Stage 1 was to check that the two streams' fold regions do not overlap. It
+sent light straight down each stream's tail instead ("Stage 1" below).
 
 **The tests**, each against general relativity's paths, are stages 1 to 3 below:
 
@@ -299,6 +322,392 @@ the velocities.
 - **Had L, T failed,** the boost-and-Tolman account would be wrong, and the wave route would have nothing to offer
   the corrections. It did not fail.
 
+## Stage 1: the carrier at rest
+
+Stage 1 was built and run after stage 3. It asks whether it matters which body's stream carries a thing past two
+bodies held at rest, or where the thing changes from one stream to the other. The study is
+`studies/streams_carrier.py`.
+
+**What was built.**
+
+- Each body's stream fills the whole plane. Its $S_k$ is exact, from the paths of `engine/two_centre.py`, and its
+  correction $\chi_k$ is read from the grid of `studies/seam_unit_lapse.py`, 0.02 $D$ apart, which had already been
+  built. With them each stream is general relativity's metric for bodies at rest, written in the stream's own time,
+  with its clocks slowed only by their speed. This is the flow model's form of a stream.
+- Behind the other body a stream has a tail, where its paths from the two sides meet. Each side keeps its own paths,
+  and their $\chi$, across the line through the bodies as well. On that line the two sides' $\chi$ meet at a kink, so
+  the grid is read there from each side's own rows. Read as a mirror image, as `seam_unit_lapse.py` reads it, the kink
+  is smoothed away, and light straight down a tail did not settle as the step was halved: it was 211 m off at 2 ms and
+  267 m off at 1 ms. Read from each side's own rows, it is 0.1 m off with the step's error taken out.
+- The streams share one clock, so a thing changes stream by the rule of step 2, through stage 3's `crossClock`.
+- There are twelve carriers:
+  - either stream carries everything;
+  - each body's stream carries on its own side of a line through the middle, at 90°, 45° or 20° to the line between
+    the bodies;
+  - each body's stream carries within 0.3 $D$ of it, and the other body's stream beyond;
+  - the lines and the circles again, swapped, with each body's stream on the other body's side.
+
+  For two equal bodies the line at 90° is a seam in the old sense, where the two streams' times agree all along it.
+  None of the other lines or circles is.
+- Light goes along six paths: `seam_unit_lapse.py`'s four, and one straight down each stream's tail. Masses at
+  3,000 km/s go along `corrected_flow.py`'s two paths, past two equal bodies only, as there. The ten-to-one pair's
+  escape speed 1.5 $D$ out is about 3,100 km/s, so the masses would be bound to it.
+- Each path is measured from general relativity's, from the same start. The study gives two figures. One is at the
+  same step as general relativity's path, as the pages give it. The other has the step's error taken out. Two steps
+  are extrapolated to none (light at 2 and 1 ms, masses at 0.05 and 0.025 s). The result is measured from general
+  relativity's path worked out by Runge and Kutta's rule, at 0.5 ms for light and 0.05 s for masses.
+- The setting `STREAMS_FORM=exact` is a check with no grid. Each stream is then general relativity's metric written
+  exactly in its own flow's time, $T_k = t + S_k/c^2$. It has no $\chi$, and its lapse is not 1
+  (`seam_unit_lapse.py`'s `ExactTime`). If the rule is right, changing stream is then an exact change of coordinates.
+
+**The run.** It is `logs/streamsCarrier/streamsCarrier_2026-12-14_18-42-42/`. It took 54 minutes on six cores,
+shared with another session's study. At the step the pages use, 1 ms, it gives the pages' figures back:
+
+- past two equal bodies, each stream alone is 1.76 and 1.78 m off (the pages' 1.8 m);
+- for ten to one, the heavy body's stream alone is 11.3 m off (the pages' 11 m), and the light body's stream alone is
+  41.8 m off (the pages' 42 m).
+
+The check with no grid is `logs/streamsCarrier/streamsCarrier_2026-12-14_20-21-35/`, the same study run with
+`STREAMS_FORM=exact`. It took 50 minutes, and it needs no tables. In it the light body's stream alone for ten to one
+is 0.033 m off, where the run with the grid has it 46.897 m off. Scratch checks made before it, with the study's own
+paths, gave the same figures for the carriers they tried.
+
+**Light.** All the figures in this list have the step's error taken out.
+
+- **With no grid, all twelve carriers are within 0.4 m of general relativity's path on all six paths,** and end
+  within 0.024 ns of its harmonic time. Past two equal bodies they are within 0.08 m, except two on the path
+  0.2 $D$ from the line: the line at 20°, which that path crosses at a glancing angle, is 0.15 m off, and the swapped
+  circle round the right body 0.19 m. For ten to one they are within 0.15 m, except the line at 20° on the same
+  path, which is 0.40 m off. A third step of 0.5 ms was tried for the two largest. Most of what is left in them is
+  the part of the step's error that the extrapolation does not take out. Extrapolated from 1 ms and 0.5 ms, the line
+  at 20° for ten to one is 0.03 m off, and the swapped circle round the right body 0.04 m.
+- **With the flow model's streams, past two equal bodies,** the lines and circles that keep each body on its own
+  stream's side are within 4.3 cm, on all six paths. Each stream alone, and the swapped carriers, are within
+  0.62 m. The worst of them are where light runs along a stream's tail behind the other body. Along the path 0.2 $D$
+  from the line they are 0.18 to 0.62 m off, and straight down a tail 0.11 to 0.16 m. Every path ends within
+  0.017 ns of general relativity's harmonic time.
+- **For ten to one,** the heavy body's stream everywhere is within 0.31 m on all six paths. The lines and circles that
+  keep each body on its own stream's side are within 1.8 m. The light body's stream alone, and every swapped
+  carrier, use the light body's stream round and behind the heavy body on the path 0.2 $D$ from the line. There they
+  are 47 to 49 m off, and 8.2 to 9.9 m straight down that stream's tail close behind the heavy body. They end up to
+  0.15 ns late, and every other path ends within 0.03 ns.
+
+**Why the grid.** The study sets the grid's slope of $\chi$ against $\chi$ worked out directly, along the path
+0.2 $D$ from the line.
+
+- Past two equal bodies, each stream's grid is out by up to 0.07 m/s on its own side and in the middle. Just behind
+  the other body it is out by 0.9 m/s.
+- For ten to one, near the heavy body, the light body's stream's grid is out by 25 m/s on a slope of 5,500 m/s. The
+  heavy body's stream's grid there is out by 0.2 m/s on a slope of 80 m/s.
+
+Both grids are out by less than a percent of the slope, but the light body's stream has seventy times the slope
+round the heavy body. With no grid, the same light is 0.033 m off. So the pages' 42 m is the correction's grid, as
+Seams: Where judged it most likely to be. It is not the light body's stream being near its fold.
+
+**Masses.** These are past two equal bodies, with the step's error taken out.
+
+- **With no grid, both masses end within 0.9 m of general relativity's paths, over about 800,000 km, whichever of
+  the twelve carriers takes them.** The mass that passes between the bodies is within 0.27 m. The mass along the
+  line is 0.59 to 0.90 m off where the left body's stream takes it past the left body, and 0.03 to 0.11 m off where
+  the right body's stream does. A third step of 0.0125 s was tried for the largest, the circle round the left body.
+  Most of its 0.90 m is the part of the step's error that the extrapolation does not take out. Extrapolated from
+  0.025 s and 0.0125 s, it is 0.03 m off.
+- **With the flow model's streams,** the mass that passes between the bodies is 21 to 118 m off where the left body's
+  stream carries it past the left body, and 180 to 277 m off where the right body's stream does. The mass along the
+  line is 83 to 165 m off with ten of the carriers.
+- **The two circles round the left body put the mass along the line 869 and 898 m off.** Following the path shows
+  why:
+  - Coming in through the right body's stream's tail, the mass picks up a sideways drift of 0.85 m/s by the time it
+    reaches the circle. The left body's pull then about doubles it: by the time the mass leaves the circle it is
+    1.8 m/s more than the left body's stream gives over the same stretch.
+  - Within 0.3 $D$ of the left body, the right body's stream gives a drift of about the same size the other way,
+    1.4 m/s more than the left body's stream gives there.
+  - Kept in the right body's stream, the two nearly cancel, and the path ends 113 m off.
+  - A change of stream on the circle keeps only one of them. The path ends 898 m off one way with the left body's
+    stream inside the circle, and 869 m off the other way with the right body's.
+
+  That stretch is where the right body's stream's grid is out by 0.9 m/s, more than ten times the left body's. With
+  no grid the same two carriers are 0.90 and 0.07 m off.
+- **The extrapolation holds.** For circle left and line 90, the path was also run at 0.0125 s. The step's error falls
+  by a factor of 4.01 each time the step is halved, and the two extrapolations agree to within 1.3 m. General
+  relativity's path by Runge and Kutta's rule moves by 1 mm when its step is halved.
+- **The change of stream itself is exact.** A mass at 3,000 km/s was changed from one stream to the other by the rule
+  at 28 places, on both circles and on the slanted lines. Its velocity in harmonic time is kept to 0.0001 m/s. With
+  the grid, the two streams give the same motion energies up to 3 × 10⁵ J/kg apart, 3 × 10⁻¹² of its rest energy.
+  That difference is the grids', not the rule's.
+- For the masses the time at the end is not a clean test. It holds the path's error along its length, and 100 m at
+  3,000 km/s is 33 µs.
+
+**The pass marks.** The table of stages asked for two things. One was every choice within 1.8 m past two equal
+bodies. The other was for ten to one: that the heavy body's stream behind it bring the 42 m down towards 4.6 to
+11 m, or else that the grid be the cause.
+
+- **Past two equal bodies,** every carrier is within 0.62 m of general relativity's light path with the step's error
+  taken out, and within 0.2 m with no grid. At the pages' step of 1 ms not every carrier is within 1.8 m; the line
+  at 20°, for one, is 23 m off. That figure is mostly the step's own error. The step's error is not the same for
+  every carrier, and it falls as the square of the step.
+- **For ten to one,** the heavy body's stream round and behind it brings the 42 m down. It is 1.0 to 1.8 m with the
+  step's error taken out, and 7.5 to 38 m at the pages' step. The 42 m itself is the grid's.
+- **So stage 1 passes on both.** The rule is exact at rest. What is left in the flow model's streams is the grid of
+  $\chi$, and it matters far more for a fast mass than for light.
+
+**What it did not do.** The table asked for the fold regions to be mapped from each wave's measure $q$. That was not
+done. Each side of a tail keeps its own paths, so a stream can carry a thing down its own tail. The study sends light
+straight down each tail instead. With no grid, that light is within 0.14 m of general relativity's with every
+carrier, so on these paths no stream had to be avoided. The map would still say where each wave leaves its ray
+limit. That matters to the waves, but not to what carries a thing.
+
+## Stage 2: moving streams on circles
+
+Stage 2 was built and run after stages 3 and 1. It asks stage 1's question for bodies that move. Does it matter
+which body's stream carries light past Jupiter on its orbit round the Sun, or where the light changes from one stream
+to the other? The study is `studies/streams_turning.py`.
+
+**What was built.**
+
+- The streams are the two branches of the turning flow with Jacobi's constant 0, which is the flow of One Potential's
+  model 3.2. That flow is steady in the frame that turns with the Sun and Jupiter. Each of its paths ends on the Sun
+  or on Jupiter, and the paths that end on one body make that body's stream. Each stream's time is
+  $T_k = t + S_k/c^2$, where $t$ is harmonic time and $S_k$ is the stream's action, counted from its own body.
+- The engine's table of the turning flow stops 3 AU from each body. In it the Sun's paths do not reach Jupiter, so
+  One Potential's light is carried by Jupiter's stream all the way. The study takes the table out to 6 AU, so that
+  the Sun's stream reaches the light too. Near the light, Jupiter's stream is the same in both tables.
+- The Sun's stream cannot carry light past Jupiter itself. Its paths stop within about 7 Jupiter radii of Jupiter,
+  where Jupiter pulls harder than the Sun, and Jupiter's pull turns them by about 2° at 0.1 AU from Jupiter and by
+  20° at 0.01 AU. So in every carrier Jupiter's stream carries the light past Jupiter, and the Sun's stream carries
+  it only further out.
+- Each stream comes in two forms. In the exact form it is general relativity's first post-Newtonian metric, written
+  in the stream's own time with its lapse kept (`engine/carried.py`'s `FreeFallTurning`). This stands in for a
+  perfect $\chi$ table: $\chi$ would move the lapse into the flow, which changes the time but not the spacetime. In
+  the flow form the stream is model 3.2, One Potential's flow model with space curved.
+- Light changes stream by the rule, through stage 3's `crossClock`. There are nine carriers:
+  - Jupiter's stream carries the light all the way;
+  - the light changes stream on one potential's own seam, which these rays cross about 0.4 AU before Jupiter;
+  - the Sun's stream carries it beyond 0.5, 0.3, 0.2 or 0.1 AU of Jupiter, and Jupiter's stream within, on circles
+    that move with Jupiter;
+  - the Sun's stream carries it before a line 0.3 AU short of Jupiter, square to the rays or at 45° to them, or after
+    a line 0.3 AU past Jupiter.
+
+  Only one potential's seam is a seam in the old sense, where the two streams' actions, offset to agree at the saddle
+  between the bodies, are equal. None of the circles or lines is.
+- The test is `studies/light_two_rays.py`'s, from One Potential. It is the angle at one observer between a ray that
+  passes Jupiter at 1 or 10 Jupiter radii and one that passes it at 100, with the emitters and the observer 0.6 AU
+  either side of Jupiter, less general relativity's angle. Each ray is aimed to reach the observer to within 1 cm,
+  which moves the angle by at most 0.01 µas. The steps are 0.002, 0.001 and 0.0005 of the distance to the nearest
+  body, by the midpoint rule, as there; the pages' angles are at 0.0005. Each angle is extrapolated to no step from
+  the last two.
+- One observer measures both rays, moving with its stream's flow when the reference ray arrives, as general
+  relativity's angle already assumed. `light_two_rays.py` then measured each of the model's rays with the flow when
+  that ray arrived. "One observer for both rays", below, explains why that matters.
+
+**The first try, and the curl.** The first version took each stream's flow from the table's path directions, as the
+engine does. A quick look at the step 0.002 showed three things.
+
+- Jupiter's stream all the way gave back the earlier runs' angles: +3.04 and +3.23 µas in the exact form, and
+  +2.57 µas at 10 Jupiter radii in the flow form, as One Potential's run has it at that step.
+- A change from the Sun's stream to Jupiter's before Jupiter, on one potential's seam or on the line at 45°, moved
+  the angle by 1.5 to 2.7 µas, by the same amount in both forms.
+- With the Sun's stream beyond 0.3 AU of Jupiter, before Jupiter and after it, the angle moved by about 300 µas.
+  Beyond 0.1 AU it moved by 990 to 1,660 µas. Again it moved by the same amount in both forms.
+
+The cause is the table, not the rule. In the lab the turning flow is a gradient, so it has no curl. The table's flow,
+though, runs straight between the table's columns, so it has a curl, and a curl turns light, by $1/c$ times the curl's
+integral along the ray. Round Jupiter the Sun's table's columns are 0.016 AU apart. Integrated along the rays, the
+curl of the Sun's stream's table predicts about +335 and +312 µas for the circle at 0.3 AU. The rays found +302 and
++285 µas.
+
+**A smooth fit to each table, which did not settle.** The second version made each stream's flow minus the gradient
+of a smooth fit to its action: a bicubic in distance and angle round the stream's body, through the table's values of
+$S_k$ and its slopes (`SmoothAction`). Its flow has no curl, and the stream's clock agrees with its flow exactly. It
+passed its first checks.
+
+- Beyond 0.3 AU of Jupiter its flow is within 0.3 m/s of the table's, in either stream.
+- Round squares near Jupiter it has no circulation. The table's flows in Jupiter's stream have a little, 1 to
+  5 × 10⁻¹³ per second over the square's area, which would turn light by well under 0.1 µas. An earlier check by
+  differences had suggested more than that in Jupiter's stream, enough to hide a few µas in One Potential's angles.
+  That was the check's own error.
+- At four switches, 0.1 to 0.5 AU from Jupiter, the rule's momentum carries the energy that the rule predicts to
+  within 7 × 10⁻¹³, as at stage 3. The time jumps by 0.29 to 0.32 s, and the light's momentum, as each stream
+  describes it, turns by 11 to 13 arcseconds.
+
+But its angles did not settle as the step was halved. With Jupiter's stream all the way, at 10 Jupiter radii, they
+went +8.7, −10.1 and +1.9 µas at the three steps, where the table's flows had given +3.2, +0.1 and −0.2. The fit's
+second derivatives jump from one cell to the next, nearly all at its columns, where its slopes round the body are
+central differences. Close to Jupiter the jumps reach 6 × 10⁻⁸ per second, 500 times the table's flow's. The force
+on the light jumps with them, and the midpoint rule's error from such a jump is all of one sign, so it does not fall
+as the step squared.
+
+**The Sun's stream fitted to its own paths.** So the final version fits only the Sun's stream, and fits it to the
+Sun's own paths rather than to its table. Jupiter's stream keeps the engine's flow, as in One Potential. Near the
+light its table's columns are close together, so its flow's jumps are small and its curl is negligible, and its
+angles settle as the step is halved.
+
+- 2,400 of the Sun's paths are traced as the table's are, out from the Sun, but from 0.6 AU short of Jupiter's
+  distance the steps are a hundredth of the table's. A path counts only until it comes within 0.03 AU of Jupiter,
+  because Jupiter turns the paths that come nearer so far that they cross the others.
+- In two boxes round the light, from 0.08 to 0.62 AU before Jupiter and after it, a Chebyshev series in $x$ and $y$
+  is fitted to the paths' $S_0$ and its gradient (`StripAction`). The series is smooth, so its flow has no curl and
+  no jumps.
+- On paths it was not fitted to, its gradient is within 10⁻⁵ m/s, and it keeps Bernoulli's equation,
+  $\partial_t\phi + |\nabla\phi|^2/2 = U$, to 10⁻¹⁸ of $c^2$. Every part of both boxes has paths in it. The Sun's
+  table's flow is 0.02 to 0.1 m/s from the fit beyond 0.4 AU of Jupiter, but up to 33 m/s at 0.08 to 0.2 AU, where
+  the table holds little of Jupiter's pull.
+- At the same four switches the rule's momentum carries the energy that the rule predicts to within about 10⁻¹²,
+  with the same jumps in time and the same turns.
+- At coarser steps (0.01, 0.005 and 0.0025, in the exact form), the difference between the Sun's stream beyond
+  0.1 AU of Jupiter and Jupiter's stream all the way fell by a factor of four each time the step was halved, as the
+  midpoint rule's error does. At the step 0.02 it had been 305 to 342 µas.
+
+**The run.** The nine carriers in both forms, with general relativity's rays, at the three steps, took 40 minutes
+on eight processes (`logs/streamsTurning/streamsTurning_2026-12-15_09-43-21/`). Every ray reached the
+observer to within 1 cm. Each carrier's three rays reach the observer in the same stream. It is Jupiter's for
+Jupiter's stream all the way, one potential's seam and the two lines short of Jupiter. It is the Sun's for the
+circles and the line past Jupiter.
+
+**One observer for both rays.** The run before this one, `…_08-47-51/`, traced the same rays, identical to the last
+digit, but measured them as `light_two_rays.py` did. Its carriers fell into two groups, by the stream the light was
+in when it reached the observer. Light that ended in the Sun's stream came out 0.62 to 0.69 µas above light that
+ended in Jupiter's at 1 Jupiter radius, and 0.32 to 0.39 µas above it at 10. That held in both forms, wherever the
+light changed stream. The cause was the measurement, not the streams.
+
+- `light_two_rays.py` measured each of the model's rays with the flow at the observer when that ray arrived. It
+  measured both of general relativity's rays with one velocity, the flow when the reference ray arrived.
+- The near rays arrive 1.9 s (1 Jupiter radius) and 1.5 s (10) after the reference ray. Jupiter's stream moves with
+  Jupiter, so at the observer's fixed place its flow changes meanwhile by 9 × 10⁻⁴ and 7 × 10⁻⁴ m/s. That turns the
+  near ray's measured direction by 0.61 µas and 0.50 µas. The Sun's stream changes there by only 5 × 10⁻⁵ and
+  4 × 10⁻⁵ m/s, which turns it by 0.03 µas.
+- This study now measures both rays with one observer. Measuring each of general relativity's rays with the flow
+  when its own model ray arrives instead gives the same angles, to within 0.001 µas
+  (`stage2-checks/observer_check.py`).
+- Only the measurement changed. Every carrier that ends in Jupiter's stream moved up by 0.61 and 0.50 µas, and every
+  one that ends in the Sun's by 0.03 µas. The figures in the parts above were measured the old way. They compare
+  carriers that end in the same stream, or differ by far more than 0.6 µas, so they stand.
+
+**Light.** Each angle less general relativity's, in µas, measured with one observer and extrapolated to no step from
+the two finest steps:
+
+| Carrier | Exact, 1 $R_J$ | Exact, 10 $R_J$ | Flow, 1 $R_J$ | Flow, 10 $R_J$ |
+| --- | --- | --- | --- | --- |
+| Jupiter's stream all the way | −0.134 | +0.239 | +0.720 | +0.192 |
+| One potential's seam | −0.122 | +0.259 | +0.720 | +0.213 |
+| The Sun's stream beyond 0.5 AU of Jupiter | −0.018 | +0.085 | +0.830 | +0.062 |
+| The Sun's stream beyond 0.3 AU | −0.063 | +0.132 | +0.810 | +0.087 |
+| The Sun's stream beyond 0.2 AU | −0.095 | +0.133 | +0.787 | +0.103 |
+| The Sun's stream beyond 0.1 AU | −0.097 | +0.127 | +0.804 | +0.104 |
+| The Sun's stream before a line 0.3 AU short of Jupiter | −0.119 | +0.250 | +0.746 | +0.218 |
+| The same line at 45° | −0.131 | +0.244 | +0.726 | +0.181 |
+| The Sun's stream after a line 0.3 AU past Jupiter | −0.082 | +0.113 | +0.785 | +0.066 |
+
+- **Where the light changes stream barely matters.** Every carrier agrees with every other to within 0.12 µas at
+  1 Jupiter radius and 0.17 µas at 10, in both forms. The four carriers whose light ends in Jupiter's stream agree to
+  within 0.04 µas. These differences have settled: extrapolated instead from the two coarser steps, they move by at
+  most 0.06 µas.
+- **Light that ends in the Sun's stream is a little different.** On the four circles and the line past Jupiter, it
+  comes out 0.04 to 0.12 µas above the light that Jupiter's stream carries all the way at 1 Jupiter radius, and
+  0.09 to 0.15 µas below it at 10, in both forms. At 1 Jupiter radius, in the exact form, the difference grows with
+  the circle, from 0.04 µas at 0.1 AU to 0.12 µas at 0.5 AU. The cause is not known. In the exact form both streams
+  are general relativity, each written in its own time, so where the light changes stream should not matter. The
+  one exception is the small curl that Jupiter's stream's flow keeps from the engine's table, and that is the first
+  thing to check.
+- **The flow form is 0.72 to 0.83 µas off general relativity at 1 Jupiter radius, and 0.06 to 0.22 µas at 10.**
+  Extrapolated instead from the two coarser steps, these move by at most 0.08 µas.
+- **The exact form is −0.13 to −0.02 µas off at 1 Jupiter radius, and +0.09 to +0.26 µas at 10, but these have not
+  settled.** Extrapolated from the two coarser steps instead, they are +0.36 to +0.44 µas and −0.50 to −0.35 µas.
+  The exact form is general relativity, so this is the method's own error, and it is known only to about half a µas.
+  One Potential's runs show the same. General relativity written in the turning flow's time, measured with one
+  observer, is +0.21 and +0.35 µas off at the step 0.0005, and −0.01 and +0.18 µas at 0.00025
+  (`notes/review/scratch/audit28/`, with the 0.61 and 0.50 µas taken out).
+
+**The pass mark.** The table of stages asked for the light to be within One Potential's 0.4 and 0.1 µas of general
+relativity, whichever branch carries it.
+
+- Those are One Potential's angles at the step 0.0005, +0.37 and −0.13 µas, measured as `light_two_rays.py` then
+  measured them. One Potential's light reaches the observer in Jupiter's branch, so they carry the same −0.61 and −0.50
+  µas (`stage2-checks/observer_others.py`). With one observer, One Potential's model 3.2 is +0.98 and +0.37 µas off at
+  that step, as the study's rerun has since found. Extrapolated to no step from it and the step 0.00025, it is +0.71 and
+  +0.15 µas. In this study the flow form on one potential's seam, which is model 3.2 with the Sun's stream fitted, comes
+  out +0.72 and +0.21 µas. So, measured the same way, the pass mark is about 0.7 and 0.2 µas.
+- In the flow form every carrier is within 0.15 µas of One Potential's own angle. At 10 Jupiter radii every carrier
+  is as near general relativity as One Potential's, to within 0.01 µas, and the light that ends in the Sun's stream
+  is 0.11 to 0.15 µas nearer. At 1 Jupiter radius the light that ends in the Sun's stream is 0.07 to 0.11 µas
+  further off, and the rest is within 0.03 µas of One Potential's.
+- In the exact form every carrier is within 0.26 µas of general relativity, inside the method's own error.
+- **So stage 2 passes, all but 0.11 µas.** Whichever stream carries the light, and wherever it changes, the light
+  comes as near general relativity as One Potential's does. The exception is at 1 Jupiter radius, where the light
+  that ends in the Sun's stream is up to 0.11 µas further off. That is the difference left open above, a ninetieth of
+  the radio telescopes' 10 µas.
+
+**The same measurement elsewhere.** `light_two_rays.py` and `eccentric_light.py` (through `light_two_rays.py`'s
+`measured`) measured the same way, and some of their figures are on the pages
+(`stage2-checks/observer_others.py`).
+
+- One Potential's model 3.2 on the One Potential page, 0.4 and 0.1 µas, moves by 0.61 and 0.50 µas, as above. It
+  becomes about 1.0 and 0.4 µas at the page's step, and about 0.7 and 0.1 to 0.2 µas with the step's error taken out.
+  It still passes, by far, against the radio telescopes' 10 µas.
+- Model 3.C on the same page, 9.1 and 23.4 µas, moves by 0.13 and 0.11 µas. The carried flow moves by 0.02 µas.
+- `eccentric_light.py` at its own 0.3 AU, where the rays stay in Jupiter's region, moves by 0.77 to 0.82 µas at
+  1 Jupiter radius and 0.65 to 0.70 µas at 10. At the pages' 0.6 AU, where stage 3's figures come from, the observer
+  is in the Sun's region, and they move by only 0.02 µas. That is well inside the 0.14 µas by which One Time or Many
+  says halving the step moves them.
+- One Time or Many and Part 3's Conclusion quote One Potential's figures too. The Conclusion, Carrying the Flow and
+  The Turning Flow, Curved quote the turning flow's 9.1, 23.2 and 23.4 µas, which move by 0.11 to 0.13 µas.
+- At the user's word the two studies have since been corrected and run again, and the pages brought up to date ("The
+  measurement corrected", next).
+
+**The measurement corrected.** At the user's word, `light_two_rays.py`'s `measured` now has one observer measure both
+rays, moving with the model's flow at the observer when the reference ray arrives. It stops if a near ray reaches the
+observer in another region than the reference ray, and none did. `eccentric_light.py` measures through it. The summary
+now gives the step and the integrator, and the angles to three decimals. Only the measurement changed: the rays are
+traced as before. The studies were run again at the pages' 0.6 AU, and so was general relativity in one potential's time
+at 2 AU. Each angle less general relativity's, in µas:
+
+| Case | Step | Before, at 1 and 10 $R_J$ | One observer, at 1 and 10 $R_J$ |
+| --- | --- | --- | --- |
+| One potential, model 3.2 | 0.0005 | +0.37, −0.13 | +0.982, +0.369 |
+| One potential, model 3.2 | 0.001 | +1.10, +0.35 | +1.71, +0.86 |
+| The turning flow, flat (3.B) | 0.0005 | −9.35, +23.24 | −9.223, +23.346 |
+| The turning flow, space curved (3.C) | 0.0005 | −9.11, +23.44 | −8.984, +23.547 |
+| The carried flow corrected, one clock, Jupiter on a circle | 0.0005 | +0.646, +0.540 | +0.664, +0.554 |
+| The same, Jupiter on the ellipse | 0.0005 | +0.641, +0.529 | +0.663, +0.547 |
+| General relativity in one potential's time, rays 2 AU long | 0.002 | −12.58, −3.99 | −12.49, −3.92 |
+
+- **Each moved by what the change in the flow at the observer predicted,** to within the figures given
+  (`stage2-checks/observer_others.py` and `observer_2au.py`). Jupiter held still moved by under 0.01 µas, and the
+  carried flow's 200,000 µas by −0.04 to +0.02 µas.
+- **The pages now give the new figures:**
+  - One Potential: the turning flow with space curved (3.C) is 9.0 and 23.5 µas off, where the page said 9.1 and 23.4,
+    and one potential is 1.0 and 0.4 µas off, where it said 0.4 and 0.1. General relativity at 2 AU is 12 µas off, where
+    it said 13;
+  - One Time or Many: one potential is 1.0 and 0.4 µas off, "within a millionth" of a second of arc where the page said
+    "within half a millionth". The corrected carried flow with one clock is 0.66 and 0.55 µas off, on the circle and on
+    the ellipse, where it said 0.65 and 0.54, and 0.64 and 0.53;
+  - Part 3's Conclusion, Carrying the Flow, The Turning Flow and The Turning Flow, Curved: the turning flow is 23.3 and
+    23.5 µas off at 10 Jupiter radii, where they said 23.2 and 23.4, and 9.0 at 1, where the last said 9.1. Part 3's
+    Conclusion gives one potential 0.4 µas, where it said 0.1;
+  - the Conclusion: 0.4 µas, where it said 0.1.
+- **Every test passes or fails as before.** One potential's 1.0 µas at 1 Jupiter radius is a tenth of the radio
+  telescopes' 10 µas. The turning flow's 23.5 µas at 10 Jupiter radii still fails, by more than twice it.
+- **The step.** Halving it from 0.001 to 0.0005 moves one potential by 0.73 and 0.49 µas, as it did before. The audit's
+  run at 0.00025 (`notes/review/scratch/audit28/`), with the 0.61 and 0.50 µas taken out, gives +0.78 and +0.20 µas. So
+  halving the step again would move the pages' figures by about 0.2 µas, and with the step's error taken out they are
+  about 0.71 and 0.15 µas. The pages keep their step, so their figures are as settled as before.
+- **Not run again.** One Time or Many's 200,202 and 182,219 µas, with each region's own time, and its 36 µas without the
+  corrections come from `logs/modelChecks/eccentricLight_2026-12-14_14-17-46/`. One observer moves them by 0.02 µas,
+  which their rounding does not show, so they stand. `eccentric_light.py`'s own 0.3 AU figures, which no page quotes,
+  rise by 0.77 to 0.82 µas at 1 Jupiter radius and 0.65 to 0.70 µas at 10. `notes/stage1-unrun-cases.md` now gives them
+  estimated, without a rerun. At the finer step they are still under a microarcsecond.
+- **The runs.** `logs/modelChecks/lightTwoRays_2026-12-15_17-02-15/` is the pages' run, at the step 0.0005, 14 minutes
+  on eight cores. `…_16-29-41/` traced the same rays and printed two decimals, which left two of the pages' figures,
+  23.35 and 23.55 µas, unclear to round. `…_16-15-59/` is the step 0.001, and `…_16-56-39/` is general relativity in one
+  potential's time at 2 AU (`notes/review/scratch/moving-streams/observer-fix/grt.py`).
+  `logs/modelChecks/eccentricLight_2026-12-15_16-15-59/` is the one-clock cases at 0.001 and 0.0005, 45 minutes on eight
+  cores beside the others. No worker processes were left.
+
+**What it did not do.** The table of stages planned a $\chi$ table for each branch, from the branch's lapse. The
+exact form stands in for a perfect one, so the rule has been tested without one. Building the tables, and checking
+them against $\chi$ worked out directly, is left for later. Stage 1 found that the grid of $\chi$ is what limits the
+streams there. Nor has the stage found why light that ends in the Sun's stream differs by about 0.1 µas.
+
 ## Stage 3: the crossing by one clock
 
 Stage 3 was built and run before stages 1 and 2, because it carries straight back to the seam picture.
@@ -350,27 +759,32 @@ of 0.002 and 0.001 of the distance to the nearest body.
 | The carried flow without its corrections, $e = 0.5$, one clock | +36.8, +36.2 | +33.1, +32.9 |
 
 *Each cell gives the step 0.002 first, then 0.001. "Corrected" is general relativity's metric written in the carried
-flow's time (`FreeFallPN`).*
+flow's time (`FreeFallPN`). These were measured as `light_two_rays.py` measured before stage 2's correction. With one
+observer each is 0.01 to 0.02 µas higher.*
 
 - **It passes.** With one clock, the 200,000 to 250,000 µas falls to under a microarcsecond at the finer step: 0.73 to
-  0.78 µas at 1 R_J, and 0.52 to 0.53 µas at 10 R_J.
+  0.78 µas at 1 R_J, and 0.52 to 0.53 µas at 10 R_J. Measured with one observer, these are 0.75 to 0.80 µas and 0.53 to
+  0.55 µas (`logs/modelChecks/eccentricLight_2026-12-15_16-15-59/`).
 - **What is left is mostly the step's.** Halving the step moves every row by about the same amount, 0.5 to 0.7 µas at
   1 R_J and 0.2 to 0.3 µas at 10 R_J, whichever way the seam is crossed. So that part comes from stepping along the
   path, not from the crossing. The quick check at the step 0.004 gave +3.81 and +2.44 µas for $e = 0.5$. Over the
   three steps the error falls a little faster than the step squared, and what would be left with no step at all is
   about 0.6 µas at 1 R_J and 0.5 µas at 10 R_J.
 - **A finer step bears this out.** The one-clock cases were run again at the steps 0.001 and 0.0005
-  (`EL_CASES='corrected, one clock'`, `logs/modelChecks/eccentricLight_2026-12-14_17-02-34/`). At 0.0005 they are
-  +0.65 and +0.54 µas on the circle and +0.64 and +0.53 µas on the ellipse, at 1 and 10 R_J. Halving the step moved
-  them by at most 0.14 µas. With no step at all, about 0.60 µas would be left at 1 R_J and 0.53 µas at 10 R_J. One
-  Time or Many quotes the step 0.0005.
+  (`EL_CASES='corrected, one clock'`, `logs/modelChecks/eccentricLight_2026-12-14_17-02-34/`). At 0.0005 they are +0.65
+  and +0.54 µas on the circle and +0.64 and +0.53 µas on the ellipse, at 1 and 10 R_J. Halving the step moved them by at
+  most 0.14 µas. With no step at all, about 0.60 µas would be left at 1 R_J and 0.53 µas at 10 R_J. Measured with one
+  observer (`…_2026-12-15_16-15-59/`), they are +0.66 and +0.55 µas on the circle and on the ellipse. Halving the step
+  moves them by at most 0.13 µas, and with no step about 0.62 to 0.63 µas would be left at 1 R_J and 0.55 to 0.56 µas at
+  10 R_J. One Time or Many quotes these, at the step 0.0005.
 - **That is the same size as with no seam at all.** With the rays' ends at 0.3 AU, inside Jupiter's region, the
   corrected flow was +0.21 and −0.64 µas off at 1 R_J, at the same two steps (stage 1 of the earlier sessions,
-  `notes/stage1-unrun-cases.md`). So the crossing adds nothing that this test can see at a microarcsecond.
+  `notes/stage1-unrun-cases.md`). Measured with one observer it would be about +1.03 and +0.18 µas, against about
+  +1.28 and +0.75 µas here. So the crossing adds nothing that this test can see at a microarcsecond.
 - **The ellipse and the circle now agree,** to 0.1 µas at each step. With each region keeping its own time, the
   ellipse, where Jupiter moves 1.22 times as fast, was a quarter worse than the circle.
-- **The control still misses,** by 33 to 37 µas, the same size as its 41 to 45 µas at 0.3 AU. Its light is not
-  general relativity's, and the test still sees that.
+- **The control still misses,** by 33 to 37 µas, the same size as its 41 to 45 µas at 0.3 AU (41 to 46 µas with one
+  observer). Its light is not general relativity's, and the test still sees that.
 
 **A white body beside a black one, moving.** `studies/white_black_moving.py` is new. It sends light across the seam
 between a white body and a black one, each of a solar mass, 200,000 km apart and going round each other at 576 km/s.
@@ -430,28 +844,39 @@ These are the numbers on which the other session's results and this note's can b
    - two equal bodies: 1.8 m for every choice of stream with model 2.3, and 2.4 m with the simulation's seam;
    - ten to one: 11 m all in the heavy body's stream, and 42 m in two cases. In both of those the light body's stream
      is used round and behind the heavy body, where general relativity written in the same flow's time gives 4.6 m.
-     The page puts the 42 m down, most likely, to the correction's grid. The wave picture offers a second reading for
-     stage 1 to test: the light body's stream there is near its fold.
+     The page had put the 42 m down, most likely, to the correction's grid. The wave picture offered a second reading
+     for stage 1 to test: the light body's stream there is near its fold. Stage 1 finds it is the grid, and the page
+     now says so. With the step's error taken out, that light is 47 m off with the grid, and 3 cm off with general
+     relativity written exactly in the light body's flow's time.
 8. **The published figures that both must keep:**
    - the fast mass, 94 m with model 2.3 against 9.0 km with model 2.2;
    - the Moon's de Sitter turn, $k = -0.009$, with 2.7 cm left over 90 days;
-   - light past moving Jupiter, 0.4 and 0.1 µas from general relativity (One Potential).
+   - light past moving Jupiter, 1.0 and 0.4 µas from general relativity at the pages' step, and about 0.7 and
+     0.15 µas with the step's error taken out (One Potential). The pages said 0.4 and 0.1 until stage 2 found that
+     the study measured the model's two rays with the flow at two moments.
 
 ## The later stages
 
 | Stage | What it builds | A pass looks like | Effort |
 | --- | --- | --- | --- |
 | 0 | The field law the waves need (`studies/streams_pair.py`) | L, T alone passes | done, in about 70 seconds |
-| 1 | The carrier at rest. Each stream with its own $\chi_k$ table, from `studies/seam_unit_lapse.py`, over the whole plane. Light and the fast mass carried in stream 1 alone, in stream 2 alone, and with switches by the rule on surfaces that are not seams: planes at several angles, and spheres round each body. A ray straight down each stream's tail. The fold regions mapped from each wave's $q$. | Every choice within 1.8 m for two equal bodies. For ten to one, switching to the heavy body's stream behind it brings 42 m down towards 4.6 to 11 m, or else it doesn't, and the grid is the cause. | about half a day to build; about an hour to run, mostly the tables (about 50 minutes) |
-| 2 | Moving streams on circles. Each branch of the turning flow as a stream, with its own $\chi$ table from the branch's lapse. Light past moving Jupiter, in each usable branch and with switches by the rule. | Within One Potential's 0.4 and 0.1 µas, whichever branch carries the light | one to two days |
+| 1 | The carrier at rest. Each stream with its own $\chi_k$ table, from `studies/seam_unit_lapse.py`, over the whole plane. Light and the fast mass carried in stream 1 alone, in stream 2 alone, and with switches by the rule on surfaces that are not seams: planes at several angles, and spheres round each body. A ray straight down each stream's tail. The fold regions mapped from each wave's $q$. | Every choice within 1.8 m for two equal bodies. For ten to one, switching to the heavy body's stream behind it brings 42 m down towards 4.6 to 11 m, or else it doesn't, and the grid is the cause. | done, and it passed ("Stage 1" above). The run takes about 55 minutes on six cores, with the tables already built, and the check with no grid about 50 minutes |
+| 2 | Moving streams on circles. Each branch of the turning flow as a stream, with its own $\chi$ table from the branch's lapse. Light past moving Jupiter, in each usable branch and with switches by the rule. | Within One Potential's 0.4 and 0.1 µas, whichever branch carries the light | done, without the $\chi$ tables, and it passed all but 0.11 µas ("Stage 2" above). The run takes about 40 minutes on 8 cores |
 | 3 | The common clock across the carried flow's seam, off circles. A new crossing in `engine/metric.py`'s `crossSeam`, as an option, keeping the published runs as they are: the time shifted by the jump, the energy changed by the jump's rate, and the momentum changed along the jump's whole gradient. Then `studies/eccentric_light.py` at the pages' 0.6 AU, where the rays cross the seam 0.5 AU from Jupiter. Then the white body beside a black one, moving, which the seams interlude has not run. | 200,000 µas falls to under 1 µas, as for rays that stay in Jupiter's region (stage 1 of the earlier sessions: under 1 µas at $e = 0.5$) | done, and it passed ("Stage 3" above). The two studies take about 40 and 10 minutes on 8 cores |
 | 4 | Streams off circles in their own right. $S_k$ that changes with time, from rays out of rest far away; densities from continuity; the waves added on harmonic time; the carrier rule on eccentric orbits. | The fringes move with the bodies, and the carrier rule holds to the levels of stages 2 and 3 | several days to a week |
 
-**How likely each is to pass.** These are judgements, not results, except for stage 3, which has been run.
+**How likely each is to pass.** These are judgements, not results, except for stages 1, 2 and 3, which have been
+run.
 
-- **Stage 1: likely, about four in five.** The whole-plane streams already give 1.8 m. At rest, the rule is the
-  crossing rule plus a change of momentum along the switch surface, which is a change of coordinates.
-- **Stage 2: likely, about two in three,** if each branch's $\chi$ table can be built where its branch is usable.
+- **Stage 1: run, and it passed.** It had been judged about four in five. With each stream written exactly in its
+  own time, the rule is an exact change of coordinates. Light and a fast mass then come within 0.4 m and 0.9 m of
+  general relativity's paths, whichever of the twelve carriers takes them, and a third step shows that most of that
+  is the step's. With the flow model's streams, what is left is the grid of $\chi$.
+- **Stage 2: run, without the $\chi$ tables, and it passed all but 0.11 µas.** It had been judged about two in
+  three, if each branch's $\chi$ table could be built where its branch is usable. The tables were not built. The
+  exact form stands in for perfect ones, and the flow form is model 3.2 as it stands. Whichever branch carries the
+  light, the angle moves by at most 0.17 µas. Stage 1 found that the grid of $\chi$ is what limits the streams, so
+  the tables, when they are built, will need checking against $\chi$ worked out directly.
 - **Stage 3: run, and it passed.** It had been judged about three in four, and the most useful stage. Each region of
   the corrected carried flow is general relativity's metric written in that region's time, so the covector rule is
   an exact change of coordinates, and the 200,000 µas went.
@@ -476,6 +901,21 @@ These are the numbers on which the other session's results and this note's can b
   - One Potential's link to One Time or Many says what that page now holds. One Potential never said that one
     potential is the only way, so nothing else on it needed changing;
   - the Tools pages list the two studies, `FreeFallPN` and the new crossing.
+- **Stage 1 has passed too.** At rest, either stream can carry a thing, and the thing can change stream on any of
+  the lines and circles tried. Nothing chooses between the streams but how well each one's correction is known. In
+  the flow model's form that is the grid of $\chi$, and it matters far more for a fast mass than for light. Seams:
+  Where had said its 42 m was most likely the correction's grid. Stage 1 shows that it is, and at the user's word
+  the page now says so, with the study in its footnote and on the Models page.
+- **Stage 2 has passed too, without the $\chi$ tables.** For bodies on circles, either branch of the turning flow can
+  carry light past Jupiter, and the light can change branch on any of the circles and lines tried. The angle moves by
+  at most 0.17 µas. Near the light, all that limits a branch is how far it reaches: the Sun's branch does not reach
+  Jupiter itself.
+- **One Potential's light figures have been corrected.** `light_two_rays.py` measured the model's two rays with the flow
+  at two moments. At the user's word it now has one observer measure both, and so does `eccentric_light.py`, through it.
+  One Potential's light is 1.0 and 0.4 µas off general relativity at the pages' step, where the pages said 0.4 and 0.1,
+  and it still passes, by far, against the radio telescopes' 10 µas. The turning flow's figures moved by about 0.1 µas,
+  and the corrected carried flow's on One Time or Many by 0.02 µas. Seven pages now give the new figures ("The
+  measurement corrected", in stage 2).
 - **The wave picture is then the reason the rule works, not a rival to the seam picture.** Both waves are drawn on one
   clock, so changing stream is changing the reference phase. A seam becomes a place where one chooses to change
   description, and nothing happens there.
@@ -501,3 +941,34 @@ These are the numbers on which the other session's results and this note's can b
   - their runs: `logs/modelChecks/eccentricLight_2026-12-14_14-17-46/`,
     `logs/modelChecks/eccentricLight_2026-12-14_17-02-34/` (the one-clock cases at the finer steps) and
     `logs/whiteBlackMoving/whiteBlackMoving_2026-12-14_14-31-11/`.
+- Stage 1:
+  - `studies/streams_carrier.py`: the carrier at rest, with the setting `STREAMS_FORM=exact` for the check with no
+    grid. Its $\chi$ tables are `seam_unit_lapse.py`'s (`UNIT_CACHE`);
+  - its runs: `logs/streamsCarrier/streamsCarrier_2026-12-14_18-42-42/`, and
+    `logs/streamsCarrier/streamsCarrier_2026-12-14_20-21-35/` with no grid;
+  - the checks on those runs, among them the third step, are scratch scripts in
+    `notes/review/scratch/moving-streams/stage1-checks/`, with a README. The paths they saved, in `.npz` files, are
+    not kept in the repository.
+- Stage 2:
+  - `studies/streams_turning.py`: moving streams on circles. Its `StripAction` fits the Sun's stream round the light
+    to the Sun's own paths. The setting `STREAMS_FLOWS=table` runs the first version, with the table's flows, and
+    `STREAMS_FLOWS=bicubic` the second, with `SmoothAction`'s fit to each table;
+  - its run: `logs/streamsTurning/streamsTurning_2026-12-15_09-43-21/`. The run before it,
+    `logs/streamsTurning/streamsTurning_2026-12-15_08-47-51/`, traced the same rays but measured them as
+    `light_two_rays.py` did. The second version's run, `logs/streamsTurning/streamsTurning_2026-12-15_07-48-42/`,
+    was stopped when its angles did not settle as the step was halved, and is incomplete;
+  - the checks are scratch scripts in `notes/review/scratch/moving-streams/stage2-checks/`, with a README.
+    Among them are the quick look with the first version, the circulation round squares near Jupiter, the second
+    version's jumps and the fit's own checks. Others are the measurement with one observer, in this study and in
+    `light_two_rays.py` and `eccentric_light.py`.
+- The measurement corrected:
+  - `studies/light_two_rays.py`: `measured` has one observer measure both rays, and the summary gives the step, the
+    integrator and three decimals. `studies/eccentric_light.py` and `studies/streams_turning.py` say so in their notes;
+  - the runs: `logs/modelChecks/lightTwoRays_2026-12-15_17-02-15/` (the pages' run), `…_16-29-41/` (the same rays,
+    printed to two decimals), `…_16-15-59/` (the step 0.001), `…_16-56-39/` (general relativity in one potential's time,
+    with rays 2 AU long) and `logs/modelChecks/eccentricLight_2026-12-15_16-15-59/` (the one-clock cases);
+  - `notes/stage1-unrun-cases.md`: its light at 0.3 AU, estimated with one observer;
+  - the pages: One Potential, One Time or Many, Part 3's Conclusion, Carrying the Flow, The Turning Flow, The Turning
+    Flow, Curved, and the Conclusion;
+  - the runs' printed output, and `grt.py`, which ran the 2 AU run, are in
+    `notes/review/scratch/moving-streams/observer-fix/`, with a README.

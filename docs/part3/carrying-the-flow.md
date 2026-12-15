@@ -119,7 +119,7 @@ tests.
 | Lunar laser ranging's Sun term | ✅ 1.8 × 10⁻⁸ m | not run | (2.8 ± 4.1) mm |
 | Light grazing the Sun at 2 solar radii | ❌ 9.59 mas short | ✅ 0.0012 mas over | 0.01 mas |
 | The Moon's de Sitter turn, $k$ (0 is general relativity's) | ❌ +0.47 | ❌ +0.48 | under 0.01 |
-| Light past a moving Jupiter, at 10 Jupiter radii | ❌ 23.2 µas off | ❌ 23.4 µas off | about 10 µas |
+| Light past a moving Jupiter, at 10 Jupiter radii | ❌ 23.3 µas off | ❌ 23.5 µas off | about 10 µas |
 
 *In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
 
