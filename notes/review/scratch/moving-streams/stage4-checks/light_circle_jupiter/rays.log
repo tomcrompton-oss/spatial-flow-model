@@ -1,0 +1,27 @@
+GR, None, 100 R_J, step 0.002: v [-0.24576348673947457, 299792456.8709825], t 598.805860191, stream None, misses by -2.44e-04 m, streams [None], 2 tries
+GR, None, 100 R_J, step 0.001: v [-0.2457622777182728, 299792456.8709825], t 598.805860191, stream None, misses by -1.22e-03 m, streams [None], 1 tries
+GR, None, 100 R_J, step 0.0005: v [-0.24576264288108035, 299792456.8709825], t 598.805860191, stream None, misses by -1.95e-03 m, streams [None], 1 tries
+GR, None, 10 R_J, step 0.002: v [21435366.01444625, 299025153.2573758], t 600.342406432, stream None, misses by 2.44e-04 m, streams [None], 2 tries
+GR, None, 10 R_J, step 0.001: v [21435366.014567886, 299025153.257334], t 600.342406432, stream None, misses by 2.20e-03 m, streams [None], 1 tries
+GR, None, 10 R_J, step 0.0005: v [21435366.014630705, 299025153.257313], t 600.342406432, stream None, misses by 5.00e-03 m, streams [None], 1 tries
+GR, None, 1 R_J, step 0.002: v [23566245.216148008, 298864767.5507371], t 600.664581792, stream None, misses by -7.57e-03 m, streams [None], 3 tries
+GR, None, 1 R_J, step 0.001: v [23566245.21614171, 298864767.5507374], t 600.664581792, stream None, misses by -8.42e-03 m, streams [None], 1 tries
+GR, None, 1 R_J, step 0.0005: v [23566245.216142926, 298864767.55073726], t 600.664581792, stream None, misses by -3.05e-03 m, streams [None], 1 tries
+exact, Jupiter's stream all the way, 100 R_J, step 0.002: v [-0.23995351044618474, 299782953.9761252], t 598.815936835, stream 1, misses by 7.32e-04 m, streams [1], 2 tries
+exact, Jupiter's stream all the way, 100 R_J, step 0.001: v [-0.24429126338554852, 299782953.9761051], t 598.815936835, stream 1, misses by 2.20e-03 m, streams [1], 2 tries
+exact, Jupiter's stream all the way, 100 R_J, step 0.0005: v [-0.24538022695583095, 299782953.9761003], t 598.815936835, stream 1, misses by 1.22e-03 m, streams [1], 2 tries
+flow, Jupiter's stream all the way, 100 R_J, step 0.002: v [-0.24007455945320544, 299782953.9760847], t 598.815936835, stream 1, misses by -6.59e-03 m, streams [1], 2 tries
+flow, Jupiter's stream all the way, 100 R_J, step 0.001: v [-0.24440824019916363, 299782953.9760646], t 598.815936835, stream 1, misses by 2.44e-04 m, streams [1], 2 tries
+flow, Jupiter's stream all the way, 100 R_J, step 0.0005: v [-0.24549414546845583, 299782953.97605973], t 598.815936835, stream 1, misses by 2.44e-04 m, streams [1], 2 tries
+flow, Jupiter's stream all the way, 10 R_J, step 0.002: v [21434679.053725746, 299015570.0789873], t 600.352483074, stream 1, misses by -2.44e-03 m, streams [1], 2 tries
+flow, Jupiter's stream all the way, 10 R_J, step 0.001: v [21434679.04186457, 299015569.9279978], t 600.352483074, stream 1, misses by -3.78e-03 m, streams [1], 2 tries
+flow, Jupiter's stream all the way, 10 R_J, step 0.0005: v [21434679.04159002, 299015569.92797744], t 600.352483074, stream 1, misses by 4.64e-03 m, streams [1], 2 tries
+exact, Jupiter's stream all the way, 10 R_J, step 0.002: v [21434679.05395634, 299015570.07901186], t 600.352483074, stream 1, misses by 4.64e-03 m, streams [1], 2 tries
+exact, Jupiter's stream all the way, 10 R_J, step 0.001: v [21434679.04210047, 299015569.92802197], t 600.352483074, stream 1, misses by 6.10e-04 m, streams [1], 2 tries
+exact, Jupiter's stream all the way, 10 R_J, step 0.0005: v [21434679.041823953, 299015569.92800176], t 600.352483074, stream 1, misses by 7.32e-03 m, streams [1], 2 tries
+flow, Jupiter's stream all the way, 1 R_J, step 0.002: v [23565489.355847314, 298855181.82068604], t 600.674658433, stream 1, misses by -7.81e-03 m, streams [1], 3 tries
+flow, Jupiter's stream all the way, 1 R_J, step 0.001: v [23565489.34373827, 298855181.668495], t 600.674658433, stream 1, misses by -2.69e-03 m, streams [1], 2 tries
+flow, Jupiter's stream all the way, 1 R_J, step 0.0005: v [23565489.33776586, 298855181.5925257], t 600.674658433, stream 1, misses by -1.83e-03 m, streams [1], 2 tries
+exact, Jupiter's stream all the way, 1 R_J, step 0.002: v [23565489.357110288, 298855181.82062596], t 600.674658433, stream 1, misses by 5.37e-03 m, streams [1], 3 tries
+exact, Jupiter's stream all the way, 1 R_J, step 0.001: v [23565489.345003866, 298855181.6684346], t 600.674658433, stream 1, misses by -6.23e-03 m, streams [1], 2 tries
+exact, Jupiter's stream all the way, 1 R_J, step 0.0005: v [23565489.339026764, 298855181.5924658], t 600.674658433, stream 1, misses by -5.98e-03 m, streams [1], 2 tries

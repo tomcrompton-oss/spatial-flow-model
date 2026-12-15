@@ -1,0 +1,17 @@
+1191 paths: flow off theirs by 6.2e-05 m/s at most, median 7.0e-08; 99% within 4.2e-06
+  r 3.007e+07 m (0.0002 AU), at -161 deg, arriving 2.126e+02 s later: off by 6.2e-05 m/s, |w| 94986 m/s
+  r 3.012e+07 m (0.0002 AU), at +176 deg, arriving 2.131e+02 s later: off by 5.4e-05 m/s, |w| 94916 m/s
+  r 3.028e+07 m (0.0002 AU), at +139 deg, arriving 2.148e+02 s later: off by 3.6e-05 m/s, |w| 94688 m/s
+  r 3.022e+07 m (0.0002 AU), at +111 deg, arriving 2.142e+02 s later: off by 3.2e-05 m/s, |w| 94762 m/s
+  r 3.048e+07 m (0.0002 AU), at  +73 deg, arriving 2.169e+02 s later: off by 2.3e-05 m/s, |w| 94391 m/s
+  r 3.024e+07 m (0.0002 AU), at -120 deg, arriving 2.144e+02 s later: off by 2.1e-05 m/s, |w| 94744 m/s
+  r 3.107e+07 m (0.0002 AU), at  +56 deg, arriving 2.232e+02 s later: off by 8.7e-06 m/s, |w| 93553 m/s
+  r 3.013e+07 m (0.0002 AU), at  +93 deg, arriving 2.133e+02 s later: off by 7.7e-06 m/s, |w| 94898 m/s
+  r 3.145e+07 m (0.0002 AU), at  +36 deg, arriving 2.273e+02 s later: off by 7.0e-06 m/s, |w| 93022 m/s
+  r 3.138e+07 m (0.0002 AU), at  +78 deg, arriving 2.265e+02 s later: off by 6.5e-06 m/s, |w| 93124 m/s
+the same paths run to the middle moment, 299 s (1191 of them): off by 6.0e-05 m/s at most, median 7.2e-08
+  r 3.007e+07 m, at -161 deg, arriving 2.126e+02 s later: off by 6.0e-05 m/s
+  r 3.012e+07 m, at +176 deg, arriving 2.131e+02 s later: off by 5.6e-05 m/s
+  r 3.028e+07 m, at +139 deg, arriving 2.148e+02 s later: off by 3.6e-05 m/s
+  r 3.022e+07 m, at +111 deg, arriving 2.142e+02 s later: off by 3.0e-05 m/s
+  r 3.048e+07 m, at  +73 deg, arriving 2.169e+02 s later: off by 2.4e-05 m/s

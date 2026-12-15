@@ -1,0 +1,14 @@
+1050 points; gradient differences: [7.59039799e-07 1.80384191e-05 7.04343518e-02 2.75289668e+02]
+  x +0.050 y +0.600 AU from Jupiter: gradients differ by 2.75e+02 m/s, S by +6.746e+10
+  x +0.045 y +0.600 AU from Jupiter: gradients differ by 1.22e+01 m/s, S by +2.445e+09
+  x +0.050 y +0.561 AU from Jupiter: gradients differ by 1.77e+00 m/s, S by -3.841e+08
+  x -0.050 y -0.085 AU from Jupiter: gradients differ by 5.08e-01 m/s, S by +1.512e+08
+  x -0.050 y -0.091 AU from Jupiter: gradients differ by 3.06e-01 m/s, S by +9.328e+07
+  x +0.040 y +0.600 AU from Jupiter: gradients differ by 2.33e-01 m/s, S by +3.551e+07
+  x -0.015 y +0.091 AU from Jupiter: gradients differ by 1.92e-01 m/s, S by -3.511e+07
+  x -0.015 y +0.085 AU from Jupiter: gradients differ by 1.86e-01 m/s, S by -3.334e+07
+  x -0.050 y -0.097 AU from Jupiter: gradients differ by 1.58e-01 m/s, S by +4.797e+07
+  x -0.050 y -0.104 AU from Jupiter: gradients differ by 7.76e-02 m/s, S by +2.372e+07
+  x -0.050 y -0.136 AU from Jupiter: gradients differ by 7.59e-02 m/s, S by -2.175e+07
+  x -0.015 y +0.097 AU from Jupiter: gradients differ by 6.47e-02 m/s, S by -1.044e+07
+S offset (StripAction less stage 4) where the gradients agree to 1e-5: [ 735320. 1005460. 1030024.]

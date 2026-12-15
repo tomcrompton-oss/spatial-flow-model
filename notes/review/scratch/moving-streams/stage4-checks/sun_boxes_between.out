@@ -1,0 +1,20 @@
+box y -0.63 to -0.08 AU, 1008 new paths: off by 2.6e-06 m/s at most, 99% within 8.8e-08, median 3.8e-08
+  beyond 0.1 AU of Jupiter (990 paths): off by 2.4e-07 m/s at most, 99% within 8.2e-08
+  x +0.0155 y -0.0815 AU from Jupiter: off by 2.6e-06 m/s; the path passes 0.083 AU from Jupiter
+  x +0.0014 y -0.0870 AU from Jupiter: off by 3.5e-07 m/s; the path passes 0.087 AU from Jupiter
+  x -0.0004 y -0.0857 AU from Jupiter: off by 3.2e-07 m/s; the path passes 0.086 AU from Jupiter
+  x +0.0572 y -0.0831 AU from Jupiter: off by 2.4e-07 m/s; the path passes 0.101 AU from Jupiter
+  x +0.0148 y -0.0888 AU from Jupiter: off by 1.5e-07 m/s; the path passes 0.090 AU from Jupiter
+  x +0.0110 y -0.0897 AU from Jupiter: off by 1.2e-07 m/s; the path passes 0.090 AU from Jupiter
+  x +0.0476 y -0.3422 AU from Jupiter: off by 1.0e-07 m/s; the path passes 0.346 AU from Jupiter
+  x +0.0596 y -0.2354 AU from Jupiter: off by 1.0e-07 m/s; the path passes 0.243 AU from Jupiter
+box y 0.08 to 0.63 AU, 658 new paths: off by 4.2e-05 m/s at most, 99% within 2.9e-06, median 9.5e-08
+  beyond 0.1 AU of Jupiter (635 paths): off by 4.6e-06 m/s at most, 99% within 1.2e-06
+  x +0.0539 y +0.0820 AU from Jupiter: off by 4.2e-05 m/s; the path passes 0.032 AU from Jupiter
+  x +0.0509 y +0.0820 AU from Jupiter: off by 3.5e-05 m/s; the path passes 0.034 AU from Jupiter
+  x +0.0491 y +0.0835 AU from Jupiter: off by 2.5e-05 m/s; the path passes 0.036 AU from Jupiter
+  x +0.0419 y +0.0817 AU from Jupiter: off by 9.0e-06 m/s; the path passes 0.038 AU from Jupiter
+  x +0.0598 y +0.1199 AU from Jupiter: off by 4.6e-06 m/s; the path passes 0.055 AU from Jupiter
+  x +0.0574 y +0.0962 AU from Jupiter: off by 3.2e-06 m/s; the path passes 0.040 AU from Jupiter
+  x +0.0346 y +0.0824 AU from Jupiter: off by 3.1e-06 m/s; the path passes 0.043 AU from Jupiter
+  x +0.0586 y +0.1062 AU from Jupiter: off by 2.8e-06 m/s; the path passes 0.046 AU from Jupiter

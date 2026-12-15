@@ -9,7 +9,7 @@ carries a moving thing, which is "the seam under another name". The Waves and Ha
 both waves are counted on one clock, general relativity's harmonic time.
 
 This note asks how the wave picture could be taken to bodies that move, and what would make it more than a second
-account of the seam picture. It covers seven things:
+account of the seam picture. It covers eight things:
 
 - how each stream would be built for a moving body, and how the two are added;
 - a rule for what carries a moving thing, built from the waves alone, and how to test it;
@@ -18,9 +18,11 @@ account of the seam picture. It covers seven things:
 - a first study, `studies/streams_pair.py`, which has been run;
 - stage 1, the rule tried in the streams themselves for bodies at rest, which has been built and run;
 - stage 2, the rule tried in streams that move, for bodies on circles, which has been built and run;
-- stage 3, the rule tried in the seam picture, which has been built and run.
+- stage 3, the rule tried in the seam picture, which has been built and run;
+- stage 4, streams off circles, each worked out from its own body's path, which has been built and run for light,
+  though its densities and waves are not built yet.
 
-The results of all four are below.
+The results of all five are below.
 
 A second session is building the same corrections inside the seam picture, from the model's four sources. Its note
 is `notes/corrections-from-parts.md`, in that session's worktree and not yet committed. The section "Where the two
@@ -70,6 +72,17 @@ routes should agree" lists the numbers on which the two can be compared.
   word the study now measures both rays with one observer, and the pages that quote it have been corrected. One
   Potential's light is 1.0 and 0.4 µas off general relativity at the pages' step, where the pages said 0.4 and 0.1, and
   about 0.7 and 0.15 µas with the step's error taken out ("The measurement corrected", in stage 2).
+
+  Stage 4 has built streams off circles. Each is worked out from its own body's path, for light past Jupiter on an
+  ellipse round the Sun as well as on its circle. Wherever it carries the light, each stream follows paths it was not
+  fitted to within 10⁻⁵ m/s, between the moments it was fitted at as well as at them. Whichever stream carries the
+  light, and wherever it changes stream, the angle comes out the same to within 0.06 µas on both orbits, where
+  stage 2's carriers agreed to within 0.17 µas. On the ellipse that rests on the finest pair of steps. From the
+  coarser pair the carriers there agree to within 0.16 µas, about as closely as stage 2's. With each stream written
+  exactly in its own time, every carrier comes within 0.05 µas of general relativity. On circles, the light that ends
+  in the Sun's stream, which in stage 2 was up to 0.11 µas further off, is now within 0.04 µas of the light that
+  Jupiter's stream carries all the way. That points to Jupiter's stream as stage 2 took it from the engine, and not to
+  the rule. The densities and the waves are not built yet.
 - **Nothing here can give a prediction that differs from general relativity.**
 
 ## Where the wave picture stands
@@ -820,6 +833,215 @@ directions there.*
 - **So a white body beside a black one does not fail once the bodies move, as long as harmonic time is carried across
   the seam.** At rest, carrying the static time was this rule's special case.
 
+## Stage 4: streams off circles
+
+Stage 4 asks stage 2's question for bodies that are not on circles. On circles each stream was a branch of the
+turning flow, which is steady in the frame that turns with the bodies, so it could be read off a table. Off circles
+no frame makes the flow steady, and each stream has to be worked out from its own body's path. The study is
+`studies/streams_eccentric.py`. The densities and the waves, which the table of stages also puts in stage 4, are not
+built yet ("What it did not do", below).
+
+**What was built.**
+
+- A body's stream is the flow whose clocks all reach the body showing harmonic time. Its action $S_k$ is 0 all along
+  the body's path, and it keeps the Hamilton–Jacobi equation, $\partial_t S = \tfrac12|\nabla S|^2 - \Phi$, where
+  $\Phi = \sum GM/r$. Its flow is $\mathbf u = -\nabla S$, and its time is $T_k = t + S_k/c^2$, as in stage 2.
+- Its paths are the flow's, followed back in time from the body. One path arrives at the body at each moment from
+  each direction. Because $S$ is 0 along the body's path, every path arrives with $H - \mathbf p\cdot\mathbf V = 0$,
+  where $\mathbf V$ is the body's velocity and $H = \tfrac12|\mathbf p|^2 - \Phi$. Close to the body this fixes the
+  path's speed relative to the body, $\tfrac12|\mathbf w|^2 = \Phi + \tfrac12|\mathbf V|^2 - \mathbf A\cdot\mathbf d$,
+  where $\mathbf A$ is the body's acceleration and $\mathbf d$ is the place measured from the body. A small term is
+  added for the time the path takes to fall in. On circles these are the turning flow's paths with Jacobi's constant 0,
+  which were stage 2's streams.
+- The paths start 1,000 km from Jupiter's centre and a million km from the Sun's. They are followed by fourth-order
+  Runge–Kutta, with places and velocities measured from the body. With places measured from the Sun, their rounding
+  alone puts Jacobi's constant off by thousands of m²/s².
+- Close to the body, $S$ is the action of the body's own inflow, which is worked out exactly. The rest,
+  $R = S - S_{\text{near}}$, is fitted by least squares to the paths' $S$ and its gradient. Round Jupiter, out to
+  0.1 AU, it is a Chebyshev series in the log of the distance, of Fourier series in the angle. Along the light it is a
+  Chebyshev series in $x$ and $y$, in one box before Jupiter and one after it. The Sun's stream has only the boxes, from
+  0.08 AU of Jupiter outwards, as in stage 2. Of each family of paths, 15% are held back to check the fits.
+- Each fit is made at three moments: 30 s before the light sets out, halfway across, and 30 s after it arrives.
+  Between them it is taken by the quadratic through all three, with the places measured from the body. The flow is
+  minus the fit's gradient, so it has no curl, and the rate of the stream's time at a fixed place is the fit's own.
+- Each stream comes in stage 2's two forms. In the exact form it is general relativity's first post-Newtonian metric,
+  written in the stream's own time with the time's rate the fit's own. So it is general relativity in some time,
+  however well the fit follows the true stream. In the flow form it is model 3.2 on the stream's flow. Light changes
+  stream by the rule, through `crossClock`, as in stage 2. The carriers are eight of stage 2's nine. One potential's
+  seam is left out, because off circles there is no one potential to have a seam.
+- The bodies are on stage 2's circles, to compare with stage 2, or on stage 3's ellipse. There $e = 0.5$, the Sun is
+  held still, and Jupiter passes periastron as the light passes it, moving 1.22 times as fast as on its circle.
+  Jupiter's acceleration is then not the Sun's pull at Jupiter, and the difference leaves a uniform field of about
+  2 × 10⁻⁷ m/s² in Jupiter's frame.
+
+**The streams checked.** On circles the streams can be compared with stage 2's, and on both orbits with paths they
+were not fitted to.
+
+| Check | Jupiter's stream | The Sun's stream |
+| --- | --- | --- |
+| Circles: against the paths held back, at each moment fitted | flow within 2 × 10⁻⁶ m/s, $S$ within 3,000 m²/s | flow within 4 × 10⁻⁵ m/s, $S$ within 5,000 m²/s |
+| Circles: against stage 2's | the table's flow: within 2.8 × 10⁻⁵ m/s round Jupiter and 1.2 × 10⁻⁴ m/s along the light, half the points within 8 × 10⁻⁷ and 8 × 10⁻⁶ m/s (first build) | `StripAction`'s flow: within 2.5 × 10⁻⁵ m/s along the light, 99% of the points within 4 × 10⁻⁶ m/s, and within 1.6 × 10⁻⁶ m/s at the observer |
+| Ellipse: against the paths held back, at each moment fitted | flow within 1 × 10⁻⁶ m/s, $S$ within 3,000 m²/s | flow within 2 × 10⁻⁵ m/s, $S$ within 20,000 m²/s |
+| Ellipse: against new paths, between the moments fitted and at them | round Jupiter, 99% within 4 × 10⁻⁶ m/s; in the boxes, within 6 × 10⁻⁶ m/s (first build) | before Jupiter, within 7.5 × 10⁻⁶ m/s; beyond it, 99% within 2 × 10⁻⁶ m/s |
+
+*The rows on paths held back are the full runs' own streams, from their `build.log`. Jupiter's stream was first built
+with a coarser survey of where its paths land in its boxes, and the rows marked "first build" and the quick light runs
+below use that first build. The study now surveys the boxes more widely, and on circles that brings Jupiter's paths held
+back from within 1.1 × 10⁻⁵ m/s to within 2 × 10⁻⁶ m/s. The Sun's stream on the ellipse is the full run's own, built
+again by `sun_ellipse.py` to the same figures.*
+
+- Hamilton–Jacobi is kept to 2 × 10⁻¹⁸ of $c^2$ by Jupiter's fit, and to 9 × 10⁻¹⁷ by the Sun's.
+- The Sun's stream on circles misses its paths held back by up to 4 × 10⁻⁵ m/s. Along the light it is within
+  2.5 × 10⁻⁵ m/s of `StripAction`'s, and 99% of the points are within 4 × 10⁻⁶ m/s. The worst point is at the edge of
+  its box nearest Jupiter, 0.085 AU from it, where no carrier uses the Sun's stream.
+- Jupiter's fit round it and its boxes agree within 1.4 × 10⁻⁶ m/s where both reach on circles, and within
+  2 × 10⁻⁷ m/s on the ellipse.
+- On the ellipse the new paths arrive at Jupiter, or at the Sun, at any moment, so most of them pass the light between
+  the three moments fitted. The fits follow them as well there as at the moments fitted. So taking each fit between
+  the moments by the quadratic through all three adds nothing that these checks can see.
+- The worst misses round Jupiter, up to 6 × 10⁻⁵ m/s, are all at the fit's inner edge, 30,000 km from Jupiter's
+  centre. That is inside the planet, and the nearest ray passes at 71,500 km. One new path of 88 in Jupiter's box
+  beyond it was off by 2.4 × 10⁻⁴ m/s. A second draw at the same moment put 278 paths in that box, all within
+  3 × 10⁻⁶ m/s, so that one path is not yet explained.
+- The Sun's stream's worst misses, up to 2 × 10⁻⁴ m/s in one check and 4 × 10⁻⁵ m/s in another, are at the inner
+  edge of its box beyond Jupiter, 0.08 AU from it, on paths that pass 0.032 to 0.038 AU from Jupiter, which turns
+  them. Beyond 0.1 AU of Jupiter, where the Sun's stream carries the light in every carrier, 635 new paths are all
+  within 5 × 10⁻⁶ m/s. The same check on circles, of the full run's stream, finds the same: 638 new paths beyond
+  0.1 AU within 1.6 × 10⁻⁶ m/s, and the worst, 2 × 10⁻⁵ m/s, at the same edge.
+- Most of the difference from the table along the light is the table's. Paths followed one at a time differ from the
+  table by 1 × 10⁻⁵ to 7 × 10⁻⁵ m/s at 0.46 AU from Jupiter, and by under 5 × 10⁻⁶ m/s within 0.16 AU of it.
+- The Sun's stream first missed `StripAction`'s flow by up to 275 m/s, at the corners of stage 2's boxes, where none
+  of its paths had landed. The boxes now reach 0.64 AU either side of Jupiter, and the survey that finds where the
+  paths land is finer. Each fit reports how well its paths cover its box: no point of the Sun's boxes is more than
+  0.007 AU from a path, and no point of Jupiter's more than 0.011 AU.
+
+**Light past Jupiter, carried by Jupiter's stream all the way.** These are quick runs, one carrier only, before the
+full runs. Each angle is the model's less general relativity's, in µas, at the steps 0.002, 0.001 and 0.0005, and then
+with no step.
+
+| Orbit and form | At 1 $R_J$ | At 10 $R_J$ |
+| --- | --- | --- |
+| Circles, exact form, stage 4 | +3.923, +1.005, +0.248; −0.005 | +2.915, +0.723, +0.207; +0.035 |
+| Circles, exact form, stage 2 | +3.640, +1.188, +0.196; −0.134 | +3.727, +0.666, +0.346; +0.239 |
+| Circles, flow form, stage 4 | +4.709, +1.796, +1.038; +0.785 | +2.988, +0.803, +0.288; +0.116 |
+| Circles, flow form, stage 2 | +4.651, +1.727, +0.972; +0.720 | +3.071, +0.876, +0.363; +0.192 |
+| Ellipse, exact form, stage 4 | +4.222, +0.982, +0.236; −0.013 | +3.152, +0.693, +0.174; +0.001 |
+| Ellipse, flow form, stage 4 | +5.183, +1.958, +1.178; +0.918 | +3.248, +0.792, +0.276; +0.103 |
+
+- **In the exact form, stage 4's angles fall as the square of the step,** or a little faster, each halving dividing
+  them by 3.8 to 4.7. With no step they are within 0.04 µas of general relativity's on circles, and within 0.013 µas
+  on the ellipse. Stage 2's did not: the second halving divided them
+  by 2.5 at 1 $R_J$ and by 9.6 at 10 $R_J$, and with no step they were −0.13 and +0.24 µas.
+- **The difference is the engine's flow round Jupiter.** Within 3 × 10⁹ m of Jupiter, stage 2's exact form took its
+  flow from `engine/turning.py`'s `LocalTurningFlow`, which keeps Jacobi's constant at +76 m²/s², not 0. That flow is
+  1.2 to 3.1 mm/s faster than the stream, and it jumps by that much at 3 × 10⁹ m, where `FreeFallTurning` changes to the
+  table, so the light crosses a jump on its way in and again on its way out. Stage 4's stream is one flow inside and
+  out. In the flow form, which never used `LocalTurningFlow`, the two stages agree to within 0.08 µas at every step.
+  What is left there is the difference between the table's flow and the stream's.
+- **On the ellipse, a stream that changes with time carries the light as well as on circles.** In the exact form it
+  comes within 0.013 µas of general relativity's with no step. Stage 3's carried flow, corrected and crossed by one
+  clock, was about 0.6 µas off at 1 $R_J$ and 0.55 µas at 10 $R_J$ with no step, on the same ellipse. That case crosses its seam 0.5 AU from Jupiter on
+  the way in and again on the way out, and this one crosses nothing. In the flow form, model 3.2 on the ellipse is
+  0.13 µas further from general relativity than on circles at 1 $R_J$, and 0.01 µas nearer at 10 $R_J$.
+- **Why `LocalTurningFlow` is off.** A separate session has since found the cause. The flow's paths start 1 km from
+  Jupiter's centre and are followed outward in steps of the log of the distance. The flow kept that log as a running
+  total, adding the same step each time. Near the paths' start each addition rounds the same way, so the total runs
+  slowly ahead of the paths, and each path gains a little energy. Adding up that rounding alone, with no physics,
+  gives +75.7 m²/s² from 1 km, −1.3 m²/s² from 100 km and +0.03 m²/s² from 1,000 km, which are the offsets measured
+  here. So the offset does depend on the step. Halving the step left it at +75.6 to +75.9 m²/s² only by chance, and a
+  step of 0.001 would give +0.96 m²/s². Its own check, `worst`, does report it, as 2.6 × 10⁻⁷ of $|\mathbf w|^2$.
+  That session's mend works out the log at each step from the last node, and starts the paths at 100 km. Jacobi's
+  constant is then within 0.005 m²/s² of 0. The mend is on the branch `claude/xenodochial-wu-ffbd14`, not on this
+  one, and other studies use this flow too, so it needs its own check of the runs it would move.
+
+**Light, whichever stream carries it.** The full runs trace all eight carriers, in both forms and at the three steps,
+on both orbits. The runs are `logs/streamsEccentric/streamsEccentric_2026-12-15_19-57-02/` on the ellipse and
+`…_19-57-05/` on circles, and their rays reach the observer to within 1 cm. Each angle is the model's less general
+relativity's, in µas, measured with one observer and extrapolated to no step from the two finest steps. Each cell
+gives it at 1 and at 10 Jupiter radii. Stage 2's, on circles, are beside them, without one potential's seam
+(`stage4-checks/compare_runs.py`).
+
+The exact form:
+
+| Carrier | Ellipse | Circles | Stage 2, circles |
+| --- | --- | --- | --- |
+| Jupiter's stream all the way | −0.013, +0.001 | −0.008, +0.035 | −0.134, +0.239 |
+| The Sun's stream beyond 0.5 AU of Jupiter | −0.009, +0.024 | −0.007, +0.010 | −0.018, +0.085 |
+| The Sun's stream beyond 0.3 AU | −0.014, +0.007 | −0.011, +0.001 | −0.063, +0.132 |
+| The Sun's stream beyond 0.2 AU | −0.007, +0.001 | −0.028, +0.023 | −0.095, +0.133 |
+| The Sun's stream beyond 0.1 AU | −0.026, +0.022 | −0.033, +0.005 | −0.097, +0.127 |
+| The Sun's stream before a line 0.3 AU short of Jupiter | −0.014, +0.029 | −0.014, +0.048 | −0.119, +0.250 |
+| The same line at 45° | −0.048, +0.021 | −0.003, +0.043 | −0.131, +0.244 |
+| The Sun's stream after a line 0.3 AU past Jupiter | +0.006, −0.006 | −0.017, −0.003 | −0.082, +0.113 |
+| How far apart the carriers are | 0.054, 0.035 | 0.030, 0.051 | 0.116, 0.165 |
+
+The flow form:
+
+| Carrier | Ellipse | Circles | Stage 2, circles |
+| --- | --- | --- | --- |
+| Jupiter's stream all the way | +0.931, +0.103 | +0.785, +0.116 | +0.720, +0.192 |
+| The Sun's stream beyond 0.5 AU of Jupiter | +0.953, +0.101 | +0.784, +0.108 | +0.830, +0.062 |
+| The Sun's stream beyond 0.3 AU | +0.969, +0.123 | +0.775, +0.091 | +0.810, +0.087 |
+| The Sun's stream beyond 0.2 AU | +0.987, +0.119 | +0.779, +0.100 | +0.787, +0.103 |
+| The Sun's stream beyond 0.1 AU | +0.993, +0.150 | +0.793, +0.103 | +0.804, +0.104 |
+| The Sun's stream before a line 0.3 AU short of Jupiter | +0.938, +0.120 | +0.800, +0.134 | +0.746, +0.218 |
+| The same line at 45° | +0.932, +0.110 | +0.774, +0.105 | +0.726, +0.181 |
+| The Sun's stream after a line 0.3 AU past Jupiter | +0.946, +0.106 | +0.763, +0.080 | +0.785, +0.066 |
+| How far apart the carriers are | 0.062, 0.049 | 0.037, 0.054 | 0.110, 0.156 |
+
+- **Where the light changes stream matters less than in stage 2.** On both orbits and in both forms, every carrier
+  agrees with every other to within 0.062 µas, where stage 2's agreed to within 0.17 µas. No carrier is more than
+  0.04 µas from the light that Jupiter's stream carries all the way, except on the ellipse in the flow form. There
+  the Sun's stream beyond 0.2 AU and beyond 0.1 AU are 0.056 and 0.062 µas from it at 1 Jupiter radius, and the Sun's
+  stream beyond 0.1 AU is 0.047 µas from it at 10.
+- **How far that has settled.** Each halving of the step divides the change in the angles by 3 to 5.5, as it should
+  for the midpoint rule, which is of second order. The one exception is the Sun's stream beyond 0.1 AU on the ellipse,
+  at 10 Jupiter radii. Its angles are small at every step, and the second halving divides their change by only 2.1 in
+  the exact form and 2.8 in the flow form. Extrapolated instead from the two coarser steps, the carriers' differences
+  from the light that Jupiter's stream carries all the way move by at most 0.07 µas on circles, as stage 2's moved by
+  0.06 µas, and by at most 0.12 µas on the ellipse. From the coarser steps the carriers agree to within 0.07 µas on
+  circles and 0.16 µas on the ellipse. So on circles the closer agreement holds whichever pair of steps is used, and
+  on the ellipse it rests on the finest pair.
+- **In the exact form every carrier is within 0.05 µas of general relativity.** Extrapolated from the two coarser
+  steps instead, every carrier is within 0.04 µas of it on circles and 0.13 µas on the ellipse. Stage 2's exact form
+  moved by up to 0.6 µas between the two, which the quick runs above put down to `LocalTurningFlow`.
+- **On circles, the light that ends in the Sun's stream no longer stands apart.** In stage 2 it came out 0.04 to
+  0.12 µas above the light that Jupiter's stream carries all the way at 1 Jupiter radius, and 0.09 to 0.15 µas below
+  it at 10, in both forms. In stage 4 it is within 0.025 µas of that light at 1 Jupiter radius, and 0.008 to
+  0.037 µas below it at 10. At 10 Jupiter radii the change, about 0.1 µas, is three times as much as the differences
+  move with the pair of steps used, so it is real. At 1 Jupiter radius the change is about as much as they move, so
+  there it is less certain.
+- **So stage 2's 0.11 µas most likely came from Jupiter's stream as stage 2 took it, and not from the rule.** Stage 4's
+  Sun's stream is within 2.5 × 10⁻⁵ m/s of stage 2's along the light, and the rule, the steps and the measurement are
+  stage 2's. What stage 4 changed is Jupiter's stream, which stage 2 took from the engine's table and, in the exact
+  form, from `LocalTurningFlow` within 3 × 10⁹ m of Jupiter.
+- **The flow form is model 3.2's own error.** On circles it is 0.76 to 0.80 µas off general relativity at 1 Jupiter
+  radius and 0.08 to 0.13 µas at 10, as in stage 2. On the ellipse it is 0.14 to 0.21 µas further off at 1 Jupiter
+  radius, and within 0.05 µas of the circles' figures at 10.
+- **So stage 4 passes for light.** Its pass asks for the carrier rule to hold to the levels of stages 2 and 3, about
+  0.2 µas and 0.6 µas. Whichever stream carries the light, and wherever it changes, the angle moves by at most
+  0.062 µas, or by 0.16 µas from the two coarser steps. The other half of the pass, fringes that move with the bodies,
+  waits for the waves.
+- The runs took 89 minutes on the ellipse, on 5 processes, and 86 on circles, on 4, on a machine that another study
+  was also using. Building the streams took 16 and 6 minutes of that.
+
+**What it did not do.**
+
+- **The densities, the waves and the fringes.** The table of stages puts them in stage 4 too: each stream's density
+  from continuity, each stream written as a wave, the two waves added on harmonic time, and the fringes followed as the
+  bodies move. None of it is built. The paths already give what the densities need. A stream's density along a path is
+  its body's intake, spread evenly over the directions it arrives from, divided by how far apart neighbouring paths
+  are. That spacing can be followed along each path with the path itself.
+- **The fold behind Jupiter.** The Sun's paths that pass within 0.03 AU of Jupiter are left out of its fit, because
+  Jupiter turns them across the others, as in stage 2. So the Sun's stream is not fitted behind Jupiter, where it
+  folds, and no carrier asks for it there.
+- **The $\chi$ tables.** As in stage 2, the exact form stands in for a perfect $\chi$ table, and none was built.
+
+**What comes next.** The rest of stage 4 is the waves ("What it did not do", above), and with them the other half of
+its pass, the fringes moving with the bodies. A smaller question is left on the ellipse. A fourth step, 0.00025, would
+say whether its carriers agree to within 0.06 µas, as the finest pair of steps says, or only to within 0.16 µas, as the
+coarser pair says. With the streams reused, it would take about 40 minutes on eight free cores.
+
 ## Where the two routes should agree
 
 These are the numbers on which the other session's results and this note's can be compared.
@@ -863,10 +1085,10 @@ These are the numbers on which the other session's results and this note's can b
 | 1 | The carrier at rest. Each stream with its own $\chi_k$ table, from `studies/seam_unit_lapse.py`, over the whole plane. Light and the fast mass carried in stream 1 alone, in stream 2 alone, and with switches by the rule on surfaces that are not seams: planes at several angles, and spheres round each body. A ray straight down each stream's tail. The fold regions mapped from each wave's $q$. | Every choice within 1.8 m for two equal bodies. For ten to one, switching to the heavy body's stream behind it brings 42 m down towards 4.6 to 11 m, or else it doesn't, and the grid is the cause. | done, and it passed ("Stage 1" above). The run takes about 55 minutes on six cores, with the tables already built, and the check with no grid about 50 minutes |
 | 2 | Moving streams on circles. Each branch of the turning flow as a stream, with its own $\chi$ table from the branch's lapse. Light past moving Jupiter, in each usable branch and with switches by the rule. | Within One Potential's 0.4 and 0.1 µas, whichever branch carries the light | done, without the $\chi$ tables, and it passed all but 0.11 µas ("Stage 2" above). The run takes about 40 minutes on 8 cores |
 | 3 | The common clock across the carried flow's seam, off circles. A new crossing in `engine/metric.py`'s `crossSeam`, as an option, keeping the published runs as they are: the time shifted by the jump, the energy changed by the jump's rate, and the momentum changed along the jump's whole gradient. Then `studies/eccentric_light.py` at the pages' 0.6 AU, where the rays cross the seam 0.5 AU from Jupiter. Then the white body beside a black one, moving, which the seams interlude has not run. | 200,000 µas falls to under 1 µas, as for rays that stay in Jupiter's region (stage 1 of the earlier sessions: under 1 µas at $e = 0.5$) | done, and it passed ("Stage 3" above). The two studies take about 40 and 10 minutes on 8 cores |
-| 4 | Streams off circles in their own right. $S_k$ that changes with time, from rays out of rest far away; densities from continuity; the waves added on harmonic time; the carrier rule on eccentric orbits. | The fringes move with the bodies, and the carrier rule holds to the levels of stages 2 and 3 | several days to a week |
+| 4 | Streams off circles in their own right. $S_k$ that changes with time, from rays out of rest far away; densities from continuity; the waves added on harmonic time; the carrier rule on eccentric orbits. | The fringes move with the bodies, and the carrier rule holds to the levels of stages 2 and 3 | the streams built, and the light run with all eight carriers on both orbits, which passed ("Stage 4" above). The densities and the waves are not built. Each run took about an hour and a half on 4 or 5 cores of a busy machine, of which building the streams took 6 minutes on circles and 16 on the ellipse |
 
-**How likely each is to pass.** These are judgements, not results, except for stages 1, 2 and 3, which have been
-run.
+**How likely each is to pass.** These are judgements, not results, except for stages 1, 2 and 3 and stage 4's light,
+which have been run.
 
 - **Stage 1: run, and it passed.** It had been judged about four in five. With each stream written exactly in its
   own time, the rule is an exact change of coordinates. Light and a fast mass then come within 0.4 m and 0.9 m of
@@ -880,7 +1102,12 @@ run.
 - **Stage 3: run, and it passed.** It had been judged about three in four, and the most useful stage. Each region of
   the corrected carried flow is general relativity's metric written in that region's time, so the covector rule is
   an exact change of coordinates, and the 200,000 µas went.
-- **Stage 4: uncertain, about even.** Rays and folds that change with time are the hardest numerical work here.
+- **Stage 4: the light run, and it passed; the waves not built.** It had been judged about even, with rays and folds
+  that change with time the hardest numerical work here. The rays that change with time are built. Each stream is
+  worked out from its own body's path, and wherever it carries the light it follows paths it was not fitted to within
+  10⁻⁵ m/s, on circles and on the ellipse. Whichever stream carries the light, and wherever it changes, the angle
+  moves by at most 0.062 µas on either orbit, where stage 2's moved by 0.17 µas. The folds, the densities and the
+  waves are not built.
 
 ## What it would mean for the main line
 
@@ -961,6 +1188,17 @@ run.
     Among them are the quick look with the first version, the circulation round squares near Jupiter, the second
     version's jumps and the fit's own checks. Others are the measurement with one observer, in this study and in
     `light_two_rays.py` and `eccentric_light.py`.
+- Stage 4:
+  - `studies/streams_eccentric.py`: streams off circles, each worked out from its own body's path and fitted round the
+    light. The setting `STREAMS4_ORBIT=circle` puts the bodies on stage 2's circles, and `STREAMS4_FITS` reuses the
+    streams an earlier run built;
+  - its runs: `logs/streamsEccentric/streamsEccentric_2026-12-15_19-57-02/` on the ellipse and
+    `logs/streamsEccentric/streamsEccentric_2026-12-15_19-57-05/` on circles;
+  - the checks are scratch scripts in `notes/review/scratch/moving-streams/stage4-checks/`, with a README, among them
+    the quick light runs with Jupiter's stream carrying the light, and `compare_runs.py`, which sets the full runs'
+    carriers beside stage 2's. The streams they saved, in `.npz` files, are not kept in the repository;
+  - `engine/turning.py` is unchanged. Its `LocalTurningFlow` keeps Jacobi's constant at +76 m²/s² round Jupiter
+    ("Stage 4" above, which gives the cause and a mend on another branch).
 - The measurement corrected:
   - `studies/light_two_rays.py`: `measured` has one observer measure both rays, and the summary gives the step, the
     integrator and three decimals. `studies/eccentric_light.py` and `studies/streams_turning.py` say so in their notes;
