@@ -516,7 +516,7 @@ that general relativity needs. One of them, which a circle does not feel, comes 
 tested beyond step C's circles. Once the numbers are right, the bodies' motion follows: the turning of the orbit is
 general relativity's to better than 1 part in 10⁹ of itself, which shows that the motion is computed correctly. The
 column for the flow alone uses Wilson and Mathews' terms, taken from the literature, as the ones space without the
-field's part gives.
+field's part gives. Solving for two bodies on a circle, below, confirms that it does.
 
 **The flow at this order.** The flow's own terms at this order are not new rules. At the first order the model's
 rules are Einstein's equations, written in the time kept by clocks falling with space and split by job:
@@ -532,9 +532,29 @@ through there, they show two things that were not obvious:
 - **It needs the carried field.** The field changes the rate of clocks, through the ball law, and so the flow. A
   quarter of the flow's correction near a body in a tide comes that way.
 
-Without the carried field, the equations that remain cannot supply the field's part, and they give Wilson and
-Mathews' approximation. That is shown by an argument and checked in its pieces, not by solving for two bodies on a
-circle directly.
+Without the carried field, the equations that remain cannot supply the field's part, so they should give Wilson and
+Mathews' approximation.
+
+**Two bodies on a circle, solved.** That was then checked by solving for two bodies on a circle directly. The quantity
+compared is each body's clock: the time it keeps for each unit of the time in which the orbit turns, at a given
+frequency. Unlike the energy, it needs no Hamiltonian, and it is what the model reads most directly.
+
+The bodies were smeared into small balls, and every field was averaged over each ball. That is how the model moves a
+body, with the space round it averaged. The balls were then shrunk towards points through several sizes. The orbit's
+frequency came from the bodies' own averaged motion, and the energy was rebuilt from the clocks by the first law of
+binary mechanics:
+
+| Two equal masses, at the second order beyond Newton | Each body's clock, its term in $x^3$ | $e_2$ |
+| --- | --- | --- |
+| General relativity | $-1.04395$ | $-2.78385$ |
+| The model, with the carried field, solved | $-1.04394$ | $-2.78382$ |
+| Wilson and Mathews' approximation | $-0.79199$ | $-2.11198$ |
+| The model with space from its flow alone, solved | $-0.79199$ | $-2.11198$ |
+
+For masses of 1.4 and 0.35, both bodies' clocks match too, to 1 part in 10,000 or better. So without the carried field
+the model's equations give Wilson and Mathews' approximation, as argued, and with it they give general relativity's.
+The model's way of reading a body, as the space round it averaged, also gives at this order what general relativity's
+own way of handling point bodies gives, for the clocks and for the motion.
 
 The waves' own source at this order, which the field's energy and stress also enter, is the next section's subject.
 
@@ -582,6 +602,41 @@ The waves' own source at this order, which the field's energy and stress also en
     relativity's (ADM's) term by term, to $1.5\times10^{-7}$. The orbit's turning per radial period,
     $k = K - 1$, matches general relativity's formula $k = (3/j^2)\left[1 + \tfrac54(7 - 2\nu)/j^2 + \tfrac12(5 - 2\nu)E\right]$
     as $j$ grows, and the flow alone matches Wilson and Mathews' (Damour, Jaranowski and Schäfer, eq. 59).
+
+??? derivation "The two bodies on a circle, solved"
+    In time kept by clocks falling with space, the model's clock for a body moving at $\mathbf v$ is
+    $(d\tau/dT)^2 = 1 - \gamma_{ij}w^iw^j/c^2$, with $\mathbf w = \mathbf v - \mathbf u$ its speed through the
+    flow. Changing only the time, from harmonic time $t$ to $T = t + S/c$, shows that this equals general relativity's
+    clock at every point, divided by the rate $dT/dt$. On a circle the rate is 1 along each body.
+
+    Without the carried field, space loses $4\hat W^{\rm TT}_{ij}/c^4$, the TT part of $\hat W$, and the clocks'
+    rate loses the part $\hat X^{\rm TT}$ that it makes. So at a body the flow alone's clock is ahead of general
+    relativity's by $(2\hat W^{\rm TT}_{ij}v^iv^j + 4\hat X^{\rm TT})/c^6$. The bodies' momentum and force change
+    with it. All three changes come from one term in the bodies' Lagrangian, $-4\pi G\,Q(S,S)/c^4$, the TT field's
+    energy, with $Q(X,Y) = \int d^3k\,X^*\Pi Y/k^2$.
+
+    Each body is a Gaussian ball of width $w$. Each field at the body is averaged over the ball, using the ball's own
+    potential as the Green's function, which turns each average into one integral over space. This is done at eight
+    widths, from 0.04 to 0.008 of the separation. What depends on a body alone is an exact power of $1/w$ and is
+    dropped, and the rest is fitted as $c_{-2}/w^2 + c_{-1}/w + c_0 + c_1w + c_2w^2$. The part that stays, $c_0$, is
+    compared with Hadamard's finite part for point bodies (Blanchet, Faye and Ponsot, 1998):
+
+    - the potentials at the body, to 1 part in 10⁵;
+    - the clock at $c^{-6}$, to 2 parts in 10⁵;
+    - the body's momentum and force at $c^{-4}$, to 4 parts in 10⁴ of their values.
+
+    No logarithm of $w$ appears.
+
+    On a circle each body's momentum turns rigidly, so $F_x + \Omega P_y = 0$. At this order the centre of mass sits
+    $0.288\gamma^2$ of the separation away from where Newton's split puts it, for masses of 1.4 and 0.35. So the two
+    bodies' conditions are solved together. The clock and the motion were found at three speeds, so that their change
+    with the speed is known, and the clock was re-expanded in $x = (GM\Omega/c^3)^{2/3}$.
+
+    The first law of binary mechanics (Le Tiec, Blanchet and Whiting, 2012), $M - 2\Omega J = m_1z_1 + m_2z_2$, with
+    $dE = \Omega\,dJ$, then gives $e_2$ from the clocks. The targets for both theories come from their Hamiltonians
+    through the first law. For general relativity they also come from the regularized metric (Blanchet, Detweiler,
+    Le Tiec and Whiting, 2010), and the two routes agree exactly. Run on the published values instead of the smeared
+    ones, the same assembly gives the targets to rounding.
 
 ## The waves at the second order
 
@@ -701,10 +756,11 @@ the grid. A stepped wave would have to be read to about 1 part in a million to s
 | The waves' next order: the odd harmonics, the main wave's correction and the tail | ✅ Each matches general relativity's. The tail, which comes from the flowing space, is within 8 parts in 10,000 |
 | How fast an inspiral speeds up, at the first order beyond Newton | ✅ $-2.903x$ with the carried waves, where general relativity gives $-2.899x$. With the formula's reaction it is $+1.497x$ |
 | The orbits from 830 km apart to 210 km | ✅ 11,052.4 with the carried waves, where general relativity gives 11,048.4 to 11,050.3 |
-| A circle's energy at the second order beyond Newton, with space from the flow alone (no feedback) | ❌ $e_2 = -2.112$ for equal masses, where general relativity gives $-2.784$. It is Wilson and Mathews' approximation, taken from the literature as the one space without the field's part gives |
+| A circle's energy at the second order beyond Newton, with space from the flow alone (no feedback) | ❌ $e_2 = -2.112$ for equal masses, where general relativity gives $-2.784$. It is Wilson and Mathews' approximation, as the model's own two-body solve confirms |
 | The same, in a neutron-star binary's timing | ❌ About 2.5 orbits too many from 10 Hz to the innermost stable orbit |
 | Does the carried field hold the part of space that is missing? | ✅ Near the bodies it matches general relativity's, to about 1 part in 10,000 |
 | The same at the second order, with the carried field fed back (model 5.3) | ✅ The field's pull, found by integrating over the field, is what general relativity needs, to 1 part in 10⁷. Then $e_2 = -2.784$, as general relativity's, and an orbit's turning matches general relativity's |
+| Each body's clock on a circle at the second order, solved from bodies shrunk to points | ✅ General relativity's with the carried field, and Wilson and Mathews' without it, to 1 part in 10,000 or better, for equal masses and for 1.4 and 0.35. The energy rebuilt from the clocks gives $e_2 = -2.784$ and $-2.112$ |
 | The energy the waves carry at the second order beyond Newton | ✅ Each of its seven pieces comes from the model's own parts and matches general relativity's, to 2 parts in 10,000 or better. For equal masses the term is $-0.104$, as general relativity's |
 | The same, with the field's part near the bodies left out of the waves' source | ❌ The term is $+8.73$, and a neutron-star binary makes about 9 orbits too few from 10 Hz to the innermost stable orbit |
 
@@ -718,10 +774,11 @@ the grid. A stepped wave would have to be read to about 1 part in a million to s
 - **The waves at the second order, as one wave.** The flux at that order is built from the model's parts one piece at
   a time, each at its own leading order, for circular orbits. It is not a single wave stepped forward on the grid, and
   the bodies are smeared balls taken to points, not points from the start.
-- **The flow at the second order, for two bodies.** The flow's rule at the second order is written down and checked
-  for a body in a tide. For two bodies it is argued to give Wilson and Mathews' terms without the carried field, but
-  the model does not yet solve it for two bodies on a circle. The averaging at each body is taken from general
-  relativity's practice.
+- **The second order, for two bodies.** The solve for two bodies at the second order is for circular orbits. It
+  finds the model's fields at each body by integrals over space, not by stepping the flow forward on a grid. One small
+  piece, the stress between the two bodies' fields acting on itself, takes its value for point bodies rather than
+  being computed for smeared ones. The bodies' motion in the simulations still uses Wilson and Mathews' Hamiltonian
+  for the flow's own terms, which the solve confirms at this order.
 - **The near zone from the grid.** The field's pull at the second order is worked out from the carried field's source,
   as its instantaneous part near the bodies. The field stepped on the grid carries only the parts that radiate.
 - **Three dimensions.** The carried field is three-dimensional, but the simulation that moves particles works in a
@@ -735,8 +792,12 @@ wave_field_tail.py (the tail), wave_field_pn.py (the main wave's correction) and
 the circular orbits' $k$ with the formula's reaction). The second order: second_order_space.py (the part of space
 from the field's stress), second_order_field.py (the carried field against it), second_order_energy.py (a circle's
 energy without it), second_order_phasing.py (the timing) and, fed back, engine/second_order.py and
-second_order_feedback.py; the flow's rule, second_order_flow.py and
-second_order_split.py. The waves at the second order: second_order_flux.py (general relativity's flux and its seven
+second_order_feedback.py; the flow's rule, second_order_flow.py,
+second_order_split.py and second_order_flow_rule.py. Two bodies on a circle, solved: second_order_redshift.py (the
+clocks' targets), second_order_clock_bodies.py and second_order_clock_smeared.py (the clock without the field),
+second_order_clock_whole.py (each body's whole clock), second_order_motion_smeared.py (the motion),
+second_order_circle_smeared.py (the clocks on the circle, with the field) and second_order_alone_smeared.py (the
+same without it). The waves at the second order: second_order_flux.py (general relativity's flux and its seven
 pieces), second_order_source.py (the source densities), second_order_quadrupole.py and second_order_quadrupole_any.py
 (the main wave's source at that order), second_order_quadrupole_model.py (that source split by the model's parts),
 second_order_wave_grid.py (the same on a grid, from the model's fields), second_order_odd_moments.py (the odd

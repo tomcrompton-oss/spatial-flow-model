@@ -29,7 +29,7 @@ letters in place of numbers, such as 2.A, and are listed in [The Discarded Model
 | **5. Waves** | | | | |
 | 5.1 | Radiation reaction | the waves' reaction put into the flow, through Bernoulli's equation | the Burke–Thorne potential; space's own evolution equation | the Hulse–Taylor pulsar's orbital decay |
 | 5.2 | The waves carried | space's trace-free part carried as a field by its wave equation, with the reaction read from it at the bodies | space's own evolution equation; the bodies' source to the first order beyond Newton | the quadrupole formula and Peters and Mathews' losses from the field; the pulsar's decay from the field; the waves' next order and tail, and an inspiral's timing to the first order beyond Newton |
-| 5.3 | The near zone fed back | the carried field's part near the bodies added to the space they move in, and to the waves' source, at the second order beyond Newton | the flow's own second-order terms, taken as Wilson and Mathews' | a binary's energy and its orbit's turning at the second order; the energy its waves carry at that order |
+| 5.3 | The near zone fed back | the carried field's part near the bodies added to the space they move in, and to the waves' source, at the second order beyond Newton | the flow's own second-order terms, taken as Wilson and Mathews', which a two-body solve confirms | a binary's energy and its orbit's turning at the second order; the energy its waves carry at that order |
 | **7. The expanding universe** | | | | |
 | 7.1 | Space with a density | space has a small density, with weight, that stays the same as space spreads | the model's space already keeps its density as its volume changes; the measured density of dark energy | Hubble's law and Friedmann's equation, a star in dark energy, the reddening of far light and the faintness of far supernovae |
 
@@ -145,8 +145,9 @@ as in Wilson and Mathews' approximation, not general relativity. Near the bodies
 bodies is added to the space they move in. Its pull, worked out from the field's source, is a known shape and three
 numbers found by integrating over the field, and with it the flow's Hamiltonian becomes general relativity's at the
 second order, term by term. A circle's energy and an eccentric orbit's turning then match general relativity's. The
-flow's own second-order terms come from the same equations as the first order's, and are checked for a body in a
-tide but not solved for two bodies. The same part of the field, with the field's own energy and momentum, goes into
+flow's own second-order terms come from the same equations as the first order's. Solved for two bodies on a circle,
+with the bodies shrunk to points, they give each body's clock as Wilson and Mathews' approximation does without the
+carried field, and as general relativity does with it. The same part of the field, with the field's own energy and momentum, goes into
 the waves' source at that order, and the energy the waves carry then comes out as general relativity's, piece by
 piece ([Part 5](../part5/index.md#the-waves-at-the-second-order)). Left out of the waves' source, it costs about 9
 orbits from 10 Hz.

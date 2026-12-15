@@ -837,6 +837,11 @@ the energy in the truncated theory.
 
 ## The website, when it is done
 
+**Done after F4e.** Part 5's "The second order" now has the solve, with a derivation box and the studies in its
+footnote. Its scorecard, "What is left", the Conclusion's pages and model 5.3's row in `docs/tools/models.md` are
+updated. The simulations still take Wilson and Mathews' Hamiltonian for the flow's own terms, which the solve confirms,
+so model 5.3's code is unchanged. The plan as written before the solve follows.
+
 Part 5's "The second order" would replace "That is shown by an argument and checked in its pieces, not by solving for
 two bodies on a circle directly" with the result. Its "What is left" and the Conclusion's "What Is Still Open", "Step by
 Step" (5.3) and "What Comes From Outside" (5.3's row) would change with it. If the solve agrees, model 5.3 no longer
