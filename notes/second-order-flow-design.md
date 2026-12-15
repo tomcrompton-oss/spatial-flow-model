@@ -525,6 +525,55 @@ general relativity.
 scale at $c^{-4}$ on the grid, and the whole $z_a(x)$ rebuilt into $e_2$. The pieces that decide the difference
 between the flow alone and general relativity are the ones shown here.
 
+## The rest of F4: design
+
+F1 showed that the model's clock equals general relativity's at every point, divided by the rate $dT/dt$. So the rest
+of F4 does not decide between the flow alone and general relativity: F4a did that. It checks three things in the
+model's own statement of itself:
+- **F4b, the clock at a fixed configuration.** Averaged over a smeared body, with the poles in $1/w$ taken away, does
+  general relativity's clock expression (divided by the rate) give Hadamard's value at $x^3$?
+- **F4c, the motion.** Do the bodies' averaged accelerations give the circle's frequency at the second order,
+  $\Omega^2 = (Gm/r^3)[1 + (-3 + \nu)\gamma + (6 + \tfrac{41}{4}\nu + \nu^2)\gamma^2]$ in harmonic coordinates?
+- **F4d, the assembly.** $z_a(x)$ at two mass ratios against F2's table, and $e_2$ rebuilt by the first law.
+
+**The source.** Blanchet, Faye and Ponsot (1998), gr-qc/9804079, read through ar5iv. Their eqs. 2.5a to 2.5c give
+the metric in the potentials, and 2.4a to 2.4e give the potentials' equations. Eq. 3.4 gives the point bodies' sources,
+4.8 the effective mass, and 8.6 the frequency. In their notation:
+$$g_{00} = -1 + \tfrac{2}{c^2}V - \tfrac{2}{c^4}V^2 + \tfrac{8}{c^6}\big[\hat X + V_iV_i + \tfrac16V^3\big],\quad
+g_{0i} = -\tfrac{4}{c^3}V_i - \tfrac{8}{c^5}\hat R_i,\quad g_{ij} = \delta_{ij}\big(1 + \tfrac{2}{c^2}V +
+\tfrac{2}{c^4}V^2\big) + \tfrac{4}{c^4}\hat W_{ij}.$$
+
+**The method: averages by Green's function, as in F4a.** Expanded to $c^{-6}$, the clock holds two kinds of term:
+- **Products of $V$ and $V_i$,** with their retardation corrections. For Gaussian bodies these are closed forms, built
+  from the Gaussian averages of $1/r$, $r$ and $r^3$ that F4a already uses.
+- **$\hat W_{ij}v^iv^j$, $\hat R_iv^i$ and $\hat X$, each once and linearly.** Each is a Poisson integral of a source
+  $S_P$. Its average over body 1 is $-\tfrac{1}{4\pi m_1}\int S_PU_1$, a single integral over space. Every source is a
+  closed form for smeared bodies except $\hat W_{ij}\partial_{ij}V$ in $\hat X$'s. There, $\hat W$'s self parts solve
+  radial equations, its TT cross part is F4a's, and the rest of its cross part reduces, through the gauge condition
+  $\partial_j\hat W_{ij} = \tfrac12\partial_i\hat W_{kk} - \partial_tV_i$, to the scalar $\hat W_{kk}$. Its cross part
+  is $U_1U_2$ less two smoothed potentials.
+
+**Where the averaging can differ from Hadamard's rule.** This is what F4b tests.
+- **No finite part from a body alone.** A term made only of body 1's own field depends only on $m_1$ and $w$, so it is
+  an exact power of $1/w$ and has no finite part.
+- **Mixed terms.** For body 1's field $S$ against the other body's field $F$, the average is
+  $\sum_j\tfrac1{j!}\langle S\xi^j\rangle\partial^jF(\mathbf y_1)$. Hadamard's rule replaces $\langle S\xi^j\rangle$ by
+  an average over a sphere, and the two differ when $S$ falls as $r^{-j}$ with $j\ge1$. Two things remove most of these
+  terms. One is parity. The other is that $\partial\partial U_2$ is traceless, so it meets nothing in an isotropic
+  $\langle S\xi\xi\rangle$.
+- **Logarithms.** Each term that falls as $r^{-3}$ at a body is odd there, or meets a traceless tensor, so no
+  $\ln w$ should appear at this order. That is consistent with the logarithms starting at the third order.
+- **What is left.** The terms that survive these arguments are the ones to compute with care. They are the anisotropic
+  self fields of a moving body (its retardation) met by the other body's tide, and $\hat W$'s cross part near body 1
+  met by body 1's own $\partial\partial U_1\,U_1$.
+
+**The rate.** Near a body it is $1 + \mathbf a_b\cdot\boldsymbol\xi/c^2 + O(r^{1/2})$ (F1). For a smeared body the
+inflow is smooth, and the odd term averages to zero against the clock's even part. F4b includes it explicitly rather
+than leaving it to that argument.
+
+**Cost.** F4b about two days and F4c about two, since F4c uses the same machinery on the averaged force; F4d half a
+day.
+
 ## Order and cost
 
 F2, then F1, then F3 and F4 together. That is about two weeks in all, most of it F3 and F4. F1 and F2 are worth doing
