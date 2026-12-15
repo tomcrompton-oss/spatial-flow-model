@@ -1,0 +1,144 @@
+two equal bodies
+  the carriers:
+    left alone           the left body's stream everywhere
+    right alone          the right body's stream everywhere
+    line 90              each body's stream on its own side of a line through the middle, at 90 degrees to the line between the bodies
+    line 90 swapped      each body's stream on the other body's side of the same line
+    line 45              each body's stream on its own side of a line through the middle, at 45 degrees to the line between the bodies
+    line 45 swapped      each body's stream on the other body's side of the same line
+    line 20              each body's stream on its own side of a line through the middle, at 20 degrees to the line between the bodies
+    line 20 swapped      each body's stream on the other body's side of the same line
+    circle left          the left body's stream within 0.3 D of it, the other body's beyond
+    circle left swapped  the other body's stream within 0.3 D of the left body, the left body's beyond
+    circle right         the right body's stream within 0.3 D of it, the other body's beyond
+    circle right swapped the other body's stream within 0.3 D of the right body, the right body's beyond
+  light: the furthest from general relativity's path (m) at steps of 2 ms, 1 ms, and with the step's error taken out; how much later it ends in harmonic time than general relativity (ns) at 1 ms, and with the step's error taken out
+    along the line's direction, 0.2 D from it
+      left alone                7.01       1.76  ->     0.376   later   +0.092  ->    +0.005   regions: left > left's tail, above
+      right alone               7.23       1.78  ->     0.176   later   +0.117  ->    -0.004   regions: right's tail, above > right
+      line 90                   9.68       2.43  ->     0.039   later   +0.197  ->    +0.000   regions: left > right
+      line 90 swapped           4.94       1.24  ->     0.597   later   +0.013  ->    +0.001   regions: right's tail, above > right > left > left's tail, above
+      line 45                  18.10       4.51  ->     0.039   later   +0.064  ->    -0.002   regions: left > right
+      line 45 swapped          27.82       6.50  ->     0.617   later   +0.150  ->    -0.001   regions: right's tail, above > right > left > left's tail, above
+      line 20                  92.41      23.14  ->     0.039   later   +3.235  ->    +0.010   regions: left > left's tail, above > right
+      line 20 swapped          84.12      21.40  ->     0.494   later   -3.043  ->    -0.002   regions: right's tail, above > right > left's tail, above
+      circle left              16.87       4.22  ->     0.043   later   +1.071  ->    +0.005   regions: right's tail, above > left > right
+      circle left swapped      12.08       3.01  ->     0.556   later   -0.860  ->    +0.002   regions: left > right's tail, above > right > left > left's tail, above
+      circle right             24.04       6.03  ->     0.044   later   -0.628  ->    +0.000   regions: left > right > left's tail, above
+      circle right swapped     33.61       8.14  ->     0.354   later   +0.845  ->    +0.017   regions: right's tail, above > right > left > left's tail, above > right
+    along the line's direction, 0.5 D from it
+      left alone                2.09       0.52  ->     0.005   later   +0.015  ->    -0.000   regions: left > left's tail, above
+      right alone               1.97       0.49  ->     0.007   later   +0.013  ->    -0.001   regions: right's tail, above > right
+      line 90                   5.75       1.44  ->     0.005   later   +0.042  ->    +0.000   regions: left > right
+      line 90 swapped           3.94       0.98  ->     0.006   later   -0.012  ->    -0.000   regions: right's tail, above > right > left > left's tail, above
+      line 45                   9.05       2.27  ->     0.005   later   +0.849  ->    -0.000   regions: left > right
+      line 45 swapped           8.49       2.12  ->     0.008   later   -0.820  ->    -0.000   regions: right's tail, above > right > left's tail, above
+      line 20                   2.09       0.52  ->     0.005   later   +0.107  ->    -0.000   regions: left > left's tail, above > right
+      line 20 swapped           1.97       0.49  ->     0.007   later   -0.079  ->    -0.000   regions: right's tail, above > right > left's tail, above
+      circle left               1.97       0.49  ->     0.007   later   +0.013  ->    -0.001   regions: right's tail, above > right
+      circle left swapped       2.09       0.52  ->     0.005   later   +0.015  ->    -0.000   regions: left > left's tail, above
+      circle right              2.09       0.52  ->     0.005   later   +0.015  ->    -0.000   regions: left > left's tail, above
+      circle right swapped      1.97       0.49  ->     0.007   later   +0.013  ->    -0.001   regions: right's tail, above > right
+    across the line between the bodies, 0.1 D right of the middle
+      left alone                2.05       0.51  ->     0.014   later   +0.006  ->    -0.001   regions: left
+      right alone               2.75       0.69  ->     0.006   later   +0.021  ->    -0.002   regions: right
+      line 90                   2.75       0.69  ->     0.006   later   +0.021  ->    -0.002   regions: right
+      line 90 swapped           2.05       0.51  ->     0.014   later   +0.006  ->    -0.001   regions: left
+      line 45                  23.13       5.77  ->     0.012   later   -0.398  ->    +0.002   regions: right > left
+      line 45 swapped          23.52       5.87  ->     0.016   later   +0.423  ->    +0.001   regions: left > right
+      line 20                  27.72       6.93  ->     0.006   later   -0.491  ->    +0.000   regions: right > left
+      line 20 swapped          28.14       7.04  ->     0.007   later   +0.519  ->    +0.002   regions: left > right
+      circle left               2.75       0.69  ->     0.006   later   +0.021  ->    -0.002   regions: right
+      circle left swapped       2.05       0.51  ->     0.014   later   +0.006  ->    -0.001   regions: left
+      circle right              2.05       0.51  ->     0.014   later   +0.006  ->    -0.001   regions: left
+      circle right swapped      2.75       0.69  ->     0.006   later   +0.021  ->    -0.002   regions: right
+    across the line 0.3 D behind the left body
+      left alone                4.02       1.00  ->     0.017   later   +0.039  ->    -0.000   regions: left
+      right alone               8.69       2.17  ->     0.015   later   +0.056  ->    -0.002   regions: right's tail, below > right's tail, above
+      line 90                   4.02       1.00  ->     0.017   later   +0.039  ->    -0.000   regions: left
+      line 90 swapped           8.69       2.17  ->     0.015   later   +0.056  ->    -0.002   regions: right's tail, below > right's tail, above
+      line 45                   4.65       1.16  ->     0.016   later   -0.242  ->    -0.000   regions: right's tail, below > left
+      line 45 swapped           7.90       1.98  ->     0.018   later   +0.337  ->    -0.002   regions: left > right's tail, below > right's tail, above
+      line 20                  17.72       4.43  ->     0.019   later   -0.317  ->    -0.001   regions: right's tail, below > left
+      line 20 swapped          12.01       3.00  ->     0.014   later   +0.417  ->    -0.001   regions: left > right's tail, below > right's tail, above
+      circle left               8.77       2.20  ->     0.024   later   +0.059  ->    -0.002   regions: right's tail, below > left > right's tail, above
+      circle left swapped       3.83       0.96  ->     0.044   later   +0.036  ->    +0.006   regions: left > right's tail, below > right's tail, above > left
+      circle right              4.02       1.00  ->     0.017   later   +0.039  ->    -0.000   regions: left
+      circle right swapped      8.69       2.17  ->     0.015   later   +0.056  ->    -0.002   regions: right's tail, below > right's tail, above
+    straight down the right body's stream's tail, out from 0.15 D behind the left body
+      left alone                0.00       0.00  ->     0.000   later   -1.936  ->    -0.000   regions: left
+      right alone              69.45      17.47  ->     0.106   later   -0.165  ->    +0.001   regions: right's tail, above > right's tail, below
+      line 90                   0.00       0.00  ->     0.000   later   -1.936  ->    -0.000   regions: left
+      line 90 swapped          69.45      17.47  ->     0.106   later   -0.165  ->    +0.001   regions: right's tail, above > right's tail, below
+      line 45                   0.00       0.00  ->     0.000   later   -1.936  ->    -0.000   regions: left
+      line 45 swapped          69.45      17.47  ->     0.106   later   -0.165  ->    +0.001   regions: right's tail, above > right's tail, below
+      line 20                   0.00       0.00  ->     0.000   later   -1.936  ->    -0.000   regions: left
+      line 20 swapped          69.45      17.47  ->     0.106   later   -0.165  ->    +0.001   regions: right's tail, above > right's tail, below
+      circle left              10.75       2.72  ->     0.043   later   -1.381  ->    -0.008   regions: left > right's tail, above > right's tail, below
+      circle left swapped      63.06      15.91  ->     0.160   later   -0.718  ->    -0.002   regions: right's tail, above > left
+      circle right              0.00       0.00  ->     0.000   later   -1.936  ->    -0.000   regions: left
+      circle right swapped     69.45      17.47  ->     0.106   later   -0.165  ->    +0.001   regions: right's tail, above > right's tail, below
+    straight down the left body's stream's tail, out from 0.15 D behind the right body
+      left alone               69.45      17.47  ->     0.106   later   -0.165  ->    +0.001   regions: left's tail, below > left's tail, above
+      right alone               0.00       0.00  ->     0.000   later   -1.936  ->    -0.000   regions: right
+      line 90                   0.00       0.00  ->     0.000   later   -1.936  ->    -0.000   regions: right
+      line 90 swapped          69.45      17.47  ->     0.106   later   -0.165  ->    +0.001   regions: left's tail, below > left's tail, above
+      line 45                   0.00       0.00  ->     0.000   later   -1.936  ->    -0.000   regions: right
+      line 45 swapped          69.45      17.47  ->     0.106   later   -0.165  ->    +0.001   regions: left's tail, below > left's tail, above
+      line 20                   0.00       0.00  ->     0.000   later   -1.936  ->    -0.000   regions: right
+      line 20 swapped          69.45      17.47  ->     0.106   later   -0.165  ->    +0.001   regions: left's tail, below > left's tail, above
+      circle left               0.00       0.00  ->     0.000   later   -1.936  ->    -0.000   regions: right
+      circle left swapped      69.45      17.47  ->     0.106   later   -0.165  ->    +0.001   regions: left's tail, below > left's tail, above
+      circle right             10.75       2.72  ->     0.043   later   -1.381  ->    -0.008   regions: right > left's tail, below > left's tail, above
+      circle right swapped     63.06      15.91  ->     0.160   later   -0.718  ->    -0.002   regions: left's tail, below > right
+  masses: the furthest from general relativity's path (m) at steps of 0.2 s, 0.1 s, 0.05 s, and with the step's error taken out; how much later it ends in harmonic time than general relativity (ns) at 0.05 s, and with the step's error taken out
+    a mass at 3,000 km/s that passes between the bodies
+      left alone             1473.30     366.75      89.59  ->    65.931   later +1658.395  ->  +1834.725   regions: left
+      right alone             996.01     349.89     296.43  ->   278.726   later +239.123  ->  -1726.503   regions: right > right's tail, above
+      line 90                1473.30     366.75      89.59  ->    65.931   later +1658.395  ->  +1834.725   regions: left
+      line 90 swapped         996.01     349.89     296.43  ->   278.726   later +239.123  ->  -1726.503   regions: right > right's tail, above
+      line 45                8902.49    2172.26     490.21  ->    71.112   later -43854.426  ->  +1529.558   regions: right > left
+      line 45 swapped        9247.52    2490.00     796.93  ->   232.179   later +44932.981  ->  -1866.850   regions: left > right > right's tail, above
+      line 20                7885.86    1902.01     388.84  ->   116.150   later -161223.316  ->  +6878.963   regions: right > left
+      line 20 swapped        8428.30    2243.34     697.85  ->   182.326   later +162351.865  ->  -8125.309   regions: left > right > right's tail, above
+      circle left            9925.80    2476.12     607.12  ->    64.769   later -198000.295  ->  +3137.400   regions: right > left > right > right's tail, above
+      circle left swapped   10308.91    2801.61     914.88  ->   285.557   later +198490.575  ->  -2904.232   regions: left > right > left
+      circle right           1473.30     366.75      89.59  ->    65.931   later +1658.395  ->  +1834.725   regions: left
+      circle right swapped    996.01     349.89     296.43  ->   278.726   later +239.123  ->  -1726.503   regions: right > right's tail, above
+    a mass at 3,000 km/s along the line, 0.25 D from it
+      left alone             3559.98     967.45     304.55  ->    98.081   later -97544.315  ->  +30622.840   regions: left > left's tail, below
+      right alone           27970.94    7043.41    1825.37  ->    90.817   later +10865.258  ->  +407.084   regions: right's tail, above > right
+      line 90                2300.24     703.77     250.85  ->   100.786   later -103310.011  ->  +11084.624   regions: left > right
+      line 90 swapped       26728.18    6779.19    1772.40  ->   102.549   later +15232.868  ->  +18093.976   regions: right's tail, above > right > left > left's tail, below
+      line 45                2431.23     735.95     258.75  ->   100.597   later -104106.439  ->  +10506.664   regions: left > right
+      line 45 swapped       26857.87    6811.38    1780.37  ->   102.451   later +15977.364  ->  +18614.788   regions: right's tail, above > right > left > left's tail, below
+      line 20                2503.15     753.66     263.12  ->   100.515   later -104236.867  ->  +10610.712   regions: left > right
+      line 20 swapped       26923.19    6827.95    1784.60  ->   102.563   later +16214.014  ->  +18471.261   regions: right's tail, above > right > left > left's tail, below
+      circle left           15477.84    3265.48     146.84  ->   894.903   later -339212.885  ->  +45647.980   regions: right's tail, above > left > right
+      circle left swapped   39944.75    9340.26    1665.69  ->   893.428   later +251510.044  ->  -14340.599   regions: left > right's tail, above > right > left > left's tail, below
+      circle right           4521.08     985.33     149.17  ->   130.458   later -274787.043  ->  +15059.171   regions: left > right > left's tail, below
+      circle right swapped  19897.91    5085.45    1371.68  ->   132.833   later +186092.416  ->  +13042.271   regions: right's tail, above > right > left > left's tail, below > right
+  chi's grid against chi worked out directly, along the first light path (0.2 D from the line): grad chi/c^2 less the lone body's part, from the grid and directly (m/s)
+    left  stream at (-2.5, 0.2):  grid (   -1.261,     0.401)  direct (   -1.260,     0.401)  apart    0.000
+    left  stream at (-1.5, 0.2):  grid (   -5.103,     1.817)  direct (   -5.102,     1.818)  apart    0.001
+    left  stream at (-1.0, 0.2):  grid (  -10.414,     6.062)  direct (  -10.413,     6.067)  apart    0.006
+    left  stream at (-0.8, 0.2):  grid (  -13.281,    12.147)  direct (  -13.289,    12.166)  apart    0.020
+    left  stream at (-0.6, 0.2):  grid (   -8.331,    27.166)  direct (   -8.401,    27.179)  apart    0.071
+    left  stream at (-0.3, 0.2):  grid (   32.023,    21.413)  direct (   32.045,    21.449)  apart    0.042
+    left  stream at (+0.0, 0.2):  grid (   51.963,     5.483)  direct (   51.939,     5.490)  apart    0.026
+    left  stream at (+0.3, 0.2):  grid (  108.896,   -33.430)  direct (  108.856,   -33.491)  apart    0.073
+    left  stream at (+0.6, 0.2):  grid (   73.568,  -195.670)  direct (   73.431,  -194.791)  apart    0.889
+    left  stream at (+1.0, 0.2):  grid (   -6.153,   -93.414)  direct (   -6.166,   -93.423)  apart    0.016
+    right stream at (-2.5, 0.2):  grid (    4.720,   -22.883)  direct (    4.720,   -22.884)  apart    0.001
+    right stream at (-1.5, 0.2):  grid (    7.054,   -47.805)  direct (    7.055,   -47.809)  apart    0.004
+    right stream at (-1.0, 0.2):  grid (    6.153,   -93.414)  direct (    6.166,   -93.423)  apart    0.016
+    right stream at (-0.8, 0.2):  grid (   -5.627,  -138.803)  direct (   -5.547,  -138.759)  apart    0.091
+    right stream at (-0.6, 0.2):  grid (  -73.568,  -195.670)  direct (  -73.431,  -194.791)  apart    0.889
+    right stream at (-0.3, 0.2):  grid ( -108.896,   -33.430)  direct ( -108.856,   -33.491)  apart    0.073
+    right stream at (+0.0, 0.2):  grid (  -51.963,     5.483)  direct (  -51.939,     5.490)  apart    0.026
+    right stream at (+0.3, 0.2):  grid (  -32.023,    21.413)  direct (  -32.045,    21.449)  apart    0.042
+    right stream at (+0.6, 0.2):  grid (    8.331,    27.166)  direct (    8.401,    27.179)  apart    0.071
+    right stream at (+1.0, 0.2):  grid (   10.414,     6.062)  direct (   10.413,     6.067)  apart    0.006
+
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-alpjgo4e', '/mp-dk8ufh46', '/mp-jcn41yk8', '/mp-ll9uu__q', '/mp-9045ie3q', '/mp-9wti94m0'}
+  warnings.warn(

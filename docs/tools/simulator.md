@@ -77,6 +77,12 @@ For two bodies, when the seam has been moved so far that it closes round one of 
 two sides of the tail behind that body, so the same rule is applied there
 ([Where a Seam Can Be](../seams/where.md#the-tail)).
 
+Some spacetimes give each region its own time, set from one time that every region shares. `CarriedSpacetime` and
+`FreeFallPN` do. Made with `commonClock=True`, their seams are crossed in another way
+(`MetricCalculator.crossClock`). The particle keeps its place, the shared time, and its energy and momentum in that
+time. Only the way they are written changes, from one region's time to the other's
+([A White Body Beside a Black Body](../seams/white-and-black.md#in-motion)).
+
 ### SpecialFlowCalculator: the flow model
 
 `SpecialFlowCalculator` moves a particle through the flow. In flat space with $N = 1$, the paths are Hamilton's
@@ -170,6 +176,7 @@ The spacetimes in use:
 | `WaveSpacetime(wave, form)` | A plane gravitational wave, as a flow with space curved by it, or in general relativity's usual form. |
 | `CarriedSpacetime(bodies, ...)` | Each body's flow carried at its velocity (`engine/carried.py`). |
 | `FreeFallTurning(bodies, ...)` | General relativity's first post-Newtonian metric in the time of the one-potential flow (`engine/carried.py`). |
+| `FreeFallPN(bodies, ...)` | General relativity's first post-Newtonian metric in each region's own time, the time of clocks falling with that region's space, for bodies moving any way (`engine/carried.py`). |
 
 ### MetricCalculator: moving through any spacetime
 

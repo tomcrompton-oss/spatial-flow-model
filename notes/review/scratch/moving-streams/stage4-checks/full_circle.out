@@ -1,0 +1,78 @@
+Moving streams off circles (notes/moving-streams-design.md, stage 4): light past Jupiter on its circle round the Sun (stage 2's), carried by the Sun's stream or Jupiter's, each worked out from its own body's path and fitted round the light, changing stream by the rule (the event and p_mu kept: engine/metric.py crossClock). The angle between a ray passing Jupiter at b and one at 100 R_J, as one observer measures both, moving with its stream's flow when the reference ray arrives, the emitters and the observer 0.6 AU either side, less general relativity's for the same observer, in uas. The midpoint rule, at steps of 0.002 and 0.001 and 0.0005 of the distance to the nearest body, and extrapolated to no step. The rays reach the observer to 9.6 mm. 86 minutes on 4 processes.
+The streams: /Users/tom/code/.claude/worktrees/stoic-thompson-075cf5/logs/streamsEccentric/streamsEccentric_2026-12-15_19-57-05/streams.npz. Each stream's paths by fourth-order Runge-Kutta, back in time from its body, at steps of 0.001 of the time to the nearest body (0.0005 within 1e+08 m of Jupiter and 1e+10 m of the Sun), fitted at -30, 299, 629 s.
+Jupiter's stream's fit at -30 s, on 2384 of its paths it was not fitted to: its flow within 2e-06 m/s of theirs, S within 3e+03 m^2/s, and Hamilton-Jacobi kept to 2e-18 of c^2
+Jupiter's stream's fit at 299 s, on 2384 of its paths it was not fitted to: its flow within 2e-06 m/s of theirs, S within 3e+03 m^2/s, and Hamilton-Jacobi kept to 5e-19 of c^2
+Jupiter's stream's fit at 629 s, on 2391 of its paths it was not fitted to: its flow within 2e-06 m/s of theirs, S within 3e+03 m^2/s, and Hamilton-Jacobi kept to 2e-18 of c^2
+The Sun's stream's fit at -30 s, on 1648 of its paths it was not fitted to: its flow within 4e-05 m/s of theirs, S within 5e+03 m^2/s, and Hamilton-Jacobi kept to 4e-17 of c^2
+The Sun's stream's fit at 299 s, on 1648 of its paths it was not fitted to: its flow within 4e-05 m/s of theirs, S within 5e+03 m^2/s, and Hamilton-Jacobi kept to 2e-17 of c^2
+The Sun's stream's fit at 629 s, on 1647 of its paths it was not fitted to: its flow within 4e-05 m/s of theirs, S within 5e+03 m^2/s, and Hamilton-Jacobi kept to 4e-17 of c^2
+
+General relativity written in each stream's own time (FreeFallPN, its lapse kept, the time's rate the fit's own):
+  Jupiter's stream all the way
+     1 R_J: -0.008 uas extrapolated (+3.923 at 0.002, +1.002 at 0.001, +0.244 at 0.0005); light through Jupiter's
+    10 R_J: +0.035 uas extrapolated (+2.914 at 0.002, +0.723 at 0.001, +0.207 at 0.0005); light through Jupiter's
+    100 R_J: light through Jupiter's
+  the Sun's beyond 0.5 AU of Jupiter
+     1 R_J: -0.007 uas extrapolated (+3.312 at 0.002, +0.813 at 0.001, +0.198 at 0.0005), +0.001 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +0.010 uas extrapolated (+2.388 at 0.002, +0.580 at 0.001, +0.153 at 0.0005), -0.024 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's beyond 0.3 AU of Jupiter
+     1 R_J: -0.011 uas extrapolated (+2.114 at 0.002, +0.503 at 0.001, +0.118 at 0.0005), -0.003 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +0.001 uas extrapolated (+1.294 at 0.002, +0.315 at 0.001, +0.079 at 0.0005), -0.034 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's beyond 0.2 AU of Jupiter
+     1 R_J: -0.028 uas extrapolated (+1.218 at 0.002, +0.284 at 0.001, +0.050 at 0.0005), -0.019 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +0.023 uas extrapolated (+0.487 at 0.002, +0.113 at 0.001, +0.045 at 0.0005), -0.012 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's beyond 0.1 AU of Jupiter
+     1 R_J: -0.033 uas extrapolated (+0.194 at 0.002, +0.031 at 0.001, -0.017 at 0.0005), -0.025 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +0.005 uas extrapolated (-0.400 at 0.002, -0.112 at 0.001, -0.025 at 0.0005), -0.030 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's before a line 0.3 AU short of Jupiter
+     1 R_J: -0.014 uas extrapolated (+3.695 at 0.002, +0.936 at 0.001, +0.224 at 0.0005), -0.006 from the first carrier; light through the Sun's to Jupiter's
+    10 R_J: +0.048 uas extrapolated (+2.702 at 0.002, +0.663 at 0.001, +0.202 at 0.0005), +0.014 from the first carrier; light through the Sun's to Jupiter's
+    100 R_J: light through the Sun's to Jupiter's
+  the Sun's after a line 0.3 AU past Jupiter
+     1 R_J: -0.017 uas extrapolated (+2.371 at 0.002, +0.578 at 0.001, +0.132 at 0.0005), -0.008 from the first carrier; light through Jupiter's to the Sun's
+    10 R_J: -0.003 uas extrapolated (+1.532 at 0.002, +0.370 at 0.001, +0.091 at 0.0005), -0.037 from the first carrier; light through Jupiter's to the Sun's
+    100 R_J: light through Jupiter's to the Sun's
+  the Sun's before a line 0.3 AU short of Jupiter, at 45 degrees
+     1 R_J: -0.003 uas extrapolated (+3.792 at 0.002, +0.968 at 0.001, +0.240 at 0.0005), +0.005 from the first carrier; light through the Sun's to Jupiter's
+    10 R_J: +0.043 uas extrapolated (+2.816 at 0.002, +0.697 at 0.001, +0.207 at 0.0005), +0.009 from the first carrier; light through the Sun's to Jupiter's
+    100 R_J: light through the Sun's to Jupiter's
+
+One potential's flow model, space curved (model 3.2), on each stream's flow:
+  Jupiter's stream all the way
+     1 R_J: +0.785 uas extrapolated (+4.709 at 0.002, +1.796 at 0.001, +1.038 at 0.0005); light through Jupiter's
+    10 R_J: +0.116 uas extrapolated (+2.988 at 0.002, +0.803 at 0.001, +0.288 at 0.0005); light through Jupiter's
+    100 R_J: light through Jupiter's
+  the Sun's beyond 0.5 AU of Jupiter
+     1 R_J: +0.784 uas extrapolated (+4.106 at 0.002, +1.590 at 0.001, +0.986 at 0.0005), -0.001 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +0.108 uas extrapolated (+2.467 at 0.002, +0.655 at 0.001, +0.245 at 0.0005), -0.008 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's beyond 0.3 AU of Jupiter
+     1 R_J: +0.775 uas extrapolated (+2.904 at 0.002, +1.302 at 0.001, +0.906 at 0.0005), -0.010 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +0.091 uas extrapolated (+1.372 at 0.002, +0.405 at 0.001, +0.169 at 0.0005), -0.025 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's beyond 0.2 AU of Jupiter
+     1 R_J: +0.779 uas extrapolated (+2.022 at 0.002, +1.089 at 0.001, +0.857 at 0.0005), -0.006 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +0.100 uas extrapolated (+0.579 at 0.002, +0.200 at 0.001, +0.125 at 0.0005), -0.016 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's beyond 0.1 AU of Jupiter
+     1 R_J: +0.793 uas extrapolated (+1.021 at 0.002, +0.851 at 0.001, +0.808 at 0.0005), +0.008 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    10 R_J: +0.103 uas extrapolated (-0.290 at 0.002, -0.002 at 0.001, +0.077 at 0.0005), -0.013 from the first carrier; light through the Sun's to Jupiter's to the Sun's
+    100 R_J: light through the Sun's to Jupiter's to the Sun's
+  the Sun's before a line 0.3 AU short of Jupiter
+     1 R_J: +0.800 uas extrapolated (+4.473 at 0.002, +1.718 at 0.001, +1.030 at 0.0005), +0.015 from the first carrier; light through the Sun's to Jupiter's
+    10 R_J: +0.134 uas extrapolated (+2.779 at 0.002, +0.743 at 0.001, +0.286 at 0.0005), +0.018 from the first carrier; light through the Sun's to Jupiter's
+    100 R_J: light through the Sun's to Jupiter's
+  the Sun's after a line 0.3 AU past Jupiter
+     1 R_J: +0.763 uas extrapolated (+3.153 at 0.002, +1.369 at 0.001, +0.915 at 0.0005), -0.022 from the first carrier; light through Jupiter's to the Sun's
+    10 R_J: +0.080 uas extrapolated (+1.613 at 0.002, +0.455 at 0.001, +0.174 at 0.0005), -0.036 from the first carrier; light through Jupiter's to the Sun's
+    100 R_J: light through Jupiter's to the Sun's
+  the Sun's before a line 0.3 AU short of Jupiter, at 45 degrees
+     1 R_J: +0.774 uas extrapolated (+4.589 at 0.002, +1.746 at 0.001, +1.017 at 0.0005), -0.011 from the first carrier; light through the Sun's to Jupiter's
+    10 R_J: +0.105 uas extrapolated (+2.886 at 0.002, +0.766 at 0.001, +0.270 at 0.0005), -0.011 from the first carrier; light through the Sun's to Jupiter's
+    100 R_J: light through the Sun's to Jupiter's
+
+written to /Users/tom/code/.claude/worktrees/stoic-thompson-075cf5/logs/streamsEccentric/streamsEccentric_2026-12-15_19-57-05

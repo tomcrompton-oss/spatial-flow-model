@@ -38,8 +38,8 @@ light that passes a body which is itself moving, still sees it.
 | --- | --- | --- | --- |
 | The Moon's de Sitter turn, $k$ (0 is general relativity's) | +0.47 | +0.48 | under 0.01 |
 | What the Moon's fit leaves over 90 days | 0.28 m | 0.28 m | millimetres |
-| Light past a moving Jupiter, at 1 Jupiter radius | not run | 9.1 µas off | to about 10 µas |
-| Light past a moving Jupiter, at 10 Jupiter radii | 23.2 µas off | 23.4 µas off | to about 10 µas |
+| Light past a moving Jupiter, at 1 Jupiter radius | not run | 9.0 µas off | to about 10 µas |
+| Light past a moving Jupiter, at 10 Jupiter radii | 23.3 µas off | 23.5 µas off | to about 10 µas |
 
 *In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*
 

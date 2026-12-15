@@ -86,9 +86,9 @@ crosses the line between the bodies.*
 | Does moving it far cost anything? | In Part 2's model, yes. Light passing a body that sits in the other body's flow is out by about a kilometre in 1.4 million. The cause is a shortcut in that model, not the seam |
 | What happens crossing it? | The crosser keeps its energy and the part of its momentum at right angles to the flow's jump. To first order that keeps its velocity, and paths match general relativity's to a few parts in 10⁸ |
 | Without the rule? | Paths kink, light by up to 10⁻² radians and particles by up to 0.3 radians |
-| What makes a seam? | With bodies that move, the two regions' times must agree on it. The rule must use the direction of the flow's jump, and each body must stay in its own region |
+| What makes a seam? | With bodies that move, the two regions' times must agree on it, unless the crosser carries general relativity's time across. The rule must use the direction of the flow's jump, and each body must stay in its own region |
 | Only at seams? | No: the rule works on any boundary between two ways of setting clocks, under the same conditions |
-| A white body beside a black one? | Space flows through their seam and slides along it. The two regions' clocks disagree there by milliseconds, and no seam can make them agree. Paths still match general relativity's, and times do once the static time is carried across |
+| A white body beside a black one? | Space flows through their seam and slides along it. The two regions' clocks disagree there by milliseconds, and no seam can make them agree. Paths still match general relativity's, and times do once the static time is carried across. With the bodies moving, carrying general relativity's time across keeps light as near general relativity's as for two black bodies |
 | In other frames? | The seam moves with bodies that carry their space. Observers arriving from one direction put seams elsewhere, even round one body |
 | What is it? | A fold in the flow's time, where it hands over from one body's observers to the other's. The space it appears to make is bookkeeping, and no conservation law is broken |
 

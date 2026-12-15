@@ -181,6 +181,24 @@ and `logs/modelChecks/eccentricLight_2026-12-11_17-49-34/` reproduces it, for th
 near the body, inside its region. Light that crosses a seam needs one potential across it, as the pages' one-potential
 flow has for circles.
 
+**A later correction (15 December 2026).** Stage 2 of `notes/moving-streams-design.md` found a fault in
+`light_two_rays.py`'s measurement, which this study uses. It measured the model's near ray with the flow at the
+observer when that ray arrived, here 3.1 to 3.7 seconds after the reference ray. General relativity's angle used one
+observer, moving with the flow when the reference ray arrived. With the rays' ends at 0.3 AU the observer is in
+Jupiter's region, whose flow moves with Jupiter, so every case above was 0.77 to 0.82 µas too low at 1 Jupiter radius
+and 0.65 to 0.70 µas too low at 10. Both studies now measure the two rays with one observer. The study has not been
+run again at 0.3 AU. Estimated from the change in the flow at the observer
+(`notes/review/scratch/moving-streams/stage2-checks/observer_others.py`), the table becomes:
+
+| Case | Off GR at 1 R_J (µas) | At 10 R_J (µas) |
+| --- | --- | --- |
+| Corrected, Jupiter on a circle (the check) | +1.03, +0.16 | +0.47, +0.03 |
+| Corrected, $e = 0.5$ | +1.03, +0.18 | +0.46, +0.03 |
+| The carried flow without its corrections, $e = 0.5$ (the control) | +46.2, +45.4 | +41.7, +41.3 |
+
+So at the finer step the corrected flow is still under a microarcsecond off general relativity, and the eccentric
+and circular orbits now agree to 0.02 µas at each step.
+
 **The Moon.** Study: `studies/eccentric_moon.py`. The Sun and the Earth move on a given Kepler ellipse, and the Moon
 is a test particle stepped by the engine through `FreeFallPN` with its lapse kept, and through GR's metric
 (`PostNewtonian`). Model 3.3's correction round the Earth (`chi`, `ChiTable`) is built only along the turning flow, for

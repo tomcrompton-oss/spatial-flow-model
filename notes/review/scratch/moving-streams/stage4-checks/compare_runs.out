@@ -1,0 +1,34 @@
+
+exact form: extrapolated, uas off general relativity at 1 and 10 R_J (at the finest step in brackets)
+carrier                                                         ellipse                             circles                             stage 2, circles                    
+Jupiter's stream all the way                                    -0.013, +0.001 (+0.236, +0.174)     -0.008, +0.035 (+0.244, +0.207)     -0.134, +0.239 (+0.196, +0.346)     
+the Sun's beyond 0.5 AU of Jupiter                              -0.009, +0.024 (+0.215, +0.177)     -0.007, +0.010 (+0.198, +0.153)     -0.018, +0.085 (+0.266, +0.164)     
+the Sun's beyond 0.3 AU of Jupiter                              -0.014, +0.007 (+0.132, +0.093)     -0.011, +0.001 (+0.118, +0.079)     -0.063, +0.132 (+0.152, +0.141)     
+the Sun's beyond 0.2 AU of Jupiter                              -0.007, +0.001 (+0.076, +0.034)     -0.028, +0.023 (+0.050, +0.045)     -0.095, +0.133 (+0.062, +0.093)     
+the Sun's beyond 0.1 AU of Jupiter                              -0.026, +0.022 (+0.002, -0.002)     -0.033, +0.005 (-0.017, -0.025)     -0.097, +0.127 (+0.000, +0.031)     
+the Sun's before a line 0.3 AU short of Jupiter                 -0.014, +0.029 (+0.219, +0.181)     -0.014, +0.048 (+0.224, +0.202)     -0.119, +0.250 (+0.196, +0.340)     
+the Sun's after a line 0.3 AU past Jupiter                      +0.006, -0.006 (+0.160, +0.098)     -0.017, -0.003 (+0.132, +0.091)     -0.082, +0.113 (+0.154, +0.139)     
+the Sun's before a line 0.3 AU short of Jupiter, at 45 degrees  -0.048, +0.021 (+0.204, +0.182)     -0.003, +0.043 (+0.240, +0.207)     -0.131, +0.244 (+0.196, +0.341)     
+  ellipse,  1 R_J: the carriers span 0.054 uas extrapolated (-0.048 to +0.006), 0.234 at the finest step; the most any is from the first, 0.035
+  ellipse, 10 R_J: the carriers span 0.035 uas extrapolated (-0.006 to +0.029), 0.184 at the finest step; the most any is from the first, 0.028
+  circles,  1 R_J: the carriers span 0.030 uas extrapolated (-0.033 to -0.003), 0.261 at the finest step; the most any is from the first, 0.025
+  circles, 10 R_J: the carriers span 0.051 uas extrapolated (-0.003 to +0.048), 0.232 at the finest step; the most any is from the first, 0.038
+  stage 2, circles,  1 R_J: the carriers span 0.116 uas extrapolated (-0.134 to -0.018), 0.266 at the finest step; the most any is from the first, 0.116
+  stage 2, circles, 10 R_J: the carriers span 0.165 uas extrapolated (+0.085 to +0.250), 0.315 at the finest step; the most any is from the first, 0.154
+
+flow form: extrapolated, uas off general relativity at 1 and 10 R_J (at the finest step in brackets)
+carrier                                                         ellipse                             circles                             stage 2, circles                    
+Jupiter's stream all the way                                    +0.931, +0.103 (+1.188, +0.276)     +0.785, +0.116 (+1.038, +0.288)     +0.720, +0.192 (+0.972, +0.363)     
+the Sun's beyond 0.5 AU of Jupiter                              +0.953, +0.101 (+1.180, +0.260)     +0.784, +0.108 (+0.986, +0.245)     +0.830, +0.062 (+1.034, +0.200)     
+the Sun's beyond 0.3 AU of Jupiter                              +0.969, +0.123 (+1.111, +0.204)     +0.775, +0.091 (+0.906, +0.169)     +0.810, +0.087 (+0.938, +0.163)     
+the Sun's beyond 0.2 AU of Jupiter                              +0.987, +0.119 (+1.068, +0.150)     +0.779, +0.100 (+0.857, +0.125)     +0.787, +0.103 (+0.861, +0.126)     
+the Sun's beyond 0.1 AU of Jupiter                              +0.993, +0.150 (+1.021, +0.131)     +0.793, +0.103 (+0.808, +0.077)     +0.804, +0.104 (+0.815, +0.077)     
+the Sun's before a line 0.3 AU short of Jupiter                 +0.938, +0.120 (+1.175, +0.274)     +0.800, +0.134 (+1.030, +0.286)     +0.746, +0.218 (+0.976, +0.369)     
+the Sun's after a line 0.3 AU past Jupiter                      +0.946, +0.106 (+1.113, +0.207)     +0.763, +0.080 (+0.915, +0.174)     +0.785, +0.066 (+0.937, +0.160)     
+the Sun's before a line 0.3 AU short of Jupiter, at 45 degrees  +0.932, +0.110 (+1.175, +0.271)     +0.774, +0.105 (+1.017, +0.270)     +0.726, +0.181 (+0.969, +0.346)     
+  ellipse,  1 R_J: the carriers span 0.062 uas extrapolated (+0.931 to +0.993), 0.167 at the finest step; the most any is from the first, 0.062
+  ellipse, 10 R_J: the carriers span 0.049 uas extrapolated (+0.101 to +0.150), 0.145 at the finest step; the most any is from the first, 0.047
+  circles,  1 R_J: the carriers span 0.037 uas extrapolated (+0.763 to +0.800), 0.230 at the finest step; the most any is from the first, 0.022
+  circles, 10 R_J: the carriers span 0.054 uas extrapolated (+0.080 to +0.134), 0.211 at the finest step; the most any is from the first, 0.036
+  stage 2, circles,  1 R_J: the carriers span 0.110 uas extrapolated (+0.720 to +0.830), 0.219 at the finest step; the most any is from the first, 0.110
+  stage 2, circles, 10 R_J: the carriers span 0.156 uas extrapolated (+0.062 to +0.218), 0.292 at the finest step; the most any is from the first, 0.130

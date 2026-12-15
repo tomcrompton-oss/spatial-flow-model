@@ -1,0 +1,16 @@
+Moving streams off circles (notes/moving-streams-design.md, stage 4): light past Jupiter on an ellipse, e = 0.5, at periastron as the light passes, the Sun held still, carried by the Sun's stream or Jupiter's, each worked out from its own body's path and fitted round the light, changing stream by the rule (the event and p_mu kept: engine/metric.py crossClock). The angle between a ray passing Jupiter at b and one at 100 R_J, as one observer measures both, moving with its stream's flow when the reference ray arrives, the emitters and the observer 0.6 AU either side, less general relativity's for the same observer, in uas. The midpoint rule, at steps of 0.002 and 0.001 and 0.0005 of the distance to the nearest body, and extrapolated to no step. The rays reach the observer to 7.3 mm. 8 minutes on 7 processes.
+The streams: notes/review/scratch/moving-streams/stage4-checks/streams_ellipse.npz. Each stream's paths by fourth-order Runge-Kutta, back in time from its body, at steps of 0.001 of the time to the nearest body (0.0005 within 1e+08 m of Jupiter and 1e+10 m of the Sun), fitted at -30, 299, 629 s.
+
+General relativity written in each stream's own time (FreeFallPN, its lapse kept, the time's rate the fit's own):
+  Jupiter's stream all the way
+     1 R_J: -0.013 uas extrapolated (+4.222 at 0.002, +0.982 at 0.001, +0.236 at 0.0005); light through Jupiter's
+    10 R_J: +0.001 uas extrapolated (+3.152 at 0.002, +0.693 at 0.001, +0.174 at 0.0005); light through Jupiter's
+    100 R_J: light through Jupiter's
+
+One potential's flow model, space curved (model 3.2), on each stream's flow:
+  Jupiter's stream all the way
+     1 R_J: +0.918 uas extrapolated (+5.183 at 0.002, +1.958 at 0.001, +1.178 at 0.0005); light through Jupiter's
+    10 R_J: +0.103 uas extrapolated (+3.248 at 0.002, +0.792 at 0.001, +0.276 at 0.0005); light through Jupiter's
+    100 R_J: light through Jupiter's
+
+written to notes/review/scratch/moving-streams/stage4-checks/light_ellipse_jupiter

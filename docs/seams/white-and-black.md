@@ -5,6 +5,7 @@
     - Between a white body and a black one, space flows through the seam and slides along it. No space is made there.
     - The two regions' clocks disagree on that seam by milliseconds, and no choice of seam makes them agree.
     - With the crossing rule, paths still match general relativity's. Times match once the static time is carried across the seam.
+    - With the bodies moving there is no static time, but general relativity's time for moving bodies can be carried across in the same way. Light crossing the seam of the pair going round each other is then as near general relativity's as for two black bodies.
     - The crossing rule worded as "keep the momentum along the seam" fails here. The rule that works keeps the momentum at right angles to the flow's jump.
 
 So far both bodies have been *black*: space flows into them. [White Holes](../part1/white-holes.md) met the other
@@ -142,21 +143,103 @@ An orbit round both bodies crosses the seam 27 times. With the mended rule it en
 relativity's orbit for all three pairs. That distance still changes by a large fraction when the step is halved, so
 no figure is given for it here.
 
+## In motion
+
+This part uses moving bodies, which the main text reaches in [Part 3](../part3/dynamic-models.md), and it can be left
+until Part 3 has been read.
+
+[One Time or Many](../rabbit-holes/one-time-or-many.md) argued that once the bodies move, a seam whose clocks
+disagree should fail, because there is no static time to carry across. But moving bodies do have a time that every
+region shares. General relativity's description of moving bodies, to the first order beyond Newton, has a time of its
+own. Like the static time, it is the same everywhere and knows nothing of the flow. For bodies at rest it is the
+static time. Physicists call it harmonic time.
+
+So the rule that carries the static time across can be used with the bodies moving. Each region's clocks are set
+ahead of general relativity's by an amount $\tau$. For a black body at rest $\tau$ is $S/c^2$, and for a white body it
+is $-S/c^2$. Once the bodies move, each region's $\tau$ also has a part from its own body's motion. Something crossing
+the seam keeps its place, its moment in general relativity's time, and its energy and momentum as general relativity
+describes them. Only the way they are written changes, from one region's time to the other's. In the new region's
+time, its moment moves by the jump in the clocks, $\Delta\tau$. Its momentum changes by its energy times the slope of
+that jump, and its energy changes by its energy times the rate at which the jump changes with time:
+
+$$
+T_\text{after} = T_\text{before} + \Delta\tau, \qquad
+\mathbf p_\text{after} = \mathbf p_\text{before} + E\,\nabla\Delta\tau, \qquad
+E_\text{after} = E_\text{before}\Big(1 - \frac{\partial\,\Delta\tau}{\partial t}\Big)
+$$
+
+With the bodies at rest the jump doesn't change with time, so the energy is kept, and this is the rule that carries
+the static time across.
+
+??? derivation "The crossing, from a change of clocks"
+    A region's own time is $T = t + \tau$ at each place, where $t$ is general relativity's time. A moving thing's
+    energy and momentum are the parts of one object, which is written differently in each time. Let $E$ and
+    $\mathbf p$ be its energy and momentum in the region's time, and $E_t$ and $\mathbf p_t$ in general relativity's.
+    Changing from $T$ to $t$ at the same place and moment gives
+
+    $$
+    E_t = E\,\Big(1 + \frac{\partial \tau}{\partial t}\Big), \qquad \mathbf p_t = \mathbf p - E\,\nabla\tau
+    $$
+
+    Crossing the seam keeps the place, $t$, $E_t$ and $\mathbf p_t$. Writing them in the region before and in the
+    region after, and keeping the first order beyond Newton, gives
+
+    $$
+    T_\text{after} - T_\text{before} = \Delta\tau, \qquad
+    \mathbf p_\text{after} - \mathbf p_\text{before} = E\,\nabla\Delta\tau, \qquad
+    E_\text{after} - E_\text{before} = -E\,\frac{\partial\,\Delta\tau}{\partial t}
+    $$
+
+    where $\Delta\tau = \tau_\text{after} - \tau_\text{before}$ is the jump in the clocks at the seam.
+
+To test it, the two bodies go round each other, a solar mass each, 200,000 km apart, each moving at 576 km/s. Each
+carries its flow with it, as in [Part 3](../part3/dynamic-models.md). In each region the flow is general relativity's
+own description of the moving bodies, to the first order beyond Newton, with its time changed to the time kept by
+clocks falling with that region's space. That description is general relativity's, apart from a small error in how
+it carries the other body's tide. So this run tests the crossing, not the flow. The same run is made with two black
+bodies, and the light is followed for 1.1 million km:
+
+| Light, the bodies moving: how far it ends from general relativity's | White and black, each region's own time carried across | White and black, general relativity's time carried across | Two black, each region's own time carried across | Two black, general relativity's time carried across |
+| --- | --- | --- | --- | --- |
+| across the middle, 30,000 km off the line | 560 km | 6.4 km | 2,313 km | 4.6 km |
+| across, 300,000 km off the line | 937 km | 32.5 km | 2,341 km | 23.9 km |
+| at 45° to the seam | 362 km | 4.4 km | 3,243 km | 3.3 km |
+| across the middle the other way, from the black body's side | 573 km | 6.4 km | 2,310 km | 4.0 km |
+
+*(How far the light ends to one side of general relativity's light, after 1.1 million km. The steps are 0.002 and
+0.001 of the distance to the nearest body, by the midpoint rule, and the two agree to within 3 metres.)*
+
+Carrying each region's own time across fails, as One Time or Many expected. The mixed pair's light ends up to
+1.5 × 10⁻³ radians from general relativity's direction, and its time is off by the jump in the clocks at the seam,
+7.1 to 7.6 ms. Two black bodies fail as well. Once the bodies move, their clocks disagree on this seam too, because
+each region's time has a part from its own body's motion, and the two bodies move in opposite directions.
+
+Carrying general relativity's time across works for both pairs. The mixed pair's light ends within 33 km of general
+relativity's, and two black bodies' light within 24 km. What is left is of the same size for both, so it is not the
+white body's doing. It is the flow's own error near the seam, where the other body's tide is as strong as the body's
+own pull. The light's time is 28 to 56 microseconds early for the mixed pair, and 26 to 51 for two black bodies. About
+34 microseconds of that is a slow drift of every region's clocks against general relativity's time over the light's
+3.7 seconds of travel. The drift is the same on both sides of the seam, so the crossing plays no part in it.
+
 ## What this shows
 
 - **A seam need not make space.** The mixed pair's seam has space flowing straight through it. This is more
   evidence that the space a seam appears to make is bookkeeping ([What a Seam Means](meaning.md)).
-- **The clocks need not agree on a seam, while nothing changes with time.** What must be carried across is the
-  static time and the energy. With bodies that move there is no static time to carry, and the earlier model that let
-  its regions' times disagree failed badly ([One Time or Many](../rabbit-holes/one-time-or-many.md)). A white body and
-  a black body in motion have not been tried, and by that argument they should not be expected to work with this
-  seam.
+- **The clocks need not agree on a seam.** What must be carried across is a time that both regions share. At rest
+  that is the static time. With the bodies moving it is general relativity's time for moving bodies. Carrying each
+  region's own time across fails once the bodies move, as it did for an earlier model
+  ([One Time or Many](../rabbit-holes/one-time-or-many.md)).
 - **The model passes the test.** With the rule as it now stands, and the static time carried across, the three
   pairs give the same paths and times to the accuracy Part 2's model has anywhere.
+- **The crossing passes in motion too.** With general relativity's time carried across, light crossing the seam of
+  the pair going round each other is as near general relativity's as for two black bodies.
 
 There is no exact solution of general relativity for a white hole beside a black hole to compare with. The
 comparison is with general relativity to the first order beyond Newton, where the outside of each body is the same
 for both kinds.
 
 *The code: studies/white_black_pair.py (the three pairs, the seam's checks and the player). The rule that carries
-the static time across is one of that study's rules. The engine's own rule carries the flow's time.*
+the static time across is one of that study's rules. The engine's usual rule carries the flow's time.
+studies/white_black_moving.py (the pairs in motion). Its flow is engine/carried.py's FreeFallPN, and the crossing
+that carries general relativity's time is engine/metric.py's crossClock, which the engine uses when a flow's regions
+share one clock.*

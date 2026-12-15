@@ -398,6 +398,11 @@ class Calculator:
       p.region = self.region(p.pos, p.t)
     return p.region
 
+  def regionOf(self, p):
+    """the region p is in now, for seamStep: the region at its place and time (engine/metric.py MetricCalculator
+    places the seam in the time the regions share, where their own times differ)"""
+    return self.region(p.pos, p.t)
+
   def seamStep(self, p, dt, step):
     """
     step(p, dt), a step taking the flow from the side of any seam it starts on; if it ends on the other side, it is
@@ -410,14 +415,14 @@ class Calculator:
       return
     start = copy.copy(p)
     step(p, dt)
-    if self.region(p.pos, p.t) == side:
+    if self.regionOf(p) == side:
       return
     lo, hi = 0.0, dt
     for _ in range(40):
       mid = (lo + hi)/2
       trial = copy.copy(start)
       step(trial, mid)
-      if self.region(trial.pos, trial.t) == side:
+      if self.regionOf(trial) == side:
         lo = mid
       else:
         hi = mid

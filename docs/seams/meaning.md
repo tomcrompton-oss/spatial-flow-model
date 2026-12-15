@@ -103,13 +103,15 @@ not found in that literature.
   Model 3.3 has the same correction for moving bodies, but only with the simulation's own seam.
 - **The tail for more than two bodies, and for a white body.** The tail is in the simulation's exact flow for two
   bodies. It is not in the flow built from tables, and it has been tested with two black bodies only.
-- **A white body and a black body in motion.** Their seam's clocks disagree, which is harmless at rest and should
-  not be once they move.
+- **Particles past a white body and a black body in motion.** Light across their seam has been run with the bodies
+  going round each other. With general relativity's time carried across, it is as near general relativity's as for
+  two black bodies ([A White Body Beside a Black Body](white-and-black.md#in-motion)). Particles have not been run
+  in motion.
 - **The orbit round a white body and a black body.** Its run has not converged.
 - **Bodies moving through space that is at rest far away.** Their seams are too tangled for the simulation to map.
 
 !!! example "Going further"
-    - [One Time or Many](../rabbit-holes/one-time-or-many.md): what goes wrong at a moving seam when the two sides' times disagree.
+    - [One Time or Many](../rabbit-holes/one-time-or-many.md): what goes wrong at a moving seam when the two sides' times disagree, and how carrying one time across puts it right.
     - [Prior Work](../references/prior-work.md): what is known about folds like this in general relativity.
     - [References](../references/references.md): the sources on the cut locus, weighted Voronoi diagrams and crossing streams.
 

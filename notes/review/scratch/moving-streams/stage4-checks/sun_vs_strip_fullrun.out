@@ -1,0 +1,15 @@
+the streams from logs/streamsEccentric/streamsEccentric_2026-12-15_19-57-05/streams.npz
+1050 points; gradient differences: [5.62042326e-07 3.23132255e-06 3.94684236e-06 2.50358833e-05]
+  x -0.015 y +0.085 AU from Jupiter: gradients differ by 2.50e-05 m/s, S by +8.957e+05
+  x +0.050 y +0.085 AU from Jupiter: gradients differ by 5.41e-06 m/s, S by +8.996e+05
+  x -0.015 y +0.374 AU from Jupiter: gradients differ by 4.91e-06 m/s, S by +8.002e+05
+  x +0.045 y +0.085 AU from Jupiter: gradients differ by 4.88e-06 m/s, S by +8.994e+05
+  x +0.005 y +0.350 AU from Jupiter: gradients differ by 4.28e-06 m/s, S by +8.177e+05
+  x +0.015 y +0.428 AU from Jupiter: gradients differ by 4.18e-06 m/s, S by +7.870e+05
+  x +0.030 y +0.374 AU from Jupiter: gradients differ by 4.07e-06 m/s, S by +8.160e+05
+  x -0.010 y +0.327 AU from Jupiter: gradients differ by 4.02e-06 m/s, S by +8.229e+05
+  x +0.015 y +0.374 AU from Jupiter: gradients differ by 4.00e-06 m/s, S by +8.103e+05
+  x +0.000 y +0.400 AU from Jupiter: gradients differ by 3.96e-06 m/s, S by +7.933e+05
+  x +0.025 y +0.374 AU from Jupiter: gradients differ by 3.95e-06 m/s, S by +8.139e+05
+  x +0.005 y +0.400 AU from Jupiter: gradients differ by 3.94e-06 m/s, S by +7.952e+05
+S offset (StripAction less stage 4) where the gradients agree to 1e-5: [ 734868. 1005068. 1029988.]

@@ -46,7 +46,7 @@ Every test the kept models were run on, in the order the Parts took them.
 | Light past Jupiter, held still | under 10 µas | ✅ 0.35 µas, where general relativity gives 0.33 | 2 |
 | A mass passing two bodies of the Sun's mass | general relativity's path | ✅ 94 m off, the run's own error, with the flow corrected (9.0 km off without) | 2 |
 | Light grazing the Sun, the Earth moving | Cassini: 0.01 mas | ✅ 0.0000 mas | 3 |
-| Light past a moving Jupiter | about 10 µas | ✅ 0.1 µas | 3 |
+| Light past a moving Jupiter | about 10 µas | ✅ 0.4 µas | 3 |
 | The Moon's de Sitter turn, $k$ | under 0.01 | ✅ −0.009 | 3 |
 | A binary's orbit turning | binary pulsars: 1 | ✅ 1, worked out exactly on any orbit | 4 |
 | The centre of a binary | stays put | ✅ stays put, worked out exactly | 4 |

@@ -1,0 +1,6 @@
+light past Jupiter, the Sun 5.2 AU away: the angle at one observer between a ray passing Jupiter at b and one at 100 R_J, the emitters and the observer 2.0 AU either side; the model's against GR's for the same observer (moving with the model's space there when the reference ray arrives); rays stepped by the midpoint rule, each step 0.002 of the distance to the nearest body; VLBI to 10 uas
+  the rays reach the observer to 0.03 m
+  turning J = 0, Einstein's space, on its orbit 1 R_J: -11.46 uas off GR (GR -4878287011.3)   10 R_J: -3.85 uas off GR (GR -4434956479.9)
+  GR in the turning time, on its orbit   1 R_J: -12.49 uas off GR (GR -4878287011.3)   10 R_J: -3.92 uas off GR (GR -4434956479.9)
+written to /Users/tom/code/.claude/worktrees/stoic-thompson-075cf5/logs/modelChecks/lightTwoRays_2026-12-15_16-56-39
+python3 $O/grt.py 2.0 0.002  898.29s user 2.36s system 353% cpu 4:14.69 total

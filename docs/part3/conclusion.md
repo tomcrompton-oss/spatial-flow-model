@@ -38,7 +38,7 @@ together: one potential with its corrections.
 | Clocks on the moving Earth | ❌ 3.7 parts in 10⁹ | ✅ | not run  | not run  | not run  |
 | Lunar laser ranging's Sun term (measured: 2.8 ± 4.1 mm) | not run  | not run  | ✅ | not run  | not run  |
 | Light grazing the Sun (Cassini: 0.01 mas) | not run  | not run  | ❌ 9.59 mas short | ✅ 0.0012 mas | ✅ 0.0000 mas |
-| Light past moving Jupiter, at 10 Jupiter radii (about 10 µas) | not run  | not run  | ❌ 23.2 µas | ❌ 23.4 µas | ✅ 0.1 µas |
+| Light past moving Jupiter, at 10 Jupiter radii (about 10 µas) | not run  | not run  | ❌ 23.3 µas | ❌ 23.5 µas | ✅ 0.4 µas |
 | The Moon's de Sitter turn, $k$ (measured: under 0.01) | not run  | not run  | ❌ 0.47 | ❌ 0.48 | ✅ −0.009 |
 
 *In this table, µas stands for microarcseconds. A microarcsecond is a millionth of an arcsecond.*

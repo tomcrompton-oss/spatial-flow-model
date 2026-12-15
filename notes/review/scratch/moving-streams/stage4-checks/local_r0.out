@@ -1,0 +1,4 @@
+r0 1e+03 m, step 0.0005: Jacobi constant off by +75.754 to +75.895 m^2/s^2; worst 2.6e-07  (3 s)
+r0 1e+03 m, step 0.00025: Jacobi constant off by +75.552 to +75.854 m^2/s^2; worst 2.6e-07  (6 s)
+r0 1e+05 m, step 0.0005: Jacobi constant off by -1.322 to -1.317 m^2/s^2; worst 4.5e-09  (2 s)
+r0 1e+06 m, step 0.0005: Jacobi constant off by +0.031 to +0.035 m^2/s^2; worst 1.1e-10  (2 s)

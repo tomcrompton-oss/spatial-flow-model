@@ -11,16 +11,21 @@ as it is at (X_J, 0). the observer moves with the space there (the flow models' 
 measures each ray's direction as w = v - u, light's velocity through that space, and the angle between them with
 space's metric gamma; in GR it moves at the model's u through GR's static frame (where angles are the coordinates',
 the space being conformally flat to first order), so GR's directions are aberrated exactly (special relativity) by
-that velocity
+that velocity. one observer measures both rays, in the model as in GR: u and gamma are the model's there when the
+reference ray arrives, though at 0.6 AU the near rays arrive 1.5 s (10 R_J) and 1.9 s (1 R_J) after it. until
+15 December 2026 the model's near ray was measured with the flow when it arrived. where the flow at the observer moves
+with Jupiter, as one potential's does, that put the model 0.61 uas (1 R_J) and 0.50 uas (10 R_J) further below GR than
+it is, and the turning flow 0.13 and 0.11 uas (notes/moving-streams-design.md, stage 2)
 
 cases (also the turning flow with Jacobi constant 0 - one potential over the whole plane - and space from Einstein's constraint): Jupiter at rest, the eikonal flow (flat, and space from u relative to its body) and GR, the Sun and Jupiter at
 rest about their centre of mass; Jupiter on its orbit, the turning flow (the eikonal flow in the frame turning with
 them: one potential), and the carried flow (each region its own potential), against GR with the same bodies moving
 
 run: python3 studies/light_two_rays.py [H in AU] [step]     (H: default 0.6, the pages' - at 2 AU GR itself in the
-     one potential's time (engine/carried.py FreeFallTurning) comes out 12.6 uas from GR at 1 R_J, so the flow tables
-     aren't good enough for rays that long. step: each step's fraction of the distance to the nearest body, default
-     0.002; the pages' numbers are at 0.0005. prints, and writes logs/modelChecks/lightTwoRays_<datetime>/summary.log)
+     one potential's time (engine/carried.py FreeFallTurning) comes out 12.5 uas from GR at 1 R_J at the step 0.002,
+     so the flow tables aren't good enough for rays that long. step: each step's fraction of the distance to the
+     nearest body, default 0.002; the pages' numbers are at 0.0005, where all the cases take 14 minutes on 8 cores.
+     prints, and writes logs/modelChecks/lightTwoRays_<datetime>/summary.log)
 """
 import math
 import os
@@ -151,20 +156,24 @@ def aberrate(n, beta):
 
 
 def measured(case, rays):
-  """the angle from the reference ray to each near ray, at the observer, in the model and in GR (uas)"""
+  """the angle from the reference ray to each near ray, at the observer, in the model and in GR (uas): one observer,
+  moving with the model's space there when the reference ray arrives, measures both rays in both"""
   S = spacetime(case)
+  vRef, tRef, sideRef, _ = rays[(case, REFERENCE)]
+  x = observer()
+  u = S.flow(x, tRef, sideRef)
+  h = S.space(x, tRef, sideRef)
+  g = np.eye(2) if h is None else np.eye(2) + h
+  beta = u/C
+  gr = CASES[case]
   out = {}
   for b in NEAR:
-    vRef, tRef, sideRef, _ = rays[(case, REFERENCE)]
     v, t, side, _ = rays[(case, b)]
-    x = observer()
-    u = S.flow(x, tRef, sideRef)
-    h = S.space(x, tRef, sideRef)
-    g = np.eye(2) if h is None else np.eye(2) + h
-    model = signedAngle(vRef - u, v - S.flow(x, t, side), g)
-    gr = CASES[case]
+    if side != sideRef:
+      raise ValueError('%s: the %d R_J ray reaches the observer in region %s, the reference ray in %s'
+                       % (case, b, side, sideRef))
+    model = signedAngle(vRef - u, v - u, g)
     gv, gRef = rays[(gr, b)][0], rays[(gr, REFERENCE)][0]
-    beta = u/C
     grAngle = signedAngle(aberrate(gRef/np.linalg.norm(gRef), beta), aberrate(gv/np.linalg.norm(gv), beta))
     out[b] = (model*UAS, grAngle*UAS)
   return out
@@ -179,12 +188,14 @@ def main():
     rays = dict(pool.map(ray, jobs))
   lines = ['light past Jupiter, the Sun 5.2 AU away: the angle at one observer between a ray passing Jupiter at b and'
            ' one at %d R_J, the emitters and the observer %.1f AU either side; the model\'s against GR\'s for the same'
-           ' observer (moving with the model\'s space there); VLBI to 10 uas' % (REFERENCE, H/AU)]
+           ' observer (moving with the model\'s space there when the reference ray arrives); rays stepped by the'
+           ' midpoint rule, each step %.4g of the distance to the nearest body; VLBI to 10 uas'
+           % (REFERENCE, H/AU, FRACTION)]
   worst = max(abs(r[3]) for r in rays.values())
   lines.append('  the rays reach the observer to %.2f m' % worst)
   for case in CASES:
     m = measured(case, rays)
-    lines.append('  %-38s %s' % (case, '   '.join('%d R_J: %+.2f uas off GR (GR %.1f)' % (b, m[b][0] - m[b][1], m[b][1])
+    lines.append('  %-38s %s' % (case, '   '.join('%d R_J: %+.3f uas off GR (GR %.1f)' % (b, m[b][0] - m[b][1], m[b][1])
                                                 for b in NEAR)))
   print('\n'.join(lines), flush=True)
   with open(os.path.join(folder, 'summary.log'), 'w') as f:
