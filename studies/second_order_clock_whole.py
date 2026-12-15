@@ -117,12 +117,14 @@ _SELFW = None
 
 
 class Config:
-  def __init__(self, X1):
-    self.X1 = X1
+  def __init__(self, X1, om=1.0):
+    """om scales the velocities from the Newtonian circle's (F4c uses it to leave the circle); the accelerations
+    stay the order-reduced ones of the configuration"""
+    self.X1, self.om = X1, om
     m1, m2 = X1, 1 - X1
     self.m = (m1, m2)
     self.y = (np.array([m2, 0.0, 0.0]), np.array([-m1, 0.0, 0.0]))
-    self.v = (np.array([0.0, m2, 0.0]), np.array([0.0, -m1, 0.0]))
+    self.v = (np.array([0.0, om*m2, 0.0]), np.array([0.0, -om*m1, 0.0]))
     n12 = np.array([1.0, 0.0, 0.0])
     r = 1.0
     self.n = n12
@@ -133,15 +135,19 @@ class Config:
     aN1, aP1 = acc1(m1, m2, v1, v2, n12)
     aN2, aP2 = acc1(m2, m1, v2, v1, -n12)
     self.aN, self.aP = (aN1, aN2), (aP1, aP2)
-    #Newton's jerk and snap on the circle at frequency 1 about the centre: y'' = -y, y''' = -v, y'''' = y
+    #Newton's jerk and snap, d/dt of -m_b n/r^2 along the motion with n . v = 0 and r = 1: y''' = -v,
+    #y'''' = (3 om^2 - 2) y (on the circle, om = 1: y'' = -y, y''' = -v, y'''' = y)
     self.j = (-v1, -v2)
-    self.snap = self.y
+    self.snap = tuple((3*om*om - 2)*y for y in self.y)
     #BFP eq. 4.8, mu~ = m (1 + eps^2 t2 + eps^4 t4), n12 . v = 0
     def mut(ma, mb, va, vb):
       t2 = -mb/r + 1.5*(va @ va)
       t4 = (mb/r)*(0.5*(va @ va) - 4*(va @ vb) + 2*(vb @ vb) - 0.5*ma/r + 1.5*mb/r) + 7/8*(va @ va)**2
       return t2, t4
     self.mt = (mut(m1, m2, v1, v2), mut(m2, m1, v2, v1))
+    #d^2/dt^2 of t2 along the motion (its first derivative is 0 with n12 . v = 0): r'' = om^2 - 1, and
+    #(v_a^2)'' = 2(a_a^2 + v_a . y_a''') = 2 m_b^2 (1 - om^2); 0 on the circle
+    self.mtdd = (m2*(om*om - 1)*(1 - 3*m2), m1*(om*om - 1)*(1 - 3*m1))
 
   def bfp(self):
     """BFP's regularized values at body 1 (eqs. B2a to B2e), with n12 . v = 0 and G = r12 = 1"""
@@ -203,9 +209,9 @@ class Fields:
                + 3*np.einsum('i,j,nij->n', aN, aN, H3) + 4*np.einsum('i,j,nij->n', jk, v, H3) - g3 @ sn)
       V0 = V0 + m*s0
       V2 = V2 + m*t2*s0 + 0.5*m*dt2s1N
-      V4 = V4 + m*t4*s0 + 0.5*m*t2*dt2s1N - 0.5*m*(g1 @ aP) + m/24*dt4s3
       #V_i: mu = mu~/(1 + v^2 eps^2); d_t^2 (v s1) = v'' s1 - 2 v' (v . grad s1) + v (v v : H1 - a . grad s1)
       s1v = rad('s1', 0, np.linalg.norm(d, axis=1), w)
+      V4 = V4 + m*t4*s0 + 0.5*m*t2*dt2s1N - 0.5*m*(g1 @ aP) + m/24*dt4s3 + 0.5*m*cf.mtdd[a]*s1v
       Vi0 = Vi0 + m*np.outer(s0, v)
       Vi2 = Vi2 + m*(t2 - v @ v)*np.outer(s0, v) + 0.5*m*(np.outer(s1v, jk) - 2*np.outer(g1 @ v, aN)
                                                               + np.outer(dt2s1N, v))

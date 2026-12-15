@@ -634,7 +634,57 @@ first half of "the averaging" in "What is open": at a given configuration, the c
   energy. At this order that only renames the mass.
 
 **Not shown: the motion (F4c) and the assembly (F4d).** The configuration here is fixed. To reach $z_a(x)$, the circle's
-frequency at the second order has to come from the averaged accelerations.
+frequency at the second order has to come from the averaged accelerations. F4c, below, does that.
+
+## Step F4c: what was found
+
+Built as `studies/second_order_motion_smeared.py` (about ten minutes for two resolutions), with the output in
+`notes/review/scratch/second_order_motion_smeared.txt`. It tests the motion at the second order, read the model's way
+with Gaussian bodies, against general relativity's motion with Hadamard's rule.
+
+**The form of the motion.** Blanchet, Faye and Ponsot write body 1's motion as $dP_1/dt = F_1$ (their eqs. 8.3a and
+8.3b). Here $P_1$ is a momentum per unit mass, and $F_1$ a force, each built from the potentials and their gradients
+at the body. The study averages the momentum density and the force density over a Gaussian body 1. Then, as in F4b, it
+drops the terms of body 1 alone, keeps those with no field, and takes the finite part through eight widths. The
+gradients of $\hat W_{ij}$, $\hat R_i$ and $\hat X$ are averaged by Green's function, as their values were in F4b.
+
+**The reference, checked first.** Their regularized potentials (B2a to B2e) and gradients (B3a to B3e) were read
+through ar5iv and put into 8.3a and 8.3b with sympy. At a general configuration, $F_1 - d(P_1 - v_1)/dt$ reproduces
+their acceleration (eq. 8.4) exactly, with the accelerations order-reduced. Then 8.4 on a circle gives their frequency
+(eq. 8.6), $\Omega^2 = (m/r^3)[1 + (-3+\nu)\gamma + (6 + \tfrac{41}{4}\nu + \nu^2)\gamma^2]$, also exactly.
+So if the averaged $P_1$ and $F_1$ are theirs at every configuration, the averaged motion gives the second-order
+frequency.
+
+**Off the circle as well.** A check only on the Newtonian circle would not test how $P_1$ and $F_1$ depend on the
+speed, and the frequency needs that. So each mass ratio was also run with the velocities 1.3 times the circle's. The
+accelerations are still those of the configuration.
+
+This found a missing term. The fields' retardation at $c^{-4}$, in $\tfrac12\partial_t^2(\tilde\mu_2 r)$, needs
+the second time derivative of body 2's effective mass. That derivative is 0 on the circle, but not off it. Term by term,
+the averaged $\partial_iV$ at $c^{-4}$ then differed from B3a by exactly that piece. With it added, F4b's numbers are
+unchanged, because F4b is on the circle.
+
+**The results.** These are the differences from BFP's values, at the finer resolution:
+
+| | $X_1 = 0.2$, circle | $X_1 = 0.2$, 1.3 times | $X_1 = 0.5$, circle | $X_1 = 0.5$, 1.3 times |
+| --- | --- | --- | --- | --- |
+| $P_y$ at $c^{-2}$ | $10^{-11}$ | $10^{-11}$ | $10^{-11}$ | $10^{-10}$ |
+| $P_y$ at $c^{-4}$ | $8\times10^{-5}$ (of 5.04) | $1.1\times10^{-4}$ (of 8.84) | $7\times10^{-5}$ (of 2.73) | $9\times10^{-5}$ (of 4.67) |
+| $F_x$ at $c^{-2}$ | $4.5\times10^{-5}$ (of $-0.544$) | $4.5\times10^{-5}$ (of $-1.47$) | $1.8\times10^{-5}$ (of $-0.438$) | $1.8\times10^{-5}$ (of $-1.08$) |
+| $F_x$ at $c^{-4}$ | $2.3\times10^{-4}$ (of $-5.98$) | $4.1\times10^{-4}$ (of $-9.44$) | $2.0\times10^{-4}$ (of $-4.47$) | $2.6\times10^{-4}$ (of $-7.22$) |
+
+The other components are 0 to $10^{-7}$. The two resolutions differ by less than the differences themselves, so what
+remains is the fit through the widths, not the quadrature. It is a few parts in $10^5$ of each value.
+
+**What this settles.** The model's averaging of the motion gives Hadamard's momentum and force at the second order,
+at both mass ratios, on the circle and off it. With the sympy check, the averaged motion is BFP's 8.4, and the circle's
+frequency is their 8.6. No logarithm appears, and the poles are $1/w$ and $1/w^2$. With F4a and F4b, the averaging in
+"What is open" is answered: both the clocks and the motion are Hadamard's.
+
+**Caveats.** They are F4b's: Fock's cross field is used unsmeared, and the weights are BFP's effective masses. The
+configurations all have $\mathbf n_{12}\cdot\mathbf v = 0$, which is all a circle needs.
+
+**Not shown: the assembly (F4d).** This is $z_a(x)$ rebuilt from F4b's clock with F4c's frequency, and then $e_2$.
 
 ## Order and cost
 
