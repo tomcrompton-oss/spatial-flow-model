@@ -170,7 +170,9 @@ notation of [The Streams as Waves](waves-equation.md) it is $J_1(z)/\sqrt{r}$, w
 and $z = 2\sqrt{2GMr}/\kappa$. The study checks that it solves the wave equation, to 3 parts in 100,000 or
 better. It carries no space in or out, and it is finite at the centre, where each stream on its own is not. Its
 density falls to nothing on a set of shells round the body. Two Flows at Once listed outward flows among the
-things it had not done, and this is the simplest case of one.
+things it had not done, and this is the simplest case of one. It stands still in the static time, the average of
+the two flows' times, which round a body at rest is general relativity's harmonic time
+([The Waves and Harmonic Time](waves-harmonic-time.md)).
 
 **Weight closes the streams into a halo.** A standing wave round a bare body still has the density of Two Flows
 at Once, which falls too slowly with distance to give a flat orbit speed. Give the streams weight, and they can

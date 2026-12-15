@@ -85,7 +85,8 @@ without trouble, so Gullstrand–Painlevé coordinates carry on through it, all 
 - **A spinning body needs more.** Chris Doran found coordinates of the same kind for a spinning hole in 2000, and
   [Rotating Black Holes](../part1/rotating-black-holes.md) uses them.
 - **For more than one body, general relativity has no exact solution to write this way.** Parts 2 to 4 ask how far
-  the picture of flowing space can be carried there.
+  the picture of flowing space can be carried there. General relativity's own results for several bodies are
+  written in other labels, [harmonic coordinates](harmonic-coordinates.md).
 
 The original papers are listed in
 [References: space as a flowing river](../references/references.md#the-model-space-as-a-flowing-river).

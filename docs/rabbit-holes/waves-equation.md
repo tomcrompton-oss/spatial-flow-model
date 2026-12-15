@@ -40,7 +40,8 @@ The phase of a stream's wave is $S$ divided by $\kappa$, and $S$ is a quantity t
 - **It is a time.** $S$ divided by $c^2$ is how far the clocks that fall with the stream have run ahead of clocks
   held still, to the first order ([Clocks and Coordinates](../explanatory-notes/clocks-and-coordinates.md)). So a
   wavefront is a surface on which the falling clocks all read the same, and the flow crosses the wavefronts at
-  right angles.
+  right angles. For bodies at rest, the clocks held still give general relativity's harmonic time
+  ([The Waves and Harmonic Time](waves-harmonic-time.md)).
 - **It is an action.** $S$ is the action of a thing falling from rest far away. The wave goes with those falling
   paths in the way that a wave of light goes with its rays.
 

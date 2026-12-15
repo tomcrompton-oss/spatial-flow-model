@@ -103,7 +103,8 @@ Two choices appear throughout the site, for a single round body.
   1921, and it is the picture this site starts from.
 
 They are the same spacetime. The second is easier to picture, and it is what the [Hypothesis](../part1/hypothesis.md)
-takes as its model.
+takes as its model. General relativity's results for several moving bodies use a third choice,
+[harmonic coordinates](harmonic-coordinates.md), in which Einstein's equation becomes a wave equation.
 
 ## Where the site uses this
 

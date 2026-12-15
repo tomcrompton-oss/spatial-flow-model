@@ -261,7 +261,7 @@ the probe itself is back at 6731 s. So the observer *sees* the descent take 3314
 only 1457 s. The descent is stretched out and the climb compressed, by the same Doppler shift as anything moving away
 and then coming back, added to the gravitational redshift. The held stage is the simplest: signals sent every 194.9 s
 arrive every 979.6 s, the probe's clock rate of 0.199 exactly. That is the
-[gravitational redshift](tests/redshift.md) as a stream of pulses. Each of those signals takes 1365 s to climb out
+[gravitational redshift](tests/redshift.md) as a series of pulses. Each of those signals takes 1365 s to climb out
 from $1.041\,r_s$, where space falls in so fast that light sent straight out gains only $0.02c$ on it.
 
 You might expect the distant observer to see the two legs as mirror images. There is a sense in which

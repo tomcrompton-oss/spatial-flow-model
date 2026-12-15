@@ -126,7 +126,7 @@ constraints and evolution. [Deriving Curved Space](../part2/deriving-curved-spac
 
 **C. M. Will, *Theory and Experiment in Gravitational Physics* (Cambridge University Press, 2nd edition 2018).**
 [Publisher](https://doi.org/10.1017/9781316338612)
-The framework for testing general relativity at the first order beyond Newton, and its metric for several bodies in the standard post-Newtonian gauge. [Deriving Curved Space](../part2/deriving-curved-space.md), Parts 2 and 3.
+The framework for testing general relativity at the first order beyond Newton, and its metric for several bodies in the standard post-Newtonian gauge. [Deriving Curved Space](../part2/deriving-curved-space.md), Parts 2 and 3, [What Comes From Outside](../conclusion/from-outside.md#term-by-term).
 
 **E. Poisson and C. M. Will, *Gravity: Newtonian, Post-Newtonian, Relativistic* (Cambridge University Press, 2014).** [doi:10.1017/CBO9781139507486](https://doi.org/10.1017/CBO9781139507486)
 General relativity's first post-Newtonian metric of moving point bodies in harmonic coordinates (chapters 7 to 9), which `engine/metric.py`'s `PostNewtonian` is. Parts 2 to 4.
@@ -152,6 +152,32 @@ Reviews in Relativity* 17, 2 (2014).** [arXiv:1310.1528](https://arxiv.org/abs/1
 How point masses are moved in post-Newtonian theory, with Hadamard's finite part averaging away each body's own
 field, and the radiation that follows. [Moving With Its Own Space](../part4/moving-with-its-own-space.md),
 [Part 5](../part5/index.md).
+
+## Harmonic coordinates
+
+**V. Fock, *The Theory of Space, Time and Gravitation*, translated by N. Kemmer (Pergamon Press, 1959).**
+The motion of bodies worked out in harmonic coordinates, and Fock's argument that, for bodies alone in empty space,
+they are fixed up to a change of frame and a shift of origin. [Harmonic Coordinates](../explanatory-notes/harmonic-coordinates.md).
+
+**Y. Fourès-Bruhat, "Théorème d'existence pour certains systèmes d'équations aux dérivées partielles non linéaires",
+*Acta Mathematica* 88, 141–225 (1952).** [doi:10.1007/BF02392131](https://doi.org/10.1007/BF02392131)
+The proof, in harmonic coordinates, that Einstein's equation has a solution from given starting data, for at least a
+while. [Harmonic Coordinates](../explanatory-notes/harmonic-coordinates.md).
+
+**F. Pretorius, "Evolution of binary black-hole spacetimes", *Physical Review Letters* 95, 121101 (2005).**
+[arXiv:gr-qc/0507014](https://arxiv.org/abs/gr-qc/0507014) ·
+[doi:10.1103/PhysRevLett.95.121101](https://doi.org/10.1103/PhysRevLett.95.121101)
+The first simulation of two black holes merging, in a generalised form of harmonic coordinates.
+[Harmonic Coordinates](../explanatory-notes/harmonic-coordinates.md).
+
+**M. Soffel and others, "The IAU 2000 resolutions for astrometry, celestial mechanics and metrology in the
+relativistic framework: explanatory supplement", *The Astronomical Journal* 126, 2687–2706 (2003).**
+[arXiv:astro-ph/0303376](https://arxiv.org/abs/astro-ph/0303376) · [doi:10.1086/378162](https://doi.org/10.1086/378162)
+The solar system's standard frame, the Barycentric Celestial Reference System, whose metric is set in harmonic
+coordinates. [Harmonic Coordinates](../explanatory-notes/harmonic-coordinates.md).
+
+Poisson and Will (2014), [above](#general-relativity-beyond-newton-the-references-the-models-are-checked-against),
+set out general relativity beyond Newton in these coordinates.
 
 ## Measurements
 

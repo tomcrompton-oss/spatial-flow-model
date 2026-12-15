@@ -152,7 +152,7 @@ wave's flow at each place and time.
 | The Expanding Universe | `space_as_substance.py` (part C) |
 | Round a Star | `space_as_substance.py` (part C), `dark_energy_checks.py` (parts 1 and 6), `dark_energy_runs.py` (part 1) |
 | Light Across the Universe | `dark_energy_checks.py` (part 2), `universe_light.py` |
-| What Comes From Outside | `ball_law.py`, `constraints.py`, `field_from_bodies.py` |
+| What Comes From Outside | `ball_law.py`, `constraints.py`, `field_from_bodies.py` (parts A to D), `binary_regularized.py`, `lapse_moon.py`, `lapse_two_bodies.py`, `corrected_flow.py` |
 | The Step and the Geodesic | `part1_examples.py` |
 | How Much Gravity Can Go in the Clocks? | `metric_checks.py` |
 | Each Body Separately | `split_bodies.py` |

@@ -109,7 +109,7 @@ or dark energy ([What the Waves Mean](../rabbit-holes/waves-meaning.md)). That p
 objections, not answers.
 
 A group of pages there goes further on dark matter, and comes out at what is already known. If space is given weight
-and allowed to stream through itself, it makes a galaxy's halo, and what works is cold dark matter in other words
+and allowed to pass through itself, it makes a galaxy's halo, and what works is cold dark matter in other words
 ([Streams That Cross](../rabbit-holes/crossing-streams.md), [A Halo That Forms](../rabbit-holes/forming-halo.md)).
 The model does not say how much dark matter a galaxy has.
 

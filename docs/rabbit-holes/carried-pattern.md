@@ -24,7 +24,7 @@ standing on the moving Earth should see a ball fall straight down, just as on an
 
 With only the pattern taken along, they do not. Seen from the Earth, the space round it is not falling straight in.
 It is streaming past at the Earth's speed, 29.8 km/s, bent a little towards the Earth as it goes. A ball let go at
-rest beside the Earth is carried off by that stream.
+rest beside the Earth is carried off by that flow.
 
 ![Two panels, each seen from the Earth, which moves up the page at V. Left, the flow's pattern taken along: the space streams down past the Earth, bent in towards it, and a ball let go at rest beside the Earth is thrown forward and over the top. Right, the space carried: from the Earth, space falls straight in from every side, and the ball falls straight down](../part3/images/carrying.svg)
 

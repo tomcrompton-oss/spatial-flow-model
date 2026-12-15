@@ -16,6 +16,8 @@ the idea.
   happens is a choice, and the two families of clocks the site uses.
 - **[Gullstrand–Painlevé Coordinates](gullstrand-painleve.md)**: the labels in which general relativity's
   spacetime round one body becomes flat space flowing in at the escape speed.
+- **[Harmonic Coordinates](harmonic-coordinates.md)**: the labels in which general relativity's results for several
+  moving bodies are written, chosen so that Einstein's equation becomes a wave equation.
 - **[Reading a Flow](reading-a-flow.md)**: a flow as an arrow at every place, and what slope, spreading and swirl
   mean.
 - **[Energy and Momentum](energy-and-momentum.md)**: the quantities that are kept, why each is kept, and when it is

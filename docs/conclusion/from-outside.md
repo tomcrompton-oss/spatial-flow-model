@@ -2,8 +2,9 @@
 
 !!! abstract "Key points"
     - Three things have to be put into the model from outside: special relativity, the bodies' masses, and Einstein's equation as one law about falling space.
-    - Two more are needed as the model stands: space at rest far from the bodies, and the radiation reaction.
+    - Two more are needed as the model stands: space at rest far from the bodies, and the radiation reaction beyond the leading order.
     - Everything else follows from the flow and those five.
+    - Term by term, two bodies at the first order beyond Newton feel only each other's own fields. Einstein's equation reaches them there only through the size of one term.
 
 The [Ship of Theseus](https://en.wikipedia.org/wiki/Ship_of_Theseus) is a well-known question in philosophy: if
 every plank of a ship is replaced, one at a time, is it still the same ship? The question also works in reverse.
@@ -40,7 +41,7 @@ idea has been kept. Space itself moves, that movement is gravity, and a clock is
 the space it is in.
 
 !!! note "Reader's note"
-    This page is background. It puts the model in context, and nothing else on the site depends on it. It is also the hardest page on the site. The opening above, the section on the ball law and "What is left" give the answer in words. The checks use the notation of general relativity's equations, and are in boxes that stay shut unless you open them. The table of steps uses some of that notation too.
+    This page is background. It puts the model in context, and nothing else on the site depends on it. It is also the hardest page on the site. The opening above, the section on the ball law and "What is left" give the answer in words. The checks use the notation of general relativity's equations, and are in boxes that stay shut unless you open them. The tables of steps and of terms use some of that notation too.
 
 ## The ball law
 
@@ -146,12 +147,14 @@ last statement is argued and not checked, as the table below says.
   not solved. The part of space that the field's own stress makes is not among the things put in: the field the model
   carries supplies it (step 5.3).
 - **The ball law itself**, for what the bodies' own fields don't give: the nonlinearity between them (checked below
-  for bodies at rest). It is Einstein's equation, so none of this derives general relativity from the flow without
-  general relativity's content. What it shows is that the content fits in one sentence about the flow, and that
-  Newton, the post-Newtonian rules and curved space all follow from it. The flow describes how space moves; a law
-  about what moves it has to come from somewhere. Jacobson ("Thermodynamics of spacetime: the Einstein equation of
-  state", *Physical Review Letters* 75, 1260, 1995) derived the law from Raychaudhuri's equation for light rays and
-  the thermodynamics of horizons. That brings thermodynamics in from outside instead.
+  for bodies at rest). At the first order beyond Newton, two bodies feel it only through the size of one term, while
+  light, clocks and any third body feel it directly ([below](#a-pair-on-its-own)). It is Einstein's equation, so none
+  of this derives general relativity from the flow without general relativity's content. What it shows is that the
+  content fits in one sentence about the flow, and that Newton, the post-Newtonian rules and curved space all follow
+  from it. The flow describes how space moves; a law about what moves it has to come from somewhere. Jacobson
+  ("Thermodynamics of spacetime: the Einstein equation of state", *Physical Review Letters* 75, 1260, 1995) derived
+  the law from Raychaudhuri's equation for light rays and the thermodynamics of horizons. That brings thermodynamics
+  in from outside instead.
 
 ## A body's own field, moving and among others
 
@@ -162,7 +165,8 @@ ball law supplies what is left, the part that makes the fields more than their s
 
 ??? derivation "The checks, in general relativity's terms"
     `studies/field_from_bodies.py` checks, exactly, where the moving-body terms come from. They are three things in
-    general relativity's first post-Newtonian metric in its usual (harmonic) coordinates: the curved space
+    general relativity's first post-Newtonian metric in its usual
+    [harmonic coordinates](../explanatory-notes/harmonic-coordinates.md): the curved space
     $(1 + 2U)\,\delta$ (here $U$ is the potential $\Phi$, written as the literature on general relativity writes it), the vector potential $g_{0i} = -4U_i$, and the potential $\psi$ in the clocks' rate, with the
     bodies' kinetic and binding energy. Each is rebuilt from one body's static field, which is Part 1's one-body flow in
     these coordinates.
@@ -187,6 +191,91 @@ ball law supplies what is left, the part that makes the fields more than their s
       clocks' rate, which [The Flow Corrected](../part2/corrected-flow.md#the-correction) writes as $2\Phi^2$ and
       $\psi$. The first is the $-2U^2$ here, and the second is the binding part of $\psi$.
 
+## Term by term
+
+General relativity's first order beyond Newton is usually written as a short list of terms, its first
+post-Newtonian metric. The table takes them one at a time and says where each comes from in the model. Besides the
+bodies' masses, four sources are enough:
+
+- **The flow.** It is one body's field, exactly.
+- **Special relativity.** It gives that field for a body that moves.
+- **The clocks and rulers of another body's field.** Near a body, its own field is the field it would have alone,
+  measured with the clocks and rulers of the place where it is. This is the equivalence principle, which is part of
+  the model's premise.
+- **The ball law.** It says how the fields of separate bodies combine in the space between them, and how a body's
+  pull spreads out from it.
+
+The first three are the flow and its premise. The fourth is Einstein's equation, put in from outside. The table names
+each term as general relativity writes it, in the coordinates of the checks above, its usual
+[harmonic coordinates](../explanatory-notes/harmonic-coordinates.md).
+
+| Term | What it does | Where it comes from | Checked or argued |
+| --- | --- | --- | --- |
+| $2U$ in the clocks' rate, $g_{00}$ | Newton's pull, and clocks running slow lower down | The flow: space falls at the escape speed, and a clock is slowed by its speed through it | Checked, exactly: it is the ball law for balls falling with the flow ([above](#what-flat-space-gets-right)) |
+| One body's own $-2U^2$ in $g_{00}$, and its $2U$ in space, $g_{ij}$ | Mercury's extra turn, the bending of light and light's delay | The flow: round one body it is exactly general relativity's spacetime | Checked, exactly ([above](#what-flat-space-gets-right)) |
+| The kinetic part of $\psi$, $\tfrac32 v^2$, and the part of $\tfrac12\partial_t^2\sum mr$ that depends on the bodies' velocities | A moving body pulls a little harder | Special relativity: the body's field at rest, seen from a frame in which it moves | Checked, exactly (check A) |
+| The moving potentials, $g_{0i} = -4U_i$ | Without them the Moon keeps only a fifth of its de Sitter turn, and an equal-mass binary's orbit turns a third as fast | Special relativity: the same field, half from its clocks and half from its curved space | Checked, exactly (check A) |
+| The part of $U_i$ that a spinning body makes | The dragging of frames round the body | Special relativity again, for each piece of a body going round: it gives the flow a swirl | Argued, and run for one body (step 4.2) |
+| The binding part of $\psi$, $-U_{\rm others}$ | A body deep in another's potential pulls a little less | The body's field set in the clocks and rulers of the others' field, once the ball law has fixed $-2U^2$ | Checked, exactly (checks B and C) |
+| The part of $\tfrac12\partial_t^2\sum mr$ that depends on the bodies' accelerations | For a pair, nothing. With three or more bodies, a small part of the pull of a body that is speeding up | The ball law. The whole of $\tfrac12\partial_t^2\sum mr$ is the delay in a body's pull, which spreads out at the speed of light. For a body moving steadily the delay gives check A's boosted field, and this part is what it adds when the body speeds up. The model takes it from general relativity, with the rest of $\psi$. General relativity's standard post-Newtonian coordinates keep time differently, and there it is in the moving potentials instead ([Will, 2018](../references/references.md#general-relativity-beyond-newton-the-references-the-models-are-checked-against)) | Checked for a pair (check D, below). Not checked with three bodies |
+| $2U$ in space, $g_{ij}$, with more than one body | With it, light past Jupiter, lunar laser ranging and a clock falling through a hollow sphere pass. Model 2.1, with flat space, failed all three | The ball law, put in as step 2.2's curved space. In these coordinates it is only each body's own space added up, but the flow with flat space does not give it for more than one body | Partly checked: the ball law's Hamiltonian constraint is met to 9 parts in 10¹⁰ ([above](#what-flat-space-gets-right)) |
+| The products of different bodies' potentials in $-2U^2$ | Between two bodies at rest, their clock rates multiply instead of adding. With the binding term, it is what the fast mass passing two bodies needed (Part 2's last row) | The ball law | Checked, exactly. With $-U^2$ or $-3U^2$ in its place the law is not met (check C) |
+| A body's internal energy and pressure | They add to the body's mass | The bodies' masses, which are put in. For a spherical body they fold into its mass at this order, a result of post-Newtonian theory that is brought in | Argued (step 4.1) |
+
+### A pair on its own
+
+The same study's fourth check, D, asks which of these terms two bodies on their own actually feel. Each body moves
+with the space round it, averaged over a small sphere (step 4.1). Over that sphere the products of the two bodies'
+potentials average to zero, so they do not act on either body. A body of the pair feels only the other's own field:
+that field at rest, that field moving and changing as the other body's velocity changes, and the other body's mass
+as it is changed by sitting in the first body's potential. With nothing more, each body's acceleration is exactly
+that of general relativity's two-body equations. The check puts the bodies at general positions with general
+velocities, with nothing lined up.
+
+So at this order Einstein's equation reaches a pair of bodies in only one place: the size of the binding term. Near
+each body the clocks and rulers fix the binding and the products together, and the ball law says how they are
+shared (checks B and C). Anything else in the space between the bodies feels the ball law directly. Light feels the
+curved space, and a clock or a third body feels the products as well. Those are the tests that Part 2's models
+failed before space was curved and the flow corrected: light past Jupiter, lunar laser ranging, the clock through
+the hollow sphere and the fast mass passing two bodies ([Part 2's scorecard](../part2/conclusion.md#the-scorecard)).
+
+One order further this changes. At the second order beyond Newton the field in the space between two bodies does
+act on them, through a new part of space that the field's own stress makes. [Part 5](../part5/index.md#the-second-order)
+finds that space built from the flow alone lacks this part, and that the field the model carries for the waves
+supplies it.
+
+??? derivation "Check D, in general relativity's terms"
+    `studies/field_from_bodies.py` (part D) moves each body as a geodesic of the metric of the checks above, with the
+    body's own infinite terms removed, as [Moving With Its Own Space](../part4/moving-with-its-own-space.md) does for
+    a circular binary. It works out the acceleration of a test body moving with the body, at points on a small sphere
+    round it, and keeps the part that does not depend on the sphere's size, averaged over the sphere. This is
+    Hadamard's finite part. The two bodies are put at general positions with general velocities in three dimensions,
+    with nothing lined up, and the second body has $\tfrac32$ and then $\tfrac13$ of the first's mass.
+
+    Four parts of the metric are each multiplied by a factor. The acceleration is linear in each factor, so one pass
+    gives what each part adds. Along the line from body 2 to body 1, in units of $G^2m_1m_2/(c^2r^3)$:
+
+    | Part of the metric | What it adds to body 1's acceleration |
+    | --- | --- |
+    | The products of the two potentials in $-2U^2$ | 0 |
+    | The binding part of $\psi$ | 1 |
+    | The bodies' accelerations, in the rate at which $4U_i$ changes | 4 |
+    | The bodies' accelerations, in $\psi$'s $\tfrac12\partial_t^2\sum mr$ | 0 |
+
+    None of them adds anything across the line, and the figures are the same for both masses. With all four kept,
+    body 1's acceleration is the Einstein–Infeld–Hoffmann acceleration exactly. That acceleration's term along the
+    line, $5\,G^2m_1m_2/(c^2r^3)$, is 4 from body 2's moving potential changing as body 2 accelerates, and 1 from the
+    binding. With all four left out, everything else in that acceleration is still there exactly. It comes from each
+    body's field alone, at rest and moving at its present velocity, and body 1's own field drops out at body 1.
+
+    The products drop out for a simple reason. Near body 1, a product of its potential with a field that is smooth
+    there has a part on the sphere that does not depend on the sphere's size. That part, and the same part of the
+    product's slope, changes sign between opposite points of the sphere, so its average is zero. The accelerations in
+    $\psi$ drop out because each body's acceleration lies along the line between the two. With a third body they
+    would not. `studies/binary_regularized.py` found the same for a circular binary. In Part 4's terms, the other
+    body's field alone gives $A = -3 + 3\nu$, and with the binding term added it gives general relativity's
+    $A = -3 + \nu$.
+
 ## Run it
 
 ```bash
@@ -202,8 +291,10 @@ python3 studies/constraints.py
 ```
 
 *The code: studies/ball_law.py (the ball law with flat space), studies/constraints.py (Einstein's constraint, with
-flat space and with curved space), studies/field_from_bodies.py (a body's own field, moving and among others),
-studies/lapse_two_bodies.py (light past Jupiter), studies/corrected_flow.py (the fast mass passing two bodies).*
+flat space and with curved space), studies/field_from_bodies.py (a body's own field, moving and among others, and what
+a pair of bodies feels), studies/lapse_two_bodies.py (light past Jupiter), studies/corrected_flow.py (the fast mass
+passing two bodies), studies/lapse_moon.py (the Moon without the moving potentials), studies/binary_regularized.py (a
+circular binary, and its turning without the moving potentials).*
 
 !!! example "Going further"
     - [References: where the model's rules come from](../references/references.md#where-the-models-rules-come-from): the sources for each rule.

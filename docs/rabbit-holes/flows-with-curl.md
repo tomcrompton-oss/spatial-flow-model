@@ -13,7 +13,7 @@ Earth's $B = J$. The cost is set by Einstein's momentum constraint, which for su
 $\nabla\times\boldsymbol\omega = -16\pi G\rho\,\mathbf w_m/c^2$: outside matter, the vorticity can have no curl of
 its own, so it can't be gathered into a layer where $B$ changes unless matter streams through that layer. And anything moving through space also feels $-\mathbf w\times\boldsymbol\omega$:
 
-| Layer where $B$ changes | Vorticity needed | Matter that would have to stream through it | Push on something at 1 km/s |
+| Layer where $B$ changes | Vorticity needed | Matter that would have to pass through it | Push on something at 1 km/s |
 | --- | --- | --- | --- |
 | round the Earth (its Hill sphere) | 2.4 × 10⁻⁵ /s | 10²⁶ × the solar wind | 0.024 m/s², 9 × the Earth's pull on the Moon |
 | the gap, 0.63–1 AU from the Sun | 6.3 × 10⁻⁷ /s | 10²³ × the solar wind | 6 × 10⁻⁴ m/s² |
