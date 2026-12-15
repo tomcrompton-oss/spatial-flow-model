@@ -1,0 +1,76 @@
+step F4e: the flow alone on the circle, its differences from general relativity read from smeared bodies
+quadrature: {'nr': 64, 'nt': 32, 'nphi': 64, 'ball': 0.2}; widths [0.1, 0.08, 0.064, 0.05, 0.04, 0.032, 0.025]; the force by differences of order four on a step of 0.01
+
+  X1 = 0.20: body 1's differences from general relativity, point bodies and smeared (389 s)
+    Delta P_y at eps^4   point -0.2112000  smeared -0.2112495  difference -5.0e-05
+    Delta F_x at eps^4   point +0.3916799  smeared +0.3920446  difference +3.6e-04
+    Delta z at eps^6     point +0.3084800  smeared +0.3085183  difference +3.8e-05
+  X1 = 0.80: body 1's differences from general relativity, point bodies and smeared (372 s)
+    Delta P_y at eps^4   point -0.0672000  smeared -0.0672124  difference -1.2e-05
+    Delta F_x at eps^4   point +0.0979200  smeared +0.0979372  difference +1.7e-05
+    Delta z at eps^6     point +0.0627200  smeared +0.0627259  difference +5.9e-06
+X1 = 0.20, with body 2 from X1 = 0.80 mirrored
+  point bodies: Omega^2 = 1 -2.8400000 gamma +7.4544001 gamma^2; the centre of mass offset -0.2995200 gamma^2
+    body 1: z = 1 -1.1200000 x -0.9866667 x^2 -1.0409920 x^3   F2 (the flow alone) -1.1200000, -0.9866667, -1.0409920; differences +2.2e-16, -4.4e-16, +5.1e-09
+    body 2: z = 1 -0.2200000 x -0.2876667 x^2 -0.5128120 x^3   F2 (the flow alone) -0.2200000, -0.2876667, -0.5128120; differences +3.6e-16, +5.0e-16, +5.1e-09
+  smeared: Omega^2 = 1 -2.8400000 gamma +7.4540801 gamma^2; the centre of mass offset -0.2995792 gamma^2
+    body 1: z = 1 -1.1200000 x -0.9866667 x^2 -1.0409234 x^3   F2 (the flow alone) -1.1200000, -0.9866667, -1.0409920; differences +2.2e-16, -4.4e-16, +6.9e-05
+    body 2: z = 1 -0.2200000 x -0.2876667 x^2 -0.5128350 x^3   F2 (the flow alone) -0.2200000, -0.2876667, -0.5128120; differences +3.6e-16, +5.0e-16, -2.3e-05
+
+  X1 = 0.50: body 1's differences from general relativity, point bodies and smeared (430 s)
+    Delta P_y at eps^4   point -0.2343750  smeared -0.2343994  difference -2.4e-05
+    Delta F_x at eps^4   point +0.3867187  smeared +0.3867884  difference +7.0e-05
+    Delta z at eps^6     point +0.2773438  smeared +0.2773525  difference +8.8e-06
+X1 = 0.50, with body 2 from X1 = 0.50 mirrored
+  point bodies: Omega^2 = 1 -2.7500000 gamma +8.3203127 gamma^2; the centre of mass offset +0.0000000 gamma^2
+    body 1: z = 1 -0.6250000 x -0.6744792 x^2 -0.7919922 x^3   F2 (the flow alone) -0.6250000, -0.6744792, -0.7919922; differences +8.9e-16, -7.8e-16, +1.3e-08
+    body 2: z = 1 -0.6250000 x -0.6744792 x^2 -0.7919922 x^3   F2 (the flow alone) -0.6250000, -0.6744792, -0.7919922; differences +8.9e-16, -7.8e-16, +1.3e-08
+  smeared: Omega^2 = 1 -2.7500000 gamma +8.3202221 gamma^2; the centre of mass offset +0.0000000 gamma^2
+    body 1: z = 1 -0.6250000 x -0.6744792 x^2 -0.7919910 x^3   F2 (the flow alone) -0.6250000, -0.6744792, -0.7919922; differences +8.9e-16, -7.8e-16, +1.2e-06
+    body 2: z = 1 -0.6250000 x -0.6744792 x^2 -0.7919910 x^3   F2 (the flow alone) -0.6250000, -0.6744792, -0.7919922; differences +8.9e-16, -7.8e-16, +1.2e-06
+
+e2 for equal masses, by the first law:
+  point bodies: e2 = -2.111979   the flow alone -27/8 + 39 nu/8 + 17 nu^2/24 = -2.111979, difference +3.4e-08
+  smeared: e2 = -2.111976   the flow alone -27/8 + 39 nu/8 + 17 nu^2/24 = -2.111979, difference +3.3e-06
+
+no integrator or step: quadrature only, at the resolution shown
+written to logs/modelChecks/secondOrderAloneSmeared_2026-12-15_22-01-49
+
+== the default resolution
+step F4e: the flow alone on the circle, its differences from general relativity read from smeared bodies
+quadrature: {'nr': 48, 'nt': 24, 'nphi': 48, 'ball': 0.2}; widths [0.1, 0.08, 0.064, 0.05, 0.04, 0.032, 0.025]; the force by differences of order four on a step of 0.01
+
+  X1 = 0.20: body 1's differences from general relativity, point bodies and smeared (236 s)
+    Delta P_y at eps^4   point -0.2112000  smeared -0.2112578  difference -5.8e-05
+    Delta F_x at eps^4   point +0.3916799  smeared +0.3921946  difference +5.1e-04
+    Delta z at eps^6     point +0.3084800  smeared +0.3085247  difference +4.5e-05
+  X1 = 0.80: body 1's differences from general relativity, point bodies and smeared (185 s)
+    Delta P_y at eps^4   point -0.0672000  smeared -0.0672118  difference -1.2e-05
+    Delta F_x at eps^4   point +0.0979200  smeared +0.0979394  difference +1.9e-05
+    Delta z at eps^6     point +0.0627200  smeared +0.0627266  difference +6.6e-06
+X1 = 0.20, with body 2 from X1 = 0.80 mirrored
+  point bodies: Omega^2 = 1 -2.8400000 gamma +7.4544001 gamma^2; the centre of mass offset -0.2995200 gamma^2
+    body 1: z = 1 -1.1200000 x -0.9866667 x^2 -1.0409920 x^3   F2 (the flow alone) -1.1200000, -0.9866667, -1.0409920; differences +2.2e-16, -4.4e-16, +5.1e-09
+    body 2: z = 1 -0.2200000 x -0.2876667 x^2 -0.5128120 x^3   F2 (the flow alone) -0.2200000, -0.2876667, -0.5128120; differences +3.6e-16, +5.0e-16, +5.1e-09
+  smeared: Omega^2 = 1 -2.8400000 gamma +7.4539357 gamma^2; the centre of mass offset -0.2996053 gamma^2
+    body 1: z = 1 -1.1200000 x -0.9866667 x^2 -1.0409038 x^3   F2 (the flow alone) -1.1200000, -0.9866667, -1.0409920; differences +2.2e-16, -4.4e-16, +8.8e-05
+    body 2: z = 1 -0.2200000 x -0.2876667 x^2 -0.5128473 x^3   F2 (the flow alone) -0.2200000, -0.2876667, -0.5128120; differences +3.6e-16, +5.0e-16, -3.5e-05
+
+  X1 = 0.50: body 1's differences from general relativity, point bodies and smeared (187 s)
+    Delta P_y at eps^4   point -0.2343750  smeared -0.2343873  difference -1.2e-05
+    Delta F_x at eps^4   point +0.3867187  smeared +0.3868958  difference +1.8e-04
+    Delta z at eps^6     point +0.2773438  smeared +0.2773434  difference -3.5e-07
+X1 = 0.50, with body 2 from X1 = 0.50 mirrored
+  point bodies: Omega^2 = 1 -2.7500000 gamma +8.3203127 gamma^2; the centre of mass offset +0.0000000 gamma^2
+    body 1: z = 1 -0.6250000 x -0.6744792 x^2 -0.7919922 x^3   F2 (the flow alone) -0.6250000, -0.6744792, -0.7919922; differences +8.9e-16, -7.8e-16, +1.3e-08
+    body 2: z = 1 -0.6250000 x -0.6744792 x^2 -0.7919922 x^3   F2 (the flow alone) -0.6250000, -0.6744792, -0.7919922; differences +8.9e-16, -7.8e-16, +1.3e-08
+  smeared: Omega^2 = 1 -2.7500000 gamma +8.3199830 gamma^2; the centre of mass offset +0.0000000 gamma^2
+    body 1: z = 1 -0.6250000 x -0.6744792 x^2 -0.7920200 x^3   F2 (the flow alone) -0.6250000, -0.6744792, -0.7919922; differences +8.9e-16, -7.8e-16, -2.8e-05
+    body 2: z = 1 -0.6250000 x -0.6744792 x^2 -0.7920200 x^3   F2 (the flow alone) -0.6250000, -0.6744792, -0.7919922; differences +8.9e-16, -7.8e-16, -2.8e-05
+
+e2 for equal masses, by the first law:
+  point bodies: e2 = -2.111979   the flow alone -27/8 + 39 nu/8 + 17 nu^2/24 = -2.111979, difference +3.4e-08
+  smeared: e2 = -2.112053   the flow alone -27/8 + 39 nu/8 + 17 nu^2/24 = -2.111979, difference -7.4e-05
+
+no integrator or step: quadrature only, at the resolution shown
+written to logs/modelChecks/secondOrderAloneSmeared_2026-12-15_21-51-38

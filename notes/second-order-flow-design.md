@@ -743,10 +743,81 @@ averaged model's.
 - **The model's variables.** The fields are general relativity's in harmonic coordinates. That the model's flow and
   space give the same clock at every point, once the rate is divided out, is F1's result.
 
-**Not shown: the flow alone, smeared.** "What would count" also asks for the case without the carried field. F4a
-settled the clock difference at a fixed configuration with smeared bodies. The motion without the field needs the
-averaged gradients of $\hat W^{\rm TT}$ and $\hat X^{\rm TT}$, which have not been computed. So the flow alone's
-$z_a(x)$ and its $e_2 = -2.112$ are not rebuilt here from smeared bodies.
+**Not shown here: the flow alone, smeared.** "What would count" also asks for the case without the carried field.
+F4e, below, does that.
+
+## Step F4e: what was found
+
+Built as `studies/second_order_alone_smeared.py` (about 10 minutes at the default resolution and 20 at the finer
+one), with the output in `notes/review/scratch/second_order_alone_smeared.txt`. It builds the flow alone's $z_a(x)$ and
+$e_2$, without the carried field, from smeared bodies.
+
+**What changes without the field.** F1 found that the flow alone's metric is general relativity's harmonic one with
+$\hat W \to \hat W - \hat W^{\rm TT}$ and $\hat X \to \hat X - \hat X^{\rm TT}$. So, at each body:
+- **The momentum** loses $4\langle\hat W^{\rm TT}\rangle\cdot\mathbf v$.
+- **The force** loses $2\mathbf v\mathbf v:\langle\partial\hat W^{\rm TT}\rangle +
+  4\langle\partial\hat X^{\rm TT}\rangle$.
+- **The clock** gains $2\langle\hat W^{\rm TT}\rangle:\mathbf v\mathbf v + 4\langle\hat X^{\rm TT}\rangle$,
+  which is F4a's quantity.
+
+**One Lagrangian.** All three come from a single change in the Lagrangian, $-4\pi Q_w(S,S)$, with $S = A_1 + A_2 +
+C_\times$ as in F4a. The momentum and force are its derivatives in body 1's velocity and position, divided by $m_1$.
+For smeared bodies this is exact at every width:
+- **The momentum and the clock** are F4a's identities.
+- **The force's $\hat X^{\rm TT}$ part** is the one that needed an argument. Moving body 1 moves $C_\times$ through
+  $U_1$. That gives the averaged gradient of $\hat X^{\rm TT}$, apart from a self term
+  $\int\partial_kU_1\,\hat W^{\rm TT}:\partial\partial U_1$. The self term is 0 for any transverse, traceless
+  field. Over any sphere about the body, the integral of $n_k\hat W_{nn}$ is 0, because
+  $x_j\hat W_{kj} = \partial_i(r^2\hat W_{ik}/2)$, and $\partial_i\hat W_{ik} = 0$ makes the flux of
+  $\hat W_{ik}$ through every sphere vanish.
+
+So everything is F4a's $Q_w$ pieces and their derivatives:
+- $Q_w(A_1,A_2)$ is a closed form.
+- $Q_w(A_a,C_\times)$ is one integral over space each, computed as a tensor so that its derivative in the velocity is
+  exact.
+- The derivatives in the position are differences of order four, on a step of 0.01, with the quadrature moving with
+  the bodies.
+- Each body's own $Q_w(A_a,A_a)$ is a pure pole and is dropped.
+- $Q_w(C_\times,C_\times)$ takes its point value, as in F4a.
+
+**The assembly** is F4d's, run on BFP's exact values for general relativity with these differences added. The
+momentum and force differences enter the circle's condition at $c^{-4}$, and the clock's at $c^{-6}$. F4d has already
+shown that the smeared general-relativity part agrees.
+
+**The check with point bodies.** With the point bodies' closed forms for the same pieces, the assembly gives F2's flow
+alone for both bodies at both mass ratios, to $10^{-8}$ (the finite differences' error), and $e_2 = -2.111979$. That
+checks the Lagrangian, its normalisation, the centre-of-mass offset and the bookkeeping.
+
+**The results.** These are the smeared values at the finer resolution:
+
+| | $x^3$ coefficient, smeared | the flow alone (F2) | difference | general relativity |
+| --- | --- | --- | --- | --- |
+| equal masses, each body | $-0.7919910$ | $-0.7919922$ | $1.2\times10^{-6}$ | $-1.0439$ |
+| 1.4 and 0.35, the lighter | $-1.0409234$ | $-1.0409920$ | $6.9\times10^{-5}$ | $-1.3474$ |
+| 1.4 and 0.35, the heavier | $-0.5128350$ | $-0.5128120$ | $2.3\times10^{-5}$ | $-0.5620$ |
+
+- **The energy.** For equal masses $e_2 = -2.111976$, against $-27/8 + 39\nu/8 + 17\nu^2/24 = -2.111979$.
+- **Convergence.** At the default resolution the differences were $8.8\times10^{-5}$, $3.5\times10^{-5}$ and
+  $2.8\times10^{-5}$, and $e_2$'s was $7.4\times10^{-5}$.
+- **What remains** is mostly in the force's differences ($3.6\times10^{-4}$ of 0.392 at $X_1 = 0.2$), which still
+  shrink with resolution.
+- **Adding F4d's** smeared general-relativity differences ($1$ to $2\times10^{-5}$), each coefficient stays within
+  $10^{-4}$.
+
+**What this settles.** Without the carried field, the model's smeared bodies give Wilson and Mathews' first-law clocks
+through $x^3$ at both mass ratios, and $e_2 = -2.112$. With it (F4d), they give general relativity's, and $e_2 =
+-2.784$. That is "What would count", both lines. The two theories differ by a quarter of the $x^3$ coefficient, and
+the model's own reading separates them to $10^{-4}$. Both points in "What is open" are answered by computation, at
+this order:
+- **The truncation.** The model's rule without the field is Wilson and Mathews'.
+- **The averaging.** The model's averaging gives Hadamard's finite part, for the clocks and for the motion.
+
+**Caveats.**
+- **$Q_w(C_\times, C_\times)$** takes its point value, with F4a's argument rather than a computation.
+- **Fock's cross field** is used unsmeared in F4b and F4c.
+- **$e_2$ rests on the first law,** which F2 showed holds for both Hamiltonians.
+- **The flow alone's general-relativity part** uses BFP's exact values, with F4d's agreement quoted beside it, rather
+  than recomputed.
 
 ## Order and cost
 
