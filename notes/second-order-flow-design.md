@@ -574,6 +574,68 @@ than leaving it to that argument.
 **Cost.** F4b about two days and F4c about two, since F4c uses the same machinery on the averaged force; F4d half a
 day.
 
+## Step F4b: what was found
+
+Built as `studies/second_order_clock_whole.py` (about a minute), with the output in
+`notes/review/scratch/second_order_clock_whole.txt`. It computes body 1's whole clock at the second order, read the
+model's way with Gaussian bodies, against general relativity's value with Hadamard's rule, at a fixed configuration.
+Two settings were run, $X_1 = 0.2$ and $0.5$, each at two resolutions.
+
+**What is computed.** F1 showed that the model's clock is general relativity's at every point, divided by the rate
+$dT/dt$. So the study averages general relativity's clock expression, in harmonic coordinates, over body 1's Gaussian
+density, and divides out the rate near the body ($1 + \mathbf a_1\cdot\boldsymbol\xi/c^2$, F1's form). The clock is
+expanded to $c^{-6}$:
+- **The local fields.** $V$ comes with its retardation to $c^{-4}$, and $V_i$ with its retardation to $c^{-2}$. Each
+  body's weight is BFP's effective mass (their eq. 4.8). The accelerations in the retardation come from their eq. 3.11.
+  For Gaussian bodies all of these are closed forms.
+- **$\hat W_{ij}$, $\hat R_i$ and $\hat X$.** These are averaged by Green's function, as in F4a, giving one integral
+  over space each. $\hat X$'s source holds $\hat W_{ij}\partial_{ij}V$, and there $\hat W$ has three parts. Its compact
+  part is a closed form. Each body's own field from $\partial V\partial V$ is solved once, by radial integrals. The
+  cross part is Fock's closed form for point bodies.
+
+Then:
+- **The terms of body 1 alone are dropped.** They depend only on $m_1$, $v_1$ and $w$, so they are pure powers of
+  $1/w$. The terms with no field at all, such as $v^2$, are kept.
+- **The rest is fitted.** It is computed at eight widths from 0.04 down to 0.008, and fitted as
+  $c_{-2}/w^2 + c_{-1}/w + c_0 + c_1w + c_2w^2$.
+- **The quadrature follows the width.** Near each body its radial panels grow geometrically from $w/8$. Larger widths
+  had left a bias of up to $10^{-3}$ in the fit.
+
+**The reference.** Blanchet, Faye and Ponsot's regularized potentials at body 1 (eqs. B2a to B2e) and their
+regularized metric there (eqs. 7.6a to 7.6c), read through ar5iv. Before use, the metric built from the potentials was
+checked against 7.6 with sympy. It agrees exactly, in every component.
+
+**The results.** These are the differences from BFP's values, at the finer resolution:
+
+| | $X_1 = 0.2$ | $X_1 = 0.5$ |
+| --- | --- | --- |
+| $\hat W_{xx}$, $\hat W_{yy}$, $\hat W_{zz}$ | $5\times10^{-6}$ | $2$ to $8\times10^{-6}$ |
+| $\hat R_y$ | $4\times10^{-6}$ | $6\times10^{-6}$ |
+| $\hat X$ | $1.2\times10^{-5}$ (of 0.0827) | $8\times10^{-6}$ (of 0.0964) |
+| the clock at $c^{-2}$ | $10^{-13}$ | $10^{-13}$ |
+| the clock at $c^{-4}$ | $7.5\times10^{-6}$ (of $-0.835$) | $2.9\times10^{-6}$ (of $-0.445$) |
+| the clock at $c^{-6}$ | $3.6\times10^{-5}$ (of $-3.223$) | $1.7\times10^{-5}$ (of $-2.622$) |
+
+At the coarser resolution, the clock at $c^{-6}$ differs by $7.6\times10^{-5}$ and $9.7\times10^{-5}$. So the
+differences shrink as the quadrature is refined. They are about $10^{-5}$ of the value, far below the 25% by which the
+flow alone and general relativity differ at $x^3$.
+
+**What this settles.** The model's way of reading a clock gives Hadamard's value for the whole clock at the second
+order. That is general relativity's clock expression, averaged over a smeared body, with the poles taken away. The
+poles appear with the powers expected, $1/w$ and $1/w^2$. No logarithm appears. Together with F4a, this answers the
+first half of "the averaging" in "What is open": at a given configuration, the clocks are Hadamard's.
+
+**Caveats.**
+- Fock's cross field is used unsmeared. The argument is that smearing it changes the average only at $O(w)$. Near a
+  body, the angular mean of $\hat W:(3\mathbf n\mathbf n - \delta)$ falls as $r^2$ (checked numerically), and the
+  angular mean of $\hat W_{kk}$ is constant. Gaussian smearing keeps each angular harmonic, and the part from moving
+  the body's centre is odd, or meets a traceless tensor.
+- Each body's weight uses BFP's regularized effective mass, as W6 does, rather than a smeared body's own internal
+  energy. At this order that only renames the mass.
+
+**Not shown: the motion (F4c) and the assembly (F4d).** The configuration here is fixed. To reach $z_a(x)$, the circle's
+frequency at the second order has to come from the averaged accelerations.
+
 ## Order and cost
 
 F2, then F1, then F3 and F4 together. That is about two weeks in all, most of it F3 and F4. F1 and F2 are worth doing
