@@ -1,0 +1,16 @@
+step F4a, each body: each body's clock read from the carried field, against the first law (F2), exactly
+the field's force across the orbit (should be 0): body 1 0, body 2 0
+
+body 1, z^GR - z^alone over x^3:
+  at a fixed configuration: X1*(X1 - 1)**2*(3*X1**2 + 3*X1 - 20)/8
+  the orbit and the centre moved: -X1**2*(X1 - 1)**2*(9*X1**2 - 15*X1 + 2)/8
+  total: -X1*(X1 - 1)**2*(9*X1**3 - 18*X1**2 - X1 + 20)/8
+  first law (F2): -X1*(X1 - 1)**2*(9*X1**3 - 18*X1**2 - X1 + 20)/8
+  difference: 0
+body 2: total -X1**2*(X1 - 1)*(9*X1**3 - 9*X1**2 - 10*X1 - 10)/8; first law -X1**2*(X1 - 1)*(9*X1**3 - 9*X1**2 - 10*X1 - 10)/8; difference 0
+
+  X1     body 1 direct   first law    body 2 direct   first law
+  0.50   -0.251953       -0.251953    -0.251953       -0.251953
+  0.20   -0.306432       -0.306432    -0.049152       -0.049152
+  0.80   -0.049152       -0.049152    -0.306432       -0.306432
+  0.05   -0.112283       -0.112283    -0.003124       -0.003124

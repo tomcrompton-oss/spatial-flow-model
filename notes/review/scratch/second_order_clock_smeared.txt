@@ -1,0 +1,39 @@
+step F4a with smeared bodies: each body's clock averaged over its Gaussian density, width w -> 0
+quadrature: integrateSpace, nr, nt, nphi = 64, 32, 64, ball 0.2; widths [0.1, 0.07, 0.05, 0.035, 0.025]
+
+the smoothed kernel 7 widths and more from its centre, less ttKernel, at widths 0.025, 0.05, 0.1: 1.04e-04, 4.14e-04, 1.63e-03 (the TT projection is not local, so the difference falls as s^2/r^3, not exponentially)
+v v : K_s(0) : v v against 1/(15 pi^1.5 w) at s = sqrt2 w = 0.05: 0.33863272, 0.33863272
+v v : K_s(0) : v v against 1/(15 pi^1.5 w) at s = sqrt2 w = 0.10: 0.16931636, 0.16931636
+
+X1 = 0.20 (m1 = 0.20, m2 = 0.80)
+  w = 0.1000: Q(A1,A2) +0.00006200  Q(A1,Cx) +0.00046012  Q(A2,Cx) +0.00011501  direct <X>_1 from A1 +0.0144376 (identity +0.0144552), from A2 +0.0036111 (identity +0.0036132)
+  w = 0.0700: Q(A1,A2) +0.00006153  Q(A1,Cx) +0.00050631  Q(A2,Cx) +0.00012656  direct <X>_1 from A1 +0.0158953 (identity +0.0159063), from A2 +0.0039737 (identity +0.0039759)
+  w = 0.0500: Q(A1,A2) +0.00006132  Q(A1,Cx) +0.00053671  Q(A2,Cx) +0.00013416  direct <X>_1 from A1 +0.0168532 (identity +0.0168611), from A2 +0.0042125 (identity +0.0042147)
+  w = 0.0350: Q(A1,A2) +0.00006122  Q(A1,Cx) +0.00055929  Q(A2,Cx) +0.00013980  direct <X>_1 from A1 +0.0175632 (identity +0.0175706), from A2 +0.0043899 (identity +0.0043920)
+  w = 0.0250: Q(A1,A2) +0.00006117  Q(A1,Cx) +0.00057425  Q(A2,Cx) +0.00014354  direct <X>_1 from A1 +0.0180334 (identity +0.0180405), from A2 +0.0045074 (identity +0.0045095)
+  (411 s)
+  check, w = 0.0250 at 1.5 times the resolution: Q(A1,Cx) +0.00057411 (-1.4e-07)  Q(A2,Cx) +0.00014353 (-1.3e-08)
+  Q(A1,A2)  at w = 0: +0.00006112 (fit c1 +8.15e-05, c2 +7.33e-04); point bodies +0.00006112; difference -2.4e-17 (4.0e-13 of it)
+  Q(A1,Cx)  at w = 0: +0.00061129 (fit c1 -1.47e-03, c2 -4.00e-04); point bodies +0.00061115; difference +1.3e-07 (2.2e-04 of it)
+  Q(A2,Cx)  at w = 0: +0.00015280 (fit c1 -3.68e-04, c2 -9.98e-05); point bodies +0.00015279; difference +1.5e-08 (9.5e-05 of it)
+  the clocks' identity, direct less 2 pi Q_w(A_b, Cx)/m1, largest at any width: 1.8e-05
+  body 1: 2 W^TT v v + 4 X^TT, smeared and taken to w = 0 +0.3085151; point bodies +0.3084800; F2 at a fixed configuration +0.3084800; the pole taken away 0.024650/w
+  body 2: 2 W^TT v v + 4 X^TT, smeared and taken to w = 0 +0.0627251; point bodies +0.0627200; F2 at a fixed configuration +0.0627200; the pole taken away 0.000385/w
+
+X1 = 0.50 (m1 = 0.50, m2 = 0.50)
+  w = 0.1000: Q(A1,A2) +0.00023653  Q(A1,Cx) +0.00070191  Q(A2,Cx) +0.00070191  direct <X>_1 from A1 +0.0088216 (identity +0.0088204), from A2 +0.0088201 (identity +0.0088204)
+  w = 0.0700: Q(A1,A2) +0.00023473  Q(A1,Cx) +0.00077238  Q(A2,Cx) +0.00077238  direct <X>_1 from A1 +0.0097102 (identity +0.0097061), from A2 +0.0097065 (identity +0.0097061)
+  w = 0.0500: Q(A1,A2) +0.00023393  Q(A1,Cx) +0.00081876  Q(A2,Cx) +0.00081876  direct <X>_1 from A1 +0.0102941 (identity +0.0102889), from A2 +0.0102896 (identity +0.0102889)
+  w = 0.0350: Q(A1,A2) +0.00023352  Q(A1,Cx) +0.00085323  Q(A2,Cx) +0.00085323  direct <X>_1 from A1 +0.0107275 (identity +0.0107220), from A2 +0.0107228 (identity +0.0107220)
+  w = 0.0250: Q(A1,A2) +0.00023333  Q(A1,Cx) +0.00087605  Q(A2,Cx) +0.00087605  direct <X>_1 from A1 +0.0110144 (identity +0.0110087), from A2 +0.0110096 (identity +0.0110087)
+  (417 s)
+  check, w = 0.0250 at 1.5 times the resolution: Q(A1,Cx) +0.00087604 (-7.3e-09)  Q(A2,Cx) +0.00087604 (-7.3e-09)
+  Q(A1,A2)  at w = 0: +0.00023314 (fit c1 +3.11e-04, c2 +2.80e-03); point bodies +0.00023314; difference -9.3e-17 (4.0e-13 of it)
+  Q(A1,Cx)  at w = 0: +0.00093257 (fit c1 -2.25e-03, c2 -6.08e-04); point bodies +0.00093255; difference +2.5e-08 (2.7e-05 of it)
+  Q(A2,Cx)  at w = 0: +0.00093257 (fit c1 -2.25e-03, c2 -6.08e-04); point bodies +0.00093255; difference +2.5e-08 (2.7e-05 of it)
+  the clocks' identity, direct less 2 pi Q_w(A_b, Cx)/m1, largest at any width: 5.7e-06
+  body 1: 2 W^TT v v + 4 X^TT, smeared and taken to w = 0 +0.2773476; point bodies +0.2773437; F2 at a fixed configuration +0.2773438; the pole taken away 0.009403/w
+  body 2: 2 W^TT v v + 4 X^TT, smeared and taken to w = 0 +0.2773476; point bodies +0.2773437; F2 at a fixed configuration +0.2773438; the pole taken away 0.009403/w
+
+no integrator or step: quadrature only, at the resolutions shown; Q(Cx, Cx) at its point value (see the notes)
+written to logs/modelChecks/secondOrderClockSmeared_2026-12-15_16-32-55

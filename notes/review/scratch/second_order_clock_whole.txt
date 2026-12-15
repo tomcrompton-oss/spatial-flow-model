@@ -1,0 +1,102 @@
+step F4b: body 1's whole clock at the second order, averaged over a Gaussian body, against BFP's Hadamard values
+quadrature: integrateSpace {'nr': 8, 'nt': 32, 'nphi': 64, 'nout': 64, 'ball': 0.2}; the local average (48, 24, 48); widths [0.04, 0.032, 0.025, 0.02, 0.016, 0.0125, 0.01, 0.008]
+  own W at 30 widths less the point body's (with the self-energy's monopole): 9.8e-06
+  own W at 20 widths less the point body's (with the self-energy's monopole): 3.3e-05
+
+X1 = 0.20
+  w = 0.0400: z2 -1.1200000 z4 +1.4239160 z6(local) -5.2977057  W_yy +3.0049260  R_y +1.8341444  X +18.9374720  (3 s)
+  w = 0.0320: z2 -1.1200000 z4 +1.9872563 z6(local) -7.1298335  W_yy +3.7580421  R_y +2.3234995  X +28.8759292  (7 s)
+  w = 0.0250: z2 -1.1200000 z4 +2.7765337 z6(local) -10.3957309  W_yy +4.8119337  R_y +3.0083718  X +46.2955666  (10 s)
+  w = 0.0200: z2 -1.1200000 z4 +3.6789056 z6(local) -15.1287646  W_yy +6.0160560  R_y +3.7909337  X +71.2130113  (14 s)
+  w = 0.0160: z2 -1.1200000 z4 +4.8070727 z6(local) -22.5454463  W_yy +7.5209699  R_y +4.7690309  X +109.8744973  (18 s)
+  w = 0.0125: z2 -1.1200000 z4 +6.3866567 z6(local) -35.7291322  W_yy +9.6276304  R_y +6.1382736  X +178.0286591  (21 s)
+  w = 0.0100: z2 -1.1200000 z4 +8.1919805 z6(local) -54.7964201  W_yy +12.0350895  R_y +7.7030585  X +275.9597195  (25 s)
+  w = 0.0080: z2 -1.1200000 z4 +10.4486859 z6(local) -84.6306829  W_yy +15.0442987  R_y +9.6589934  X +428.4347936  (29 s)
+  each fitted as c_-2/w^2 + c_-1/w + c0 + c1 w + c2 w^2; c0 against BFP:
+    W_xx  -0.1920344  BFP -0.1920000  difference -3.4e-05   (poles -3.35e-10/w^2 +1.20e-01/w)
+    W_yy  +0.0000123  BFP +0.0000000  difference +1.2e-05   (poles -4.46e-10/w^2 +1.20e-01/w)
+    W_zz  -0.0319888  BFP -0.0320000  difference +1.1e-05   (poles -4.46e-10/w^2 +1.20e-01/w)
+    W_xy  -0.0000000  BFP +0.0000000  difference -7.6e-16   (poles -4.32e-20/w^2 +9.24e-18/w)
+    R_x   +0.0000000  BFP +0.0000000  difference +4.3e-16   (poles +1.74e-20/w^2 -4.67e-18/w)
+    R_y   -0.1199998  BFP -0.1200000  difference +1.5e-07   (poles -6.91e-11/w^2 +7.82e-02/w)
+    R_z   -0.0000000  BFP +0.0000000  difference -4.9e-17   (poles -2.75e-21/w^2 +6.26e-19/w)
+    X     +0.0826657  BFP +0.0826667  difference -9.5e-07   (poles +2.67e-02/w^2 +8.67e-02/w)
+  the clock at eps^2: smeared -1.1200000  BFP (7.6) -1.1200000  difference +7.2e-14
+  the clock at eps^4: smeared -0.8351925  BFP (7.6) -0.8352000  difference +7.5e-06
+  the clock at eps^6: smeared -3.2226999  BFP (7.6) -3.2226240  difference -7.6e-05
+
+X1 = 0.50
+  w = 0.0400: z2 -0.6250000 z4 +3.0816734 z6(local) -13.0532805  W_yy +1.3525285  R_y +2.9972299  X +12.5846206  (4 s)
+  w = 0.0320: z2 -0.6250000 z4 +3.9629310 z6(local) -20.0832706  W_yy +1.6485154  R_y +3.8055249  X +18.9282487  (7 s)
+  w = 0.0250: z2 -0.6250000 z4 +5.1968960 z6(local) -32.6597879  W_yy +2.0617477  R_y +4.9370004  X +29.9700089  (11 s)
+  w = 0.0200: z2 -0.6250000 z4 +6.6072574 z6(local) -50.9393364  W_yy +2.5332080  R_y +6.2300324  X +45.6766811  (15 s)
+  w = 0.0160: z2 -0.6250000 z4 +8.3702778 z6(local) -79.6482637  W_yy +3.1219383  R_y +7.8462694  X +69.9419039  (19 s)
+  w = 0.0125: z2 -0.6250000 z4 +10.8385573 z6(local) -130.7783820  W_yy +3.9456118  R_y +10.1089585  X +112.5599449  (22 s)
+  w = 0.0100: z2 -0.6250000 z4 +13.6594771 z6(local) -204.8378951  W_yy +4.8865650  R_y +12.6948620  X +173.6191302  (26 s)
+  w = 0.0080: z2 -0.6250000 z4 +17.1856440 z6(local) -320.8498595  W_yy +6.0624673  R_y +15.9272237  X +268.4726758  (30 s)
+  each fitted as c_-2/w^2 + c_-1/w + c0 + c1 w + c2 w^2; c0 against BFP:
+    W_xx  -0.3749964  BFP -0.3750000  difference +3.6e-06   (poles +7.42e-11/w^2 +4.70e-02/w)
+    W_yy  +0.1874958  BFP +0.1875000  difference -4.2e-06   (poles -2.16e-10/w^2 +4.70e-02/w)
+    W_zz  +0.0624999  BFP +0.0625000  difference -1.4e-07   (poles -2.16e-10/w^2 +4.70e-02/w)
+    W_xy  +0.0000000  BFP +0.0000000  difference +8.5e-16   (poles +6.71e-20/w^2 -1.35e-17/w)
+    R_x   +0.0000000  BFP +0.0000000  difference +1.5e-15   (poles +6.06e-20/w^2 -1.63e-17/w)
+    R_y   -0.2343801  BFP -0.2343750  difference -5.1e-06   (poles -1.24e-10/w^2 +1.29e-01/w)
+    R_z   -0.0000000  BFP +0.0000000  difference -5.2e-17   (poles -1.01e-21/w^2 +4.57e-19/w)
+    X     +0.0963670  BFP +0.0963542  difference +1.3e-05   (poles +1.65e-02/w^2 +8.82e-02/w)
+  the clock at eps^2: smeared -0.6250000  BFP (7.6) -0.6250000  difference -1.1e-13
+  the clock at eps^4: smeared -0.4453096  BFP (7.6) -0.4453125  difference +2.9e-06
+  the clock at eps^6: smeared -2.6221671  BFP (7.6) -2.6220703  difference -9.7e-05
+
+no integrator or step: quadrature only, at the resolutions shown
+written to logs/modelChecks/secondOrderClockWhole_2026-12-15_17-46-00
+step F4b: body 1's whole clock at the second order, averaged over a Gaussian body, against BFP's Hadamard values
+quadrature: integrateSpace {'nr': 12, 'nt': 48, 'nphi': 96, 'nout': 96, 'ball': 0.2}; the local average (64, 32, 64); widths [0.04, 0.032, 0.025, 0.02, 0.016, 0.0125, 0.01, 0.008]
+  own W at 30 widths less the point body's (with the self-energy's monopole): 9.8e-06
+  own W at 20 widths less the point body's (with the self-energy's monopole): 3.3e-05
+
+X1 = 0.20
+  w = 0.0400: z2 -1.1200000 z4 +1.4239160 z6(local) -5.2977057  W_yy +3.0049000  R_y +1.8341409  X +18.9375155  (11 s)
+  w = 0.0320: z2 -1.1200000 z4 +1.9872563 z6(local) -7.1298335  W_yy +3.7580158  R_y +2.3234960  X +28.8759727  (22 s)
+  w = 0.0250: z2 -1.1200000 z4 +2.7765337 z6(local) -10.3957309  W_yy +4.8119077  R_y +3.0083683  X +46.2956079  (33 s)
+  w = 0.0200: z2 -1.1200000 z4 +3.6789056 z6(local) -15.1287646  W_yy +6.0160297  R_y +3.7909303  X +71.2130533  (44 s)
+  w = 0.0160: z2 -1.1200000 z4 +4.8070727 z6(local) -22.5454463  W_yy +7.5209435  R_y +4.7690275  X +109.8745391  (55 s)
+  w = 0.0125: z2 -1.1200000 z4 +6.3866567 z6(local) -35.7291322  W_yy +9.6276043  R_y +6.1382702  X +178.0286995  (67 s)
+  w = 0.0100: z2 -1.1200000 z4 +8.1919805 z6(local) -54.7964201  W_yy +12.0350629  R_y +7.7030551  X +275.9597619  (79 s)
+  w = 0.0080: z2 -1.1200000 z4 +10.4486859 z6(local) -84.6306829  W_yy +15.0442723  R_y +9.6589899  X +428.4348341  (90 s)
+  each fitted as c_-2/w^2 + c_-1/w + c0 + c1 w + c2 w^2; c0 against BFP:
+    W_xx  -0.1919949  BFP -0.1920000  difference +5.1e-06   (poles +4.64e-11/w^2 +1.20e-01/w)
+    W_yy  -0.0000048  BFP +0.0000000  difference -4.8e-06   (poles -5.75e-11/w^2 +1.20e-01/w)
+    W_zz  -0.0320049  BFP -0.0320000  difference -4.9e-06   (poles -5.75e-11/w^2 +1.20e-01/w)
+    W_xy  +0.0000000  BFP +0.0000000  difference +4.5e-16   (poles +2.94e-20/w^2 -3.06e-18/w)
+    R_x   +0.0000000  BFP +0.0000000  difference +1.3e-16   (poles +7.98e-21/w^2 -2.01e-18/w)
+    R_y   -0.1200042  BFP -0.1200000  difference -4.2e-06   (poles -1.07e-10/w^2 +7.82e-02/w)
+    R_z   -0.0000000  BFP +0.0000000  difference -5.7e-17   (poles -2.70e-21/w^2 +6.83e-19/w)
+    X     +0.0826542  BFP +0.0826667  difference -1.2e-05   (poles +2.67e-02/w^2 +8.67e-02/w)
+  the clock at eps^2: smeared -1.1200000  BFP (7.6) -1.1200000  difference +9.2e-14
+  the clock at eps^4: smeared -0.8351925  BFP (7.6) -0.8352000  difference +7.5e-06
+  the clock at eps^6: smeared -3.2226596  BFP (7.6) -3.2226240  difference -3.6e-05
+
+X1 = 0.50
+  w = 0.0400: z2 -0.6250000 z4 +3.0816734 z6(local) -13.0532805  W_yy +1.3525275  R_y +2.9972300  X +12.5846119  (11 s)
+  w = 0.0320: z2 -0.6250000 z4 +3.9629310 z6(local) -20.0832706  W_yy +1.6485142  R_y +3.8055250  X +18.9282402  (22 s)
+  w = 0.0250: z2 -0.6250000 z4 +5.1968960 z6(local) -32.6597879  W_yy +2.0617467  R_y +4.9370005  X +29.9700000  (33 s)
+  w = 0.0200: z2 -0.6250000 z4 +6.6072574 z6(local) -50.9393364  W_yy +2.5332069  R_y +6.2300325  X +45.6766726  (44 s)
+  w = 0.0160: z2 -0.6250000 z4 +8.3702778 z6(local) -79.6482637  W_yy +3.1219372  R_y +7.8462695  X +69.9418954  (56 s)
+  w = 0.0125: z2 -0.6250000 z4 +10.8385573 z6(local) -130.7783820  W_yy +3.9456107  R_y +10.1089586  X +112.5599362  (67 s)
+  w = 0.0100: z2 -0.6250000 z4 +13.6594771 z6(local) -204.8378951  W_yy +4.8865637  R_y +12.6948622  X +173.6191220  (79 s)
+  w = 0.0080: z2 -0.6250000 z4 +17.1856440 z6(local) -320.8498595  W_yy +6.0624661  R_y +15.9272238  X +268.4726671  (91 s)
+  each fitted as c_-2/w^2 + c_-1/w + c0 + c1 w + c2 w^2; c0 against BFP:
+    W_xx  -0.3749922  BFP -0.3750000  difference +7.8e-06   (poles +2.21e-10/w^2 +4.70e-02/w)
+    W_yy  +0.1874985  BFP +0.1875000  difference -1.5e-06   (poles -6.25e-11/w^2 +4.70e-02/w)
+    W_zz  +0.0624979  BFP +0.0625000  difference -2.1e-06   (poles -6.25e-11/w^2 +4.70e-02/w)
+    W_xy  -0.0000000  BFP +0.0000000  difference -1.7e-15   (poles -1.18e-19/w^2 +2.59e-17/w)
+    R_x   -0.0000000  BFP +0.0000000  difference -4.7e-16   (poles -2.57e-20/w^2 +5.46e-18/w)
+    R_y   -0.2343809  BFP -0.2343750  difference -5.9e-06   (poles -1.61e-10/w^2 +1.29e-01/w)
+    R_z   -0.0000000  BFP +0.0000000  difference -1.2e-16   (poles -4.73e-21/w^2 +1.37e-18/w)
+    X     +0.0963459  BFP +0.0963542  difference -8.3e-06   (poles +1.65e-02/w^2 +8.82e-02/w)
+  the clock at eps^2: smeared -0.6250000  BFP (7.6) -0.6250000  difference -1.9e-13
+  the clock at eps^4: smeared -0.4453096  BFP (7.6) -0.4453125  difference +2.9e-06
+  the clock at eps^6: smeared -2.6220871  BFP (7.6) -2.6220703  difference -1.7e-05
+
+no integrator or step: quadrature only, at the resolutions shown
+written to logs/modelChecks/secondOrderClockWhole_2026-12-15_17-47-00

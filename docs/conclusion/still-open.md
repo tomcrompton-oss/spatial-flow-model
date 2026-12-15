@@ -60,8 +60,10 @@ The pages of Parts 1 to 7 each say where their own model stops. This page gather
   and a binary moves as in Wilson and Mathews' approximation: its energy is off by about a quarter of the coefficient
   for equal masses, and a neutron-star binary's timing by about 5 of the waves' cycles. The field the model carries
   holds the missing part, and fed back (step 5.3) it makes the bodies' motion general relativity's. The flow's
-  own terms at that order follow from the same equations as at the first order. They are checked for a body in a
-  tide, but they are not solved for two bodies. The waves' own source at that order is built from the model's parts,
+  own terms at that order follow from the same equations as at the first order. Solved for two bodies on a circle,
+  they give each body's clock as Wilson and Mathews' approximation does without the carried field, and as general
+  relativity does with it, to 1 part in 10,000. That solve is for circular orbits, by integrals over space rather
+  than on a grid. The waves' own source at that order is built from the model's parts,
   one piece at a time, and gives general relativity's flux, but not as one wave stepped forward on the grid.
   ([Part 5](../part5/index.md#the-waves-at-the-second-order))
 - **One body in an expanding universe.** The seam round a star in Part 7 is exact for one body. Round two galaxies
@@ -78,7 +80,8 @@ with general relativity at the order to which it is built.
 
 One order further, it can, and it does. At the second order beyond Newton, general relativity's space near two
 bodies has a part made by the field's own stress, and space built from the flow alone does not. A binary in such
-space moves as in Wilson and Mathews' approximation, which is known to be wrong at that order. The model is not left
+space moves as in Wilson and Mathews' approximation, which is known to be wrong at that order. Solving for two bodies
+on a circle confirms this. The model is not left
 without the missing part, though: the field it already carries for the waves holds it exactly. Fed back into the
 space the bodies move in, it makes the bodies' motion general relativity's at that order too, on circles and on
 ellipses ([Part 5](../part5/index.md#the-second-order)).
