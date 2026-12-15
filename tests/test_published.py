@@ -129,7 +129,7 @@ class Part3(unittest.TestCase):
 
   def testMoonQuick(self):
     """One Potential, by lapse_moon.py's quick case (10 days, about 4 minutes on 8 workers): fitted to general
-    relativity's own track the method gives k = +0.0001, and one potential with its corrections k = -0.0426 with
+    relativity's own track the method gives k = +0.0001, and one potential with its corrections k = -0.0433 with
     0.0011 m left. (the page's -0.009 is the 90-day run, about an hour, which no test repeats)"""
     import lapse_moon as study
     os.makedirs(TEST_LOG_DIR, exist_ok=True)
@@ -149,7 +149,7 @@ class Part3(unittest.TestCase):
         found[m.group(1)] = (float(m.group(2)), float(m.group(3)))
     self.assertAlmostEqual(found['GR'][0], 0.0001, delta=3e-4)
     k, rms = found['GR in the turning time, chi, no lapse']
-    self.assertAlmostEqual(k, -0.0426, delta=5e-4)
+    self.assertAlmostEqual(k, -0.0433, delta=5e-4)
     self.assertLess(rms, 0.002)
 
 

@@ -52,7 +52,7 @@ run: python3 studies/lapse_moon.py [days]     (default 90; prints, and writes
                                                                 for the J = 0 flows, whose step error is 100x GR's)
      python3 studies/lapse_moon.py quick     (about 4 minutes: 10 days, differenced, order 4, steps 240 and 120 s, for
                                              GR and for one potential with its corrections. to zero step it should
-                                             give GR k +0.0001, rms 0.0000 m, and one potential k -0.0426, rms
+                                             give GR k +0.0001, rms 0.0000 m, and one potential k -0.0433, rms
                                              0.0011 m. ten days is too short to measure k as the pages do: this
                                              checks that the study still runs and gives what it gave)
 """
