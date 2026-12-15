@@ -120,7 +120,39 @@ these, all with one value of it. [Carrying the Flow](../part3/carrying-the-flow.
 Current Research*, ed. L. Witten (Wiley, 1962), chapter 7, pages 227–265.** [arXiv:gr-qc/0405109](https://arxiv.org/abs/gr-qc/0405109) · [doi:10.1007/s10714-008-0661-1](https://doi.org/10.1007/s10714-008-0661-1) (reprinted 2008)
 The 3+1 (ADM) form of general relativity, $ds^2 = -N^2c^2dt^2 + \gamma_{ij}(dx^i - u^i dt)(dx^j - u^j dt)$: the lapse,
 the flow (general relativity's shift, with the sign changed) and the metric of space, with Einstein's equations as
-constraints and evolution. [Deriving Curved Space](../part2/deriving-curved-space.md), `engine/metric.py`.
+constraints and evolution. [Deriving Curved Space](../part2/deriving-curved-space.md),
+[Where Relativity Changes Clocks](../rabbit-holes/changing-clocks.md), `engine/metric.py`.
+
+## Changing clocks and potentials
+
+Places outside the model where a description is changed in the way that a seam changes it.
+
+**P. A. M. Dirac, "Quantised singularities in the electromagnetic field", *Proceedings of the Royal Society of London
+A* 133, 60–72 (1931).** [doi:10.1098/rspa.1931.0130](https://doi.org/10.1098/rspa.1931.0130)
+The magnetic monopole, and the string along which any single potential for it misbehaves.
+[Where Relativity Changes Clocks](../rabbit-holes/changing-clocks.md).
+
+**T. T. Wu and C. N. Yang, "Concept of nonintegrable phase factors and global formulation of gauge fields",
+*Physical Review D* 12, 3845–3857 (1975).** [doi:10.1103/PhysRevD.12.3845](https://doi.org/10.1103/PhysRevD.12.3845)
+Two potentials for the monopole, one for each half of space, which differ by a gauge transformation where they
+overlap. [Where Relativity Changes Clocks](../rabbit-holes/changing-clocks.md).
+
+**C. W. Misner, "The flatter regions of Newman, Unti, and Tamburino's generalized Schwarzschild space", *Journal of
+Mathematical Physics* 4, 924–937 (1963).** [doi:10.1063/1.1704019](https://doi.org/10.1063/1.1704019)
+The Taub–NUT spacetime described with two times, one for each half of space, which differ by an amount that depends
+on the angle round the axis. [Where Relativity Changes Clocks](../rabbit-holes/changing-clocks.md).
+
+**T. Damour, M. Soffel and C. Xu, "General-relativistic celestial mechanics. I. Method and definition of reference
+systems", *Physical Review D* 43, 3273–3307 (1991).** [doi:10.1103/PhysRevD.43.3273](https://doi.org/10.1103/PhysRevD.43.3273)
+A frame and a time for each body of a system, each tied to the system's own time by a conversion.
+[Where Relativity Changes Clocks](../rabbit-holes/changing-clocks.md).
+
+**M. Soffel and others, "The IAU 2000 resolutions for astrometry, celestial mechanics, and metrology in the
+relativistic framework: explanatory supplement", *The Astronomical Journal* 126, 2687–2706 (2003).**
+[arXiv:astro-ph/0303376](https://arxiv.org/abs/astro-ph/0303376) · [doi:10.1086/378162](https://doi.org/10.1086/378162)
+The solar system's time and the Earth's. The conversion between them has a difference in rate of about
+1.48 × 10⁻⁸, which is about half a second a year, and an offset that depends on place.
+[Where Relativity Changes Clocks](../rabbit-holes/changing-clocks.md).
 
 ## General relativity beyond Newton: the references the models are checked against
 

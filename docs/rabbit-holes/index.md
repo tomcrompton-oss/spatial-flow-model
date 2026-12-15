@@ -92,6 +92,9 @@ These pages answer questions that the main text does not need to ask.
   space is made at the seam. It is a group of eight pages, which also cover the wave's length, three bodies, how
   the waves compare with seams, and what they might mean.
 - **[One Time or Many](one-time-or-many.md)** *Dead end.* What goes wrong at a moving seam when the two sides' times don't agree.
+- **[Where Relativity Changes Clocks](changing-clocks.md)** *Lookout.* The change of clocks at a seam is one that physics makes
+  in several familiar places. Among them are a moving observer's clocks, the Earth's time and the solar system's, and
+  the two potentials of a magnetic monopole.
 - **[The Step and the Geodesic](step-and-geodesic.md)** *Lookout.* Where the flow has curl, Part 1's procedure and the true path
   through flowing space part company.
 - **[A White Hole's Horizon](white-horizon.md)** *Open passage.* Part 6's measure gives a white hole the same
