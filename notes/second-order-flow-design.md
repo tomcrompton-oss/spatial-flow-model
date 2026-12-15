@@ -361,7 +361,7 @@ $-129/128$.
   the Hamiltonian, gives the same clocks as the first law applied to $H_{\rm TT}$. The difference E2 attributes to
   $\hat W^{\rm TT}$ and $\hat X^{\rm TT}$ is therefore all of Wilson and Mathews' difference, for the sum.
 - **Each body's own clock** is shown in the next section.
-- **Not shown: the model's own averaging,** which is still the rest of F4.
+- **The model's own averaging** is shown in "F4a with smeared bodies" below.
 
 ### F4a for each body
 
@@ -397,7 +397,7 @@ also matches. For example, at $X_1 = 0.2$ the two clocks differ by $-0.306432\,x
 - **What it confirms.** At the second order, the flow alone's clocks are Wilson and Mathews' at every mass ratio,
   computed from the field. Leaving out $\hat W^{\rm TT}$ and $\hat X^{\rm TT}$ is the whole difference.
 
-**Not shown:** the model's own averaging at the bodies, which is the rest of F4.
+**The model's own averaging at the bodies** is shown in "F4a with smeared bodies" below.
 
 ### The swap, checked by quadrature
 
@@ -456,6 +456,74 @@ needed.
 **Where this leaves F4a.** The velocity pieces confirm the split to $2\times10^{-4}$, including each body's singular
 own field. The cross piece is free of any term at the bodies by the argument above, and its quadrature approaches the
 split to about $4\%$, converging as the outer grid is refined. The per-body clocks also match F2 exactly.
+
+### F4a with smeared bodies
+
+Built as `studies/second_order_clock_smeared.py` (about 12 minutes), with the output in
+`notes/review/scratch/second_order_clock_smeared.txt`. This is F4a read the model's way. Each body is a Gaussian of
+width $w$. Each body's clock is averaged over its own density. Then $w$ is taken to 0, with the pole in $1/w$ taken
+away by its exact coefficient. That is W6's method, here applied to the clocks.
+
+**Two identities hold at every width.** With smeared bodies every field is smooth, so nothing is left at the bodies
+when integrating by parts. Averaged over body $a$'s density, Green's function for $\hat X^{\rm TT}$ becomes $U_a/m_a$,
+which gives:
+- **The field.** The average of $\hat W^{\rm TT}_{ij}v_a^iv_a^j$ is $(4\pi/m_a)\,Q_w(A_a,S)$, where $Q_w$ is the
+  field's bilinear of the smeared sources.
+- **The clocks' part.** Body $a$'s own potential gives exactly 0, by the same sphere argument as for the swap. The
+  other body's potential gives $m_1\langle\hat X^{\rm TT}\rangle_1 = m_2\langle\hat X^{\rm TT}\rangle_2 =
+  2\pi\,Q_w(S, C_\times)$. That is the point bodies' split, now holding at every width.
+
+So each body's averaged clock difference is $(8\pi/m_a)[\,Q_w(A_a,S) + Q_w(S,C_\times)]$, and every piece is a
+$Q_w$:
+- **$Q_w(A_a,A_a)$**, each body's motion met by its own field. This is $m_a^2v_a^4/(15\pi^{3/2}w)$ exactly, a pure pole
+  with no finite part. It is the term Hadamard's rule drops, and W6's method takes it away.
+- **$Q_w(A_1,A_2)$** comes in closed form, using the TT kernel smoothed by a Gaussian.
+- **$Q_w(A_a,C_\times)$** is a single integral over space, using the smoothed kernel.
+- **$Q_w(C_\times,C_\times)$** involves no body's density, only the smeared potentials. It tends to its point value
+  as $w\to0$. A smeared body's pull is never stronger than the point body's, so the smeared cross stress converges
+  under a bound for which Hardy, Littlewood and Sobolev's inequality controls $Q$. It is taken at its point value and
+  not computed.
+
+??? derivation "The smoothed kernel"
+    The TT kernel is $\Pi/k^2$. Smoothing it by a Gaussian of width $s$ multiplies it by $e^{-k^2s^2/2}$. In space,
+    its three building blocks $1/r$, $r$ and $r^3$ are replaced by their Gaussian averages, which sympy finds in closed
+    form with $\operatorname{erfc}$. They are then differentiated, using
+    $\partial_i\partial_jf = \delta_{ij}Df + x_ix_jD^2f$ and $\partial_i\partial_j\partial_k\partial_lf =
+    (\delta\delta)D^2f + (\delta xx)D^3f + xxxx\,D^4f$, with $D = r^{-1}d/dr$. Within half a width, a series is
+    used instead. The projection $\Pi$ is not local, so far from its centre the smoothed kernel differs from the point
+    kernel by $s^2/r^3$, not by an exponentially small amount. The study checks that scaling, and checks the kernel's
+    value at its centre against the exact pole.
+
+**The results.** Here $G = M = r_{12} = \Omega = 1$, with five widths from 0.1 to 0.025. The pieces with a body's
+density are fitted as $c_0 + c_1w + c_2w^2$. $Q_w(A_1,A_2)$ is a smooth function smoothed, so it has only even powers.
+
+| | $X_1 = 0.2$ | $X_1 = 0.5$ |
+| --- | --- | --- |
+| $Q(A_1,A_2)$ at $w = 0$, against point bodies | equal to $4\times10^{-13}$ | equal to $4\times10^{-13}$ |
+| $Q(A_1,C_\times)$ | $2.2\times10^{-4}$ of it | $2.7\times10^{-5}$ |
+| $Q(A_2,C_\times)$ | $9.5\times10^{-5}$ | $2.7\times10^{-5}$ |
+| body 1's $2\hat W^{\rm TT}vv + 4\hat X^{\rm TT}$, smeared | 0.308515 | 0.277348 |
+| point bodies, and F2 at a fixed configuration | 0.308480 | 0.277344 |
+| body 2's, smeared | 0.062725 | 0.277348 |
+| point bodies, and F2 | 0.062720 | 0.277344 |
+
+The remaining differences, $1.1\times10^{-4}$ and $1.4\times10^{-5}$ of the value, come from extrapolating
+$Q(A_1,C_\times)$. Two further checks hold:
+- **The quadrature.** Raising its resolution by half at the smallest width moves $Q(A_1,C_\times)$ by
+  $1.4\times10^{-7}$.
+- **The identity, checked directly.** The clocks' part from each velocity piece is also computed directly, as
+  $-\tfrac1{4\pi m_1}\int\hat W^{\rm TT}_{A_b}:(\partial\partial U_1 + \partial\partial U_2)\,U_1$, with body 1's own
+  potential included. It matches $2\pi Q_w(A_b,C_\times)/m_1$ to $2\times10^{-5}$ at every width, which is the
+  quadrature's level.
+
+**What this settles.** The model's averaging at the bodies reads the same clocks as Hadamard's finite part, for the
+part the carried field makes. The only term that grows as the bodies shrink is each body's motion met by its own field,
+with its exact coefficient. This is the averaging step of F4, on the quantities F1 says separate the flow alone from
+general relativity.
+
+**Not shown.** The rest of F4 still has to be built: the circle's condition from the averaged accelerations, space's
+scale at $c^{-4}$ on the grid, and the whole $z_a(x)$ rebuilt into $e_2$. The pieces that decide the difference
+between the flow alone and general relativity are the ones shown here.
 
 ## Order and cost
 
