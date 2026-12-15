@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "waveAcrossPlayer.prefs.json",
+  "config": "waveAcrossPlayer.config.json"
+}

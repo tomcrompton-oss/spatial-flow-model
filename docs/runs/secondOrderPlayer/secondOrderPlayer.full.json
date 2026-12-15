@@ -1,0 +1,6 @@
+{
+  "kind": "full",
+  "version": 1,
+  "preferences": "secondOrderPlayer.prefs.json",
+  "config": "secondOrderPlayer.config.json"
+}

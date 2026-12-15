@@ -1,0 +1,17 @@
+two bodies of 10 solar masses each at the second order beyond Newton, from periastron with the same velocity for P = 20 GM/c^2 and e = 0.3, 20 radial periods; no radiation reaction
+integrator: classic fourth-order Runge-Kutta, fixed step; GM/c^2 = 29.5 km, GM/c^3 = 9.851e-05 s
+
+4000 steps a Newtonian radial period:
+  general relativity           turning beyond a full turn, per radial period: 1.04621681 rad; over 20 periods: 20.924336 rad
+  5.B the flow alone           turning beyond a full turn, per radial period: 1.01378075 rad; over 20 periods: 20.275615 rad
+  5.3 the near zone fed back   turning beyond a full turn, per radial period: 1.04621683 rad; over 20 periods: 20.924337 rad
+
+2000 steps a Newtonian radial period:
+  general relativity           turning beyond a full turn, per radial period: 1.04621681 rad; over 20 periods: 20.924336 rad
+  5.B the flow alone           turning beyond a full turn, per radial period: 1.01378075 rad; over 20 periods: 20.275615 rad
+  5.3 the near zone fed back   turning beyond a full turn, per radial period: 1.04621683 rad; over 20 periods: 20.924337 rad
+
+4000 steps: 5.B the flow alone against general relativity after 20 radial periods: -0.648721 rad
+4000 steps: 5.3 the near zone fed back against general relativity after 20 radial periods: +0.000000 rad
+2000 steps: 5.B the flow alone against general relativity after 20 radial periods: -0.648721 rad
+2000 steps: 5.3 the near zone fed back against general relativity after 20 radial periods: +0.000000 rad

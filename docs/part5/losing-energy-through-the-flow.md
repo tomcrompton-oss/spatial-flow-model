@@ -97,15 +97,16 @@ order it is $GM/c^2r$.
     too, so a body moving with its space feels $-\nabla\Phi_{RR}$ at itself, whatever the masses. The binary on
     this page moves by EIH plus the reaction.
 
-The binary below spirals in from 150 km apart. It is two neutron stars in their last 0.4 seconds. Beside it is a ring
+The binary below moves by model 5.1: the model's own motion from Part 4, with Burke and Thorne's reaction carried by
+the flow. It spirals in from 150 km apart to 40 km, and the player shows its last 0.4 seconds. Beside it is a ring
 of free particles in its waves. The ring is really far away along the binary's axis, and its stretching is
 exaggerated so that the strain reaches 0.3. The stretching grows and quickens, which is the chirp a detector hears.
 
 <iframe src="../../viewer/index.html?player&run=../runs/binaryWaves/binaryWaves.full.json" width="100%" height="560" loading="lazy" title="A binary's inspiral and a ring in its waves"></iframe>
 
-*This player is an illustration. It is not the run behind the table above. Press Play: two 1.4 solar-mass bodies spiralling in (blue and orange – the same spiral, so until it plays one hides
-the other), and a ring of free particles in their waves (green, the strain scaled up). The binary here moves by
-Newton plus the reaction; the model's own motion adds general relativity's corrections of the first order beyond Newton.*
+*Press Play: two 1.4 solar-mass bodies spiralling in, moved by model 5.1 (blue and orange – the same spiral, so until
+it plays one hides the other), and a ring of free particles in their waves (green, the strain scaled up). The time to
+40 km changes by less than a microsecond when the step is halved.*
 [Open full screen](../../viewer/index.html?run=../runs/binaryWaves/binaryWaves.full.json){ target=_blank }
 
 

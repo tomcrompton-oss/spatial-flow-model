@@ -1,0 +1,2 @@
+binary moving by EIH: 1.4 + 1.4 solar masses, a = 150000 m, e = 0, with radiation reaction
+model 5.1 (EIH and Burke and Thorne), from EIH's circle 150 km apart to 40 km; classic fourth-order Runge-Kutta, 1000 steps an orbit: 40 km reached at t = 2.051051 s after 161.9776 orbits; with 500 steps an orbit, t = 2.051051 s after 161.9775 orbits

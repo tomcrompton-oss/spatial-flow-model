@@ -17,7 +17,9 @@ waves as GR does:
             0.1 s as the chirp sweeps up: free particles keep their TT coordinates, and light round trips to free
             mirrors take GR's time, 2 L_TT/c + (1/2) integral of h_ee dt
 
-viewer: the binary spiralling in from 150 km (the last 0.4 s kept), and beside it (though in truth far away along its
+viewer: the binary moved by model 5.1 - the model's own motion (EIH, engine/radiation.py EIHBinary) with Burke and
+Thorne's reaction carried by the flow - spiralling in from 150 km to 40 km, started on EIH's exact circle (the last
+0.4 s kept; the checks above use Newton's motion, which Peters' formulas assume), and beside it (though in truth far away along its
 axis) a ring of 16 free particles in its waves, scaled so the strain reaches 0.3 at the end: the ring's stretching
 grows and quickens - the chirp. three backgrounds to choose between, never added (binaryWaves.backgrounds.json,
 engine/backgrounds.py): the stars' own flow at its true scale (engine/radiation.py starFlow: each star's inflow from
@@ -39,7 +41,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from engine.flow import SpecialFlowCalculator, Particle
-from engine.radiation import Binary, BinaryWave, peters, starFlow, TurningStars, starsFrame
+from engine.radiation import Binary, EIHBinary, BinaryWave, peters, starFlow, TurningStars, starsFrame
 from engine.constants import *
 from engine.logger import LOG_DIR
 from grav_wave import roundTrip, strainMatrix
@@ -199,9 +201,27 @@ SHOW = 0.4                    #the viewer's run: the last 0.4 s, as the chirp sw
 def viewer(folder):
   """the binary spiralling in from 150 km, and a ring of free particles in its waves: the last SHOW seconds kept"""
   a0, aEnd = 1.5e5, 4e4
-  tEnd = coalescence(a0)*(1 - (aEnd/a0)**4)
+  b = EIHBinary(M1, M2, a0, 0.0)                    #model 5.1: the model's motion (EIH) and Burke and Thorne's reaction
+  x0 = b.GM/(C*C*a0)
+  for _ in range(30):                               #started on EIH's exact circle a0 apart, so the orbit starts round
+    r, Om = b.circle(x0)
+    x0 *= r/a0
+  r, Om = b.circle(x0)
+  b.states[0] = np.array([r, 0.0, 0.0, Om*r])
+  b.rMin = aEnd
+  steps = int(os.environ.get('WAVES_VIEWER_STEPS', 1000))
+  b.run(10.0, steps)
+  tEnd = b.merged
+  half = EIHBinary(M1, M2, a0, 0.0)                 #the same with half the steps, to show the run has converged
+  half.states[0], half.rMin = b.states[0], aEnd
+  half.run(10.0, steps//2)
+  turned = lambda q: np.unwrap([math.atan2(s[1], s[0]) for s in q.states])[-1]/(2*math.pi)
+  with open(os.path.join(folder, 'viewer.log'), 'w') as f:
+    f.write('%s\nmodel 5.1 (EIH and Burke and Thorne), from EIH\'s circle %g km apart to %g km; classic fourth-order'
+            ' Runge-Kutta, %d steps an orbit: %g km reached at t = %.6f s after %.4f orbits; with %d steps an orbit,'
+            ' t = %.6f s after %.4f orbits\n' % (b.describe(), a0/1e3, aEnd/1e3, steps, aEnd/1e3, tEnd, turned(b),
+                                                steps//2, half.merged, turned(half)))
   tStart = tEnd - SHOW
-  b = Binary(M1, M2, a0, 0.0).run(tEnd, 1000)
   made = []
   for n, (sign, mass) in enumerate(((1, M2), (-1, M1))):
     path = os.path.join(folder, 'body%d.csv' % (n + 1))

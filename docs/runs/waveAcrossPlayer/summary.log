@@ -1,0 +1,11 @@
+a 100 Hz plus wave along x at h = 0.1; free particles moving along it at 0.5 c, at heights 0.1, 0.2, 0.3, -0.1, -0.2, -0.3 wavelengths, for 2 periods
+integrators: SpecialFlowCalculator's step (5.A) and MetricCalculator's (curved space), fixed steps
+
+1000 steps a wave period: the largest departure from general relativity's height, over y0
+  flat flow      0.3287  0.3301  0.3325  0.3287  0.3301  0.3325
+  curved space   0.0059  0.0059  0.0059  0.0059  0.0059  0.0059
+
+500 steps a wave period: the largest departure from general relativity's height, over y0
+  flat flow      0.3287  0.3301  0.3325  0.3287  0.3301  0.3325
+  curved space   0.0059  0.0059  0.0059  0.0059  0.0059  0.0059
+
