@@ -125,6 +125,23 @@ relativity's own two ways of writing the rate differ by 2 orbits, because they d
 With the quadrupole formula's reaction alone, the model falls 254 orbits short. The counts change by 0.3 orbits when
 the step is halved.
 
+The player below shows the same difference at the end of an inspiral. Two neutron stars of 1.4 solar masses start
+100 km apart and spiral in until they are 40 km apart, which takes them about 59 orbits and 0.44 seconds. The bright
+pair moves by the model as it now stands: Part 4's motion, losing energy at the rate the carried waves take it away.
+The faint dotted pair starts in step with it but loses energy through Burke and Thorne's formula, as in model 5.1. It
+spirals in too fast, and by the time it is 40 km apart it is about two orbits ahead of the bright pair and 3.6 km
+closer in. Beside them is a ring of free particles in the bright pair's waves, as on
+[Losing Energy Through the Flow](losing-energy-through-the-flow.md).
+
+<iframe src="../../viewer/index.html?player&run=../runs/modelInspiral/modelInspiral.full.json" width="100%" height="560" loading="lazy" title="A binary moving by the model's own rules, beside one moving by model 5.1"></iframe>
+
+*Press Play. Blue and orange: the binary moved by model 5.2. Faint and dotted: the same binary moved by model 5.1,
+which starts with it and pulls ahead. Green: a ring of free particles in model 5.2's waves, really far away along the
+binary's axis, with the strain scaled up to 0.3 at the end. The ring's strain is the quadrupole formula's, which is
+what the carried field gives to its leading order. The times change by about 2 microseconds when the step is
+halved.*
+[Open full screen](../../viewer/index.html?run=../runs/modelInspiral/modelInspiral.full.json){ target=_blank }
+
 ??? derivation "The next order's flux, and the rate of the inspiral"
     For a circular orbit, with $\nu = m_1m_2/M^2$ and $x = (GM\Omega/c^3)^{2/3}$, general relativity's flux to this
     order is
@@ -165,5 +182,6 @@ the step is halved.
 
 *The code: engine/wave_field.py. The studies: wave_field.py (the waves far away, and half from the stress),
 wave_field_reaction.py (the pull at the bodies), wave_field_eccentric.py (the balance on an ellipse, and the pulsar),
-wave_field_next.py (the odd harmonics), wave_field_tail.py (the tail), wave_field_pn.py (the main wave's correction)
-and wave_field_chirp.py (the inspiral, and the orbit counts).*
+wave_field_next.py (the odd harmonics), wave_field_tail.py (the tail), wave_field_pn.py (the main wave's correction),
+wave_field_chirp.py (the inspiral, and the orbit counts) and model_inspiral.py (the player of the
+inspiral).*

@@ -1,0 +1,3 @@
+the waves of a binary moving by EIH: 1.4 + 1.4 solar masses, a = 100000 m, e = 0, with radiation reaction, on its axis 3.0857e+23 m away (retarded by 0 s), strain x 3.31787e+20, centred at (300000, 0) m
+16 free particles on a ring of 80000 m round (300000, 0) m, in model 5.2's binary's waves; strain scaled to 0.3 at the end
+backgrounds: modelInspiral.backgrounds.json

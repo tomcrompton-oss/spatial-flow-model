@@ -1,0 +1,14 @@
+a binary moving by the model's own rules: two 1.4 solar-mass bodies from 100 km to 40 km apart
+model 5.2: EIH drained at the carried flux; model 5.1: EIH plus Burke and Thorne's reaction. integrator: classic fourth-order Runge-Kutta, a fixed fraction of the orbit a step
+
+1000 steps an orbit:
+  model 5.2  reaches 40 km at t = 0.443031 s, after 58.8244 orbits
+  model 5.1  reaches 40 km at t = 0.436430 s, after 58.7594 orbits
+
+500 steps an orbit:
+  model 5.2  reaches 40 km at t = 0.443033 s, after 58.8250 orbits
+  model 5.1  reaches 40 km at t = 0.436428 s, after 58.7590 orbits
+
+model 5.1 reaches 40 km 6.60 ms sooner and 0.065 orbits fewer than model 5.2
+halving the steps changes the times by 2.0e-06 and -1.2e-06 s and the orbits by 6.1e-04 and -3.9e-04
+viewer: the ring in 33429 steps (200 a wave period), to t = 0.443031 s

@@ -51,33 +51,28 @@ too few, which is further out than leaving it out altogether.
 
 ## The scorecard
 
-| Test | Model | Result |
-| --- | --- | --- |
-| A wave passing through the plane | the flow of flat space | ✅ It agrees with general relativity to about 10⁻⁵ of the wave's own effect |
-| A wave travelling across the plane | 5.A Flat flow | ❌ Light is out by up to half of the wave's effect |
-| | the same flow, with space curved | ✅ It agrees to about 10⁻⁵ |
-| Where waves come from | space's own wave equation | ✅ It gives the quadrupole formula. The source, summed over all space, is right to 10⁻⁶ |
-| A light body round a heavy one, losing energy | 5.1 The reaction in the flow | ✅ Within 0.6% in energy and 1.3% in radius, which is the size of the first order beyond Newton |
-| The Hulse–Taylor pulsar, with the reaction from Burke and Thorne's formula | 5.1 | ✅ 1.0000 ± 0.0001 of general relativity's rate. The motion and the reaction are both general relativity's own equations, so this tests the simulation |
-| How fast an inspiral speeds up, at the first order beyond Newton | 5.1 | ❌ $+1.497x$, where general relativity gives $-2.899x$ |
-| | 5.2 The waves carried | ✅ $-2.903x$ |
-| The orbits from 830 km apart to 210 km (general relativity: 11,048.4 to 11,050.3) | 5.1 | ❌ 10,794.4 |
-| | 5.2 | ✅ 11,052.4 |
-| Do the carried waves give the quadrupole formula? | 5.2 | ✅ To 1 part in 10,000 for wide orbits. Half of the wave comes from the stress in the field |
-| Does the field's pull at the bodies take away what the waves carry off? | 5.2 | ✅ To 1 part in a million for the pulsar, and to 4 parts in 10,000 for an eccentricity of 0.6 |
-| The Hulse–Taylor pulsar, with the reaction from the carried field | 5.2 | ✅ 1.00002 of general relativity's rate, with both bodies moving by the model's own motion |
-| The waves' next order: the odd harmonics, the main wave's correction and the tail | 5.2 | ✅ Each matches general relativity's. The tail, which comes from the flowing space, is within 8 parts in 10,000 |
-| A circle's energy at the second order beyond Newton, $e_2$ for equal masses (general relativity: $-2.784$) | 5.B The flow alone | ❌ $-2.112$, Wilson and Mathews' approximation |
-| | 5.3 The near zone fed back | ✅ $-2.784$ |
-| Does the carried field hold the part of space that is missing? | 5.3 | ✅ Near the bodies it matches general relativity's, to about 1 part in 10,000 |
-| The field's pull at the second order, found by integrating over the field | 5.3 | ✅ What general relativity needs, to 1 part in 10⁷. An orbit's turning matches general relativity's |
-| Each body's clock on a circle at the second order, solved from bodies shrunk to points | 5.B | ✅ Wilson and Mathews' to 1 part in 10,000 or better, so the argument for 5.B is confirmed. The energy rebuilt from the clocks gives $e_2 = -2.112$ |
-| | 5.3 | ✅ General relativity's to 1 part in 10,000 or better, for equal masses and for 1.4 and 0.35. The energy rebuilt from the clocks gives $e_2 = -2.784$ |
-| The energy the waves carry at the second order, equal masses (general relativity: $-0.104$) | 5.C The near zone in the motion only | ❌ $+8.73$ |
-| | 5.3 | ✅ $-0.104$. Each of its seven pieces comes from the model's own parts and matches general relativity's, to 2 parts in 10,000 or better |
-| A neutron-star binary from 10 Hz to the innermost stable orbit (general relativity: 8,151.2 orbits) | 5.B | ❌ 8,144.4 |
-| | 5.C | ❌ 8,141.9 |
-| | 5.3 | ✅ 8,151.2 |
+Each column is a model, in the order this part tried them. Model 5.B is model 5.2 taken to the second order beyond
+Newton, with space near the bodies built from the flow alone, so the rows at that order are under 5.B, 5.C and 5.3.
+The details of each result are in the last column.
+
+| Test | 5.A | 5.1 | 5.2 | 5.B | 5.C | 5.3 | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A wave passing through the plane | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | Agrees with general relativity to about 10⁻⁵ of the wave's own effect. Every model holds the wave this way |
+| A wave travelling across the plane | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | As a flow of flat space (5.A), light is out by up to half of the wave's effect. With space curved, which every later model has, it agrees to about 10⁻⁵ |
+| Where waves come from: space's own wave equation | not run | ✅ | ✅ | ✅ | ✅ | ✅ | It gives the quadrupole formula, and the source, summed over all space, is right to 10⁻⁶. Half of the wave comes from the stress in the field |
+| A light body round a heavy one, losing energy | not run | ✅ | not run | not run | not run | not run | Within 0.6% in energy and 1.3% in radius, which is the size of the first order beyond Newton |
+| The Hulse–Taylor pulsar's period shortening (measured: 0.9983 ± 0.0016 of general relativity's rate) | not run | ✅ | ✅ | not run | not run | not run | 5.1: 1.0000 ± 0.0001, with the motion and the reaction both general relativity's own equations, so this tests the simulation. 5.2: 1.00002, with the reaction from the carried field |
+| The carried waves far away, and their pull at the bodies | not run | not run | ✅ | ✅ | ✅ | ✅ | The waves give the quadrupole formula to 1 part in 10,000 for wide orbits. The pull takes away what the waves carry off, to 1 part in a million for the pulsar. 5.B, 5.C and 5.3 carry the same field |
+| The waves' next order: the odd harmonics, the main wave's correction and the tail | not run | not run | ✅ | ✅ | ✅ | ✅ | Each matches general relativity's. The tail, which comes from the flowing space, is within 8 parts in 10,000 |
+| How fast an inspiral speeds up, at the first order beyond Newton (general relativity: $1 - 2.899x$) | not run | ❌ | ✅ | ✅ | ✅ | ✅ | 5.1: $1 + 1.497x$. 5.2: $1 - 2.903x$ |
+| The orbits from 830 km apart to 210 km (general relativity: 11,048.4 to 11,050.3) | not run | ❌ | ✅ | ✅ | ✅ | ✅ | 5.1: 10,794.4. 5.2: 11,052.4 |
+| Does the carried field hold the part of space the flow does not make? | not run | not run | not run | not run | ✅ | ✅ | Near the bodies it matches general relativity's missing part, to about 1 part in 10,000 |
+| The field's pull at the second order, found by integrating over the field | not run | not run | not run | not run | ✅ | ✅ | What general relativity needs, to 1 part in 10⁷ |
+| A circle's energy at the second order, $e_2$ for equal masses (general relativity: $-2.784$) | not run | not run | not run | ❌ | ✅ | ✅ | 5.B: $-2.112$, which is Wilson and Mathews' approximation. 5.C and 5.3: $-2.784$ |
+| The turning of an orbit of eccentricity 0.3, its part at the second order (general relativity: 7.12706) | not run | not run | not run | ❌ | ✅ | ✅ | 5.B: 6.80144. 5.C and 5.3: 7.12706 |
+| Each body's clock on a circle at the second order, solved from bodies shrunk to points (general relativity: $-1.04395$ for equal masses) | not run | not run | not run | ❌ | ✅ | ✅ | 5.B: $-0.79199$, Wilson and Mathews' to 1 part in 10,000 or better, which confirms that 5.B is their approximation. 5.C and 5.3: $-1.04394$. The same holds for masses of 1.4 and 0.35 |
+| The energy the waves carry at the second order, its term in $x^2$ for equal masses (general relativity: $-0.104$) | not run | not run | not run | not run | ❌ | ✅ | 5.C: $+8.73$. 5.3: $-0.104$, with each of its seven pieces matching general relativity's to 2 parts in 10,000 or better |
+| A neutron-star binary from 10 Hz to the innermost stable orbit (general relativity: 8,151.2 orbits) | not run | not run | not run | ❌ | ❌ | ✅ | 5.B: 8,144.4. 5.C: 8,141.9. 5.3: 8,151.2 |
 
 So a binary in the model sends out general relativity's waves, and loses energy to them at general relativity's
 rate, to the second order beyond Newton. At each order the model's parts are general relativity's in another form,
