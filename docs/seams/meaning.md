@@ -4,6 +4,7 @@
     - Read as a flow of space, a seam between two black bodies is a sheet where space appears. The amount depends on where the seam is put, and nothing measurable depends on it.
     - No conservation law is broken at a seam.
     - A seam is a fold in the flow's time, where the model hands over from one body's observers to the other's.
+    - At a seam, the stretch of space across the flow turns with the flow, so the shape of space changes there. The change is the length contraction between rulers falling on the two sides, and nothing that a single instrument measures changes.
     - The geometry of seams is well known in mathematics under other names. Its use for a flow of space round several bodies was not found elsewhere.
 
 ## Space made at the seam
@@ -74,6 +75,107 @@ This answers the question the [Hollow Sphere](../part2/hollow-sphere.md) left op
 boundary comes from or goes: it is the flow's account of a change of observers, and it has no effect that could be
 measured.
 
+## The shape of space at a seam
+
+In [Curved Space](../part2/curved-space.md#space-stretched-across-the-flow), model 2.2 stretches space across the
+flow, by $u^2/c^2$, and leaves it unchanged along the flow. At a seam the flow changes direction. On each side of the
+seam, space flows towards that side's body. Its speed is the escape speed from both bodies together, which is the same
+on both sides, so the stretch is the same size on both sides. What changes is its direction. The stretch turns with
+the flow, and so the shape of space changes at the seam.
+
+![Two equal bodies at rest, with the seam drawn as a dashed line half way between them and the flow's paths running in to each body. Small circles of space are drawn as ellipses, each stretched across the flow and not along it: blue on the left body's side of the seam, red on the right body's side, and both on the seam itself. Three places on the seam are ringed, and a line joins each to an enlargement on the right. Between the bodies the two flows are 180 degrees apart and the two ellipses are the same. Half a D out along the seam the flows are 101 degrees apart and the ellipses cross at a wide angle. 2 D out the flows are 43 degrees apart and the ellipses are closer. Each enlargement also shows the circle in flat space, dashed, and the larger circle that a ruler held still measures, in grey](../part2/images/seamstretch.svg)
+
+*Small circles of space either side of a seam between two equal bodies, each stretched across the flow on its own side, much exaggerated. Lines join three places on the seam to their enlargements. Between the bodies the shape is the same on both sides, and about half a D out it differs most.*
+
+How much the stretch turns depends on the place on the seam. On the line through the bodies, half way between them,
+the two flows point in opposite directions. The stretch is across the flow whichever way the flow runs, so there the
+shape of space is the same on both sides. Further out along the seam, the two flows turn towards each other. They are
+at right angles about 0.6 $D$ from the line through the bodies, 43° apart at 2 $D$, and 28° apart at 4 $D$. The angle
+closes slowly, and at 64 $D$ the flows are still 6° apart.
+
+Across the seam, a length changes by at most $(u^2/2c^2)\sin\theta$ of itself, where $\theta$ is the angle between the two
+flows. Lengths in one direction get longer, and lengths at right angles to them get shorter by the same amount, so a
+volume is the same on both sides. Round two solar masses 200,000 km apart, the change is largest about 77,000 km from
+the line through the bodies, where the flows are 114° apart. There a length changes by up to 2.1 parts in 100,000. A
+stretch of space that is a kilometre long by one side's measure is up to 2 cm longer or shorter by the other side's,
+depending on which way it points.
+
+The change can't be measured. Each side's space comes from the time kept by clocks falling with that side's flow
+([Deriving Curved Space](../part2/deriving-curved-space.md#changing-the-clocks)). It is the space that rulers falling
+with those clocks would measure. Compared with a ruler held still, they see a ring of markers held still squashed
+along their own motion, by special relativity's length contraction. At the seam, the rulers on the two sides fall in
+different directions, so they see the ring squashed along different lines. Where they fall in opposite directions,
+between the bodies, they see the same shape. A rod held still at the seam has one length, the one that a ruler held
+still beside it measures, and both sides' descriptions give that length. They also agree on everything else that a
+single instrument records, such as a clock's reading or the time light takes to go somewhere and back.
+
+This is the fold in time again, seen in lengths. Each side's space is measured within that side's moments, and at the
+seam the two sides' moments meet at an angle, along the crease. Observers who disagree about which events happen at
+the same time also disagree about how far apart things are at that time
+([Clocks and Coordinates](../explanatory-notes/clocks-and-coordinates.md#what-does-and-does-not-depend-on-the-choice)).
+At the seam the model hands over from clocks falling towards one body to clocks falling towards the other, and the
+shape of space changes with them.
+
+??? derivation "The shape of space on the two sides of a seam"
+    On each side of the seam, model 2.2's space is
+
+    $$
+    \gamma_L = \Big(1 + \frac{u^2}{c^2}\Big)\delta - \frac{\mathbf u_L\,\mathbf u_L}{c^2}, \qquad
+    \gamma_R = \Big(1 + \frac{u^2}{c^2}\Big)\delta - \frac{\mathbf u_R\,\mathbf u_R}{c^2}
+    $$
+
+    Here $\mathbf u_L$ is the flow on the left body's side and $\mathbf u_R$ is the flow on the right body's side.
+    Both have the escape speed from the two bodies together, $u$, with $u^2 = 2\Phi$. The first term is the space that
+    rulers held still measure, stretched by $u^2/c^2$ in every direction. The second term takes that stretch away
+    along the flow. In lengths it is $u^2/2c^2$, which is special relativity's length contraction at the flow's speed,
+    to this order.
+
+    Turning $\mathbf u_L$ through the angle $\theta$ between the two flows gives $\mathbf u_R$, and the same turn takes
+    $\gamma_L$ to $\gamma_R$. So the two sides' shapes are one shape, turned, and they hold the same volume. Their
+    difference is
+
+    $$
+    \gamma_R - \gamma_L = \frac{\mathbf u_L\,\mathbf u_L - \mathbf u_R\,\mathbf u_R}{c^2}
+    = -\frac{\mathbf w\,\Delta\mathbf u + \Delta\mathbf u\,\mathbf w}{c^2}
+    $$
+
+    where $\mathbf w = (\mathbf u_L + \mathbf u_R)/2$ is the average of the two flows and
+    $\Delta\mathbf u = \mathbf u_R - \mathbf u_L$ is the jump in the flow. The two sides' $S$ are equal all along the
+    seam, so their difference changes only across it, and $\Delta\mathbf u$ points straight across the seam. The two
+    flows have the same speed, so $\mathbf w$ is at right angles to $\Delta\mathbf u$, and runs along the seam.
+
+    In the two directions at 45° to the seam, half way between $\mathbf w$ and $\Delta\mathbf u$, the difference is
+    $-|\mathbf w|\,|\Delta\mathbf u|/c^2$ one way and $+|\mathbf w|\,|\Delta\mathbf u|/c^2$ the other. At right angles
+    to both flows it is 0. Since $|\mathbf w| = u\cos(\theta/2)$ and $|\Delta\mathbf u| = 2u\sin(\theta/2)$,
+
+    $$
+    |\mathbf w|\,|\Delta\mathbf u| = u^2\sin\theta
+    $$
+
+    This is a change in the squares of lengths, so a length changes by half of it. The most a length changes, as a
+    share of itself, is
+
+    $$
+    \frac{u^2}{2c^2}\sin\theta = \frac{\Phi}{c^2}\sin\theta
+    $$
+
+    Between the bodies $\theta = 180°$, and nothing changes. For a given speed the change is largest where the flows
+    are at right angles. The flow is faster nearer the bodies, so round two equal bodies the largest change is a
+    little nearer the line through them, where the flows are 114° apart.
+
+    The two shapes belong to two sets of moments. On each side the flow's time is $T = t + S/c^2$, with that side's
+    $S$. On the seam the two sides' $S$ are equal, so their moments meet there, but they slope differently:
+
+    $$
+    \nabla(T_R - T_L) = \frac{\nabla(S_R - S_L)}{c^2} = -\frac{\Delta\mathbf u}{c^2}
+    $$
+
+    In special relativity, the moments of observers moving at a velocity $\mathbf v$ relative to others are tilted in
+    just this way, $t' = t - \mathbf v\cdot\mathbf x/c^2$ to this order. Rulers falling on the two sides of the seam
+    pass each other at $\Delta\mathbf u$. So the change from one side's moments to the other's is special relativity's
+    change of simultaneity between those rulers, and the change in the shape of space is the length contraction that
+    comes with it.
+
 ## Seams elsewhere
 
 The seam's geometry is familiar in several fields, under other names. [References](../references/references.md) has
@@ -115,4 +217,4 @@ not found in that literature.
     - [Prior Work](../references/prior-work.md): what is known about folds like this in general relativity.
     - [References](../references/references.md): the sources on the cut locus, weighted Voronoi diagrams and crossing streams.
 
-*The code: studies/seam_space.py (space made at the seam).*
+*The code: studies/seam_space.py (space made at the seam, and the shape of space either side of it).*

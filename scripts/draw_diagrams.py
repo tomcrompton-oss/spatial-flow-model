@@ -2280,6 +2280,132 @@ def seamfold():
   return W, H + 10, shapes
 
 
+def seamstretch():
+  """the shape of space either side of a seam (docs/seams/meaning.md): two equal bodies at rest, the seam half way
+  between them, and Part 2's curved space, each small circle of space stretched across the flow on its side of the
+  seam and not along it (much exaggerated, as in stretched); on the seam both sides' are drawn. three places on the
+  seam are enlarged on the right, each joined by a line to where it is: the circle in flat space (dashed), as a ruler
+  held still measures it (grey), and as each side's flow measures it, which is the held-still circle squashed back
+  along that flow. the flow is engine/two_centre.py's exact one, as in studies/seam_space.py; the paths are
+  studies/three_waves.py's, each kept on its own side of the seam"""
+  sys.path.insert(0, ROOT)
+  import numpy as np
+  from engine.flow import Body, SpecialFlowCalculator
+  from engine.constants import MS
+  W, H = 960, 616
+  calc = SpecialFlowCalculator([Body(MS, -1e8, 0.0), Body(MS, 1e8, 0.0)], 2)
+  flow = lambda x, y, side: calc.flow(np.array([x*2e8, y*2e8]), side)     #x, y in D = 200,000 km; side 0 left, 1 right
+  S, left, top = 128, 40, 72
+  xlo, xhi, ylo, yhi = -1.6, 1.6, -0.95, 2.25
+  P = lambda x, y: (left + S*(x - xlo), top + S*(yhi - y))
+  inside = lambda x, y, m=0.0: xlo + m < x < xhi - m and ylo + m < y < yhi - m
+  shapes = [text(W/2, 32, 'The shape of space either side of a seam', 'ink', 1.05, anchor='middle'),
+            rect(left, top, S*(xhi - xlo), S*(yhi - ylo), colour='faint')]
+
+  #the flow, faint: each body's paths, from the body out to the seam or the edge
+  for mirror, bx in ((1, -0.5), (-1, 0.5)):
+    for path in _streamPaths(28, rmax=3.2):
+      pts = []
+      for x, y in path:
+        if x >= 0:                                            #the left body's path has reached the seam
+          break
+        pts.append((mirror*x, y))
+      runs, run = [], []
+      for x, y in pts:
+        if inside(x, y):
+          run.append(P(x, y))
+        elif run:
+          runs.append(run)
+          run = []
+      runs.append(run)
+      for r in runs:
+        if len(r) < 2:
+          continue
+        thin = [r[0]]
+        for q in r[1:-1]:
+          if math.hypot(q[0] - thin[-1][0], q[1] - thin[-1][1]) >= 1.5:
+            thin.append(q)
+        shapes += poly(thin + [r[-1]], 'faint', 0.75)
+      for a, b in zip(pts[1:], pts):                          #an arrowhead, pointing in towards the body
+        if math.hypot(a[0] - bx, a[1]) > 0.8 >= math.hypot(b[0] - bx, b[1]) and inside(a[0], a[1], 0.12):
+          shapes.append(arrow(P(*a), P(*b), 'faint', 0.9))
+          break
+  shapes += [line(P(0, ylo), P(0, yhi), 'ink', dash=True, width=1.2),
+             text(P(0, yhi)[0], top - 7, 'the seam', 'ink', 0.8, anchor='middle')]
+
+  def oval(cx, cy, u, along, across, colour, width):
+    """a small circle of space as a flow measures it: unchanged along u (the flow, y up), stretched across it"""
+    a = math.atan2(-u[1], u[0])
+    return poly([(cx + along*math.cos(t)*math.cos(a) - across*math.sin(t)*math.sin(a),
+                  cy + along*math.cos(t)*math.sin(a) + across*math.sin(t)*math.cos(a))
+                 for t in [2*math.pi*k/48 for k in range(49)]], colour, width)
+
+  #small circles of space, each stretched across the flow on its side of the seam; on the seam, both
+  phi = lambda x, y: 1/math.hypot(x + 0.5, y) + 1/math.hypot(x - 0.5, y)
+  grid = [(0.25*i, 0.25*j) for i in range(-6, 7) for j in range(-3, 9)]
+  grid = [(x, y) for x, y in grid if min(math.hypot(x + 0.5, y), math.hypot(x - 0.5, y)) > 0.2]
+  deepest = max(phi(x, y) for x, y in grid)
+  r0 = 6.0
+  for x, y in grid:
+    opposite = x == 0 and float(flow(x, y, 0) @ flow(x, y, 1)) < -0.9999*float(flow(x, y, 0) @ flow(x, y, 0))
+    for side in ((0,) if x < 0 else (1,) if x > 0 else (0, 1)):
+      shapes += oval(*P(x, y), flow(x, y, side), r0, r0*(1 + 1.1*phi(x, y)/deepest), 'u' if side == 0 else 'v',
+                     2.6 if opposite and side == 0 else 1.2)      #where the two are the same, the left one shows round it
+  for bx in (-0.5, 0.5):
+    shapes += [ellipse(*P(bx, 0), 8, 8, 'sun', 0, 'sun'), ellipse(*P(bx, 0), 2, 2, 'ink')]
+
+  #three places on the seam, each ringed and joined by a line to its enlargement on the right
+  R, s, kx = 34, 0.45, 590
+  big = R*(1 + s)
+  for y, ky, where, verdict in ((2.0, 120, '2 D out along the seam.', 'the shapes differ less than at half a D.'),
+                                (0.5, 280, 'Half a D out along the seam.', 'the shapes are about as different as they get.'),
+                                (0.0, 440, 'At the middle, between the bodies.', 'the shape is the same on both sides.')):
+    eL, eR = (u/np.linalg.norm(u) for u in (flow(0.0, y, 0), flow(0.0, y, 1)))
+    theta = math.degrees(math.acos(max(-1.0, min(1.0, float(eL @ eR)))))
+    px, py = P(0.0, y)
+    end = (kx - big - 5, ky)
+    d = math.hypot(end[0] - px, end[1] - py)
+    start = (px + 16*(end[0] - px)/d, py + 16*(end[1] - py)/d)
+    shapes += [line(start, end, 'bg', width=3.0), line(start, end, 'ink', width=0.9)]
+    shapes += poly(circle_points(px, py, 16, 0, 2*math.pi, 48), 'ink', 0.9)
+    shapes += poly(circle_points(kx, ky, R, 0, 2*math.pi, 72), 'faint', 1.0, dash=True)
+    shapes += poly(circle_points(kx, ky, big, 0, 2*math.pi, 72), 'faint', 1.3)
+    same = theta > 179.9
+    shapes += oval(kx, ky, eL, R, big, 'u', 3.0 if same else 1.5)
+    shapes += oval(kx, ky, eR, R, big, 'v', 1.2 if same else 1.5)
+    for e, colour in ((eL, 'u'), (eR, 'v')):
+      shapes.append(arrow((kx, ky), (kx + 0.86*big*e[0], ky - 0.86*big*e[1]), colour, 1.4))
+    if same:
+      arc, at = [(kx + 11*math.cos(t), ky + 11*math.sin(t)) for t in np.linspace(math.pi, 2*math.pi, 30)], (kx, ky - 16)
+    else:
+      lo, hi = sorted((math.atan2(-eL[1], eL[0]), math.atan2(-eR[1], eR[0])))
+      if hi - lo > math.pi:
+        lo, hi = hi, lo + 2*math.pi
+      mid = (lo + hi)/2
+      arc = [(kx + 11*math.cos(t), ky + 11*math.sin(t)) for t in np.linspace(lo, hi, 30)]
+      reach = 22 if theta > 70 else big + 14
+      at = (kx + reach*math.cos(mid), ky + reach*math.sin(mid) + 4)
+    shapes += poly(arc, 'ink', 0.8) + [text(at[0], at[1], '%.0f°' % theta, 'ink', 0.72, anchor='middle')]
+    tx = kx + big + 22
+    for k, words in enumerate((where, 'The flows are %.0f° apart, so' % theta, verdict)):
+      shapes.append(text(tx, ky - 14 + 18*k, words, 'ink', 0.8))
+
+  y = 528
+  shapes += poly(circle_points(56, y - 5, 9, 0, 2*math.pi, 36), 'faint', 1.0, dash=True)
+  shapes += poly(circle_points(250, y - 5, 9, 0, 2*math.pi, 36), 'faint', 1.3)
+  shapes += [text(72, y, 'the circle in flat space', 'ink', 0.78),
+             text(266, y, 'as a ruler held still measures it, the same on both sides', 'ink', 0.78),
+             line((612, y - 5), (636, y - 5), 'u', width=1.6), text(644, y, 'the left side of the seam', 'ink', 0.78),
+             line((782, y - 5), (806, y - 5), 'v', width=1.6), text(814, y, 'the right side of the seam', 'ink', 0.78),
+             text(W/2, 562, 'Each small circle of space is stretched across the flow on its side of the seam, much exaggerated. '
+                  "On the seam, both sides' circles are drawn.", 'ink', 0.78, anchor='middle'),
+             text(W/2, 582, "On each side, the shape is the held-still circle squashed along that side's flow. This is the "
+                  'length contraction seen by rulers falling with the flow.', 'ink', 0.78, anchor='middle'),
+             text(W/2, 602, 'In the enlargements the stretch is drawn the same size at all three places. In truth it is weaker '
+                  'further out.', 'faint', 0.72, anchor='middle')]
+  return W, H, shapes
+
+
 
 def spinswirl():
   """a spinning body's flow in the many-body model: Part 1's inflow, plus a swirl from the body's rotating matter,
@@ -2980,9 +3106,10 @@ def onewave():
   return W, H, shapes
 
 
-def _streamPaths(count=24, share=0.02):
+def _streamPaths(count=24, share=0.02, rmax=2.6):
   """paths of the left body's stream round two equal bodies half a D either side of the middle, in the plane through
-  both, as lists of (x, y) in D (studies/three_waves.py); the right body's stream is their mirror image"""
+  both, as lists of (x, y) in D (studies/three_waves.py), out to rmax from the middle; the right body's stream is
+  their mirror image"""
   import numpy as np
   sys.path.insert(0, ROOT)
   sys.path.insert(0, os.path.join(ROOT, 'studies'))
@@ -2991,7 +3118,7 @@ def _streamPaths(count=24, share=0.02):
   M = np.array([1.0, 1.0])
   ang = (np.arange(count) + 0.5)*2*math.pi/count
   n = np.stack([np.cos(ang), np.sin(ang), np.zeros(count)], axis=1)
-  st = tw.trace(P, M, 0, n, rmax=2.6, share=share, hist=True)
+  st = tw.trace(P, M, 0, n, rmax=rmax, share=share, hist=True)
   X = np.array([h[0] for h in st['hist']])
   return [[(-0.5 + tw.R0*math.cos(a), tw.R0*math.sin(a))] + [(X[i, k, 0], X[i, k, 1]) for i in range(len(X))]
           for k, a in enumerate(ang)]
@@ -3138,6 +3265,8 @@ FOLDER = {'seamkinds': PART2, 'seamclosed': PART2, 'wavering': PART5, 'wavedirec
 
 DIAGRAMS['groundclock'] = groundclock
 FOLDER['groundclock'] = PART1
+DIAGRAMS['seamstretch'] = seamstretch
+FOLDER['seamstretch'] = PART2
 
 for _name, _make in (('gravitywell', gravitywell), ('gravitycurves', gravitycurves), ('lightclock', lightclock), ('orderscale', orderscale),
                      ('moments', moments), ('flowreading', flowreading), ('convergence', convergence)):
