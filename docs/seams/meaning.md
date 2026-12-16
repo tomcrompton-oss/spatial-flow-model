@@ -4,7 +4,7 @@
     - Read as a flow of space, a seam between two black bodies is a sheet where space appears. The amount depends on where the seam is put, and nothing measurable depends on it.
     - No conservation law is broken at a seam.
     - A seam is a fold in the flow's time, where the model hands over from one body's observers to the other's.
-    - At a seam, the stretch of space across the flow turns with the flow, so the shape of space changes there. The change is the length contraction between rulers falling on the two sides, and nothing that a single instrument measures changes.
+    - At a seam, the stretch of space across the flow turns with the flow, so the shape of space changes there. The change is the length contraction between rulers falling on the two sides, and nothing that a single instrument measures changes. Without the stretch, rulers held still would see the seam.
     - The geometry of seams is well known in mathematics under other names. Its use for a flow of space round several bodies was not found elsewhere.
 
 ## Space made at the seam
@@ -116,6 +116,18 @@ the same time also disagree about how far apart things are at that time
 At the seam the model hands over from clocks falling towards one body to clocks falling towards the other, and the
 shape of space changes with them.
 
+The stretch is what keeps the seam from being seen. At a seam only the flow's direction changes, so a seam goes
+unnoticed only if nothing measurable depends on which way the flow points. With the stretch, nothing does. A ruler
+held still measures every length stretched by $u^2/2c^2$, whichever way it points, on both sides of the seam. In flat
+flowing space, a ruler held still measures lengths along the flow stretched by $u^2/2c^2$, and lengths across the flow
+not stretched at all. What it measures would then change at a seam, and the seam could be seen.
+[Curved Space](../part2/curved-space.md#lunar-laser-ranging-again) shows this in its lunar laser ranging. When the
+Moon is on the Sun's side of the seam between the Earth's region and the Sun's, the flow there points at the Sun, so
+it runs across the laser's path unless the Moon is in the Sun's direction. In flat flowing space the range then comes
+out up to 40 cm short. On the Earth's side the flow points at the Earth, along the path, and the range is right. With
+space stretched, the range is general relativity's at every angle. So the spacetime is smooth at a seam, as
+[A fold in time](#a-fold-in-time) says, only once space is stretched.
+
 ??? derivation "The shape of space on the two sides of a seam"
     On each side of the seam, model 2.2's space is
 
@@ -176,6 +188,12 @@ shape of space changes with them.
     change of simultaneity between those rulers, and the change in the shape of space is the length contraction that
     comes with it.
 
+    With flat space instead, $\gamma_L = \gamma_R = \delta$. The space that rulers held still measure is then
+    $\delta + \mathbf u\,\mathbf u/c^2$ on each side, stretched along the flow only. Across the seam it changes by
+    $(\mathbf u_R\,\mathbf u_R - \mathbf u_L\,\mathbf u_L)/c^2$, which is the change above with its sign reversed. With
+    the stretch, the change belongs to the rulers falling with the flow, as length contraction. With flat space, it
+    belongs to the rulers held still, which are the same rulers whichever side's flow describes them.
+
 ## Seams elsewhere
 
 The seam's geometry is familiar in several fields, under other names. [References](../references/references.md) has
@@ -217,4 +235,5 @@ not found in that literature.
     - [Prior Work](../references/prior-work.md): what is known about folds like this in general relativity.
     - [References](../references/references.md): the sources on the cut locus, weighted Voronoi diagrams and crossing streams.
 
-*The code: studies/seam_space.py (space made at the seam, and the shape of space either side of it).*
+*The code: studies/seam_space.py (space made at the seam, and the shape of space either side of it),
+studies/lapse_two_bodies.py (the lunar range in flat and in stretched space).*
