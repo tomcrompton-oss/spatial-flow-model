@@ -98,6 +98,11 @@ $R = r\sqrt{1 + r_s/r}$. Then $dR/dr = 1$ to this order, and space is $dR^2 + R^
 coordinate $R$. That is why Part 1, which used flat space, is unchanged. With two or more bodies, no relabelling makes
 the stretch go away: there, it is a real curvature, and it carries the bodies' effects on each other.
 
+Flat space round one body allows any stretch across the flow, and none along it. That is half of a second way to the
+same space, from inside the model. [What a Seam Means](../seams/meaning.md#the-stretch-that-a-seam-needs) adds the
+other half, the requirement that a seam can't be seen. The two together give this stretch without general
+relativity's description of several bodies.
+
 *The first post-Newtonian metric of bodies at rest is the standard one: see, for example, C. M. Will, Theory and
 Experiment in Gravitational Physics (2nd edition, 2018).*
 

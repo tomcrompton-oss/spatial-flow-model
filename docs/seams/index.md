@@ -73,7 +73,7 @@ crosses the line between the bodies.*
 | [Crossing a Seam](crossing.md) | What happens to light and matter that cross a seam, with the rule and without it |
 | [What Makes a Seam](conditions.md) | The conditions a seam must meet, the same rule on boundaries that are not seams, and seams as other observers would draw them |
 | [A White Body Beside a Black Body](white-and-black.md) | A seam that space flows through, where the two regions' clocks cannot be made to agree |
-| [What a Seam Means](meaning.md) | Whether space is made at a seam, what the seam is, what is known elsewhere, and what is still open |
+| [What a Seam Means](meaning.md) | Whether space is made at a seam, what the seam is, the shape of space either side of it and the stretch it needs, what is known elsewhere, and what is still open |
 
 ## In brief
 
@@ -91,5 +91,6 @@ crosses the line between the bodies.*
 | A white body beside a black one? | Space flows through their seam and slides along it. The two regions' clocks disagree there by milliseconds, and no seam can make them agree. Paths still match general relativity's, and times do once the static time is carried across. With the bodies moving, carrying general relativity's time across keeps light as near general relativity's as for two black bodies |
 | In other frames? | The seam moves with bodies that carry their space. Observers arriving from one direction put seams elsewhere, even round one body |
 | What is it? | A fold in the flow's time, where it hands over from one body's observers to the other's. The space it appears to make is bookkeeping, and no conservation law is broken |
+| What does it need of space? | Space stretched across the flow, as model 2.2 stretches it. Without the stretch, rulers held still would see the seam. With Part 1's flat space round one body, that requirement fixes the stretch, without taking it from general relativity |
 
 *The code: studies/seam_sweep.py (the player on this page). Each page of this section lists its own.*

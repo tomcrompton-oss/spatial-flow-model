@@ -75,6 +75,10 @@ slower, by a quarter of $u^2/c^2$), and space stretched across the flow by $u^2/
 its direction which way, and nothing else goes in. (A mass moving among several bodies needs one further
 small correction to the flow, which [The Flow Corrected](corrected-flow.md) adds.)
 
+It also follows from inside the model, without general relativity's description of several bodies.
+[What a Seam Means](../seams/meaning.md#the-stretch-that-a-seam-needs) shows that it is the only stretch set by the
+flow that keeps one body's space flat, as Part 1 needs, and lets the seam between two bodies' regions go unseen.
+
 "The first order beyond Newton" has a size. Newton's gravity is what general relativity gives when everything moves slowly and gravity is weak. The corrections to it come in steps, each smaller than the last by about $v^2/c^2$. For the Earth going round the Sun, that is 1 part in 10⁸. The first order beyond Newton is the first of those steps.
 
 For a single body, this curved space is flat space in other coordinates. Part 1 is unchanged: every result there

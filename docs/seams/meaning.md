@@ -5,6 +5,7 @@
     - No conservation law is broken at a seam.
     - A seam is a fold in the flow's time, where the model hands over from one body's observers to the other's.
     - At a seam, the stretch of space across the flow turns with the flow, so the shape of space changes there. The change is the length contraction between rulers falling on the two sides, and nothing that a single instrument measures changes. Without the stretch, rulers held still would see the seam.
+    - Part 1, with the requirement that rulers held still can't see a seam, fixes the stretch. It gives model 2.2's curved space exactly, without taking it from general relativity.
     - The geometry of seams is well known in mathematics under other names. Its use for a flow of space round several bodies was not found elsewhere.
 
 ## Space made at the seam
@@ -194,6 +195,107 @@ space stretched, the range is general relativity's at every angle. So the spacet
     the stretch, the change belongs to the rulers falling with the flow, as length contraction. With flat space, it
     belongs to the rulers held still, which are the same rulers whichever side's flow describes them.
 
+## The stretch that a seam needs
+
+Part 2 took the stretch from general relativity. [Deriving Curved Space](../part2/deriving-curved-space.md) starts
+from general relativity's description of bodies at rest, and measures its time by clocks falling with the flow. The
+seam gives the same stretch from inside the model. It needs only Part 1, and the requirement that a seam can't be
+seen.
+
+Suppose only that the shape of space at each place is set by the flow there, by its speed and its direction. To the
+first order beyond Newton, the flow can then stretch space along itself by one amount and across itself by another,
+each a fixed number times $u^2/c^2$. Two requirements fix the two numbers.
+
+The first comes from Part 1, where space round one body is flat. Round one body the flow runs straight in. A stretch
+across the flow then only changes how the distance from the body is counted, and space stays flat, as
+[Deriving Curved Space](../part2/deriving-curved-space.md#one-body-flat-after-all) shows for model 2.2's stretch. A
+stretch along the flow would curve space. So space isn't stretched along the flow.
+
+The second comes from the seam. Rulers falling with the flow see a ruler held still squashed along the flow, by
+special relativity's length contraction, which is $u^2/2c^2$ at the flow's speed. So a ruler held still measures a
+length along the flow $u^2/2c^2$ longer than the falling rulers' space gives it, and a length across the flow the
+same. At a seam only the flow's direction changes. For the seam to go unseen, what a ruler held still measures must
+not depend on which way the flow points. The falling rulers' space has to make up the difference, so lengths across
+the flow have to be stretched by $u^2/2c^2$ more than lengths along it.
+
+Together, the two requirements give a stretch across the flow of $u^2/2c^2$ in lengths, which is $u^2/c^2$ in their
+squares, and none along it. That is model 2.2's space exactly. A ruler held still then measures every length
+stretched by $u^2/2c^2$, which is $\Phi/c^2$, whichever way it points. That is general relativity's space round
+bodies at rest, to the same order, and here it comes out of the model rather than going in. So model 2.2's space
+needs nothing from general relativity beyond Part 1's single body. Flat space, model 2.1, meets the first requirement
+and fails the second. Light past Jupiter and lunar laser ranging then test the stretch, rather than choose it.
+
+The simulation's own models bear this out. On the seam between two solar masses 200,000 km apart, model 2.2 gives
+the same length for a ruler held still from either side's description, to within 5 parts in 10¹⁰. That is the next
+order beyond the model: with the masses a quarter as large it falls by 16. In flat space the two sides' descriptions
+differ by up to 2.1 parts in 100,000.
+
+??? derivation "The stretch from Part 1 and the seam"
+    To the first order beyond Newton, space set by the flow $\mathbf u$ where it is can only be
+
+    $$
+    \gamma = \delta + \frac{a\,u^2\,\delta + (b - a)\,\mathbf u\,\mathbf u}{c^2}
+    $$
+
+    for two fixed numbers $a$ and $b$. In the squares of lengths it is stretched across the flow by $a\,u^2/c^2$, and
+    along the flow by $b\,u^2/c^2$. A term in $\Phi$ is a term in $u^2$, because the flow has the escape speed,
+    $u^2 = 2\Phi$.
+
+    **Part 1.** Round one body of mass $M$ the flow runs straight in, with $u^2 = 2GM/r$, so
+
+    $$
+    \gamma = \Big(1 + \frac{2b\,GM}{c^2 r}\Big)dr^2 + \Big(1 + \frac{2a\,GM}{c^2 r}\Big)r^2\,d\Omega^2
+    $$
+
+    Measure the distance from the body by the circumference instead, $R = r\sqrt{1 + 2a\,GM/(c^2 r)}$, which is
+    $r + a\,GM/c^2$ to this order. Then $dR = dr$ to this order, and
+
+    $$
+    \gamma = \Big(1 + \frac{2b\,GM}{c^2 R}\Big)dR^2 + R^2\,d\Omega^2
+    $$
+
+    This is flat only if $b = 0$. Its curvature, worked out in full, is proportional to $b$, and any $a$ is allowed.
+
+    **The seam.** With clocks moving with the flow slowed only by their speed, the spacetime is
+
+    $$
+    ds^2 = -c^2\,dT^2 + \gamma_{ij}\,(dx^i - u^i\,dT)(dx^j - u^j\,dT)
+    $$
+
+    Rulers held still measure space with $h_{ij} = g_{ij} - g_{0i}\,g_{0j}/g_{00}$. Here
+    $g_{00} = -(c^2 - \gamma_{ij}u^iu^j)$ and $g_{0i} = -\gamma_{ij}u^j$, so to this order
+
+    $$
+    h = \gamma + \frac{\mathbf u\,\mathbf u}{c^2}
+      = \delta + \frac{a\,u^2\,\delta + (b - a + 1)\,\mathbf u\,\mathbf u}{c^2}
+    $$
+
+    The added $\mathbf u\,\mathbf u/c^2$ is the length contraction between rulers held still and rulers falling with
+    the flow. At a seam $u^2$ is the same on both sides, and only the direction of $\mathbf u$ changes. Both sides
+    describe the same rulers held still, so $h$ must be the same on both sides, which needs $b - a + 1 = 0$.
+
+    **Together**, $b = 0$ and $a = 1$:
+
+    $$
+    \gamma = \Big(1 + \frac{u^2}{c^2}\Big)\delta - \frac{\mathbf u\,\mathbf u}{c^2},
+    \qquad
+    h = \Big(1 + \frac{2\Phi}{c^2}\Big)\delta
+    $$
+
+    The first is model 2.2's space. The second is general relativity's space round bodies at rest, to the first
+    order beyond Newton ([Deriving Curved Space](../part2/deriving-curved-space.md#general-relativity-for-bodies-at-rest)).
+
+    With $a = 1$, Part 1 also fixes how fast one body's flow is, to the next order. Part 1's flow has the escape speed
+    at the distance measured by the circumference, so
+
+    $$
+    u^2 = \frac{2GM}{R} = \frac{2\Phi}{\sqrt{1 + 2\Phi/c^2}} \approx 2\Phi\Big(1 - \frac{\Phi}{c^2}\Big)
+    $$
+
+    That is the slowing that Deriving Curved Space takes from general relativity. With several bodies, how the
+    slowing combines their potentials is not fixed this way. It depends only on the flow's speed, which is the same on
+    both sides of a seam.
+
 ## Seams elsewhere
 
 The seam's geometry is familiar in several fields, under other names. [References](../references/references.md) has
@@ -236,4 +338,5 @@ not found in that literature.
     - [References](../references/references.md): the sources on the cut locus, weighted Voronoi diagrams and crossing streams.
 
 *The code: studies/seam_space.py (space made at the seam, and the shape of space either side of it),
-studies/lapse_two_bodies.py (the lunar range in flat and in stretched space).*
+studies/lapse_two_bodies.py (the lunar range in flat and in stretched space), studies/seam_stretch.py (the stretch that
+a seam needs, exactly and in the simulation's models).*
