@@ -61,25 +61,27 @@ where the simulation puts it.
 ## How far can it be moved?
 
 All the way. The constant can take any value between two limits, and the limits are the two bodies themselves. The
-player below runs through the whole range for two equal bodies. Its clock is the constant, as a percentage of its
-range, and nothing in it moves in time.
+slider in the view below covers the whole range for two equal bodies. It sets the constant, as a percentage of its
+range.
 
-<iframe src="../../viewer/index.html?player&run=../runs/seamSweep/equal.full.json" width="100%" height="560" loading="lazy" title="The seam swept from one body to the other, two equal bodies"></iframe>
+<iframe src="../../viewer/seams.html?player&equal" width="100%" height="600" loading="lazy" title="The seam moved from one body to the other, two equal bodies"></iframe>
 
-*Two equal bodies. The flow (arrows) and its seam (dashed) for every value of the constant. At 0 the seam is a single
-line behind the left body. Up to 24 it is a closed curve round the left body with a tail behind it. From 24 to 76 it
-is an open curve between the bodies, and at 50 it is the simulation's seam. Above 76 it closes round the right body.
-The pink dot marks where the seam crosses the line between the bodies.*
-[Open full screen](../../viewer/index.html?run=../runs/seamSweep/equal.full.json){ target=_blank }
+*Two equal bodies. The flow (arrows) and its seam (dashed) for the value of the constant that the slider sets. At 0
+the seam is a single line behind the left body. Up to 24 it is a closed curve round the left body with a tail behind
+it. From 24 to 76 it is an open curve between the bodies, and at 50 it is the simulation's seam. Above 76 it closes
+round the right body. The pink dot marks where the seam crosses the line between the bodies.*
+[Open full screen](../../viewer/seams.html?equal){ target=_blank }
 
-With unequal bodies the stages are the same, but they are no longer evenly placed. Here the left body has ten times
-the mass of the right one:
+With unequal bodies the stages are the same, but they are no longer evenly placed. In the view below, a second slider
+sets the right body's mass, from a tenth of the left body's up to the same. It starts at a tenth:
 
-<iframe src="../../viewer/index.html?player&run=../runs/seamSweep/tenToOne.full.json" width="100%" height="560" loading="lazy" title="The seam swept from one body to the other, one body ten times the other"></iframe>
+<iframe src="../../viewer/seams.html?player&ratio=0.1" width="100%" height="600" loading="lazy" title="The seam moved from one body to the other, with the right body's mass chosen"></iframe>
 
-*A body of ten solar masses (left) and one of one solar mass (right). The seam is closed round the heavy body up to
-43, open from there to 94, and closed round the light body above that. The simulation's seam is at 81.*
-[Open full screen](../../viewer/index.html?run=../runs/seamSweep/tenToOne.full.json){ target=_blank }
+*The left body has ten times the mass of the right one to start with. The seam is then closed round the heavy body up
+to 43, open from there to 94, and closed round the light body above that. The simulation's seam is at 81. As the
+right body's mass rises to the left's, these values move to 24, 76 and 50, and the text below the picture gives them
+for the masses chosen. While the seam is at the simulation's, it stays there as the mass changes.*
+[Open full screen](../../viewer/seams.html?ratio=0.1){ target=_blank }
 
 The four diagrams below pick out the stages for two equal bodies, as the seam is moved from the middle towards the
 left body.
@@ -142,7 +144,7 @@ for comparison. Each box is 3.2 times the distance between the bodies across.*
 A closed seam is not the whole seam. Outside it the flow is the other body's everywhere. That body's paths pass the
 enclosed body on both sides and meet again on the line behind it. Where they meet, the flow's part across the line
 changes sign. So the line from the back of the closed seam outwards is a second seam, which this section calls the
-*tail*. The players above show the flow pointing away from it on both sides.
+*tail*. The views above show the flow pointing away from it on both sides.
 
 The tail meets every condition for a seam. The other body's $S$ is the same on both sides of it, by symmetry, so the
 two times agree. The flow leaves it on both sides. And it reaches neither body. It needs the same crossing rule,
@@ -299,10 +301,11 @@ body's flow close to the near body, which is the case measured above. No run has
 with a particle.
 
 *(The tail is in the simulation's exact flow for two bodies. The flow built from tables, which is used for three or
-more bodies, does not have it, and neither does the viewer's own drawing of a seam. The players on this page draw
-the tail from the study's own lines.)*
+more bodies, does not have it, and neither does the viewer's own drawing of a seam. The views on this page that move
+the seam draw the tail themselves, on the line where the other body's paths meet.)*
 
 *The code: studies/seam_unit_lapse.py (the flow corrected), studies/streams_carrier.py (the 42 m and the grid),
 studies/seam_rules.py (placement), studies/seam_smallest.py (how far the seam can be moved, and a body in the other
-body's flow), studies/seam_sweep.py (the players that sweep the seam), studies/seam_players.py (the placement
-player).*
+body's flow), web/seams.html (the views that move the seam, which follow each body's paths themselves),
+studies/seam_sweep.py (the values at which the seam closes, which those views give), studies/seam_players.py (the
+placement player).*

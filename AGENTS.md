@@ -39,7 +39,7 @@ before running it, because a few studies take an hour or more.
 | `engine/` | The physics, and only the physics: bodies, the flow of space, spacetimes, and the steps that move particles and light. |
 | `studies/` | Experiments. Each sets up a case, runs one or more models, compares them with general relativity, and writes a run folder under `logs/`. |
 | `tests/` | The regression tests. |
-| `web/` | The viewer: static HTML and JavaScript, with no build step. It comes in three forms, the player (embedded in pages), the explorer (the player full screen, with every display option) and the studio. `web/waves.html` is a separate page. |
+| `web/` | The viewer: static HTML and JavaScript, with no build step. It comes in three forms, the player (embedded in pages), the explorer (the player full screen, with every display option) and the studio. `web/waves.html` and `web/seams.html` are separate pages. |
 | `scripts/` | The studio's server, the diagram drawer, and the tools that publish and check runs. |
 | `docs/` | The website's pages, its diagrams, and the published runs in `docs/runs/`. |
 | `notes/` | Old drafts and review notes. They are not part of the website. |

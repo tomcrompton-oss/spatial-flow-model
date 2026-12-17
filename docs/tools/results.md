@@ -44,8 +44,6 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | The extra lunar range by the Moon's angle from the Sun | [Curved Space](../part2/curved-space.md) | `multi_body_pn.py` | [explorer](../../viewer/index.html?run=../runs/multiBodyPN/multiBody_lunar.full.json){ target=_blank } |
 | Lunar range: flat space, curved space and general relativity | [Curved Space](../part2/curved-space.md) | `lapse_two_bodies.py` | [explorer](../../viewer/index.html?run=../runs/lapseTwoBodies/lapseTwoBodies_lunar.full.json){ target=_blank } |
 | Paths among three bodies in the potential flow | [Multiple Bodies](../part2/multiple-bodies.md) | `three_bodies.py` | [explorer](../../viewer/index.html?run=../runs/threeBodies/threeBodies.full.json){ target=_blank } |
-| The seam swept from one body to the other, two equal bodies | [Where a Seam Can Be](../seams/where.md) | `seam_sweep.py` | [explorer](../../viewer/index.html?run=../runs/seamSweep/equal.full.json){ target=_blank } |
-| The seam swept from one body to the other, one body ten times the other | [Where a Seam Can Be](../seams/where.md) | `seam_sweep.py` | [explorer](../../viewer/index.html?run=../runs/seamSweep/tenToOne.full.json){ target=_blank } |
 | Light crossing the seam | [Crossing a Seam](../seams/crossing.md) | `seam_players.py` | [explorer](../../viewer/index.html?run=../runs/seams/crossing.full.json){ target=_blank } |
 | Light crossing seams in different places | [Where a Seam Can Be](../seams/where.md) | `seam_players.py` | [explorer](../../viewer/index.html?run=../runs/seams/placement.full.json){ target=_blank } |
 | An orbit round both bodies, crossing the seam | [Crossing a Seam](../seams/crossing.md) | `seam_players.py` | [explorer](../../viewer/index.html?run=../runs/seams/orbit.full.json){ target=_blank } |
@@ -111,6 +109,8 @@ earlier versions of the code, so their numbers may differ from the pages'.
 
 | Run | Study | Open |
 | --- | --- | --- |
+| The seam swept from one body to the other, two equal bodies. The seam pages now move the seam with a slider instead | `seam_sweep.py` | [explorer](../../viewer/index.html?run=../runs/seamSweep/equal.full.json){ target=_blank } |
+| The seam swept from one body to the other, one body ten times the other. The seam pages now move the seam with a slider instead | `seam_sweep.py` | [explorer](../../viewer/index.html?run=../runs/seamSweep/tenToOne.full.json){ target=_blank } |
 | Light crossing a flow with swirl, by the procedure | `special_flow.py` | [explorer](../../viewer/index.html?run=../runs/specialFlow/special_regions.full.json){ target=_blank } |
 | A wave sweeping across the plane, with its front | `grav_wave_across.py` | [explorer](../../viewer/index.html?run=../runs/gravWaveAcross/gravWaveAcross.full.json){ target=_blank } |
 | Thirty falls towards two holes, under Newton's gravity | `two_body_falls.py` | [explorer](../../viewer/index.html?run=../runs/twoBodyFalls/twoBodyFalls.full.json){ target=_blank } |

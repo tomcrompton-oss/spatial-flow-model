@@ -1,6 +1,8 @@
 """
 the seam swept from one body to the other, as a player: the flow round two bodies at rest, and its seam, for every
-value of the constant between the two bodies' S (docs/seams/where.md). the seam is the curve where S_0 - S_1 = a.
+value of the constant between the two bodies' S. the seam pages now move the seam with web/seams.html, which gives
+this study's table (below); the players are still published, in docs/runs/seamSweep. the seam is the curve where
+S_0 - S_1 = a.
 a runs from -L_0 (L_0: body 1's S at body 0) to +L_1 (body 0's S at body 1), and the player's clock is the constant
 as a percentage of that range:
 
@@ -17,10 +19,19 @@ the flow is engine/two_centre.py's (exact for two bodies), in flat space: its di
 point is in, and its speed the escape speed sqrt(2GM_0/r_0 + 2GM_1/r_1). the seam is found by bisection along rays out
 of the body it is nearer to (studies/seam_smallest.py seamRadius), so nothing here depends on a step
 
+the table (SWEEP_TABLE=1, in place of the players): for web/seams.html, the page whose sliders move the seam and
+change the right body's mass. for each mass its slider can take, from 0.1 to 1 of the left body's in steps of 0.05,
+the constant below which the seam is closed round the left body, the simulation's seam, and the constant above which
+it is closed round the right body, each as a percentage of the constant's range. a seam is closed round a body while
+the constant is below S_near - S_far far behind that body, found at 100 D and 1,000 D and the rest taken to go as
+1/sqrt(distance), as studies/seam_smallest.py does. the exact flow, so no step
+
 settings (environment variables, or KEY=value arguments):
   SWEEP_FRAMES   how many values of the constant (101)
-  SWEEP_FOLDER   where the logs go (logs/seamSweep/seamSweep_<datetime>)
+  SWEEP_FOLDER   where the logs go (logs/seamSweep/seamSweep_<datetime>, or seamTable_<datetime> for the table)
+  SWEEP_TABLE    1 for the table instead of the players (0)
 run: python3 studies/seam_sweep.py     (a minute or two; then python3 scripts/publish_run.py logs/seamSweep/<run> seamSweep)
+     python3 studies/seam_sweep.py SWEEP_TABLE=1     (a second or two)
 """
 import math
 import os
@@ -48,6 +59,7 @@ EVERY = 2                     #the flow is kept at every EVERY-th value of the c
 CLEAR = 0.045                 #no arrows closer to a body than this many D
 PAIRS = {'equal': (1.0, 1.0, 'two equal bodies'),
          'tenToOne': (10.0, 1.0, 'a body of ten solar masses (left) and one of one solar mass (right)')}
+SHARES = [round(0.1 + 0.05*k, 2) for k in range(19)]   #the table: the right body's mass over the left's, as web/seams.html's slider
 
 
 class Side:
@@ -175,7 +187,42 @@ def sweep(folder, name, left, right, words):
           ' nearest frame of %d)' % (words, lo, hi, 100*fEngine, 100*leftCloses, 100*rightCloses, FRAMES))
 
 
+def closing(side):
+  """S_near - S_far far behind the near body: the seam is a closed curve round the near body for any constant below it.
+  from 100 D and 1,000 D, the rest going as 1/sqrt(distance), as studies/seam_smallest.py limits"""
+  far = [ss.difference(side.field, (-R*D, 1e-6*R*D)) for R in (100.0, 1000.0)]
+  return far[1] + (far[1] - far[0])/(math.sqrt(10) - 1)
+
+
+def table(folder):
+  """the table web/seams.html uses: for each mass of the right body, where the seam closes round each body and where
+  the simulation's seam is, as percentages of the constant's range"""
+  lines = ['Where the seam closes, for web/seams.html: the left body has mass 1 and the right body the share of it given.'
+           ' The constant is S_left - S_right, as a percentage of its range from -L (no region for the left body) to +L'
+           ' (none for the right), with L the integral of the escape speed along the line between the bodies. Below'
+           ' the first column the seam is a closed curve round the left body, and above the last it is one round the'
+           ' right body. The middle column is the simulation\'s seam, through the point where the two pulls cancel. The'
+           ' exact flow (engine/two_centre.py); the limits far behind each body from 100 D and 1,000 D, the rest going'
+           ' as 1/sqrt(distance).', '',
+           '  right body\'s mass   left closes below   the simulation\'s seam   right closes above      L (m^2/s)']
+  for share in SHARES:
+    direct, turned = Side(1.0, share, False), Side(share, 1.0, True)
+    lo, hi = -direct.Lnear, direct.Lfar
+    pct = lambda a: 100*(a - lo)/(hi - lo)
+    lines.append('  %17.2f   %17.4f   %21.4f   %18.4f   %.6e' % (share, pct(closing(direct)), pct(direct.engine),
+                                                               pct(-closing(turned)), direct.Lnear))
+  with open(os.path.join(folder, 'summary.log'), 'w') as f:
+    f.write('\n'.join(lines) + '\n')
+  print('\n'.join(lines))
+  print('written to', folder)
+
+
 def main():
+  if os.environ.get('SWEEP_TABLE', '0') == '1':
+    folder = os.environ.get('SWEEP_FOLDER') or os.path.join(LOG_DIR, 'seamSweep', 'seamTable_' + datetime.now().strftime('%Y-%m-%d_%H-%M-%S'))
+    os.makedirs(folder, exist_ok=True)
+    table(folder)
+    return
   folder = os.environ.get('SWEEP_FOLDER') or os.path.join(LOG_DIR, 'seamSweep', 'seamSweep_' + datetime.now().strftime('%Y-%m-%d_%H-%M-%S'))
   os.makedirs(folder, exist_ok=True)
   summary = ['The seam swept from one body to the other: %d values of the constant, the flow at every %d-th of them on a grid of %d by %d points'

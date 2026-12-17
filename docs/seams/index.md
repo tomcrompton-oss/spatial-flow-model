@@ -52,18 +52,19 @@ somewhere it must reverse, all at once. A flow with no swirl and the right speed
 
 ## The seam in one picture
 
-The player below shows every seam that two equal bodies can have. Nothing in it moves in time. Its clock runs through
-the one free choice in the flow, a constant added to one body's $S$, and each moment is a different flow for the same
-two bodies. The seam starts as a single line behind the left body, opens into a closed curve round it, swings out
-into an open curve between the bodies, and then closes round the right body.
+The view below shows every seam that two equal bodies can have. Its slider runs through the one free choice in the
+flow, a constant added to one body's $S$, and each position of the slider is a different flow for the same two
+bodies. As the slider moves from 0 to 100, the seam starts as a single line behind the left body, opens into a closed
+curve round it, swings out into an open curve between the bodies, and then closes round the right body.
 [Where a Seam Can Be](where.md) explains each stage.
 
-<iframe src="../viewer/index.html?player&run=../runs/seamSweep/equal.full.json" width="100%" height="560" loading="lazy" title="The seam swept from one body to the other"></iframe>
+<iframe src="../viewer/seams.html?player&equal" width="100%" height="600" loading="lazy" title="The seam moved from one body to the other, two equal bodies"></iframe>
 
-*The flow round two equal bodies (arrows) and its seam (dashed), for every position of the seam. The player's clock
-runs from 0 to 100: it is the constant as a percentage of its range, not a time. The pink dot marks where the seam
-crosses the line between the bodies.*
-[Open full screen](../viewer/index.html?run=../runs/seamSweep/equal.full.json){ target=_blank }
+*The flow round two equal bodies (arrows) and its seam (dashed), with each body's region shaded. The slider is the
+constant as a percentage of its range. Moving the seam turns the arrows that it passes, but it does not change their
+length, because the flow's speed is the escape speed whichever body it runs to. The pink dot marks where the seam
+crosses the line between the bodies, and the button puts the seam back where the simulation has it.*
+[Open full screen](../viewer/seams.html?equal){ target=_blank }
 
 ## What this section covers
 
@@ -95,4 +96,6 @@ crosses the line between the bodies.*
 | What does it need of space? | Space stretched across the flow, as model 2.2 stretches it. Without the stretch, rulers held still would see the seam. With Part 1's flat space round one body, that requirement fixes the stretch, without taking it from general relativity |
 | Is the flow physical? | It is a real velocity, of falling clocks past rulers held still, but which falling clocks stand for space is a choice. Its speed, and its swirl round a spinning body, are physical. Its direction and its seams belong to the choice of clocks |
 
-*The code: studies/seam_sweep.py (the player on this page). Each page of this section lists its own.*
+*The code: web/seams.html (the view on this page, which follows each body's paths itself), and
+studies/seam_sweep.py (the values at which the seam closes, which the view gives). Each page of this section lists
+its own.*
