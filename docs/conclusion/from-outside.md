@@ -103,7 +103,9 @@ flat space, model 2.1, passes every Newtonian test and fails at the next order:
   410 microarcseconds while every Newtonian test passed.
 
 Curving space (step 2.2) is what the ball law needs for balls moving through the flow. With it the constraint holds
-to within 9 parts in 10¹⁰. It isn't a fix brought in from elsewhere.
+to within 9 parts in 10¹⁰. It isn't a fix brought in from elsewhere. It also follows from inside the model, from
+Part 1's flat space round one body and the requirement that a seam can't be seen
+([What a Seam Means](../seams/meaning.md#the-stretch-that-a-seam-needs)).
 
 The scorecard has one failure left after that. With space curved, a fast mass passing two bodies still ends 9 km
 from general relativity's path. [The Flow Corrected](../part2/corrected-flow.md) finds the cause: round two bodies,
@@ -120,8 +122,8 @@ last statement is argued and not checked, as the table below says.
 | 1.2: motion through the flow is special relativity | special relativity | **No.** This is the premise: the equivalence principle, the local physics the flow picture assumes. |
 | 1.2: clocks slowed only by their speed through space | the picture | **Yes. Argued.** If space's own observers fall freely, their acceleration, the slope of the clocks' rate, is zero, so the rate is the same everywhere and can be set to 1. It is the premise "moving with the flow is free fall". |
 | 2.1: no swirl | Newton's $g$ | **Yes, at Newton's order. Argued.** Free fall keeps swirl at zero if it starts at zero (Kelvin's theorem), so space at rest far away stays free of it. Beyond Newton's order that is no longer true: moving and spinning matter give the flow a small swirl (steps 3.3 and 4.2). Einstein's momentum constraint then limits it. In empty flat space the swirl must have no curl of its own. |
-| 2.1: the seams between the bodies' regions, and the rule for crossing them | a choice | **Nothing to derive.** A seam is where the model hands over from the clocks falling towards one body to the clocks falling towards another. That is a choice of how time is kept, and it leaves the spacetime as it is. The crossing rule is what the change of clocks does to a moving thing's momentum ([What a Seam Means](../seams/meaning.md)). |
-| 2.2: curved space | Einstein's Hamiltonian constraint | **Partly checked.** Curved space is what the ball law needs for balls moving through the flow: the $w^iw^jR_{ij}$ that flat space gets wrong. The model's curved space was taken from general relativity's metric. It was not solved for from the ball law. One part of the law, the Hamiltonian constraint, is checked (`studies/constraints.py`). The other parts are not. |
+| 2.1: the seams between the bodies' regions, and the rule for crossing them | a choice | **Nothing to derive.** A seam is where the model hands over from the clocks falling towards one body to the clocks falling towards another. That is a choice of how time is kept. With space curved as in step 2.2 it leaves the spacetime as it is, and with flat space it doesn't. The crossing rule is what the change of clocks does to a moving thing's momentum ([What a Seam Means](../seams/meaning.md)). |
+| 2.2: curved space | Einstein's Hamiltonian constraint | **Yes. Checked.** Space set by the flow can be stretched along the flow and across it. Part 1's flat space round one body allows no stretch along it, and a seam that rulers held still can't see needs a stretch across it of $u^2/c^2$. That is step 2.2's space, which was first taken from general relativity's metric ([What a Seam Means](../seams/meaning.md#the-stretch-that-a-seam-needs), `studies/seam_stretch.py`). Curved space is also what the ball law needs for balls moving through the flow: the $w^iw^jR_{ij}$ that flat space gets wrong. One part of that law, the Hamiltonian constraint, is checked (`studies/constraints.py`). The other parts are not. |
 | 2.3: the flow's correction, which keeps clocks moving with space on time | general relativity's first post-Newtonian metric for bodies at rest | **Partly checked.** Given that metric, the correction follows from the premise alone: it is what makes a clock moving with space keep the time ([The Flow Corrected](../part2/corrected-flow.md#the-correction)). The metric was taken from general relativity. It has two terms at this order in its clocks' rate, the square of the potential and the term $\psi$. A study checks that the first is what the ball law asks for between the bodies, and that the second comes from each body's own field (`studies/field_from_bodies.py`, below). No study solves the ball law for the correction itself. It is the second of step 3.3's corrections, for bodies at rest. |
 | 3.1: a moving body carries its space | a change of frame | **Yes. Argued.** A body moving steadily is a body at rest seen from a moving frame. |
 | 3.2: Bernoulli's equation with no constant | Hamilton–Jacobi | **Yes. Checked** (`studies/ball_law.py`). It is the first integral of free fall for a flow with no swirl, and no constant is space at rest far away. $\Phi$ isn't an input: it is the flow's head, and its Poisson equation is the ball law. |
@@ -204,7 +206,8 @@ python3 studies/constraints.py
 
 *The code: studies/ball_law.py (the ball law with flat space), studies/constraints.py (Einstein's constraint, with
 flat space and with curved space), studies/field_from_bodies.py (a body's own field, moving and among others),
-studies/lapse_two_bodies.py (light past Jupiter), studies/corrected_flow.py (the fast mass passing two bodies).*
+studies/lapse_two_bodies.py (light past Jupiter), studies/corrected_flow.py (the fast mass passing two bodies),
+studies/seam_stretch.py (the stretch that a seam needs).*
 
 !!! example "Going further"
     - [References: where the model's rules come from](../references/references.md#where-the-models-rules-come-from): the sources for each rule.

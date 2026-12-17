@@ -34,6 +34,9 @@ a moving planet, or two stars round their orbit.
 in [Part 2](../part2/two-body-problem.md): the flows of two bodies cannot simply be added either. Eight models were
 tried and dropped before one worked. The one that worked has a flow with no swirl, space stretched across the flow,
 and small corrections when the bodies move, and each of those was taken from general relativity's own equations.
+The stretch also follows from inside the model, from Part 1 and the seams
+([What a Seam Means](../seams/meaning.md#the-stretch-that-a-seam-needs)), but the corrections still come from general
+relativity.
 [What Comes From Outside](from-outside.md) is plain about this: Einstein's equation has to be put in, as one law
 about falling space. That page is also the hardest on the site, which says something.
 

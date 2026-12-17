@@ -17,7 +17,7 @@ letters in place of numbers, such as 2.A, and are listed in [The Discarded Model
 | 1.3 | Spinning body | a spinning body's space twists as it flows | Hamilton and Lisle's river model of a rotating hole | light and orbits as exact Kerr, in the equatorial plane |
 | **2. Bodies at rest** | | | | |
 | 2.1 | Potential flow | for several bodies, a flow with no swirl, its speed the escape speed from them all; seams crossed keeping energy and momentum along the seam | Newton's $g$: only a flow with no swirl falls at $g$ | Newton's gravity and clocks for several bodies at rest |
-| 2.2 | Curved space | space stretched across the flow by $u^2/c^2$ | Einstein's Hamiltonian constraint, with clocks slowed only by their speed | lunar ranging's Sun term, light past Jupiter, with the bodies at rest |
+| 2.2 | Curved space | space stretched across the flow by $u^2/c^2$ | Einstein's Hamiltonian constraint, with clocks slowed only by their speed; also Part 1's flat space for one body, with seams that can't be seen | lunar ranging's Sun term, light past Jupiter, with the bodies at rest |
 | 2.3 | The flow corrected | a correction of a few parts in 100,000 to the flow, built up along each flow line | clocks moving with space must keep the time, to the first order beyond Newton | a fast mass passing two bodies at rest |
 | **3. Bodies on given paths** | | | | |
 | 3.1 | Carried space | a moving body carries its space, not just the pattern of its flow | a steady motion is only a change of frame | Newton's gravity and clocks round a moving body |
@@ -75,7 +75,9 @@ Space](../part2/deriving-curved-space.md)). Space is stretched across the flow b
 $\gamma = \delta + (u^2\delta - \mathbf u\mathbf u)/c^2$. It is what general relativity gives for bodies at rest,
 with time kept by clocks falling with space, and it is what Einstein's Hamiltonian constraint asks of a flow with no
 swirl: with flat space that constraint fails by 13% typically and up to 82% between two bodies; with this space it
-holds to within 9 parts in 10¹⁰. Lunar ranging and light past Jupiter, with the bodies at rest, then pass.
+holds to within 9 parts in 10¹⁰. It also follows from inside the model. It is the only stretch set by the flow that
+keeps one body's space flat, as in Part 1, and lets a seam go unseen
+([What a Seam Means](../seams/meaning.md#the-stretch-that-a-seam-needs)). Lunar ranging and light past Jupiter, with the bodies at rest, then pass.
 
 **2.3 The flow corrected** ([The Flow Corrected](../part2/corrected-flow.md)). The flow is $-\nabla W/(1 + 2\Phi/c^2)$
 with $W = S + \chi/c^2$, where $\chi$ is built up along each flow line from its body:
