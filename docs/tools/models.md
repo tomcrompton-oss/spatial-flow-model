@@ -169,6 +169,7 @@ wave's flow at each place and time.
 | If Space Were Both | `unified_fluid.py` |
 | Two Flows at Once, and its pages | `flow_superposition.py`, `three_waves.py` |
 | One Time or Many | `light_two_rays.py`, `eccentric_light.py` |
+| Where Relativity Changes Clocks | `seam_clocks.py` |
 | Two Checks on Every Model | `conserved_quantities.py`, `flow_gravity.py` |
 
 Studies that compare several models name them in a `MODELS` list at the top, and build each with a `spacetime(model)`
