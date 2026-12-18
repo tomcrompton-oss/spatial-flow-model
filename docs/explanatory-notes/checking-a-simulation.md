@@ -44,7 +44,7 @@ same case twice, the second time with every step half as long, and compare.
   small enough that it no longer matters.
 - **If they differ**, the step is still affecting the answer, and the difference shows by how much.
 
-Two results from [Where a Seam Can Be](../seams/where.md#a-body-in-the-other-bodys-flow) show both outcomes, and
+Two results from [Where a Seam Can Be](../seams/where.md#with-the-flow-corrected) show both outcomes, and
 how they are read.
 
 | What was measured | At the step | At half the step | What that says |
@@ -56,7 +56,7 @@ The second row is as useful as the first. It shows that the two descriptions agr
 can tell, which was the point of the test.
 
 Some runs fail the check, and then no number is quoted. The orbit round a white body and a black body in
-[A White Body Beside a Black Body](../seams/white-and-black.md#particles) changes by a large fraction when the step
+[One Time or Many](../rabbit-holes/one-time-or-many.md#particles) changes by a large fraction when the step
 is halved, and the page says so and gives no figure.
 
 **Estimating the answer at no step at all.** If the method's order is known, two runs can be combined to estimate

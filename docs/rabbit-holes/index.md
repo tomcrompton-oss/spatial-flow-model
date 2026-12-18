@@ -91,7 +91,9 @@ These pages answer questions that the main text does not need to ask.
   and nothing measurable changes: light follows general relativity's path in either stream, and with both kept no
   space is made at the seam. It is a group of eight pages, which also cover the wave's length, three bodies, how
   the waves compare with seams, and what they might mean.
-- **[One Time or Many](one-time-or-many.md)** *Dead end.* What goes wrong at a moving seam when the two sides' times don't agree.
+- **[One Time or Many](one-time-or-many.md)** *Lookout.* Seams where the two sides' times disagree: at a moving seam,
+  where an earlier model turned light past Jupiter a fifth of a second of arc too far, and between a white body and a
+  black body, even at rest. Carrying a time that every region shares across the seam puts both right.
 - **[Where Relativity Changes Clocks](changing-clocks.md)** *Lookout.* The change of clocks at a seam is one that physics makes
   in several familiar places. Among them are a moving observer's clocks, the Earth's time and the solar system's, and
   the two potentials of a magnetic monopole.

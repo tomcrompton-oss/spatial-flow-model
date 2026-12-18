@@ -81,7 +81,7 @@ Some spacetimes give each region its own time, set from one time that every regi
 `FreeFallPN` do. Made with `commonClock=True`, their seams are crossed in another way
 (`MetricCalculator.crossClock`). The particle keeps its place, the shared time, and its energy and momentum in that
 time. Only the way they are written changes, from one region's time to the other's
-([A White Body Beside a Black Body](../seams/white-and-black.md#in-motion)).
+([One Time or Many](../rabbit-holes/one-time-or-many.md#carrying-one-time-across)).
 
 ### SpecialFlowCalculator: the flow model
 

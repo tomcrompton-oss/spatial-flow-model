@@ -165,7 +165,8 @@ What the traveller's clock reads, and when each signal arrives, doesn't depend o
 The white hole's time never reaches the moment when the traveller's clock reads 1951.1 s, although the traveller's own
 clock does reach it, so the white hole's time cannot show what happens to the traveller after that.
 
-A white hole beside a black hole is tried in [A White Body Beside a Black Body](../seams/white-and-black.md). There
+A white hole beside a black hole is tried in
+[One Time or Many](../rabbit-holes/one-time-or-many.md#a-white-body-beside-a-black-body). There
 the two bodies' times cannot be made to agree where their regions meet, and paths still come out the same.
 
 *The code: studies/white_holes.py (the fall and the flashes, checked against exact general relativity in the white

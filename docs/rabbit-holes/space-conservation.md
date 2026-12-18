@@ -1,7 +1,7 @@
 # What Is Kept for Space
 
 !!! open-passage "Open passage"
-    The flow treated as a fluid, to see what is kept. It does not change the model, but two of its results may be worth coming back to: space loses volume at a rate tied to its curvature, and no density of space survives a move of the seam.
+    The flow treated as a fluid, to see what is kept. It does not change the model, but two of its results may be worth coming back to: space loses volume at a rate tied to its curvature, and no density of space survives a move of the seam. [Two Streams](waves-streams.md#no-space-is-made-at-the-seam) has since settled the second: with each body's flow kept everywhere as a stream, no space is made at the seam, and no density has to agree across it.
 
 !!! abstract "Key points"
     - The volume of space is not kept. More flows into any fixed region than flows out, except at a seam, where space appears.
@@ -506,6 +506,9 @@ exactly the curvature that general relativity gives to space there.
 can be added that makes space behave like a perfectly ordinary dust, but any multiple of it does as well, space
 made at a seam can be given any density, and for unequal bodies the two sides of the seam cannot be matched. That
 is one more sign that the flow is a description and not a substance.
+[Two Streams](waves-streams.md#no-space-is-made-at-the-seam) has since settled the matter. With each body's flow kept
+over the whole of space as a stream, each stream's amount is kept straight through the seam, so no space is made
+there and no density has to be matched across it.
 
 ## What was not done
 
