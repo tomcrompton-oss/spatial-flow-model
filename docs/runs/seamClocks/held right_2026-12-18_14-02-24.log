@@ -1,0 +1,7 @@
+bodies: 2
+body 1: mass 2.783774e+30 kg (1.4 MS)  x -9.187890e+04 m  y 0.000000e+00 m  black
+body 2: mass 2.783774e+30 kg (1.4 MS)  x 9.187890e+04 m  y 0.000000e+00 m  black
+flow direction: down zero-energy paths from the nearest body (no curl; seam where the regions meet), exact two-body solution in elliptic coordinates
+a clock held still 18.4 km right of the middle of the gap, round two planets of 1.4 solar masses each, 12 km in radius, 183.8 km apart, with the seam in the middle
+it moves through its space at 0.2931 c, so it runs at 0.956092 of the global time's rate
+backgrounds: seamClocks_marks.backgrounds.json
