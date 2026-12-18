@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the Seam Can Be</title>
+<style>
+  :root {
+    --page: #f4f3ef; --surface: #fbfbf9; --ink: #1f1f1d; --ink2: #5c5b56; --muted: #8a8983; --grid: #e2e1dc;
+    --axis: #b9b8b0; --accent: #2a78d6; --left: #e3ebf6; --right: #f6eadc; --marker: #d64c7a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #1b1b1a; --surface: #232321; --ink: #ecebe6; --ink2: #b5b3ab; --muted: #8f8d86; --grid: #333330;
+      --axis: #55534d; --accent: #5b9ce8; --left: #23303d; --right: #3a3025; --marker: #e5709a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 13px/1.45 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  #app { max-width: 1000px; margin: 0 auto; padding: 10px 12px 16px; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  #plot { display: block; width: 100%; height: auto; border: 1px solid var(--grid); border-radius: 4px; background: var(--surface); }
+  #controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 10px 0 6px; }
+  #controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); }
+  #controls input[type=range] { accent-color: var(--accent); width: 200px; }
+  #controls output { color: var(--ink); min-width: 3.2em; font-variant-numeric: tabular-nums; }
+  #controls button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 4px; padding: 2px 9px; cursor: pointer; }
+  #caption { color: var(--ink); margin: 6px 0; min-height: 4.4em; }
+  #notes { color: var(--ink2); margin: 8px 0 0; }
+  #notes p { margin: 0 0 6px; }
+  body.player h1, body.player #notes { display: none; }
+  body.player #app { padding: 4px 6px 6px; }
+  body.player #plot { margin: 0 auto; }
+  body.equal #massControl { display: none; }
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>Where the Seam Can Be: the flow round two bodies, with its seam put anywhere</h1>
+  <canvas id="plot" width="800" height="500" role="img" aria-label="The flow round two bodies, drawn as arrows, with the seam as a dashed line"></canvas>
+  <div id="controls">
+    <label>Where the seam is <input id="seam" type="range" min="0" max="100" step="0.1" value="50"><output id="seamOut"></output></label>
+    <button id="simulation" type="button">The simulation’s seam</button>
+    <label id="massControl">Right body’s mass <input id="ratio" type="range" min="0.1" max="1" step="0.05" value="1"><output id="ratioOut"></output></label>
+    <label><input id="regions" type="checkbox" checked> Shade each body’s region</label>
+  </div>
+  <div id="caption"></div>
+  <div id="notes">
+    <p>The picture is a slice through two bodies at rest. Each body has its own stream, which is the set of paths that
+       fall from rest far away into it, through the pull of both bodies. At any place the flow follows one stream or
+       the other, and the seam is the curve on which it changes from one to the other.</p>
+    <p>The flow follows the left body’s stream wherever the left body’s S, less the right body’s, is below a
+       constant, and the slider sets that constant. It is given as a percentage of its whole range. At 0 the left body
+       has no region, and at 100 the right body has none. The pink dot is where the seam crosses the line between the
+       bodies. Along that line, S is the flow’s speed added up from a body, and the dot sits the slider’s share of the
+       way from the left body, measured in S rather than in distance. The button puts the seam where the simulation
+       has it, through the place between the bodies where the two pulls cancel, and it stays there if the right
+       body’s mass is then changed.</p>
+    <p>The arrows show the flow. Its speed at any place is the speed needed to escape from both bodies, whichever
+       stream it follows. So moving the seam turns the arrows that it passes, but it does not change their length.</p>
+    <p>When the seam is closed round one body, the other body’s paths pass that body on both sides and meet on the
+       line behind it. The flow’s part across the line changes sign there, so that line is a seam too, and it is drawn
+       as the tail. Just below the value at which a closed seam opens, the closed curve is larger than the picture.</p>
+    <p>The paths are followed here, in the browser, in the same way as in the picture of the two waves: 420 paths for
+       each stream, each by a fourth-order Runge–Kutta step of 0.01 in S. The values at which the seam closes round
+       each body, which the caption gives, come from studies/seam_sweep.py, which uses the simulation’s exact flow
+       for two bodies. Each body is drawn as a small disc.</p>
+  </div>
+</div>
+<script>
+'use strict';
+/* two bodies at rest, at (-0.5, 0) and (0.5, 0) in units of the distance between them, with GM = 1 for the left body
+   and GM = the right body's share for the right. each body's stream is the set of zero-energy paths into it through
+   the pull of both bodies, traced outwards from the body in the variable S as web/waves.html traces them
+   (|grad S|^2 = 2U, and dS = 2U dt along a path). each stream is drawn into the picture triangle by triangle, and
+   each pixel keeps the smallest S of the stream's sheets there, with the direction of that sheet's path.
+
+   the flow at a pixel is the left body's stream where S_0 - S_1 < a, and the right body's elsewhere. its direction
+   is back down that stream's path, and its speed is the escape speed sqrt(2U), which is the same whichever stream it
+   follows: so the arrows keep their length as the seam moves, and only turn. each arrow is worked out at its own
+   place, from its own region, and nothing is averaged across the seam. a runs from -L to L, where L is the escape
+   speed added up along the line from one body to the other, and the slider is a as a percentage of that range. on
+   that line S_0 is the same sum from the left body, so the seam crosses it where that sum is the slider's share of L */
+const W = 800, H = 500, XMIN = -2.0, YMAX = 1.25, PIX = 4.0 / W;
+const BODY_X = [-0.5, 0.5], R0 = 0.01, DISC = 0.02, DS = 0.01, RAYS = 420, MAXROWS = 1400, XLIM = 2.6, YLIM = 1.8;
+const SPACING = 0.125, CLEAR = 0.045, DASH = [6, 4];
+/* where the seam closes, from studies/seam_sweep.py SWEEP_TABLE=1 (logs/seamSweep/seamTable_2026-12-18_10-24-35), on
+   the simulation's exact flow: for the right body's mass from 0.1 to 1 of the left's, the percentage below which the
+   seam is a closed curve round the left body, the simulation's seam, and the percentage above which it is a closed
+   curve round the right body */
+const CLOSES = [
+  [0.10, 43.4206, 80.9462, 93.9144], [0.15, 41.1882, 76.7931, 91.8500], [0.20, 39.2776, 73.4532, 90.0737],
+  [0.25, 37.6042, 70.6431, 88.5089], [0.30, 36.1159, 68.2125, 87.1089], [0.35, 34.7773, 66.0695, 85.8424],
+  [0.40, 33.5628, 64.1534, 84.6869], [0.45, 32.4530, 62.4216, 83.6254], [0.50, 31.4329, 60.8427, 82.6447],
+  [0.55, 30.4905, 59.3929, 81.7345], [0.60, 29.6162, 58.0536, 80.8860], [0.65, 28.8018, 56.8101, 80.0924],
+  [0.70, 28.0408, 55.6505, 79.3477], [0.75, 27.3274, 54.5648, 78.6470], [0.80, 26.6569, 53.5450, 77.9859],
+  [0.85, 26.0251, 52.5841, 77.3609], [0.90, 25.4284, 51.6762, 76.7687], [0.95, 24.8637, 50.8163, 76.2064],
+  [1.00, 24.3282, 50.0000, 75.6718]];
+
+const canvas = document.getElementById('plot'), ctx = canvas.getContext('2d');
+const dpr = Math.min(2, window.devicePixelRatio || 1);
+canvas.width = W * dpr; canvas.height = H * dpr;
+const shade = document.createElement('canvas'); shade.width = W; shade.height = H;
+const sctx = shade.getContext('2d'), image = sctx.createImageData(W, H);
+const el = id => document.getElementById(id);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const rgb = c => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+let mass = [1, 1], share = 1, streams = [], L = 1, arrows = [], reference = 1, axisTable = null;
+const diff = new Float32Array(W * H);         // S_0 - S_1 at each pixel: -Infinity or +Infinity where one stream has no sheet, NaN where neither has
+
+const F = new Float64Array(3);
+function field(x, y) {      // U, and its gradient, the pull
+  let U = 0, gx = 0, gy = 0;
+  for (let b = 0; b < 2; b++) {
+    const dx = x - BODY_X[b], r2 = dx * dx + y * y, r = Math.sqrt(r2), m = mass[b], r3 = r2 * r;
+    U += m / r; gx -= m * dx / r3; gy -= m * y / r3;
+  }
+  F[0] = U; F[1] = gx; F[2] = gy;
+}
+function slope(s, k) {      // d/dS of (x, y, vx, vy) along a zero-energy path
+  field(s[0], s[1]);
+  const f = 0.5 / F[0];
+  k[0] = s[2] * f; k[1] = s[3] * f; k[2] = F[1] * f; k[3] = F[2] * f;
+}
+const K1 = new Float64Array(4), K2 = new Float64Array(4), K3 = new Float64Array(4), K4 = new Float64Array(4), TMP = new Float64Array(4);
+function step(s) {          // fourth-order Runge-Kutta, one step of DS
+  slope(s, K1);
+  for (let i = 0; i < 4; i++) TMP[i] = s[i] + 0.5 * DS * K1[i];
+  slope(TMP, K2);
+  for (let i = 0; i < 4; i++) TMP[i] = s[i] + 0.5 * DS * K2[i];
+  slope(TMP, K3);
+  for (let i = 0; i < 4; i++) TMP[i] = s[i] + DS * K3[i];
+  slope(TMP, K4);
+  for (let i = 0; i < 4; i++) s[i] += DS * (K1[i] + 2 * K2[i] + 2 * K3[i] + K4[i]) / 6;
+}
+
+/* the paths of one body's stream, traced outwards: for each launch angle (from the direction of the other body) the
+   places and velocities at S = S0 + j DS */
+function trace(body) {
+  const other = 1 - body, m = mass[body], sign = body === 0 ? 1 : -1;
+  const S0 = 2 * Math.sqrt(2 * m * R0);
+  const X = [], Y = [], VX = [], VY = [], len = new Int32Array(RAYS + 1);
+  const s = new Float64Array(4);
+  for (let k = 0; k <= RAYS; k++) {
+    const theta = Math.PI * Math.pow(k / RAYS, 1.8), c = Math.cos(theta) * sign, sn = Math.sin(theta);
+    const xs = new Float32Array(MAXROWS), ys = new Float32Array(MAXROWS), vxs = new Float32Array(MAXROWS), vys = new Float32Array(MAXROWS);
+    s[0] = BODY_X[body] + R0 * c; s[1] = R0 * sn;
+    field(s[0], s[1]);
+    const v = Math.sqrt(2 * F[0]);
+    s[2] = v * c; s[3] = v * sn;
+    let j = 0;
+    for (; j < MAXROWS; j++) {
+      xs[j] = s[0]; ys[j] = s[1]; vxs[j] = s[2]; vys[j] = s[3];
+      const ox = s[0] - BODY_X[other], hx = s[0] - BODY_X[body];
+      if (ox * ox + s[1] * s[1] < DISC * DISC) break;                        // runs into the other body
+      if (j > 3 && hx * hx + s[1] * s[1] < R0 * R0) break;                   // comes back to its own
+      if (Math.abs(s[0]) > XLIM || Math.abs(s[1]) > YLIM) { j++; break; }    // has left the picture
+      step(s);
+    }
+    X.push(xs); Y.push(ys); VX.push(vxs); VY.push(vys); len[k] = j;
+  }
+  return { body, S0, X, Y, VX, VY, len, S: null, vx: null, vy: null };
+}
+
+/* draw a stream's mesh into the picture: at each pixel, the smallest S of the sheets that cover it, and the velocity
+   of that sheet's path there. the paths are traced above the line through the bodies, and mirrored below it */
+function rasterise(st) {
+  const S = new Float32Array(W * H).fill(Infinity), VXP = new Float32Array(W * H), VYP = new Float32Array(W * H);
+  const maxSpan = 0.3 / PIX;
+  function tri(ua, va, ub, vb, uc, vc, sa, sb, sc, xa, xb, xc, ya, yb, yc) {
+    const umin = Math.min(ua, ub, uc), umax = Math.max(ua, ub, uc), vmin = Math.min(va, vb, vc), vmax = Math.max(va, vb, vc);
+    if (umax - umin > maxSpan || vmax - vmin > maxSpan) return;
+    const i0 = Math.max(0, Math.ceil(umin - 0.5)), i1 = Math.min(W - 1, Math.floor(umax - 0.5));
+    const j0 = Math.max(0, Math.ceil(vmin - 0.5)), j1 = Math.min(H - 1, Math.floor(vmax - 0.5));
+    if (i0 > i1 || j0 > j1) return;
+    const area = (ub - ua) * (vc - va) - (uc - ua) * (vb - va);
+    if (Math.abs(area) < 1e-12) return;
+    for (let j = j0; j <= j1; j++) {
+      const pv = j + 0.5;
+      for (let i = i0; i <= i1; i++) {
+        const pu = i + 0.5;
+        const wa = ((ub - pu) * (vc - pv) - (uc - pu) * (vb - pv)) / area;
+        const wb = ((uc - pu) * (va - pv) - (ua - pu) * (vc - pv)) / area;
+        const wc = 1 - wa - wb;
+        if (wa < 0 || wb < 0 || wc < 0) continue;
+        const p = j * W + i, s = wa * sa + wb * sb + wc * sc;
+        if (s < S[p]) { S[p] = s; VXP[p] = wa * xa + wb * xb + wc * xc; VYP[p] = wa * ya + wb * yb + wc * yc; }
+      }
+    }
+  }
+  for (let k = 0; k < RAYS; k++) {
+    const rows = Math.min(st.len[k], st.len[k + 1]) - 1;
+    const xa = st.X[k], ya = st.Y[k], xb = st.X[k + 1], yb = st.Y[k + 1];
+    const va = st.VX[k], wa = st.VY[k], vb = st.VX[k + 1], wb = st.VY[k + 1];
+    for (let j = 0; j < rows; j++) {
+      const s0 = st.S0 + j * DS, s1 = s0 + DS;
+      const u00 = (xa[j] - XMIN) / PIX, u01 = (xa[j + 1] - XMIN) / PIX, u10 = (xb[j] - XMIN) / PIX, u11 = (xb[j + 1] - XMIN) / PIX;
+      for (let mirror = 1; mirror >= -1; mirror -= 2) {
+        const v00 = (YMAX - mirror * ya[j]) / PIX, v01 = (YMAX - mirror * ya[j + 1]) / PIX;
+        const v10 = (YMAX - mirror * yb[j]) / PIX, v11 = (YMAX - mirror * yb[j + 1]) / PIX;
+        tri(u00, v00, u10, v10, u01, v01, s0, s0, s1, va[j], vb[j], va[j + 1], mirror * wa[j], mirror * wb[j], mirror * wa[j + 1]);
+        tri(u10, v10, u11, v11, u01, v01, s0, s1, s1, vb[j], vb[j + 1], va[j + 1], mirror * wb[j], mirror * wb[j + 1], mirror * wa[j + 1]);
+      }
+    }
+  }
+  st.S = S; st.vx = VXP; st.vy = VYP;
+}
+
+/* S along the line between the bodies. with x + 1/2 = sin^2 phi, the escape speed times dx is
+   2 sqrt(2 (m_0 cos^2 phi + m_1 sin^2 phi)) dphi, which is smooth: the sum is kept at AXIS_N + 1 values of phi */
+const AXIS_N = 2048, AXIS_H = Math.PI / 2 / AXIS_N;
+function axis() {
+  const g = phi => 2 * Math.sqrt(2 * (mass[0] * Math.cos(phi) ** 2 + mass[1] * Math.sin(phi) ** 2));
+  axisTable = new Float64Array(AXIS_N + 1);
+  for (let i = 1; i <= AXIS_N; i++) {
+    const a = (i - 1) * AXIS_H, b = i * AXIS_H;
+    axisTable[i] = axisTable[i - 1] + AXIS_H / 6 * (g(a) + 4 * g((a + b) / 2) + g(b));
+  }
+  L = axisTable[AXIS_N];
+}
+function alongAxis(fraction) {      // the x between the bodies where S_0 is that fraction of L
+  const target = Math.min(1, Math.max(0, fraction)) * L;
+  let lo = 0, hi = AXIS_N;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (axisTable[mid] <= target) lo = mid; else hi = mid; }
+  const t = axisTable[hi] > axisTable[lo] ? (target - axisTable[lo]) / (axisTable[hi] - axisTable[lo]) : 0;
+  return -0.5 + Math.sin((lo + t) * AXIS_H) ** 2;
+}
+function axisFraction(x) {          // S_0 at x between the bodies, over L
+  const k = Math.asin(Math.sqrt(Math.min(1, Math.max(0, x + 0.5)))) / AXIS_H, i = Math.min(AXIS_N - 1, Math.floor(k));
+  return (axisTable[i] + (k - i) * (axisTable[i + 1] - axisTable[i])) / L;
+}
+/* the simulation's seam, through the place between the bodies where the pulls cancel, as a percentage */
+const simulation = () => 100 * axisFraction(-0.5 + 1 / (1 + Math.sqrt(mass[1] / mass[0])));
+const closes = () => { const row = CLOSES[Math.round((share - 0.1) / 0.05)]; return [row[1], row[3]]; };
+
+/* the places the arrows are drawn: a grid that steps by SPACING from the bodies' line and the line half way between
+   them, offset by half a step so that no arrow sits on either line. the speed is fixed by the masses alone */
+function arrowGrid() {
+  arrows = [];
+  for (let x = SPACING / 2; x < -XMIN; x += SPACING) for (const sx of [-1, 1])
+    for (let y = SPACING / 2; y < YMAX; y += SPACING) for (const sy of [-1, 1]) {
+      const px = sx * x, py = sy * y;
+      if (Math.hypot(px - BODY_X[0], py) < CLEAR || Math.hypot(px - BODY_X[1], py) < CLEAR) continue;
+      field(px, py);
+      arrows.push({ x: px, y: py, p: Math.floor((YMAX - py) / PIX) * W + Math.floor((px - XMIN) / PIX), speed: Math.sqrt(2 * F[0]) });
+    }
+  const speeds = arrows.map(a => a.speed).sort((a, b) => a - b);
+  reference = speeds[Math.floor(0.9 * (speeds.length - 1))];
+}
+
+/* the seam: the curve S_0 - S_1 = a, found square by square between the pixels' centres and joined into lines, so
+   that it can be drawn dashed */
+function seamLines(a) {
+  const point = new Map(), adj = new Map(), segA = [], segB = [];
+  const at = (key, x, y) => { if (!point.has(key)) point.set(key, [x, y]); return key; };
+  const link = (ka, kb) => {
+    const s = segA.length; segA.push(ka); segB.push(kb);
+    for (const k of [ka, kb]) { const l = adj.get(k); if (l) l.push(s); else adj.set(k, [s]); }
+  };
+  for (let j = 0; j < H - 1; j++) for (let i = 0; i < W - 1; i++) {
+    const p = j * W + i, f00 = diff[p] - a, f10 = diff[p + 1] - a, f01 = diff[p + W] - a, f11 = diff[p + W + 1] - a;
+    if (!(Math.abs(f00) < Infinity && Math.abs(f10) < Infinity && Math.abs(f01) < Infinity && Math.abs(f11) < Infinity)) continue;
+    const n00 = f00 < 0, n10 = f10 < 0, n01 = f01 < 0, n11 = f11 < 0;
+    if (n00 === n10 && n10 === n11 && n11 === n01) continue;
+    // where it crosses the square's top, right, bottom and left edges, each edge keyed so that its neighbour shares it
+    const e = [n00 !== n10 ? at(2 * p, i + 0.5 + f00 / (f00 - f10), j + 0.5) : -1,
+               n10 !== n11 ? at(2 * (p + 1) + 1, i + 1.5, j + 0.5 + f10 / (f10 - f11)) : -1,
+               n01 !== n11 ? at(2 * (p + W), i + 0.5 + f01 / (f01 - f11), j + 1.5) : -1,
+               n00 !== n01 ? at(2 * p + 1, i + 0.5, j + 0.5 + f00 / (f00 - f01)) : -1];
+    const crossed = e.filter(k => k >= 0);
+    if (crossed.length === 2) link(crossed[0], crossed[1]);
+    else if (crossed.length === 4) {                      // a saddle: pair the edges by the value at the centre
+      if (((f00 + f10 + f01 + f11) < 0) === n00) { link(e[0], e[1]); link(e[2], e[3]); }
+      else { link(e[0], e[3]); link(e[1], e[2]); }
+    }
+  }
+  const used = new Uint8Array(segA.length), lines = [];
+  const follow = start => {
+    const out = [];
+    for (let key = start; ;) {
+      const next = (adj.get(key) || []).find(s => !used[s]);
+      if (next === undefined) return out;
+      used[next] = 1;
+      key = segA[next] === key ? segB[next] : segA[next];
+      out.push(key);
+    }
+  };
+  for (let s = 0; s < segA.length; s++) {
+    if (used[s]) continue;
+    used[s] = 1;
+    const keys = follow(segA[s]).reverse().concat([segA[s], segB[s]], follow(segB[s]));
+    lines.push(keys.map(k => point.get(k)));
+  }
+  return lines;
+}
+
+/* the tail behind a body: the stretch of the line through the bodies, from the edge of the picture inwards, that is
+   in the other body's region. it ends at the back of the closed seam, or at the body when the body has no region.
+   returns [x at the edge, x where it ends], or null */
+function tail(body, a, radius) {
+  const j = H / 2 - 1, dir = body === 0 ? 1 : -1, edge = body === 0 ? 0 : W - 1;
+  const centre = Math.round((BODY_X[body] - XMIN) / PIX - 0.5);
+  const others = v => body === 0 ? v >= a : v < a;          // false for NaN
+  if (!others(diff[j * W + edge])) return null;
+  const xOf = i => XMIN + (i + 0.5) * PIX;
+  let last = edge;
+  for (let i = edge; i !== centre; i += dir) {
+    const v = diff[j * W + i];
+    if (v !== v) continue;                                   // neither stream covers it: close to a body
+    if (!others(v)) {                                        // the back of the closed seam, between last and i
+      const u = diff[j * W + last], t = Math.abs(u) < Infinity && Math.abs(v) < Infinity && u !== v ? (a - u) / (v - u) : 0.5;
+      return [xOf(edge) - dir * 0.5 * PIX, xOf(last) + t * (xOf(i) - xOf(last))];
+    }
+    last = i;
+  }
+  return [xOf(edge) - dir * 0.5 * PIX, BODY_X[body] - dir * radius * PIX];
+}
+
+const toX = x => (x - XMIN) / PIX, toY = y => (YMAX - y) / PIX;
+function arrow(x0, y0, x1, y1) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  const length = Math.hypot(x1 - x0, y1 - y0);
+  if (length < 3) return;
+  const ux = (x1 - x0) / length, uy = (y1 - y0) / length, head = Math.min(6, length * 0.6);
+  ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - head * ux + head * 0.4 * uy, y1 - head * uy - head * 0.4 * ux);
+  ctx.lineTo(x1 - head * ux - head * 0.4 * uy, y1 - head * uy + head * 0.4 * ux);
+  ctx.closePath(); ctx.fill();
+}
+
+function draw() {
+  const f = +el('seam').value, a = -L + 2 * L * f / 100;
+  el('seamOut').value = f.toFixed(1);
+  // each body's region
+  const surface = rgb(css('--surface')), left = rgb(css('--left')), right = rgb(css('--right')), shaded = el('regions').checked;
+  const d = image.data;
+  for (let p = 0, o = 0; p < W * H; p++, o += 4) {
+    const v = diff[p], c = !shaded || v !== v ? surface : v < a ? left : right;
+    d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
+  }
+  sctx.putImageData(image, 0, 0);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.drawImage(shade, 0, 0, W, H);
+  // the flow: each arrow from its own region's stream, its length set by the escape speed alone
+  const longest = 0.8 * SPACING / PIX;
+  ctx.strokeStyle = ctx.fillStyle = css('--muted'); ctx.lineWidth = 1;
+  for (const ar of arrows) {
+    const v = diff[ar.p];
+    if (v !== v) continue;
+    const st = streams[v < a ? 0 : 1], ux = -st.vx[ar.p], uy = -st.vy[ar.p], n = Math.hypot(ux, uy);
+    if (!(n > 0)) continue;
+    const length = longest * Math.min(1, ar.speed / reference), x0 = toX(ar.x), y0 = toY(ar.y);
+    arrow(x0, y0, x0 + ux / n * length, y0 - uy / n * length);
+  }
+  // the seam, and the tail of a closed one
+  const radius = mass.map(m => 3 + 3 * Math.cbrt(m));
+  ctx.strokeStyle = css('--ink'); ctx.lineWidth = 1.5; ctx.setLineDash(DASH); ctx.lineCap = 'butt';
+  for (const line of seamLines(a)) {
+    ctx.beginPath();
+    line.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    ctx.stroke();
+  }
+  for (const body of [0, 1]) {
+    const t = tail(body, a, radius[body]);
+    if (!t) continue;
+    ctx.beginPath(); ctx.moveTo(toX(t[0]), toY(0)); ctx.lineTo(toX(t[1]), toY(0)); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  // the bodies, and where the seam crosses the line between them
+  for (let b = 0; b < 2; b++) {
+    ctx.beginPath(); ctx.arc(toX(BODY_X[b]), toY(0), radius[b], 0, 2 * Math.PI);
+    ctx.fillStyle = css('--ink'); ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = css('--surface'); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(toX(alongAxis(f / 100)), toY(0), 4, 0, 2 * Math.PI);
+  ctx.fillStyle = css('--marker'); ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = css('--surface'); ctx.stroke();
+  el('caption').textContent = caption(f);
+}
+
+function caption(f) {
+  const [fl, fr] = closes(), fs = simulation(), n = v => Math.round(v);
+  let now;
+  if (f <= 0) now = 'The left body has no region. All the flow runs to the right body, and the seam is the single line behind the left body, where the right body’s paths meet after passing it on both sides.';
+  else if (f < fl) now = 'The seam is a closed curve round the left body, with a tail behind it. Inside the curve the flow runs to the left body, and everywhere else it runs to the right body.';
+  else if (f <= fr) now = 'The seam is an open curve between the bodies, and each body’s region runs off to infinity.';
+  else if (f < 100) now = 'The seam is a closed curve round the right body, with a tail behind it. Inside the curve the flow runs to the right body, and everywhere else it runs to the left body.';
+  else now = 'The right body has no region. All the flow runs to the left body, and the seam is the single line behind the right body, where the left body’s paths meet after passing it on both sides.';
+  if (Math.abs(f - fs) < 0.5) now += ' This is the simulation’s own seam, which runs through the place between the bodies where the two pulls cancel.';
+  return now + ' For these masses the seam is closed round the left body below ' + n(fl) + ', open from ' + n(fl) + ' to ' + n(fr) +
+         ', and closed round the right body above ' + n(fr) + '. The simulation’s seam is at ' + n(fs) + '.';
+}
+
+function settle(retrace) {
+  share = document.body.classList.contains('equal') ? 1 : +el('ratio').value;
+  el('ratioOut').value = share.toFixed(2);
+  if (retrace || !streams.length) {
+    mass = [1, share];
+    streams = [trace(0), trace(1)];
+    streams.forEach(rasterise);
+    for (let p = 0; p < W * H; p++) diff[p] = streams[0].S[p] - streams[1].S[p];
+    axis();
+    arrowGrid();
+    if (following) el('seam').value = simulation().toFixed(1);
+    fit();
+  }
+  draw();
+}
+
+/* the caption keeps the height of its longest text, so that nothing moves while the slider is dragged; and in a
+   page's frame the picture is narrowed, if it has to be, so that the whole view fits the frame */
+function fit() {
+  const cap = el('caption'), now = cap.textContent, [fl, fr] = closes();
+  cap.style.minHeight = '';
+  let tallest = 0;
+  for (const f of [0, fl / 2, (fl + fr) / 2, simulation(), (fr + 100) / 2, 100]) {
+    cap.textContent = caption(f); tallest = Math.max(tallest, cap.getBoundingClientRect().height);
+  }
+  cap.textContent = now; cap.style.minHeight = Math.ceil(tallest) + 'px';
+  if (!document.body.classList.contains('player')) return;
+  const plot = el('plot');
+  plot.style.maxWidth = '';
+  const spare = document.documentElement.clientHeight - Math.ceil(el('app').getBoundingClientRect().height);
+  if (spare < 0) plot.style.maxWidth = Math.max(240, plot.getBoundingClientRect().width + spare * W / H) + 'px';
+}
+window.addEventListener('resize', fit);
+
+const query = new URLSearchParams(location.search);
+if (query.has('player')) document.body.classList.add('player');
+if (query.has('equal')) document.body.classList.add('equal');
+if (query.has('ratio')) el('ratio').value = query.get('ratio');
+if (query.has('plain')) el('regions').checked = false;
+let waiting = 0;
+function later(retrace) {   // one redraw a frame at most while a slider is dragged
+  waiting |= retrace ? 2 : 1;
+  if (!later.set) { later.set = true; requestAnimationFrame(() => { const r = waiting >= 2; waiting = 0; later.set = false; settle(r); }); }
+}
+let following = false;      // whether the seam is the simulation's, so that it stays so as the mass changes
+el('seam').addEventListener('input', () => later(false));
+el('ratio').addEventListener('input', () => { following = Math.abs(+el('seam').value - simulation()) < 0.06; later(true); });
+el('regions').addEventListener('change', draw);
+el('simulation').addEventListener('click', () => { el('seam').value = simulation().toFixed(1); draw(); });
+if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+share = document.body.classList.contains('equal') ? 1 : +el('ratio').value;
+mass = [1, share];
+axis();
+el('seam').value = query.has('seam') ? query.get('seam') : simulation().toFixed(1);
+settle(true);
+
+/* for checking against the studies: each stream's S and the flow's direction at a place, the seam's crossings of the
+   line through the bodies, and how long each part takes */
+window.seams = {
+  at(x, y) {
+    const p = Math.floor((YMAX - y) / PIX) * W + Math.floor((x - XMIN) / PIX), f = +el('seam').value, a = -L + 2 * L * f / 100;
+    const v = diff[p], region = v !== v ? null : v < a ? 0 : 1;
+    const dir = region === null ? null : (st => { const n = Math.hypot(st.vx[p], st.vy[p]); return [-st.vx[p] / n, -st.vy[p] / n]; })(streams[region]);
+    return { S: [streams[0].S[p], streams[1].S[p]], L, region, dir };
+  },
+  crossings() {         // where the seam and its tail cross the line through the bodies, from the pixels either side of it
+    const f = +el('seam').value, a = -L + 2 * L * f / 100, j = H / 2 - 1, out = [];
+    for (let i = 0; i < W - 1; i++) {
+      const u = diff[j * W + i], v = diff[j * W + i + 1];
+      if (Math.abs(u) < Infinity && Math.abs(v) < Infinity && (u < a) !== (v < a)) out.push(XMIN + (i + 0.5 + (a - u) / (v - u)) * PIX);
+    }
+    return { dot: alongAxis(f / 100), crossings: out, tails: [0, 1].map(b => tail(b, a, 3 + 3 * Math.cbrt(mass[b]))) };
+  },
+  table() { return { share, simulation: simulation(), closes: closes(), studied: CLOSES[Math.round((share - 0.1) / 0.05)] }; },
+  timing() {
+    const t0 = performance.now(); streams = [trace(0), trace(1)]; const t1 = performance.now();
+    streams.forEach(rasterise); for (let p = 0; p < W * H; p++) diff[p] = streams[0].S[p] - streams[1].S[p]; const t2 = performance.now();
+    draw(); return [t1 - t0, t2 - t1, performance.now() - t2];
+  },
+};
+</script>
+</body>
+</html>
