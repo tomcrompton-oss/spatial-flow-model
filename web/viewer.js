@@ -586,6 +586,12 @@ function velocityPair(result) {
   return pairs(result.data.names).find(p => /^(v|vel|velocity)\d*$/i.test(p[0])) || null;
 }
 
+/* the result's columns for its velocity through the flowing space (w_x / w_y), as [x column, y column], or null */
+function wColumns(result) {
+  const pair = pairs(result.data.names).find(p => /^w$/i.test(p[0]));
+  return pair ? [result.data.columns[pair[1]], result.data.columns[pair[2]]] : null;
+}
+
 /* a run split into its orbits, at the times its log says each orbit ended (any run that went round at least once: two
    orbit lines, the part orbit at the start and a whole one); a fall or flyby has none. each orbit is its rows i0..i1
    (and the first row of the next, so the line joins up), its times, periapsis and apoapsis ({x, y, t}) and whether it
@@ -3071,19 +3077,21 @@ function headOf(result, p, until) {
 }
 
 /* head arrows: a result can have an arrow at its path's head for its velocity (arrowV: v, in the path's colour) and
-   one for its velocity through the flowing space (arrowW: w = v - u, in ink, u the flow where the head is). both are
-   to one scale: the fastest any shown result with arrows goes, by either measure, is HEAD_ARROW long. v is worked out
-   from the path's rows, so any path with a time column has it, and w needs a flow */
+   one for its velocity through the flowing space (arrowW: w = v - u, in ink). both are to one scale: the fastest any
+   shown result with arrows goes, by either measure, is HEAD_ARROW long. v is worked out from the path's rows, so any
+   path with a time column has it. w is the path's own w columns where it has them (headW), and otherwise v less the
+   flow where the head is */
 const HEAD_ARROW = 44;
 
-/* a path's head for its arrows: [vx, vy, x, y, t], its velocity across the two rows it is between at a time (with no
-   time, the last two), where it is and when, in the plot's units; null where the path has no time or has not started */
+/* a path's head for its arrows: [vx, vy, x, y, t, a, b, f], its velocity across the two rows it is between at a time
+   (with no time, the last two), where it is and when, in the plot's units, and those two rows and how far it is from
+   the first to the second; null where the path has no time or has not started */
 function headMotion(result, p, until) {
   plotted(result, p);
   if (!p.t) return null;
   const between = (a, b, f) => {
     const dt = p.t[b] - p.t[a];
-    return dt > 0 ? [(p.px[b] - p.px[a]) / dt, (p.py[b] - p.py[a]) / dt, p.px[a] + f * (p.px[b] - p.px[a]), p.py[a] + f * (p.py[b] - p.py[a]), p.t[a] + f * dt] : null;
+    return dt > 0 ? [(p.px[b] - p.px[a]) / dt, (p.py[b] - p.py[a]) / dt, p.px[a] + f * (p.px[b] - p.px[a]), p.py[a] + f * (p.py[b] - p.py[a]), p.t[a] + f * dt, a, b, f] : null;
   };
   let last = -1, before = -1;
   for (let i = 0; i < p.px.length; i++) {
@@ -3094,20 +3102,36 @@ function headMotion(result, p, until) {
   return before >= 0 ? between(before, last, 1) : null;
 }
 
+/* the arrow w at a path's head, for headMotion's m: from the path's own w columns where it has them, between the two
+   rows the head is between, and otherwise v less the flow where the head is. near a seam the flow is a blend of the
+   two sides' (sampleBackground), which a path's own w is not: a run that crosses one writes a row either side of the
+   crossing, at the same time, so no two rows the head is between are on different sides */
+function headW(result, m) {
+  const w = wColumns(result);
+  if (w) {
+    const [, , , , , a, b, f] = m, wx = w[0][a] + f * (w[0][b] - w[0][a]), wy = w[1][a] + f * (w[1][b] - w[1][a]);
+    if (isFinite(wx) && isFinite(wy)) return [wx, wy];
+  }
+  const u = flowAt(m[2], m[3], m[4]);
+  return u ? [m[0] - u[0], m[1] - u[1]] : null;
+}
+
 /* the fastest a path goes between two of its rows, [by v, by w]: kept until its plotted points or the background change */
 function pathTopSpeeds(result, p) {
   plotted(result, p);
   const background = currentBackground(), key = background ? background.name : '';
   if (p.topSpeeds && p.topSpeeds.px === p.px && p.topSpeeds.key === key) return p.topSpeeds.most;
-  const most = [0, 0];
+  const most = [0, 0], w = wColumns(result);
   if (p.t) {
     let last = -1;
     for (let i = 0; i < p.px.length; i++) {
       if (!(isFinite(p.px[i]) && isFinite(p.py[i]) && isFinite(p.t[i]))) { last = -1; continue; }
+      //w from the path's own columns where it has them (headW), at each row
+      if (w && isFinite(w[0][i]) && isFinite(w[1][i])) most[1] = Math.max(most[1], Math.hypot(w[0][i], w[1][i]));
       if (last >= 0 && p.t[i] > p.t[last]) {
         const dt = p.t[i] - p.t[last], vx = (p.px[i] - p.px[last]) / dt, vy = (p.py[i] - p.py[last]) / dt;
         most[0] = Math.max(most[0], Math.hypot(vx, vy));
-        const u = flowAt((p.px[i] + p.px[last]) / 2, (p.py[i] + p.py[last]) / 2, (p.t[i] + p.t[last]) / 2);
+        const u = w ? null : flowAt((p.px[i] + p.px[last]) / 2, (p.py[i] + p.py[last]) / 2, (p.t[i] + p.t[last]) / 2);
         if (u) most[1] = Math.max(most[1], Math.hypot(vx - u[0], vy - u[1]));
       }
       last = i;
@@ -3165,8 +3189,8 @@ function drawClocks(clocks) {
     const m = headMotion(h.result, h.p, h.until);
     if (!m) continue;
     const from = faces && h.k ? R + 2 : 4, both = h.result.arrowV && h.result.arrowW;
-    const u = h.result.arrowW ? flowAt(m[2], m[3], m[4]) : null;
-    if (u) headArrow(h.sx, h.sy, m[0] - u[0], m[1] - u[1], top, from, both ? 3 : 0, css('--ink'), 'w');
+    const w = h.result.arrowW ? headW(h.result, m) : null;
+    if (w) headArrow(h.sx, h.sy, w[0], w[1], top, from, both ? 3 : 0, css('--ink'), 'w');
     if (h.result.arrowV) headArrow(h.sx, h.sy, m[0], m[1], top, from, both ? -3 : 0, h.rim, 'v');
   }
   for (const h of heads.filter(h => h.k)) {

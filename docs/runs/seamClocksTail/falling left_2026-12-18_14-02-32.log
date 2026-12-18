@@ -1,0 +1,8 @@
+bodies: 2
+body 1: mass 2.783774e+30 kg (1.4 MS)  x -9.187890e+04 m  y 0.000000e+00 m  black
+body 2: mass 2.783774e+30 kg (1.4 MS)  x 9.187890e+04 m  y 0.000000e+00 m  black
+flow direction: down zero-energy paths from the nearest body (no curl; seam where the regions meet), exact two-body solution in elliptic coordinates
+a clock falling with the left planet's space (with the seam in the middle), from 18.4 km left of the middle of the gap and 183.8 km below the line between the planets, round two planets of 1.4 solar masses each, 12 km in radius, 183.8 km apart, with the seam at the tail
+it starts at t = 1.414707e-05 s (the module notes), moving through the right planet's space at 0.2186 c
+it ends when its own clock reads 1.745425e-03 s, as long as the thrown clock takes to cross, at t = 1.842282e-03 s, 74.0973 km from its planet's centre
+backgrounds: seamClocksTail_marks.backgrounds.json

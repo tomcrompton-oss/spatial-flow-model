@@ -67,7 +67,9 @@ are under **Appearance** for the selected result, and any path can have neither,
 
 - **Velocity arrow (v)** points the way the path is moving. It is in the path's colour.
 - **Through-space arrow (w)** is the path's velocity through the flowing space, which is its velocity less the flow
-  of space where it is, $\mathbf w = \mathbf v - \mathbf u$. It is dark.
+  of space where it is, $\mathbf w = \mathbf v - \mathbf u$. It is dark. Where the path's file has its own w, in the
+  columns `w_x` and `w_y`, the arrow uses that. Otherwise the viewer takes the flow from the background, and next to a
+  [seam](../../seams/index.md) that is a blend of the flows on its two sides.
 
 Each arrow has its letter at its tip, and its length is in proportion to its speed. All the arrows are to one scale,
 and the fastest that any of them gets is the longest arrow. The key gives that speed. Something that falls with space

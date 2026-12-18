@@ -1,0 +1,91 @@
+five clocks round two planets of 1.4 solar masses each, 12 km in radius, 183.8 km apart: half way between them the space flows at 0.3000 c
+the global time is the time of clocks falling with the space
+integrator: the relativistic flow's momentum step (SpecialFlowCalculator, order 2: the midpoint step on Hamilton's equations), each step 0.002 of the distance to the nearer planet over the fastest of |v|, |u| and |w|, and again at half that; the seam crossed by halving the step that crosses it (Calculator.seamStep), keeping the energy and the momentum along the seam (crossSeam)
+
+THE SEAM IN THE MIDDLE: the plane half way between the planets (x = 0)
+
+thrown: from the left planet's surface at the escape speed, straight at the right planet
+  at the start: w = 0.887230 c, v = 0.280090 c, rate 0.461328, energy less rest energy -1.78e-16 c^2
+                                         step      half step          exact
+  reaches the seam (s)         9.87636090e-04 9.87636319e-04               
+  before: w (c)                    0.55045889     0.55045876     0.55045872
+  before: v (c)                    0.25045889     0.25045876     0.25045872
+  before: rate                     0.83486227     0.83486236     0.83486239
+  after: w (c)                     0.00000025     0.00000006     0.00000000
+  after: v (c)                     0.30000025     0.30000006     0.30000000
+  after: rate                      1.00000000     1.00000000     1.00000000
+  reaches the right surface (s) 1.74542502e-03 1.74542552e-03               
+  own time then (s)            1.51557793e-03 1.51557843e-03               
+  energy at the end (c^2)            7.53e-08       1.88e-08              0
+  so over the run the clock reads 0.868315 of the global time: 0.767276 of it up to the seam, and 1.0000000000 after it
+  at the seam the two planets' falling clocks pass each other at 0.3 c added to 0.3 c relativistically, 2b/(1 + b^2) = 0.550459 c
+  (each moves at b = 0.3 c, away from the seam). the clock's w just before the seam is that speed, and just after it nothing:
+  so as it reaches the seam it moves just as the right planet's falling clocks do, and the crossing changes only which
+  falling clocks it is compared with, the left planet's or the right's
+
+falling: from 18.376 km either side of the seam and 183.758 km below the planets' line, just below the players' frame,
+with the space, for 1.74542502e-03 s of their own time: as long as the thrown clock takes to cross
+                           rate      half step           ends at (km)    from its planet
+  falling left     1.0000000000   1.0000000000     (-67.114, -74.321)          78.339 km
+  falling right    1.0000000000   1.0000000000      (67.114, -74.321)          78.339 km
+
+held: 18.376 km either side of the seam, 36.752 km below the planets' line
+  held left      u = (-0.266029, +0.122946) c, so w = -u; rate 0.956092
+  held right     u = (+0.266029, +0.122946) c, so w = -u; rate 0.956092
+
+THE SEAM AT THE TAIL: all of space the right planet's flow, but for the tail, the line behind the left planet
+  (the constant between the planets' S just past the value at which the left planet's region shrinks to nothing)
+the same clocks, from the same places, in the same states (carried into the right planet's flow by the crossing rule
+where they start on the left), and at the same moments: the global time with the seam at the tail is ahead of the time
+with it in the middle on the left, where each clock on the left starts that much after 0:
+  thrown         2.29847100e-04 s
+  held left      3.66376867e-05 s
+  falling left   1.41470676e-05 s
+  the thrown clock in the right planet's flow at the start: w = (-2.93e-16, 0.00e+00) c, rate 1.0000000000, energy less rest energy -1.78e-16 c^2
+  falling left in the right planet's flow at the start: w = (-0.217560, +0.020898) c, rate 0.975823
+  falling right in the right planet's flow at the start: w = (+0.000000, +0.000000) c, rate 1.000000
+  crossings of the seam by the moving clocks: 0
+  held left      u = (+0.283733, +0.073365) c, so w = -u; rate 0.956092
+  held right     u = (+0.266029, +0.122946) c, so w = -u; rate 0.956092
+
+THE TWO, CLOCK BY CLOCK (step, then half step)
+                                                     the seam in the middle              the seam at the tail   at the tail, less in the middle
+  thrown         own time on arrival (s)                     1.51557793e-03                    1.51557886e-03   +6.13e-07 of it
+                 arrives at the global time                  1.74542502e-03                    1.74542596e-03   +9.39e-10 s
+                 arrives at (km)                          (79.8789, 0.0000)                (79.8789, -0.0000)   0.0000 km apart
+  thrown         own time on arrival (s)                     1.51557843e-03                    1.51557866e-03   +1.53e-07 of it
+                 arrives at the global time                  1.74542552e-03                    1.74542576e-03   +2.35e-10 s
+                 arrives at (km)                         (79.8789, -0.0000)                 (79.8789, 0.0000)   0.0000 km apart
+  held left      rate (not stepped)                            0.9560924886                      0.9560924886   +0.00e+00
+  held right     rate (not stepped)                            0.9560924886                      0.9560924886   +0.00e+00
+  falling left   own time at the end (s)                     1.74542502e-03                    1.74542502e-03   +0.00e+00 of it
+                 ends at the global time                     1.74542502e-03                    1.84228207e-03   +9.69e-05 s
+                 ends at (km)                          (-67.1138, -74.3211)              (-64.8343, -68.9855)   5.8021 km apart
+  falling left   own time at the end (s)                     1.74542502e-03                    1.74542502e-03   +0.00e+00 of it
+                 ends at the global time                     1.74542502e-03                    1.84228219e-03   +9.69e-05 s
+                 ends at (km)                          (-67.1138, -74.3211)              (-64.8343, -68.9854)   5.8022 km apart
+  falling right  own time at the end (s)                     1.74542502e-03                    1.74542502e-03   +0.00e+00 of it
+                 ends at the global time                     1.74542502e-03                    1.74542502e-03   +0.00e+00 s
+                 ends at (km)                           (67.1138, -74.3211)               (67.1138, -74.3211)   0.0000 km apart
+  falling right  own time at the end (s)                     1.74542502e-03                    1.74542502e-03   +0.00e+00 of it
+                 ends at the global time                     1.74542502e-03                    1.74542502e-03   +0.00e+00 s
+                 ends at (km)                           (67.1138, -74.3211)               (67.1138, -74.3211)   0.0000 km apart
+
+THE CHECK: the falling clock on the left, with the seam in the middle and at the tail, in Part 2's model and in general
+relativity's first post-Newtonian metric written exactly in the flow's time (studies/seam_smallest.py Resliced), with the
+planets' masses as above and lighter, each for as long on its own clock as follows the same path (the time over the square
+root of the masses' scale). it starts in the flow with the seam in the middle, and is carried into the other by the crossing
+rule. where it is then, and how far apart, also as a share of how far it has come (as the crow flies)
+  form     masses  step         own time (s)     ends at, middle (km)       ends at, tail (km)   apart (m)      share
+  model    x1      0.002      1.74542502e-03     (-67.1138, -74.3211)     (-64.8343, -68.9855)      5802.1   4.84e-02
+  model    x1      0.001      1.74542502e-03     (-67.1138, -74.3211)     (-64.8343, -68.9854)      5802.2   4.84e-02
+  model    x0.25   0.002      3.49085005e-03     (-67.1138, -74.3211)     (-66.5731, -73.0287)      1400.9   1.17e-02
+  model    x0.25   0.001      3.49085005e-03     (-67.1138, -74.3211)     (-66.5732, -73.0286)      1400.9   1.17e-02
+  model    x0.0625 0.002      6.98170009e-03     (-67.1138, -74.3211)     (-66.9803, -74.0005)       347.2   2.90e-03
+  model    x0.0625 0.001      6.98170009e-03     (-67.1138, -74.3211)     (-66.9803, -74.0004)       347.3   2.90e-03
+  exact    x1      0.002      1.74542502e-03     (-64.5053, -78.8730)     (-64.5881, -78.9160)        93.3   8.14e-04
+  exact    x1      0.001      1.74542502e-03     (-64.5053, -78.8730)     (-64.5882, -78.9159)        93.3   8.14e-04
+  exact    x0.25   0.002      3.49085005e-03     (-66.4523, -75.4682)     (-66.4579, -75.4710)         6.3   5.28e-05
+  exact    x0.25   0.001      3.49085005e-03     (-66.4523, -75.4682)     (-66.4580, -75.4709)         6.2   5.27e-05
+  exact    x0.0625 0.002      6.98170009e-03     (-66.9478, -74.6083)     (-66.9481, -74.6085)         0.4   3.49e-06
+  exact    x0.0625 0.001      6.98170009e-03     (-66.9478, -74.6083)     (-66.9481, -74.6085)         0.4   3.34e-06
