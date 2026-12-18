@@ -284,8 +284,9 @@ function combineFrames(layers) {
   return {layer, reference};
 }
 
-/* the field (u or a) at (x, y), time t: between the frames either side of t, bilinear within; null off the grid */
-function frameSample(frames, field, x, y, t) {
+/* the field (u or a) at (x, y), time t: between the frames either side of t, bilinear within; null off the grid. for
+   arrows (sides), not blended across a jump (oneSide) */
+function frameSample(frames, field, x, y, t, sides = false) {
   const {times, xs, ys} = frames, values = frames[field];
   const fx = locate(xs, x), fy = locate(ys, y);
   if (fx === null || fy === null) return null;
@@ -300,7 +301,80 @@ function frameSample(frames, field, x, y, t) {
     for (let c = 0; c < 2; c++)
       out[c] += weight * ((1 - sx) * (1 - sy) * at(frame, i0, j0, c) + sx * (1 - sy) * at(frame, i0 + 1, j0, c)
                           + (1 - sx) * sy * at(frame, i0, j0 + 1, c) + sx * sy * at(frame, i0 + 1, j0 + 1, c));
+  if (!sides || !isFinite(out[0]) || !isFinite(out[1])) return out;
+  const stored = (frame, i, j) => {
+    if (frame < 0 || frame >= times.length || i < 0 || i >= nx || j < 0 || j >= ys.length) return null;
+    const v = [at(frame, i, j, 0), at(frame, i, j, 1)];
+    return isFinite(v[0]) && isFinite(v[1]) ? v : null;
+  };
+  return oneSide(corners(k0, k1, fk, i0, i0 + 1, sx, j0, j0 + 1, sy), stored, out);
+}
+
+/* the grid points round a point that a blend of a stored field takes in: the corners of its cell (i0 to i1, j0 to j1,
+   fi and fj of the way across) in the frames either side of its time (k0 and k1, fk of the way), each as [weight,
+   side, frame, i, j], side saying which end of the cell it is at each way (1 the later frame, 2 the higher i, 4 the
+   higher j). those with no weight are left out */
+function corners(k0, k1, fk, i0, i1, fi, j0, j1, fj) {
+  const out = [];
+  for (const [frame, wt, a] of [[k0, 1 - fk, 0], [k1, fk, 1]])
+    for (const [i, j, w, b] of [[i0, j0, (1 - fi) * (1 - fj), 0], [i1, j0, fi * (1 - fj), 2], [i0, j1, (1 - fi) * fj, 4],
+                                [i1, j1, fi * fj, 6]])
+      if (wt * w > 0) out.push([wt * w, a + b, frame, i, j]);
   return out;
+}
+
+/* a stored field's arrow at a point, kept to one side of a jump in the field. the blend of the stored vectors round a
+   point (plain) is right where the field is smooth, but across a jump it is wrong: either side of a seam the flow
+   points different ways at the same speed, and their blend is shorter than either (near the line between two equal
+   bodies, where they point almost opposite ways, they all but cancel). so the blend takes in only the corners (from
+   corners) on the nearest one's side: from the nearest, each corner next to one taken in, one step along the grid or
+   in time, that the field does not jump to (jumps). if that leaves any out, the rest are weighted up to make the whole;
+   otherwise the plain blend stands. stored(frame, i, j): the stored vector at a grid point, or null off the grid (a
+   polar grid's angles taken round) */
+function oneSide(around, stored, plain) {
+  if (around.length < 2) return plain;
+  let nearest = around[0];
+  for (const c of around) if (c[0] > nearest[0]) nearest = c;
+  const bySide = new Map(around.map(c => [c[1], c])), taken = new Set([nearest[1]]), next = [nearest];
+  while (next.length) {
+    const c = next.pop();
+    for (const [way, dk, di, dj] of [[1, 1, 0, 0], [2, 0, 1, 0], [4, 0, 0, 1]]) {
+      const other = bySide.get(c[1] ^ way);
+      if (!other || taken.has(other[1])) continue;
+      const [lo, hi] = c[1] & way ? [other, c] : [c, other];   //hi is one step on from lo
+      if (jumps(stored(lo[2] - dk, lo[3] - di, lo[4] - dj), stored(lo[2], lo[3], lo[4]), stored(hi[2], hi[3], hi[4]),
+                stored(hi[2] + dk, hi[3] + di, hi[4] + dj))) continue;
+      taken.add(other[1]); next.push(other);
+    }
+  }
+  if (taken.size === around.length) return plain;
+  let total = 0;
+  const out = [0, 0];
+  for (const c of around)
+    if (taken.has(c[1])) { const v = stored(c[2], c[3], c[4]); total += c[0]; out[0] += c[0] * v[0]; out[1] += c[0] * v[1]; }
+  return [out[0] / total, out[1] / total];
+}
+
+/* whether a stored field jumps between the neighbouring grid points a and b (one step apart along the grid, or in
+   time) as it does at a seam, where the flow turns all at once and keeps its speed: a and b point more than 30 degrees
+   apart (TURN, its cosine; an even blend of them would be a thirtieth short, or more), the larger no more
+   than SAME_SIZE times the smaller, and the field steady either side: the next point out (before a, after b) as near
+   in size to its own side's point, and turned from it by less than half as much as a is from b, and less than 30
+   degrees. where a smooth field passes through zero (a wave's, say), its sizes either side differ, or grow away from
+   the zero, and where it turns steadily (round a body) it turns as much either side, so neither is a jump. where there
+   is no next point out (the grid's edge, the first or last frame), it cannot be told, and is not */
+const TURN = Math.cos(Math.PI / 6), SAME_SIZE = 1.5;
+function jumps(before, a, b, after) {
+  const sa = Math.hypot(a[0], a[1]), sb = Math.hypot(b[0], b[1]);
+  if (!(sa > 0 && sb > 0)) return false;
+  const turn = (a[0] * b[0] + a[1] * b[1]) / (sa * sb);   //the cosine of the angle between them
+  if (turn > TURN || Math.max(sa, sb) > SAME_SIZE * Math.min(sa, sb) || !before || !after) return false;
+  const most = Math.max(TURN, Math.sqrt((1 + turn) / 2));   //the cosine of the most either side may turn: half that angle
+  const steady = (o, v, sv) => {
+    const so = Math.hypot(o[0], o[1]);
+    return so > 0 && Math.max(so, sv) <= SAME_SIZE * Math.min(so, sv) && o[0] * v[0] + o[1] * v[1] >= most * so * sv;
+  };
+  return steady(before, a, sa) && steady(after, b, sb);
 }
 
 /* where v falls in the ascending list as a fractional index, or null outside it */
@@ -1929,7 +2003,7 @@ function drawField(env) {
       [state.prefs.showGravity, 'a', layer('g'), 'g, the acceleration of space', 0.5]]) {
     if (!show || !frames.layer[field]) continue;
     const colour = look.colour;
-    drawArrows((x, y) => frameSample(frames.layer[field], field, x, y, t), look, frames.reference[field], offset);
+    drawArrows((x, y) => frameSample(frames.layer[field], field, x, y, t, true), look, frames.reference[field], offset);
     const ref = frames.reference[field];
     const moment = when(frames.layer[field]);
     keys.push([colour, label + '  ' + (field === 'u' ? speed(ref) : fmt(ref) + ' m/s²') + moment + named, null, null, 'arrow']);
@@ -2387,8 +2461,9 @@ function frameAt(frame, t) {
   return out;
 }
 
-/* a layer's u, a or s at the world point (x, y), time t: [vx, vy] (a colour map's [s, 0]), or null where it has none */
-function sampleLayer(layer, key, x, y, t) {
+/* a layer's u, a or s at the world point (x, y), time t: [vx, vy] (a colour map's [s, 0]), or null where it has none.
+   for arrows (sides), a field's stored vectors are not blended across a jump (oneSide) */
+function sampleLayer(layer, key, x, y, t, sides = false) {
   if (layer.type === 'linear') {
     if (key !== 'u' && key !== 'a') return null;
     const dx = x - layer.centre[0], dy = y - layer.centre[1];
@@ -2424,7 +2499,8 @@ function sampleLayer(layer, key, x, y, t) {
     across = g.nx;
   }
   const k = timeIndex(layer.times, t), k0 = Math.floor(k), k1 = Math.min(k0 + 1, layer.times.length - 1), fk = k - k0;
-  const values = layer.values[key], out = [0, 0];
+  const values = layer.values[key];
+  let out = [0, 0];
   for (const [frame, wt] of [[k0, 1 - fk], [k1, fk]]) {
     if (wt === 0) continue;
     const base = frame * layer.size;
@@ -2432,6 +2508,16 @@ function sampleLayer(layer, key, x, y, t) {
       for (let c = 0; c < 2; c++) out[c] += wt * w * values[2 * (base + j * across + i) + c];
   }
   if (!isFinite(out[0]) || !isFinite(out[1])) return null;
+  if (sides) {
+    const rows = g.kind === 'polar' ? g.nr : g.ny;
+    const stored = (frame, i, j) => {
+      if (g.kind === 'polar') i = (i + across) % across;
+      if (frame < 0 || frame >= layer.times.length || i < 0 || i >= across || j < 0 || j >= rows) return null;
+      const p = 2 * (frame * layer.size + j * across + i);
+      return isFinite(values[p]) && isFinite(values[p + 1]) ? [values[p], values[p + 1]] : null;
+    };
+    out = oneSide(corners(k0, k1, fk, i0, i1, fi, j0, j1, fj), stored, out);
+  }
   if (!fr) return out;
   if (key === 's') return [out[0] * fr.s, 0];
   if (key === 't') return [out[0], 0];
@@ -2439,10 +2525,11 @@ function sampleLayer(layer, key, x, y, t) {
   return [(c * out[0] - s * out[1]) * m, (s * out[0] + c * out[1]) * m];
 }
 
-/* a background's u, a or s at (x, y), time t: from the first of its layers that has a value there */
-function sampleBackground(background, key, x, y, t) {
+/* a background's u, a or s at (x, y), time t: from the first of its layers that has a value there (for arrows, sides:
+   see sampleLayer) */
+function sampleBackground(background, key, x, y, t, sides = false) {
   for (const layer of background.layers) {
-    const v = sampleLayer(layer, key, x, y, t);
+    const v = sampleLayer(layer, key, x, y, t, sides);
     if (v) return v;
   }
   return null;
@@ -2495,7 +2582,7 @@ function drawBackground(background) {
     const ref = backgroundReference(background, key);
     if (!ref) continue;
     const colour = look.colour;
-    drawArrows((x, y) => sampleBackground(background, key, x, y, t), look, ref, offset);
+    drawArrows((x, y) => sampleBackground(background, key, x, y, t, true), look, ref, offset);
     keys.push([colour, label + '  ' + (key === 'u' ? speed(ref) : fmt(ref) + ' m/s²') + moment, null, null, 'arrow']);
   }
   if (state.prefs.showTwist && backgroundHas(background, 't')) {

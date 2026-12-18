@@ -48,6 +48,11 @@ The arrows, arcs, cones and colour-map cells sit on a grid fixed to the plot, so
 Their spacing on the screen stays the same at any zoom. The background key, bottom left, gives the scale of the arrows
 and colours.
 
+A background stores the flow at the points of its own grid, and an arrow that falls between those points is drawn
+from a blend of the stored values round it. Where the flow changes direction all at once, as it does at a seam, the
+$u$ and $g$ arrows blend only the stored values on their own side of the change. Otherwise the values from the two
+sides would partly cancel, and the arrows beside a seam would be drawn too short.
+
 ## Each layer's look
 
 The triangle beside a layer opens its settings: its colour (a colour map's two colours), and sliders for its density
