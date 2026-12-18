@@ -5,6 +5,8 @@
 
 !!! abstract "Key points"
     - Something crossing a seam keeps its place, its moment, and its energy and momentum. Only the clocks used to label them change.
+    - A clock thrown across a seam between two bodies at rest changes its rate against the global time there. The clock itself does not change. On each side the global time is kept by that side's falling clocks, and crossing changes which of them it is compared with.
+    - With the seam moved behind one of the bodies, the thrown clock crosses no seam and keeps the same time, and so do the clocks held still and the clock falling on the far side. A clock falling towards that body ends up 6 km from where it did, after the same time on its own clock, through a shortcut in Part 2's model rather than through the seam.
     - A moving observer's clocks are set differently from place to place. Changing stream makes the same change of setting, without the change of position that goes with it.
     - Astronomers keep one time for the solar system and one for the Earth. The conversion between them has a difference in rate and an offset that depends on place. The jump between two moving regions has the same two parts.
     - Round a single body, the flow's time and the static time differ by an amount that depends on the distance. Converting between them is the crossing rule for bodies at rest.
@@ -35,6 +37,102 @@ lets something change from one stream to the other at any place.
 
 Nothing in the rule comes from the flow. It is what resetting clocks, by a different amount at each place, does to
 the energy and momentum of anything moving. That is why the same rule turns up elsewhere.
+
+## A clock crossing a seam
+
+The player below shows the simplest case, a seam between two bodies at rest. The bodies are two planets as dense as
+neutron stars, so that the clocks differ enough to see. Each has 1.4 times the Sun's mass and a radius of 12 km, and
+they are 184 km apart. Space falls into each planet, and half way between them it flows at 0.3 c, away from the seam
+on both sides. Each path is coloured by its clock's rate against the global time, from red for the slowest to green
+for a clock that keeps the global time. The dial on the top edge shows the global time, which is kept by clocks
+falling with the space, and the bars under the plot show how much time each clock has kept.
+
+<iframe src="../../viewer/index.html?player&run=../runs/seamClocks/seamClocks_bars.full.json" width="100%" height="640" loading="lazy" title="Five clocks beside the seam between two planets, and the global time clock"></iframe>
+
+*The pink clock is thrown from the left planet towards the right one. Two clocks are held still either side of the
+seam, and two fall with the space either side of it, rising from below the plot towards the planets. The arrow v at
+each clock is its velocity, and the arrow w is its velocity through the space. The same clocks with marked bars are
+[here](../../viewer/index.html?run=../runs/seamClocks/seamClocks_marks.full.json){ target=_blank }.*
+[Open full screen](../../viewer/index.html?run=../runs/seamClocks/seamClocks_bars.full.json){ target=_blank }
+
+The pink clock is thrown from the left planet straight at the right one, at the escape speed. As it climbs through
+the left planet's falling space, its clock speeds up, from 0.46 of the global time's rate to 0.835. At the seam its
+rate jumps to 1, and its arrow w vanishes. From there it falls with the right planet's space, and keeps the global
+time exactly.
+
+Nothing happens to the clock at the seam, and its own time runs on smoothly. What changes is the global time that it
+is compared with. On each side, the global time is the time of that side's falling clocks. At the seam the two sides'
+falling clocks are moving apart, each at 0.3 c towards its own planet, so they pass each other at 0.55 c. That is
+0.3 c added to 0.3 c in the way that relativity adds speeds. Just before the seam, the thrown clock is moving through
+the left planet's space at that same 0.55 c. So as it reaches the seam it is moving just as the right planet's
+falling clocks are, and crossing the seam changes only which falling clocks it is compared with. Against the left
+planet's it runs slow, and against the right planet's it keeps time. Its energy and its momentum along the seam are
+kept, as the rule above says for bodies at rest, and only its momentum across the seam changes.
+
+The clocks that stay on one side do not notice the seam. The two held still beside it move through their space at the
+same speed, 0.29 c, in directions that are each other's mirror image, so both run at 0.956 of the global time's rate.
+The two falling with the space keep the global time on both sides. They rise from below the plot, each towards its
+own planet, and the player follows them for as long as the pink clock takes to cross, 1.745 ms, which leaves them
+66 km above the planets.
+
+### The same clocks with the seam moved
+
+The seam does not have to be half way between the planets. It can be any line on which the two planets' $S$ differ
+by the same amount ([Where a Seam Can Be](../seams/where.md#somewhere-else)). In the player below it has been moved as
+far towards the left planet as it will go, until the left planet has no region of its own. All of space now falls
+into the right planet. What is left of the seam is its [tail](../seams/where.md#the-tail), the line behind the left
+planet where the right planet's paths meet again after passing the left planet on both sides. The five clocks start at the same places, moving in the
+same ways, at the same moments as above.
+
+<iframe src="../../viewer/index.html?player&run=../runs/seamClocksTail/seamClocksTail_bars.full.json" width="100%" height="640" loading="lazy" title="The same five clocks with the seam moved to the tail behind the left planet, and the global time clock"></iframe>
+
+*The same five clocks, with all of space falling into the right planet. The seam is now only the line behind the left
+planet. The same clocks with marked bars are
+[here](../../viewer/index.html?run=../runs/seamClocksTail/seamClocksTail_marks.full.json){ target=_blank }.*
+[Open full screen](../../viewer/index.html?run=../runs/seamClocksTail/seamClocksTail_bars.full.json){ target=_blank }
+
+The pink clock now crosses no seam. It leaves the left planet moving just as the right planet's falling clocks do
+there, so it has no arrow w, and it keeps the global time all the way. It reaches the right planet having kept
+1.5156 ms, as it did above.
+
+What has changed is the global time. It is now kept everywhere by the right planet's falling clocks, and on the left
+these are ahead of the left planet's. They are level with them at the middle of the gap and 0.23 ms ahead at the left
+planet. So the moment at which the clock is thrown, which the first player's global clock called 0, this one calls
+0.23 ms, and the clock still arrives at 1.745 ms. In the first player the clock's rate climbed from 0.46 to 0.835 and
+then jumped to 1. Here it is 1 all the way. It is the same clock, compared with two different global times.
+
+The held clocks still run at 0.956. Their arrows w now point against the right planet's flow, but are just as long.
+The held clock on the left starts at 0.037 ms by this global time, for the same reason as the thrown clock, so at any
+moment its bar is a little shorter than in the first player. The falling clock on the right is unchanged.
+
+The falling clock on the left now moves through the right planet's flowing space, which passes it at an angle on
+its way to the right planet. So it has an arrow w, and it runs slow against this global time, at 0.976 of the global
+time's rate at first and 0.913 by the end. It has kept 1.745 ms of its own time when this global time reads 1.842 ms.
+
+| | The seam in the middle | The seam at the tail |
+| --- | --- | --- |
+| The thrown clock: its own time on arrival | 1.51558 ms | 1.51558 ms |
+| The thrown clock: the global time on arrival | 1.74543 ms | 1.74543 ms |
+| Each held clock: its rate | 0.956092 | 0.956092 |
+| The falling clock on the right: where it is after 1.745 ms of its own time | (67.11, −74.32) km | (67.11, −74.32) km |
+| The falling clock on the left: where it is after 1.745 ms of its own time | (−67.11, −74.32) km | (−64.83, −68.99) km |
+
+*(The thrown clock's own times on arrival differ by 6 parts in 10 million at the step used, and by a quarter of that
+at half the step, so the difference is the step's own error.)*
+
+One clock does not quite agree, the one falling on the left. With the seam moved, it falls through the right
+planet's flow, which crosses the left planet's at an angle. That is where Part 2's model takes a shortcut in how it
+slows clocks ([A body in the other body's flow](../seams/where.md#a-body-in-the-other-bodys-flow)). After the same
+1.745 ms of its own time, the clock is 5.8 km from where it is with the seam in the middle. Keeping it well away from
+the planets makes the difference smaller, but not nothing, because even a whole gap below them the space flows at
+0.2 c. Only along the line between the planets, where the pink clock travels, are the two flows exactly the same.
+
+The seam itself is not the cause. General relativity can be written exactly in the flow's time, and it is then the
+same spacetime whichever planet's flow it is written in. Written that way, the same clock ends 93 m from where it
+does with the seam in the middle. As the planets are made lighter, the model's difference shrinks as the square of
+the flow's speed, and general relativity's as the fourth power. What is left in general relativity's comes from the
+terms beyond the first post-Newtonian order, which that form leaves out. Halving the step leaves these figures as
+they are.
 
 ## A moving observer's clocks
 
@@ -163,6 +261,9 @@ changing which of these families of clocks is read.
 
 *The rule for crossing a seam is engine/metric.py's crossClock. It is run in studies/eccentric_light.py and
 studies/white_black_moving.py, which [One Time or Many](one-time-or-many.md) and
-[A White Body Beside a Black Body](../seams/white-and-black.md#in-motion) report. The comparisons on this page come
-from the papers listed under [Changing clocks and potentials](../references/references.md#changing-clocks-and-potentials),
-and no study on this site runs them.*
+[A White Body Beside a Black Body](../seams/white-and-black.md#in-motion) report. The clocks in the players come from
+studies/seam_clocks.py, which crosses the seam with engine/flow.py's crossSeam, the same rule for bodies at rest. It
+also moves the seam to the tail and compares the two, in Part 2's model and in general relativity written exactly in
+the flow's time (studies/seam_smallest.py's form). The comparisons with other parts of physics come from the papers
+listed under [Changing clocks and potentials](../references/references.md#changing-clocks-and-potentials), and no
+study on this site runs them.*

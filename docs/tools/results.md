@@ -56,6 +56,8 @@ json ([File Formats](formats.md)), and can be downloaded from the
 | Particles past a white body and a black body | [A White Body Beside a Black Body](../seams/white-and-black.md) | `white_black_pair.py` | [explorer](../../viewer/index.html?run=../runs/whiteBlackPair/white_and_black.full.json){ target=_blank } |
 | Particles past two white bodies | [A White Body Beside a Black Body](../seams/white-and-black.md) | `white_black_pair.py` | [explorer](../../viewer/index.html?run=../runs/whiteBlackPair/two_white.full.json){ target=_blank } |
 | Particles past two black bodies | [A White Body Beside a Black Body](../seams/white-and-black.md) | `white_black_pair.py` | [explorer](../../viewer/index.html?run=../runs/whiteBlackPair/two_black.full.json){ target=_blank } |
+| Five clocks beside a seam between two planets: one thrown across it, two held still and two falling | [Where Relativity Changes Clocks](../rabbit-holes/changing-clocks.md) | `seam_clocks.py` | [explorer](../../viewer/index.html?run=../runs/seamClocks/seamClocks_bars.full.json){ target=_blank } |
+| The same five clocks with the seam moved to the tail behind one planet, where none of them crosses it | [Where Relativity Changes Clocks](../rabbit-holes/changing-clocks.md#the-same-clocks-with-the-seam-moved) | `seam_clocks.py` | [explorer](../../viewer/index.html?run=../runs/seamClocksTail/seamClocksTail_bars.full.json){ target=_blank } |
 
 ### Part 3: bodies on given paths
 
