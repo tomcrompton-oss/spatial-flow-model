@@ -114,22 +114,20 @@ start, over about 1.4 million km.
 | Light, past two equal bodies | With the simulation's seam | All space the left body's stream | All space the right body's stream |
 | --- | --- | --- | --- |
 | **In Part 2's model, with space curved** | | | |
-| Along the line's direction, 0.2 $D$ from it | 24 m | 837 m | 1,043 m |
 | Across the line, between the bodies | 33 m | 41 m | 33 m |
 | Across the line, behind the left body | 11 m | 11 m | 40 m |
 | **With general relativity written exactly in the flow's time** | | | |
-| Along the line's direction, 0.2 $D$ from it | 2.3 m | 2.0 m | 2.3 m |
 | Across the line, between the bodies | 0.7 m | 0.5 m | 0.7 m |
 | Across the line, behind the left body | 1.0 m | 1.0 m | 2.1 m |
 
-*(Furthest distance from general relativity's path. The midpoint rule, with steps of 2 and 1 milliseconds. The first
-block is at the longer step and changes by less than 1% at the shorter, apart from the figures of tens of metres.
-The second block is at the shorter step, where each figure is about a quarter of what it is at the longer: it is
-the step's own error.)*
+*(Furthest distance from general relativity's path, by the midpoint rule. The first block is at a step of 2
+milliseconds. The second is at 1 millisecond, where each figure is about a quarter of what it is at 2: it is the
+step's own error.)*
 
-For the ten to one pair, in Part 2's model, the first path is 125 m out with the simulation's seam, 1.8 km out with
-all space the heavy body's stream, and 28 km out with all space the light body's stream. In the exact form all
-three are within 35 m.
+Light along the line's direction, 0.2 $D$ from it, passes close to both bodies, and
+[Where a Seam Can Be](../seams/where.md#with-the-flow-corrected) sends it with all of space either body's stream. In
+Part 2's model it is out by up to a kilometre for equal bodies, and by 28 km past the heavy body of a ten to one pair
+when all of space is the light body's stream. In the exact form it is within 11 m.
 
 - **Either stream alone gives general relativity's paths.** With general relativity written exactly in the flow's
   time, light follows the same path whichever body's stream carries it, to the accuracy of the arithmetic. The two

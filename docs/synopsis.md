@@ -108,8 +108,8 @@ and gravitational waves can all be watched happening in that picture, and the si
 There are three ways to read the document. [Reading This Document](about/reading.md) explains how the pages are laid
 out, and every page links to it at the top. [Appendix A](about/index.md) also says who made the document and why.
 
-- **Short and simple.** Read [Part 1](part1/hypothesis.md), [Part 2](part2/two-body-problem.md) and the
-  [Interlude](seams/index.md). This is the easiest version of the document. It gives a different and simple way to
+- **Short and simple.** Read [Part 1](part1/hypothesis.md), [Part 2](part2/two-body-problem.md) and the opening page
+  of the [Interlude](seams/index.md). This is the easiest version of the document. It gives a different and simple way to
   picture general relativity in the simplest cases, and it also explains why things start to get harder.
 - **The full journey.** Carry on through [Part 3](part3/dynamic-models.md),
   [Part 4](part4/bodies-moved-by-the-flow.md), [Part 5](part5/index.md) and [Part 6](part6/index.md) to the

@@ -142,7 +142,7 @@ wave's flow at each place and time.
 | Curved Space | `lapse_two_bodies.py`, `hollow_sphere_curved.py`, `multi_body_pn.py`, `constraints.py`, `part2_scorecard.py` |
 | The Flow Corrected | `corrected_flow.py`, `part2_scorecard.py` |
 | Multiple Bodies | `three_bodies.py`, `part2_scorecard.py` |
-| Seams (the interlude) | `seam_unit_lapse.py`, `streams_carrier.py`, `seam_sweep.py`, `seam_crossing.py`, `seam_rules.py`, `seam_smallest.py`, `seam_energy.py`, `seam_frames.py`, `seam_moving.py`, `seam_space.py`, `seam_flow.py`, `seam_stretch.py`, `white_black_pair.py`, `white_black_moving.py`, `eccentric_light.py`, `seam_players.py` |
+| Seams (the interlude) | `seam_sweep.py`, `seam_clocks.py`, `seam_crossing.py`, `seam_energy.py`, `seam_rules.py`, `seam_smallest.py`, `seam_frames.py`, `seam_unit_lapse.py`, `streams_carrier.py`, `seam_space.py`, `flow_superposition.py`, `seam_flow.py`, `seam_stretch.py`, `seam_players.py` |
 | Carrying the Flow | `moving_bodies.py`, `turning_eikonal.py` |
 | Turning Flow and Turning Flow, Curved (Rabbit Holes) | `lapse_moving.py`, `turning_eikonal.py` |
 | One Potential | `lapse_moon.py`, `light_two_rays.py`, `lapse_moving.py`, `de_sitter.py` |
@@ -168,8 +168,7 @@ wave's flow at each place and time.
 | A Halo That Forms | `forming_halo.py` |
 | If Space Were Both | `unified_fluid.py` |
 | Two Flows at Once, and its pages | `flow_superposition.py`, `three_waves.py` |
-| One Time or Many | `light_two_rays.py`, `eccentric_light.py` |
-| Where Relativity Changes Clocks | `seam_clocks.py` |
+| One Time or Many | `seam_moving.py`, `light_two_rays.py`, `white_black_pair.py`, `eccentric_light.py`, `white_black_moving.py`, `seam_players.py` |
 | Two Checks on Every Model | `conserved_quantities.py`, `flow_gravity.py` |
 
 Studies that compare several models name them in a `MODELS` list at the top, and build each with a `spacetime(model)`

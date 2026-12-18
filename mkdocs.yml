@@ -61,10 +61,8 @@ nav:
       - Conclusion: part2/conclusion.md
   - Interlude – Seams:
       - seams/index.md
-      - Where a Seam Can Be: seams/where.md
       - Crossing a Seam: seams/crossing.md
-      - What Makes a Seam: seams/conditions.md
-      - A White Body Beside a Black Body: seams/white-and-black.md
+      - Where a Seam Can Be: seams/where.md
       - What a Seam Means: seams/meaning.md
   - Part 3 – Dynamic Bodies (Fixed Paths):
       - Dynamic Models: part3/dynamic-models.md
